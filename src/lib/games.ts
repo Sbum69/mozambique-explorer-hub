@@ -453,7 +453,7 @@ export async function fetchRewards() {
     supabase
       .from("rewards")
       .select(
-        "id, title_pt, title_en, description_pt, description_en, cost_points, stock, active, valid_until, business_id, businesses(name, status)",
+        "id, title_pt, title_en, description_pt, description_en, cost_points, stock, active, valid_until, business_id, businesses(name, status, province_id, location)",
       )
       .eq("active", true)
       .order("cost_points"),

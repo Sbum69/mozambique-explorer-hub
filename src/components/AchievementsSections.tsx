@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Gift, Lock, Medal, Gamepad2, AlertCircle } from "lucide-react";
+import { Gift, Lock, Medal, Gamepad2, AlertCircle, MapPin } from "lucide-react";
 import { badgeIcon } from "@/lib/badge-icons";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLang } from "@/contexts/LanguageContext";
 import { fetchMyPoints } from "@/lib/points";
+import { useProvinces } from "@/hooks/useProvinces";
+import { usePersonalPrefs } from "@/hooks/usePersonalPrefs";
+import { REWARDS_PROVINCE_TXT } from "@/lib/page-texts";
+import {
+  ALL_PROVINCES_FILTER,
+  defaultRewardProvince,
+  filterRewardsByProvince,
+  pickupAddress,
+  rewardProvinceId,
+} from "@/lib/reward-province";
 import {
   BADGES,
   badgeStatus,
@@ -182,8 +192,18 @@ export function RewardsSection() {
     enabled: !!uid,
   });
   const [busy, setBusy] = useState<string | null>(null);
+  // Province filter: the user's preferred province by default (businesses.province_id).
+  const { provinces } = useProvinces();
+  const prefs = usePersonalPrefs();
+  const [chosenProvince, setChosenProvince] = useState<string | null>(null);
+  const defaultProvince = defaultRewardProvince(prefs.provinces, provinces);
+  const provinceFilter = chosenProvince ?? defaultProvince;
+  const rp = REWARDS_PROVINCE_TXT[lang];
   if (!uid) return null;
   const balance = pq.data?.balance ?? 0;
+  const provinceName = (id: string | null) =>
+    id ? (provinces.find((p) => p.id === id)?.name[lang] ?? null) : null;
+  const shown = rq.data ? filterRewardsByProvince(rq.data.rewards, provinceFilter) : [];
 
   const redeem = async (id: string) => {
     if (busy) return;
@@ -216,15 +236,49 @@ export function RewardsSection() {
         <ErrorRow onRetry={() => rq.refetch()} />
       ) : (
         <>
+          {rq.data.rewards.length > 0 && (
+            <div className="mb-3">
+              <label htmlFor="reward-province" className="text-sm font-medium">
+                {rp.province}
+              </label>
+              <select
+                id="reward-province"
+                value={provinceFilter}
+                onChange={(e) => setChosenProvince(e.target.value)}
+                className="mt-1 block w-full sm:w-72 rounded-md border border-input bg-card px-3 py-2 text-sm"
+              >
+                <option value={ALL_PROVINCES_FILTER}>{rp.all}</option>
+                {provinces.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name[lang]}
+                  </option>
+                ))}
+              </select>
+              {chosenProvince === null && defaultProvince !== ALL_PROVINCES_FILTER && (
+                <p className="mt-1 text-xs text-muted-foreground">{rp.fromPrefs}</p>
+              )}
+            </div>
+          )}
           {rq.data.rewards.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               {pt
                 ? "Ainda não há recompensas disponíveis. Os teus pontos ficam guardados até haver recompensas reais."
                 : "No rewards available yet. Your points stay saved until real rewards are added."}
             </p>
+          ) : shown.length === 0 ? (
+            <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+              <span>{rp.emptyProvince}</span>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setChosenProvince(ALL_PROVINCES_FILTER)}
+              >
+                {rp.seeAll}
+              </Button>
+            </div>
           ) : (
             <ul className="grid sm:grid-cols-2 gap-3">
-              {rq.data.rewards.map((r) => {
+              {shown.map((r) => {
                 const title = (lang === "en" && r.title_en) || r.title_pt;
                 const desc = (lang === "en" && r.description_en) || r.description_pt;
                 const soldOut = r.stock !== null && r.stock <= 0;
@@ -244,6 +298,22 @@ export function RewardsSection() {
                         <p className="text-xs text-muted-foreground">{parts.join(" · ")}</p>
                       ) : null;
                     })()}
+                    <p className="text-xs text-muted-foreground flex items-start gap-1">
+                      <MapPin className="size-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>
+                        {r.business_id
+                          ? [
+                              provinceName(rewardProvinceId(r)),
+                              (() => {
+                                const a = pickupAddress(r.businesses?.location);
+                                return a ? rp.pickup(a) : rp.pickupUnknown;
+                              })(),
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")
+                          : rp.nationwide}
+                      </span>
+                    </p>
                     <div className="flex items-center justify-between mt-auto">
                       <span className="text-sm font-semibold text-primary">
                         {r.cost_points} {pt ? "pontos" : "points"}
