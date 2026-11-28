@@ -22,3 +22,4 @@ export { REWARD_OFFER_TXT } from "./texts/reward-offer";
 export { BADGES_TXT } from "./texts/badges";
 export { BUSINESS_PROOF_TXT } from "./texts/business-proof";
 export { REWARDS_PROVINCE_TXT } from "./texts/rewards-province";
+export { ROUTE_PDF_TXT } from "./texts/route-pdf";

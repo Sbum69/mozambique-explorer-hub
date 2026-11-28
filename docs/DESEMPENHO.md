@@ -58,3 +58,19 @@
   ```sh
   bun scripts/qa/lighthouse.ts --pages=games,dashboard --runs=3
   ```
+
+## Exportar roteiro em PDF (Bloco G, 28/11/2026)
+
+Bibliotecas novas, carregadas só ao clicar em "Descarregar PDF" ou "Partilhar roteiro" (import
+dinâmico). Licenças confirmadas em `node_modules/*/package.json` e listadas em `public/licenses.json`.
+
+| Biblioteca                                                                                            | Versão | Licença | Chunk (build de produção) |
+| ----------------------------------------------------------------------------------------------------- | ------ | ------- | ------------------------- |
+| `jspdf`                                                                                               | 4.2.1  | MIT     | 386 KB, **124,8 KB gz**   |
+| `qrcode-generator`                                                                                    | 2.0.4  | MIT     | 21 KB, **7,7 KB gz**      |
+| código do PDF (`route-pdf.ts`)                                                                        | —      | —       | 4,9 KB, 2,3 KB gz         |
+| botão + montagem dos dados (`RouteExportButton`, carregado com `React.lazy` só em roteiros guardados) | —      | —       | 9,5 KB, 4,3 KB gz         |
+
+Chunk da rota `/itinerary/$id`: **8 232 → 8 308 bytes gz** (+76 bytes, só a referência `lazy`).
+As dependências opcionais do jsPDF (`html2canvas`, `dompurify`, `canvg`) não são usadas (não se
+chama `.html()` nem SVG) e não são pedidas pelo browser.
