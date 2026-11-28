@@ -1,0 +1,201 @@
+/*
+ * Variant C — "Foto primeiro": photography first, simple cards (photo, place, price), warm light
+ * neutrals, the Índico teal as the ONLY action colour (main buttons and active states), ochre only
+ * for small highlights, 12 px cards and pill chips, one readable text family (system fonts, real
+ * medium weight, nothing to download) with the brand font only on the logo and large titles (h1
+ * and the explicit font-display titles), shadow only on menus, dialogs and cards on hover.
+ * Active when <html data-variant="c"> (src/lib/theme-variant.ts). Contrast AA of the main pairs is
+ * checked by src/lib/theme-variants.test.ts.
+ *
+ * Tokens first; then a few rules, all scoped to [data-variant="c"], for cards, chips and the
+ * category bar (docs/design/README.md). No component, logic or structure changes.
+ */
+:root[data-variant="c"] {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* --radius 8 px: cards (rounded-xl) 12 px, controls (rounded-md) 6 px. */
+  --radius: 0.5rem;
+  --background: #fbfaf7;
+  --foreground: #1d1c1a;
+  --card: #ffffff;
+  --card-foreground: #1d1c1a;
+  --popover: #ffffff;
+  --popover-foreground: #1d1c1a;
+  /* Índico — the one action colour. */
+  --primary: #0a6670;
+  --primary-foreground: #ffffff;
+  --primary-glow: #08525a;
+  /* Neutral, so that the teal stays the only strong colour. */
+  --secondary: #2f2d2a;
+  --secondary-foreground: #ffffff;
+  --muted: #f2f0eb;
+  --muted-foreground: #5a5650;
+  --accent: #f2f0eb;
+  --accent-foreground: #1d1c1a;
+  --success: #2c6a43;
+  --success-foreground: #ffffff;
+  /* Ochre — small highlights only, dark text on it. */
+  --warning: #e2a12b;
+  --warning-foreground: #1d1c1a;
+  --destructive: #b3372b;
+  --destructive-foreground: #ffffff;
+  --border: #e6e3dd;
+  --input: #8a847b;
+  --ring: #0a6670;
+  /* Outline at rest; real shadow only on menus/dialogs (overlay) and on cards on hover (below). */
+  --shadow-soft: 0 0 0 1px var(--border);
+  --shadow-elegant: 0 0 0 1px var(--input);
+  --shadow-overlay: 0 12px 32px -8px rgb(29 28 26 / 0.22);
+  --chart-1: #0a6670;
+  --chart-2: #e2a12b;
+  --chart-3: #2c6a43;
+  --chart-4: #b3372b;
+  --chart-5: #5a5650;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1d1c1a;
+  --sidebar-primary: #0a6670;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2f0eb;
+  --sidebar-accent-foreground: #1d1c1a;
+  --sidebar-border: #e6e3dd;
+  --sidebar-ring: #0a6670;
+  --c-card-hover-shadow: 0 0 0 1px var(--border), 0 8px 24px -10px rgb(29 28 26 / 0.22);
+}
+
+/* Also inside elements forced dark on a light page (e.g. the home action bar, HomeCta). */
+:root[data-variant="c"].dark,
+:root[data-variant="c"] .dark {
+  --background: #121110;
+  --foreground: #ece9e4;
+  --card: #1b1a18;
+  --card-foreground: #ece9e4;
+  --popover: #1b1a18;
+  --popover-foreground: #ece9e4;
+  --primary: #4fb9c2;
+  --primary-foreground: #062326;
+  --primary-glow: #6ccad2;
+  --secondary: #d6d2cb;
+  --secondary-foreground: #1b1a18;
+  --muted: #262421;
+  --muted-foreground: #a8a39b;
+  --accent: #2a2825;
+  --accent-foreground: #ece9e4;
+  --success: #6cc08a;
+  --success-foreground: #062326;
+  --warning: #f0b44a;
+  --warning-foreground: #1b1a18;
+  --destructive: #f07a6c;
+  --destructive-foreground: #1b1a18;
+  --border: #33302c;
+  --input: #78726a;
+  --ring: #4fb9c2;
+  --shadow-soft: 0 0 0 1px var(--border);
+  --shadow-elegant: 0 0 0 1px var(--input);
+  --shadow-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  --chart-1: #4fb9c2;
+  --chart-2: #f0b44a;
+  --chart-3: #6cc08a;
+  --chart-4: #f07a6c;
+  --chart-5: #a8a39b;
+  --sidebar: #1b1a18;
+  --sidebar-foreground: #ece9e4;
+  --sidebar-primary: #4fb9c2;
+  --sidebar-primary-foreground: #062326;
+  --sidebar-accent: #2a2825;
+  --sidebar-accent-foreground: #ece9e4;
+  --sidebar-border: #33302c;
+  --sidebar-ring: #4fb9c2;
+  --c-card-hover-shadow: 0 0 0 1px var(--input), 0 8px 24px -10px rgb(0 0 0 / 0.7);
+}
+
+/* Section and card titles in the text family; h1 and explicit font-display titles keep the brand font. */
+@layer base {
+  :root[data-variant="c"] :is(h2, h3) {
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+}
+
+/*
+ * Card rules. A "list card" is a Card that lifts on hover or sits in a grid as a column card
+ * (experiences, businesses, itineraries, home rails). Its photo is the first child holding an img.
+ * Detail pages (one big card, not in a grid, no hover) keep their own photo height.
+ */
+
+/* No shadow at rest: the shadcn Card base class adds a small one next to its 1px border. */
+:root[data-variant="c"] .rounded-xl.bg-card.border.shadow {
+  box-shadow: none;
+}
+
+/* Photo first: fixed 4:3, full crop. */
+:root[data-variant="c"]
+  :is(.bg-card[class*="hover:shadow"], .grid > * > .bg-card.flex-col)
+  > div:first-child:has(> img.object-cover) {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+:root[data-variant="c"]
+  :is(.bg-card[class*="hover:shadow"], .grid > * > .bg-card.flex-col)
+  > div:first-child
+  > img.object-cover {
+  transition: scale 0.4s ease-out;
+}
+
+/* Simple cards: titles semibold, price in text colour (bold), category chip on the photo neutral. */
+:root[data-variant="c"]
+  :is(.bg-card[class*="hover:shadow"], .grid > * > .bg-card.flex-col)
+  :is(h2, h3) {
+  font-weight: 600;
+}
+:root[data-variant="c"]
+  :is(.bg-card[class*="hover:shadow"], .grid > * > .bg-card.flex-col)
+  .font-bold.text-primary {
+  color: var(--card-foreground);
+}
+:root[data-variant="c"]
+  :is(.bg-card[class*="hover:shadow"], .grid > * > .bg-card.flex-col)
+  > div:first-child
+  .inline-flex.items-center.rounded-md.text-xs.font-semibold {
+  background: var(--card);
+  color: var(--card-foreground);
+  border-color: transparent;
+}
+
+/* Hover (pointer devices only): shadow on the card and a gentle zoom on its photo. */
+@media (hover: hover) {
+  :root[data-variant="c"] .rounded-xl.bg-card[class*="hover:shadow"]:hover {
+    box-shadow: var(--c-card-hover-shadow);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-variant="c"]
+    :is(.bg-card[class*="hover:shadow"], .grid > * > .bg-card.flex-col):hover
+    > div:first-child
+    > img.object-cover {
+    scale: 1.04;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-variant="c"] img.object-cover {
+    scale: none;
+    transition: none;
+  }
+}
+
+/* Chips (shadcn Badge): pill, medium weight. */
+:root[data-variant="c"] .inline-flex.items-center.rounded-md.text-xs.font-semibold {
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+/* Filter chips are toggle buttons (aria-pressed): pill too. */
+:root[data-variant="c"] button[aria-pressed] {
+  border-radius: 9999px;
+}
+
+/* Category bar and filter chips (pill buttons): teal only when active; neutral outline on hover. */
+@media (hover: hover) {
+  :root[data-variant="c"] button.rounded-full.border:hover {
+    border-color: var(--foreground);
+  }
+}

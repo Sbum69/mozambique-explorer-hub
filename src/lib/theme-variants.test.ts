@@ -63,6 +63,7 @@ const root = join(process.cwd(), "src");
 const variants = [
   ["A", readFileSync(join(root, "themes/variant-a.css"), "utf8"), '[data-variant="a"]'],
   ["B", readFileSync(join(root, "themes/variant-b.css"), "utf8"), '[data-variant="b"]'],
+  ["C", readFileSync(join(root, "themes/variant-c.css"), "utf8"), '[data-variant="c"]'],
 ] as const;
 
 describe("theme variants (tokens only)", () => {
@@ -75,7 +76,9 @@ describe("theme variants (tokens only)", () => {
   it("switch with one value (VITE_THEME_VARIANT or the constant) and ignore anything else", () => {
     expect(themeVariant("a")).toBe("a");
     expect(themeVariant("b")).toBe("b");
-    expect(themeVariant("c")).toBe("default");
+    expect(themeVariant("c")).toBe("c");
+    expect(themeVariant("d")).toBe("default");
+    expect(variantAttribute("c")).toBe("c");
     expect(variantAttribute("a")).toBe("a");
   });
 
@@ -87,6 +90,7 @@ describe("theme variants (tokens only)", () => {
     const css = readFileSync(join(root, "styles.css"), "utf8");
     expect(css).toContain('@import "./themes/variant-a.css"');
     expect(css).toContain('@import "./themes/variant-b.css"');
+    expect(css).toContain('@import "./themes/variant-c.css"');
   });
 
   for (const [name, css, attr] of variants) {

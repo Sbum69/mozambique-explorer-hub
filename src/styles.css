@@ -1,9 +1,11 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-/* Look variants (tokens only), active with <html data-variant="a|b"> (src/lib/theme-variant.ts). */
+/* Look variants (tokens; C also has a few scoped card/chip rules), active with
+   <html data-variant="a|b|c"> (src/lib/theme-variant.ts). */
 @import "./themes/variant-a.css";
 @import "./themes/variant-b.css";
+@import "./themes/variant-c.css";
 
 @custom-variant dark (&:is(.dark *));
 
