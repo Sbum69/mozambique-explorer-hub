@@ -289,8 +289,8 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
             </div>
             <p className="text-xs text-muted-foreground mb-3">
               {lang === "pt"
-                ? "Roteiros personalizados, sem anúncios e modo offline."
-                : "Custom itineraries, no ads and offline mode."}
+                ? "Roteiros personalizados e sem anúncios. Modo offline: implementações futuras."
+                : "Custom itineraries and no ads. Offline mode: future implementations."}
             </p>
             <Button size="sm" variant="secondary" className="w-full">
               {lang === "pt" ? "Ver Planos" : "View Plans"}
