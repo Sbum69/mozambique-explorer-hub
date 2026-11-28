@@ -27,6 +27,7 @@ describe("ADM-2B page texts exist in PT and EN", () => {
       [
         "ASSISTANT_TXT",
         "BADGES_TXT",
+        "BUSINESS_PROOF_TXT",
         "COMMISSION_TXT",
         "CONTENT_TXT",
         "FORGOT_TXT",

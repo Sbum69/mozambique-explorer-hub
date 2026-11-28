@@ -9,6 +9,7 @@ import {
   Sparkles,
   MapPin,
   Tag,
+  FileCheck2,
   FileText,
   Phone,
   Check,
@@ -30,7 +31,17 @@ import type { BusinessRegistrationError } from "@/lib/business-registration";
 import { useBusinessCategories, useProvinces } from "@/hooks/useProvinces";
 import { useBackTarget } from "@/lib/nav";
 import { Button } from "@/components/ui/button";
-import { REWARD_OFFER_TXT } from "@/lib/page-texts";
+import { BUSINESS_PROOF_TXT, REWARD_OFFER_TXT } from "@/lib/page-texts";
+import {
+  BUSINESS_PROOF_ENABLED,
+  INITIAL_PROOF,
+  proofFiles,
+  uploadBusinessProofs,
+  validateProofs,
+  type ProofState,
+  type UploadOutcome,
+} from "@/lib/business-proof";
+import { BusinessProofFields } from "@/components/BusinessProofFields";
 import { NEW_REWARD_SEARCH } from "@/lib/reward-offer";
 
 export const Route = createFileRoute("/business-register")({
@@ -156,7 +167,7 @@ function BusinessRegisterPage() {
   const navigate = useNavigate();
   const { lang } = useLang();
   const t = TXT[lang];
-  const { isAuthenticated, isLoading, retryLoad } = useAuth();
+  const { isAuthenticated, isLoading, retryLoad, authUser } = useAuth();
   const backTarget = useBackTarget();
   const [step, setStep] = useState<1 | 2>(1);
   const [businessType, setBusinessType] = useState<"small" | "large" | null>(null);
@@ -174,6 +185,10 @@ function BusinessRegisterPage() {
   const { categories, loading: loadingCategories } = useBusinessCategories();
   const [description, setDescription] = useState("");
   const [contact, setContact] = useState("");
+  // Proof of business (proposal 0084): only with the flag on.
+  const [proof, setProof] = useState<ProofState>(INITIAL_PROOF);
+  const [proofOutcome, setProofOutcome] = useState<UploadOutcome | null>(null);
+  const proofTxt = BUSINESS_PROOF_TXT[lang];
 
   const handleBack = () => {
     if (step === 2) {
@@ -192,17 +207,33 @@ function BusinessRegisterPage() {
       toast.error(t.required);
       return;
     }
+    const files = BUSINESS_PROOF_ENABLED ? proofFiles(proof) : [];
+    if (BUSINESS_PROOF_ENABLED) {
+      const proofError = validateProofs(proof.track, files);
+      if (proofError) {
+        toast.error(proofTxt.errors[proofError]);
+        return;
+      }
+    }
 
     setSubmitting(true);
     const result = await registerMyBusiness({
       data: { businessName, businessType, category, provinceCode, location, description, contact },
     }).catch(() => ({ ok: false, error: "NETWORK" }) as const);
-    setSubmitting(false);
 
     if (!result.ok) {
+      setSubmitting(false);
       toast.error(t.errors[result.error]);
       return;
     }
+    // The business exists (pending): the proofs go after it, and a failure never undoes it.
+    if (BUSINESS_PROOF_ENABLED && authUser && result.businessId) {
+      const outcome = await uploadBusinessProofs(authUser.id, result.businessId, files).catch(
+        () => ({ status: "failed", sent: 0 }) as UploadOutcome,
+      );
+      setProofOutcome(outcome);
+    }
+    setSubmitting(false);
     // Roles changed on the server: reload them so the app sees the business account.
     retryLoad();
     setDone(true);
@@ -234,6 +265,20 @@ function BusinessRegisterPage() {
               <p className="text-sm text-accent-foreground mt-1">{t.pendingBody}</p>
             </div>
           </div>
+
+          {proofOutcome && (
+            <p
+              role="status"
+              className="mt-4 flex items-start gap-2 text-left text-sm rounded-[10px] border border-border bg-card p-4"
+            >
+              <FileCheck2 className="size-4 shrink-0 mt-0.5 text-primary" aria-hidden="true" />
+              {proofOutcome.status === "ok"
+                ? proofTxt.sent(proofOutcome.sent)
+                : proofOutcome.status === "unavailable"
+                  ? proofTxt.unavailable
+                  : proofTxt.failed}
+            </p>
+          )}
 
           {/* Optional, can be ignored: offer a product as a reward (created after approval). */}
           {showRewardOffer && (
@@ -488,6 +533,10 @@ function BusinessRegisterPage() {
                     />
                   </Field>
                 </div>
+
+                {BUSINESS_PROOF_ENABLED && (
+                  <BusinessProofFields value={proof} onChange={setProof} />
+                )}
 
                 <div className="mt-6">
                   <CommissionCard />

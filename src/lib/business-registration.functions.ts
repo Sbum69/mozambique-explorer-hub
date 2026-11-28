@@ -110,5 +110,5 @@ export const registerMyBusiness = createServerFn({ method: "POST" })
       console.error("[registerMyBusiness] could not remove tourist role", userId);
     }
 
-    return { ok: true };
+    return { ok: true, businessId: business.id };
   });

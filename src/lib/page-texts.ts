@@ -20,3 +20,4 @@ export { HOME_CTA_TXT } from "./texts/home-cta";
 export { SUPPORT_TXT } from "./texts/support";
 export { REWARD_OFFER_TXT } from "./texts/reward-offer";
 export { BADGES_TXT } from "./texts/badges";
+export { BUSINESS_PROOF_TXT } from "./texts/business-proof";
