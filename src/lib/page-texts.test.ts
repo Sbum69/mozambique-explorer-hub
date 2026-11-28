@@ -26,6 +26,7 @@ describe("ADM-2B page texts exist in PT and EN", () => {
     expect(dictionaries.map(([n]) => n).sort()).toEqual(
       [
         "ASSISTANT_TXT",
+        "AVAILABILITY_TXT",
         "BADGES_TXT",
         "BUSINESS_PROOF_TXT",
         "REWARDS_PROVINCE_TXT",

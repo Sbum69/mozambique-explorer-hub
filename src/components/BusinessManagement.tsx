@@ -1,7 +1,8 @@
-import { Suspense, lazy, useCallback, useEffect, useState, type ReactNode } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { activityMetrics } from "@/lib/business-dashboard";
 import { useServerFn } from "@tanstack/react-start";
-import { Calendar, Edit, Plus, Save, RefreshCw, Image as ImageIcon } from "lucide-react";
+import { Calendar, Edit, Plus, Save, RefreshCw, Trash2, Image as ImageIcon } from "lucide-react";
+import { useConfirm } from "@/components/ConfirmDialog";
 import { useQuery } from "@tanstack/react-query";
 import { ContentChecklist } from "@/components/ContentChecklist";
 import { CommissionCard } from "@/components/CommissionCard";
@@ -11,7 +12,7 @@ const SponsoredSection = lazy(() =>
   import("@/components/SponsoredSection").then((m) => ({ default: m.SponsoredSection })),
 );
 import { fetchReadiness, type ExperienceMissing } from "@/lib/content";
-import { CONTENT_TXT } from "@/lib/page-texts";
+import { AVAILABILITY_TXT, CONTENT_TXT } from "@/lib/page-texts";
 import { toast } from "sonner";
 import { invalidateExperiencesCatalogue } from "@/hooks/useExperiences";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,7 @@ import {
   saveBusinessActivity,
   saveBusinessAvailability,
   setSlotAcceptsNewBookings,
+  deleteBusinessAvailability,
 } from "@/lib/business-management.functions";
 import {
   activityCategories,
@@ -42,6 +44,7 @@ import {
   activitySchema,
   availabilitySchema,
   managementError,
+  timeOrderError,
   type ActivityInput,
   type AvailabilityInput,
 } from "@/lib/business-management";
@@ -709,8 +712,11 @@ function AvailabilityForm({
 }) {
   const { lang } = useLang();
   const pt = lang === "pt";
+  const t = AVAILABILITY_TXT[lang];
   const save = useServerFn(saveBusinessAvailability);
   const toggleClosure = useServerFn(setSlotAcceptsNewBookings);
+  const remove = useServerFn(deleteBusinessAvailability);
+  const [confirm, confirmDialog] = useConfirm();
   const blank: AvailabilityInput = {
     experienceId: activity.id,
     dayOfWeek: 1,
@@ -722,8 +728,12 @@ function AvailabilityForm({
   const [form, setForm] = useState(blank);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  /** Errors of the save form, shown next to its button (row actions show theirs at the top). */
+  const [formError, setFormError] = useState("");
   const [success, setSuccess] = useState(false);
-  const [closing, setClosing] = useState<string | null>(null);
+  /** Row being updated (close/reopen, activate/deactivate, delete). */
+  const [working, setWorking] = useState<string | null>(null);
+  const formTitle = useRef<HTMLHeadingElement>(null);
   const days = pt
     ? [
         "Domingo",
@@ -735,110 +745,187 @@ function AvailabilityForm({
         "Sábado",
       ]
     : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const setClosure = async (slot: Slot, accepts: boolean) => {
-    setClosing(slot.id);
+  const slotLabel = (s: Pick<Slot, "day_of_week" | "start_time" | "end_time">) =>
+    `${days[s.day_of_week]} · ${s.start_time.slice(0, 5)}–${s.end_time.slice(0, 5)}`;
+  const editing = form.id ? slots.find((s) => s.id === form.id) : undefined;
+  const timeBad = timeOrderError(form.startTime, form.endTime);
+
+  /** Runs a row action with one shared error/loading handling; never shows technical text. */
+  const rowAction = async (slot: Slot, action: () => Promise<unknown>, done: string) => {
+    setWorking(slot.id);
     setError("");
     setSuccess(false);
     try {
-      await toggleClosure({ data: { id: slot.id, experienceId: activity.id, accepts } });
+      await action();
       await reload();
-      toast.success(
-        accepts
-          ? pt
-            ? "Horário reaberto a novas reservas."
-            : "Schedule reopened to new bookings."
-          : pt
-            ? "Horário fechado a novas reservas. As reservas existentes ficam intactas."
-            : "Schedule closed to new bookings. Existing bookings are untouched.",
-      );
+      toast.success(done);
+      if (form.id === slot.id) setForm(blank);
     } catch (err) {
       setError(managementError(err, pt));
     } finally {
-      setClosing(null);
+      setWorking(null);
     }
   };
+  const openForm = (next: AvailabilityInput) => {
+    setSuccess(false);
+    setError("");
+    setFormError("");
+    setForm(next);
+    // Keyboard and screen reader users land on the form they just opened.
+    requestAnimationFrame(() => formTitle.current?.focus());
+  };
+
   return (
     <div className="space-y-5">
-      <ul className="space-y-2">
-        {slots.map((s) => (
-          <li className="border-b pb-2 flex items-center gap-2 flex-wrap" key={s.id}>
-            <span className="text-sm flex-1">
-              {days[s.day_of_week]} · {s.start_time.slice(0, 5)}–{s.end_time.slice(0, 5)} ·{" "}
-              {s.capacity} · {s.active ? (pt ? "Ativo" : "Active") : pt ? "Inativo" : "Inactive"}
-              {!s.accepts_new_bookings && (
-                <>
-                  {" "}
-                  ·{" "}
-                  <strong className="text-destructive">
-                    {pt ? "Fechado a novas reservas" : "Closed to new bookings"}
-                  </strong>
-                </>
-              )}
-            </span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setSuccess(false);
-                setError("");
-                setForm({
-                  id: s.id,
-                  experienceId: activity.id,
-                  dayOfWeek: s.day_of_week,
-                  startTime: s.start_time.slice(0, 5),
-                  endTime: s.end_time.slice(0, 5),
-                  capacity: s.capacity,
-                  active: s.active,
-                });
-              }}
-            >
-              <Edit className="size-4" />
-              {pt ? "Editar horário" : "Edit schedule"}
-            </Button>
-            {s.active && (
+      {confirmDialog}
+      {error && (
+        <p role="alert" className="text-destructive text-sm">
+          {error}
+        </p>
+      )}
+      {slots.length ? (
+        <ul className="space-y-2" aria-busy={working !== null}>
+          {slots.map((s) => (
+            <li className="border-b pb-2 flex items-center gap-2 flex-wrap" key={s.id}>
+              <span className="text-sm flex-1 min-w-[12rem]">
+                {slotLabel(s)} · {t.seats(s.capacity)} · {s.active ? t.active : t.inactive}
+                {!s.accepts_new_bookings && (
+                  <>
+                    {" "}
+                    · <strong className="text-destructive">{t.closed}</strong>
+                  </>
+                )}
+                {working === s.id && (
+                  <span role="status" className="ml-2 text-muted-foreground">
+                    {t.working}
+                  </span>
+                )}
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={working === s.id}
+                aria-pressed={form.id === s.id}
+                onClick={() =>
+                  openForm({
+                    id: s.id,
+                    experienceId: activity.id,
+                    dayOfWeek: s.day_of_week,
+                    startTime: s.start_time.slice(0, 5),
+                    endTime: s.end_time.slice(0, 5),
+                    capacity: s.capacity,
+                    active: s.active,
+                  })
+                }
+              >
+                <Edit className="size-4" />
+                {pt ? "Editar horário" : "Edit schedule"}
+              </Button>
               <Button
                 variant="outline"
                 size="sm"
-                disabled={closing === s.id}
-                onClick={() => void setClosure(s, !s.accepts_new_bookings)}
+                disabled={working === s.id}
+                onClick={() =>
+                  void rowAction(
+                    s,
+                    () =>
+                      save({
+                        data: availabilitySchema.parse({
+                          id: s.id,
+                          experienceId: activity.id,
+                          dayOfWeek: s.day_of_week,
+                          startTime: s.start_time.slice(0, 5),
+                          endTime: s.end_time.slice(0, 5),
+                          capacity: s.capacity,
+                          active: !s.active,
+                        }),
+                      }),
+                    s.active ? t.deactivated : t.activated,
+                  )
+                }
               >
-                {s.accepts_new_bookings
-                  ? pt
-                    ? "Fechar a novas reservas"
-                    : "Close to new bookings"
-                  : pt
-                    ? "Reabrir a novas reservas"
-                    : "Reopen to new bookings"}
+                {s.active ? t.deactivate : t.activate}
               </Button>
-            )}
-          </li>
-        ))}
-      </ul>
-      {!slots.length && (
-        <p className="text-sm text-muted-foreground">
-          {pt
-            ? "Sem horários. Não é possível reservar esta atividade."
-            : "No schedules. This activity cannot be booked."}
-        </p>
+              {s.active && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={working === s.id}
+                  onClick={() =>
+                    void rowAction(
+                      s,
+                      () =>
+                        toggleClosure({
+                          data: {
+                            id: s.id,
+                            experienceId: activity.id,
+                            accepts: !s.accepts_new_bookings,
+                          },
+                        }),
+                      s.accepts_new_bookings
+                        ? pt
+                          ? "Horário fechado a novas reservas. As reservas existentes ficam intactas."
+                          : "Schedule closed to new bookings. Existing bookings are untouched."
+                        : pt
+                          ? "Horário reaberto a novas reservas."
+                          : "Schedule reopened to new bookings.",
+                    )
+                  }
+                >
+                  {s.accepts_new_bookings
+                    ? pt
+                      ? "Fechar a novas reservas"
+                      : "Close to new bookings"
+                    : pt
+                      ? "Reabrir a novas reservas"
+                      : "Reopen to new bookings"}
+                </Button>
+              )}
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-destructive"
+                disabled={working === s.id}
+                onClick={async () => {
+                  const ok = await confirm({
+                    title: t.removeTitle,
+                    description: t.removeBody(slotLabel(s)),
+                    confirmLabel: t.remove,
+                    destructive: true,
+                  });
+                  if (ok)
+                    await rowAction(
+                      s,
+                      () => remove({ data: { id: s.id, experienceId: activity.id } }),
+                      t.removed,
+                    );
+                }}
+              >
+                <Trash2 className="size-4" />
+                {t.remove}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted-foreground">{t.empty}</p>
       )}
-      <Button
-        size="sm"
-        variant="outline"
-        onClick={() => {
-          setForm(blank);
-          setSuccess(false);
-          setError("");
-        }}
-      >
+      <Button size="sm" variant="outline" onClick={() => openForm(blank)}>
         <Plus className="size-4" />
-        {pt ? "Novo horário" : "New schedule"}
+        {t.newTitle}
       </Button>
       <form
         className="grid sm:grid-cols-2 gap-4"
+        aria-labelledby="availability-form-title"
         onSubmit={async (e) => {
           e.preventDefault();
+          if (timeBad) {
+            setFormError(t.errors.TIME_ORDER);
+            return;
+          }
           setBusy(true);
           setError("");
+          setFormError("");
           setSuccess(false);
           try {
             await save({ data: availabilitySchema.parse(form) });
@@ -846,12 +933,27 @@ function AvailabilityForm({
             setForm(blank);
             setSuccess(true);
           } catch (err) {
-            setError(managementError(err, pt));
+            setFormError(managementError(err, pt));
           } finally {
             setBusy(false);
           }
         }}
       >
+        <div className="sm:col-span-2 flex flex-wrap items-center gap-2">
+          <h3
+            id="availability-form-title"
+            ref={formTitle}
+            tabIndex={-1}
+            className="font-semibold flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          >
+            {editing ? t.editTitle(slotLabel(editing)) : t.newTitle}
+          </h3>
+          {form.id && (
+            <Button type="button" size="sm" variant="ghost" onClick={() => openForm(blank)}>
+              {t.cancelEdit}
+            </Button>
+          )}
+        </div>
         <Field label={pt ? "Dia da semana" : "Weekday"}>
           <Options
             label={pt ? "Dia da semana" : "Weekday"}
@@ -866,6 +968,7 @@ function AvailabilityForm({
             required
             min={1}
             max={100}
+            inputMode="numeric"
             aria-label={pt ? "Lugares por horário" : "Seats per schedule"}
             value={Number.isNaN(form.capacity) ? "" : form.capacity}
             onChange={(e) => setForm({ ...form, capacity: Number(e.target.value) })}
@@ -885,9 +988,16 @@ function AvailabilityForm({
             required
             type="time"
             aria-label={pt ? "Hora final" : "End time"}
+            aria-invalid={timeBad}
+            aria-describedby={timeBad ? "availability-time-error" : undefined}
             value={form.endTime}
             onChange={(e) => setForm({ ...form, endTime: e.target.value })}
           />
+          {timeBad && (
+            <span id="availability-time-error" className="text-destructive text-xs font-normal">
+              {t.errors.TIME_ORDER}
+            </span>
+          )}
         </Field>
         <Field label={pt ? "Horário ativo" : "Schedule active"}>
           <Switch
@@ -896,13 +1006,27 @@ function AvailabilityForm({
             onCheckedChange={(active) => setForm({ ...form, active })}
           />
         </Field>
-        <Submit busy={busy} error={error} pt={pt} />
-        {success && <p role="status">{pt ? "Horário guardado." : "Schedule saved."}</p>}
+        <Submit busy={busy} error={formError} pt={pt} disabled={timeBad} />
+        {success && (
+          <p role="status" className="sm:col-span-2 text-sm">
+            {pt ? "Horário guardado." : "Schedule saved."}
+          </p>
+        )}
       </form>
     </div>
   );
 }
-function Submit({ busy, error, pt }: { busy: boolean; error: string; pt: boolean }) {
+function Submit({
+  busy,
+  error,
+  pt,
+  disabled = false,
+}: {
+  busy: boolean;
+  error: string;
+  pt: boolean;
+  disabled?: boolean;
+}) {
   return (
     <div className="sm:col-span-2 space-y-2">
       {error && (
@@ -910,7 +1034,7 @@ function Submit({ busy, error, pt }: { busy: boolean; error: string; pt: boolean
           {error}
         </p>
       )}
-      <Button type="submit" disabled={busy}>
+      <Button type="submit" disabled={busy || disabled} aria-busy={busy}>
         <Save className="size-4" />
         {busy ? (pt ? "A guardar…" : "Saving…") : pt ? "Guardar" : "Save"}
       </Button>
