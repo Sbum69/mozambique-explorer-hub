@@ -38,3 +38,23 @@ Resumo do que existe hoje. Fontes: migrações 0029, 0031, 0038, 0066, 0070 e 00
 - Ligação direta `/business-dashboard?reward=new`: abre o formulário "Nova recompensa" quando o
   negócio está aprovado. Se não estiver, leva à secção e mostra a mensagem de que é preciso
   aprovação.
+
+## Atualização de 28/11/2026 (`feat/negocio-recompensas`)
+
+Feito neste branch (só código, sem SQL):
+
+- **Custo em pontos:** texto de ajuda por baixo do campo, em PT/EN, só com os valores documentados
+  acima (100 pontos ≈ uma reserva paga concluída, ou 5 paragens com fotografia de prova; um roteiro
+  concluído dá 150). Sem equivalências em dinheiro. Campo com máximo de 100 000.
+- **Stock:** ajuda "vazio = ilimitado; cada resgate desconta 1".
+- **Prazo:** aviso no formulário ("depois da data «Válida até» deixam de poder ser resgatadas") e,
+  na criação, sugestão de preencher a data. "Válida até <data>" e o estado **Expirada** no cartão do
+  negócio, na lista e no histórico de resgates do turista e no ecrã do voucher.
+- **Ressalva:** hoje `validate_voucher` (0038) **ainda aceita** vouchers de recompensas expiradas.
+  O aviso não promete o contrário. A frase "os vouchers por usar deixam de ser aceites" e o estado
+  `expired` na validação ficam para quando a proposta 0087 for aplicada.
+
+**Pendente (à espera do ficheiro da proposta 0087):** fotos nas recompensas (`reward-images`,
+`rewards.image_url`), códigos de voucher/desconto (`reward_codes`, `delivered_code` no resgate,
+`TOO_MANY_CODES`) e o estado `expired` em `validate_voucher`. O código destas partes não foi
+escrito para não inventar nomes de colunas, funções ou erros.
