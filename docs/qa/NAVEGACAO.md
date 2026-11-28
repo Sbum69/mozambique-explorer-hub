@@ -172,3 +172,18 @@ uma expectativa errada do próprio script (`/games` é privada), corrigida no sc
 | guest    | `/itinerary/47dfb35b-c5ed-47cf-8e84-d0668fc385ed` | link (seen on /itineraries)                                          | PASS      | HTTP 200; /itinerary/47dfb35b-c5ed-47cf-8e84-d0668fc385ed |
 | tourist  | `-`                                               | session                                                              | SKIP      | no test account                                           |
 | business | `-`                                               | session                                                              | SKIP      | no test account                                           |
+
+## Barra de ações da página inicial por papel (28/11/2026)
+
+O segundo botão da barra (`HomeCta`) depende do papel (regra em `src/lib/home-cta.ts`, testada em
+`src/lib/home-cta.test.ts`):
+
+| Quem                                     | Botão                                                                                                               | Destino                             |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Visitante                                | "Explorar a app" / "Open the app"                                                                                   | `/login` (depois o painel do papel) |
+| Turista                                  | "Explorar a app"                                                                                                    | `/dashboard`                        |
+| Negócio (sem papel de admin)             | **"Explorar o painel do negócio" / "Open the business panel"**, subtítulo "Reservas, recompensas e disponibilidade" | `/business-dashboard`               |
+| Admin (também se tiver papel de negócio) | "Explorar a app"                                                                                                    | `/admin`                            |
+
+Só o caso do negócio mudou. Verificado por teste unitário. No browser: NOT RUN para turista,
+negócio e admin (não há `.env.test.local` nesta pasta, por isso não há sessão).

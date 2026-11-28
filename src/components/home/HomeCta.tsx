@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Compass, Map as MapIcon } from "lucide-react";
+import { ArrowRight, Compass, Map as MapIcon, Store } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import type { UserRole } from "@/contexts/AuthContext";
 import type { Lang } from "@/contexts/LanguageContext";
+import { homeCtaSecondary } from "@/lib/home-cta";
 import { HOME_CTA_TXT } from "@/lib/page-texts";
 
 /** Ids the bar watches: the plan card has its own "Ver recomendações", and the bar ends after the rail. */
@@ -18,16 +20,18 @@ export const HOME_CTA_END_ID = "home-cta-end";
 export function HomeCta({
   lang,
   isGuest,
-  panel,
+  role,
   onRecommend,
 }: {
   lang: Lang;
   isGuest: boolean;
-  /** The signed-in account's panel (traveller, business or admin). */
-  panel: "/dashboard" | "/business-dashboard" | "/admin";
+  /** The signed-in account's role: business-only accounts get the business panel button. */
+  role: UserRole | undefined;
   onRecommend: () => void;
 }) {
   const t = HOME_CTA_TXT[lang];
+  const second = homeCtaSecondary(role, isGuest);
+  const business = second.kind === "business";
   const [planOnScreen, setPlanOnScreen] = useState(false);
   const [pastEnd, setPastEnd] = useState(false);
   const hidden = planOnScreen || pastEnd;
@@ -85,17 +89,16 @@ export function HomeCta({
         </span>
       </button>
       <Link
-        // Visitors sign in first; /login turns "/dashboard" into the panel of their role.
-        to={isGuest ? "/login" : panel}
-        search={isGuest ? { redirect: "/dashboard" } : undefined}
-        className="home-cta-btn home-cta-secondary"
+        to={second.to}
+        search={second.search}
+        className={`home-cta-btn home-cta-secondary${business ? " home-cta-wrap" : ""}`}
       >
         <span className="home-cta-tile home-cta-wide" aria-hidden="true">
-          <MapIcon className="size-5" />
+          {business ? <Store className="size-5" /> : <MapIcon className="size-5" />}
         </span>
         <span className="home-cta-text">
-          <span className="home-cta-label">{t.app}</span>
-          <span className="home-cta-sub">{t.appSub}</span>
+          <span className="home-cta-label">{business ? t.business : t.app}</span>
+          <span className="home-cta-sub">{business ? t.businessSub : t.appSub}</span>
         </span>
         <ArrowRight
           className="home-cta-ic home-cta-nudge home-cta-narrow size-5"
@@ -119,6 +122,7 @@ const CTA_CSS = `
 .home-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;border-radius:6px;font-weight:600;font-size:.9375rem;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;transition:transform .18s ease-out}
 .home-cta-btn:active{transform:scale(.97)}
 .home-cta-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.home-cta-wrap{white-space:normal}
 .home-cta-secondary{color:#fff;border:1.5px solid rgb(255 255 255/.85)}
 .home-cta-secondary:hover{background:rgb(255 255 255/.12)}
 .home-cta-ic{flex:none;transition:transform .2s ease-out}

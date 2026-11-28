@@ -23,3 +23,5 @@ export { BADGES_TXT } from "./texts/badges";
 export { BUSINESS_PROOF_TXT } from "./texts/business-proof";
 export { REWARDS_PROVINCE_TXT } from "./texts/rewards-province";
 export { ROUTE_PDF_TXT } from "./texts/route-pdf";
+export { AVAILABILITY_TXT } from "./texts/availability";
+export { REWARD_TERMS_TXT } from "./texts/reward-terms";

@@ -28,7 +28,8 @@ import {
   type BusinessReward,
   type VoucherCheck,
 } from "@/lib/rewards";
-import { REWARD_OFFER_TXT } from "@/lib/page-texts";
+import { REWARD_OFFER_TXT, REWARD_TERMS_TXT } from "@/lib/page-texts";
+import { formatDay, isPastDay } from "@/lib/maputo-date";
 import { newRewardAction } from "@/lib/reward-offer";
 
 const TXT = {
@@ -155,6 +156,7 @@ export function BusinessRewards({
   const { authUser } = useAuth();
   const { lang } = useLang();
   const t = TXT[lang];
+  const terms = REWARD_TERMS_TXT[lang];
   const qc = useQueryClient();
   const uid = authUser?.id ?? null;
   const q = useQuery({
@@ -301,13 +303,16 @@ export function BusinessRewards({
           <ul className="divide-y rounded-lg border">
             {q.data.rewards.map((r) => {
               const redeemable = isRewardRedeemable(r);
-              const state = !r.active
-                ? t.inactive
-                : r.stock !== null && r.stock <= 0
-                  ? t.soldOut
-                  : !redeemable
-                    ? t.expired
-                    : t.active;
+              const expired = isPastDay(r.validUntil);
+              const state = expired
+                ? terms.expired
+                : !r.active
+                  ? t.inactive
+                  : r.stock !== null && r.stock <= 0
+                    ? t.soldOut
+                    : !redeemable
+                      ? t.expired
+                      : t.active;
               return (
                 <li key={r.id} className="p-3 flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
@@ -316,12 +321,19 @@ export function BusinessRewards({
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {r.costPoints} {t.points} · {t.stock}: {r.stock ?? t.unlimited}
-                      {r.validUntil ? ` · ${t.until} ${r.validUntil}` : ""}
+                      {" · "}
+                      {r.validUntil
+                        ? expired
+                          ? terms.expiredOn(formatDay(r.validUntil, lang))
+                          : terms.validUntil(formatDay(r.validUntil, lang))
+                        : terms.noDeadline}
                       {r.businessName ? ` · ${r.businessName}` : ""}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge variant={redeemable ? "default" : "secondary"}>{state}</Badge>
+                    <Badge variant={redeemable ? "default" : expired ? "destructive" : "secondary"}>
+                      {state}
+                    </Badge>
                     <Button variant="ghost" size="sm" onClick={() => openEdit(r)}>
                       <Pencil className="size-4" />
                       {t.edit}
@@ -441,18 +453,23 @@ export function BusinessRewards({
                   onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })}
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid sm:grid-cols-2 gap-3">
                 <div className="grid gap-1">
                   <Label htmlFor="rw-cost">{t.cost}</Label>
                   <Input
                     id="rw-cost"
                     type="number"
                     min={1}
+                    max={100000}
                     step={1}
+                    aria-describedby="rw-cost-help"
                     value={form.costPoints}
                     onChange={(e) => setForm({ ...form, costPoints: e.target.value })}
                     required
                   />
+                  <p id="rw-cost-help" className="text-xs text-muted-foreground">
+                    {terms.costHelp}
+                  </p>
                 </div>
                 <div className="grid gap-1">
                   <Label htmlFor="rw-stock">{t.stockLabel}</Label>
@@ -460,10 +477,15 @@ export function BusinessRewards({
                     id="rw-stock"
                     type="number"
                     min={0}
+                    max={100000}
                     step={1}
+                    aria-describedby="rw-stock-help"
                     value={form.stock}
                     onChange={(e) => setForm({ ...form, stock: e.target.value })}
                   />
+                  <p id="rw-stock-help" className="text-xs text-muted-foreground">
+                    {terms.stockHelp}
+                  </p>
                 </div>
               </div>
               <div className="grid gap-1">
@@ -471,9 +493,14 @@ export function BusinessRewards({
                 <Input
                   id="rw-until"
                   type="date"
+                  aria-describedby="rw-until-help"
                   value={form.validUntil}
                   onChange={(e) => setForm({ ...form, validUntil: e.target.value })}
                 />
+                <p id="rw-until-help" className="text-xs text-muted-foreground">
+                  {terms.deadlineNotice}
+                  {!form.id && !form.validUntil && <> {terms.deadlineSuggest}</>}
+                </p>
               </div>
               <label className="flex items-center gap-2 text-sm">
                 <input
