@@ -181,7 +181,7 @@ export async function markUnansweredHandled(id: string): Promise<void> {
   if (error) throw new Error(error.message);
 }
 
-/** 👍/👎 per entry over the last 30 days. */
+/** Helpful / not helpful votes per entry over the last 30 days. */
 export async function fetchFeedbackStats(): Promise<Record<string, { up: number; down: number }>> {
   const { data, error } = await supabase.from("assistant_feedback").select("entry_slug, helpful");
   if (error) throw new Error(error.message);

@@ -361,7 +361,7 @@ function CultureHistoryPage() {
       <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <BackButton fallback="auto" showLabel />
-          <h1 className="font-bold text-sm sm:text-base truncate">🇲🇿 {copy.pageTitle[lang]}</h1>
+          <h1 className="font-bold text-sm sm:text-base truncate">{copy.pageTitle[lang]}</h1>
           <ThemeToggle />
           <LanguageToggle />
           <UserMenu />

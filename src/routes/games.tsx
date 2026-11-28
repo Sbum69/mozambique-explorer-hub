@@ -891,7 +891,7 @@ function GameDetailModal({
         <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
           {success ? (
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="py-8 text-center">
-              <CheckCircle className="size-20 text-green-700 dark:text-green-300 mx-auto mb-3" />
+              <CheckCircle className="size-20 text-success mx-auto mb-3" />
               <p className="font-bold text-lg">
                 {success.completed
                   ? pt
@@ -926,7 +926,7 @@ function GameDetailModal({
               </div>
 
               <div className="flex items-center gap-2 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl p-3">
-                <Award className="size-5 text-amber-700 dark:text-amber-300" />
+                <Award className="size-5 text-primary" />
                 <p className="text-sm">
                   <span className="text-muted-foreground">Selo:</span> <strong>{game.badge}</strong>
                 </p>

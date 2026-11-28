@@ -74,7 +74,7 @@ export function TreasureStopPicker({ gameId, doneIds, selectedId, onSelect }: Pr
                   )}
                 </div>
                 {done ? (
-                  <CheckCircle className="size-4 text-green-700 dark:text-green-300 shrink-0" />
+                  <CheckCircle className="size-4 text-success shrink-0" />
                 ) : s.coords ? (
                   <a
                     href={`https://www.google.com/maps/dir/?api=1&destination=${s.coords[0]},${s.coords[1]}`}
