@@ -15,6 +15,7 @@ import { fetchMyPoints } from "@/lib/points";
 import {
   BADGES,
   badgeStatus,
+  progressText,
   fetchAchievements,
   fetchLeaderboard,
   fetchRewards,
@@ -108,7 +109,7 @@ export function ChallengesAndBadges() {
                       <p className="text-xs font-semibold mt-1">{b.name[lang]}</p>
                       <p className="text-[11px] text-muted-foreground">{b.requirement[lang]}</p>
                       <Badge variant="outline" className="mt-1 text-[10px]">
-                        {st.earned ? (pt ? "desbloqueado" : "unlocked") : `${st.have}/${st.need}`}
+                        {progressText(st.have, st.need, lang)}
                       </Badge>
                     </li>
                   );

@@ -28,6 +28,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/contexts/AuthContext";
 import { PointsCard } from "@/components/PointsCard";
+import { EarnedBadges } from "@/components/EarnedBadges";
 import { useLang, type DictKey } from "@/contexts/LanguageContext";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
@@ -301,6 +302,10 @@ function DashboardPage() {
 
         <div className="mt-8" data-guide="points">
           <PointsCard />
+        </div>
+
+        <div className="mt-6">
+          <EarnedBadges />
         </div>
 
         {/* Personalized itinerary */}

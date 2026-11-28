@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast as sonner } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLang, type DictKey } from "@/contexts/LanguageContext";
-import { GAMES_TXT } from "@/lib/page-texts";
+import { BADGES_TXT, GAMES_TXT } from "@/lib/page-texts";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
@@ -21,6 +21,9 @@ import {
   gameErrorText,
   BADGES,
   badgeStatus,
+  progressText,
+  unlockRequirement,
+  unlockText,
   type GameState,
   type QuizQuestion,
   type StepResult,
@@ -53,6 +56,7 @@ import { getGameTask } from "@/data/game-tasks";
 import { LOCATION_PROMPT_TEXT, requestPreciseLocation } from "@/lib/geo";
 import { BackButton } from "@/components/BackButton";
 import { ProvincePassports } from "@/components/ProvincePassports";
+import { GamesByProvince } from "@/components/GamesByProvince";
 
 // Challenge fields only show inside the challenge dialog, after a tap: loaded on demand.
 const loadTaskFields = () => import("@/components/GameTaskFields");
@@ -109,6 +113,8 @@ interface Game {
   action: string;
   detail: string;
   special?: "aprende-palavra" | "conta-historia" | "quiz";
+  /** Locked games: what to finish first, with that game's real progress. */
+  unlockHint?: string;
 }
 
 const CATEGORIES = [
@@ -443,10 +449,19 @@ function GamesPage() {
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
   const [quizGame, setQuizGame] = useState<Game | null>(null);
 
-  const games = useMemo(
-    () => applyState(INITIAL_GAMES, q.data?.state).map((g) => localizeGame(g, t)),
-    [q.data, t],
-  );
+  const games = useMemo(() => {
+    const list = applyState(INITIAL_GAMES, q.data?.state).map((g) => localizeGame(g, t));
+    const st = q.data?.state;
+    if (!st) return list;
+    const titleById = new Map(list.map((g) => [g.id, g.title]));
+    return list.map((g) => {
+      const c = st.catalog.find((x) => x.key === g.id);
+      const req = c ? unlockRequirement(c, st) : null;
+      return req
+        ? { ...g, unlockHint: unlockText(req, titleById.get(req.after) ?? req.after, lang) }
+        : g;
+    });
+  }, [q.data, t, lang]);
   const filteredGames = useMemo(
     () => (activeCategory === "all" ? games : games.filter((g) => g.category === activeCategory)),
     [games, activeCategory],
@@ -590,7 +605,16 @@ function GamesPage() {
                 );
               })}
             </div>
-            <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {q.data && (
+              <GamesByProvince
+                state={q.data.state}
+                lang={lang}
+                titleOf={(key) => games.find((g) => g.id === key)?.title ?? null}
+              />
+            )}
+            <h2 className="mt-8 font-bold text-lg">{BADGES_TXT[lang].nationwide}</h2>
+            <p className="text-sm text-muted-foreground mt-1">{BADGES_TXT[lang].nationwideNote}</p>
+            <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredGames.map((game, i) => (
                 <GameCard
                   key={game.id}
@@ -608,6 +632,11 @@ function GamesPage() {
           </>
         )}
 
+        {activeTab === "selos" && q.data && earnedSelos === 0 && (
+          <p className="mt-6 rounded-[10px] border border-border bg-card p-4 text-sm text-muted-foreground">
+            {BADGES_TXT[lang].noneOnGames}
+          </p>
+        )}
         {activeTab === "selos" && (
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {badges.map(({ b, st }) => (
@@ -630,7 +659,7 @@ function GamesPage() {
                 <h3 className="mt-3 font-bold text-sm">{b.name[lang]}</h3>
                 <p className="text-xs text-muted-foreground mt-1">{b.requirement[lang]}</p>
                 <Badge variant="outline" className="mt-2 text-[10px]">
-                  {st.have}/{st.need}
+                  {progressText(st.have, st.need, lang)}
                 </Badge>
               </div>
             ))}
@@ -742,6 +771,12 @@ function GameCard({ game, index, onOpen }: { game: Game; index: number; onOpen: 
           </div>
         </div>
 
+        {locked && game.unlockHint && (
+          <p className="mt-3 flex items-start gap-1.5 text-xs text-muted-foreground">
+            <Lock className="size-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+            {game.unlockHint}
+          </p>
+        )}
         <Button
           onClick={onOpen}
           disabled={locked}

@@ -43,6 +43,7 @@ import { APP_VERSION, LEGAL_ENTITY, SUPPORT_EMAIL } from "@/lib/app-info";
 import { getAuthCallbackUrl } from "@/lib/app-url";
 import { requireAuthenticatedUser } from "@/lib/auth";
 import { LEGAL_TXT, MFA_TXT, PHOTOS_TXT, SETTINGS_TXT } from "@/lib/page-texts";
+import { EarnedBadges } from "@/components/EarnedBadges";
 import { MfaSettings } from "@/components/MfaSettings";
 import type { ThemePreference } from "@/lib/theme";
 import { MIN_PASSWORD_LENGTH } from "@/lib/password-reset";
@@ -155,6 +156,7 @@ function SettingsPage() {
       <main className="max-w-3xl mx-auto px-4 py-6 space-y-5">
         <p className="text-muted-foreground">{t.subtitle}</p>
         <ProfileSection t={t} />
+        {!isBusiness && !isAdmin && <EarnedBadges />}
         <AccountSection t={t} />
         <Section id="security" icon={ShieldCheck} title={MFA_TXT[lang].title}>
           <MfaSettings required={mfaRequired} />

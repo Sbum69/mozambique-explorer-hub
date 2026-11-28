@@ -8,6 +8,11 @@ import {
   isUnlocked,
   passportKey,
   quizPassed,
+  progressText,
+  unlockRequirement,
+  unlockText,
+  earnedBadges,
+  gamesByProvince,
   type BadgeInput,
 } from "./games";
 
@@ -71,5 +76,66 @@ describe("gameErrorText", () => {
   it("translates the location rule of photo proofs (0074) in PT and EN", () => {
     expect(gameErrorText("location_required", true)).toMatch(/localização/);
     expect(gameErrorText("location_required", false)).toMatch(/location/);
+  });
+});
+
+describe("unlock hints, progress text and games by province (Bloco D)", () => {
+  const cat = (key: string, o: Partial<import("./games").CatalogGame> = {}) => ({
+    key,
+    category: "tesouro",
+    xp: 100,
+    total: 5,
+    verification: "photo" as const,
+    unlockAfter: null,
+    provinceId: null,
+    ...o,
+  });
+  const catalog = [
+    cat("g3", { total: 3 }),
+    cat("g4", { unlockAfter: "g3" }),
+    cat("pp-gaza", { provinceId: "p-gaza", total: 1 }),
+    cat("pp-tete", { provinceId: "p-tete", total: 1 }),
+  ];
+
+  it("progress text in PT and EN", () => {
+    expect(progressText(2, 5, "pt")).toBe("2 de 5");
+    expect(progressText(2, 5, "en")).toBe("2 of 5");
+    expect(progressText(5, 5, "pt")).toBe("Desbloqueado");
+  });
+
+  it("a locked game says which game to finish and that game's real progress", () => {
+    const state = { catalog, completed: {}, progress: { g3: 2 } };
+    const req = unlockRequirement(catalog[1], state);
+    expect(req).toEqual({ after: "g3", have: 2, need: 3 });
+    expect(unlockText(req!, "Rota das Praias", "pt")).toBe(
+      "Conclui «Rota das Praias» primeiro (2 de 3)",
+    );
+    expect(unlockText(req!, "Beach Route", "en")).toBe("Complete “Beach Route” first (2 of 3)");
+    expect(unlockRequirement(catalog[1], { ...state, completed: { g3: "2026-01-01" } })).toBeNull();
+    expect(unlockRequirement(catalog[0], state)).toBeNull();
+  });
+
+  it("earned badges come only from real inputs (none when empty)", () => {
+    expect(earnedBadges(empty)).toEqual([]);
+    expect(earnedBadges({ ...empty, passedQuizzes: 5 }).map((b) => b.id)).toEqual(["s3"]);
+  });
+
+  it("groups games by their real province and keeps the others as nationwide", () => {
+    const provinces = [
+      { id: "p-maputo", code: "maputo" },
+      { id: "p-gaza", code: "gaza" },
+      { id: "p-tete", code: "tete" },
+    ];
+    const groups = gamesByProvince(
+      { catalog, completed: { "pp-gaza": "2026-01-01" }, progress: {} },
+      provinces,
+    );
+    expect(groups.map((g) => g.province)).toEqual(["gaza", "tete", null]);
+    expect(groups[0].games[0].status).toBe("completed");
+    expect(groups[1].games[0].status).toBe("available");
+    expect(groups[2].games.map((g) => [g.game.key, g.status])).toEqual([
+      ["g3", "available"],
+      ["g4", "locked"],
+    ]);
   });
 });
