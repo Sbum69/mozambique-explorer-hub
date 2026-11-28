@@ -14,6 +14,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { requireAuthenticatedUser } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { BackButton } from "@/components/BackButton";
+import { REWARD_TERMS_TXT } from "@/lib/page-texts";
+import { formatDay, isPastDay } from "@/lib/maputo-date";
 
 export const Route = createFileRoute("/voucher/$rewardId")({
   ssr: false,
@@ -99,6 +101,15 @@ function VoucherPage() {
               </p>
             )}
             <p className="font-mono text-2xl tracking-wider">{q.data.code}</p>
+            {rw?.valid_until && (
+              <p
+                className={`text-sm ${!q.data.used_at && isPastDay(rw.valid_until) ? "text-destructive font-medium" : "text-muted-foreground"}`}
+              >
+                {!q.data.used_at && isPastDay(rw.valid_until)
+                  ? `${REWARD_TERMS_TXT[lang].expired} · ${REWARD_TERMS_TXT[lang].expiredOn(formatDay(rw.valid_until, lang))}`
+                  : REWARD_TERMS_TXT[lang].validUntil(formatDay(rw.valid_until, lang))}
+              </p>
+            )}
             <p
               className={`text-sm font-medium ${q.data.used_at ? "text-muted-foreground" : "text-primary"}`}
             >

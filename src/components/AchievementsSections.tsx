@@ -14,7 +14,8 @@ import { useLang } from "@/contexts/LanguageContext";
 import { fetchMyPoints } from "@/lib/points";
 import { useProvinces } from "@/hooks/useProvinces";
 import { usePersonalPrefs } from "@/hooks/usePersonalPrefs";
-import { REWARDS_PROVINCE_TXT } from "@/lib/page-texts";
+import { REWARDS_PROVINCE_TXT, REWARD_TERMS_TXT } from "@/lib/page-texts";
+import { formatDay, isPastDay } from "@/lib/maputo-date";
 import {
   ALL_PROVINCES_FILTER,
   defaultRewardProvince,
@@ -291,7 +292,7 @@ export function RewardsSection() {
                       const parts = [
                         biz?.name,
                         r.valid_until
-                          ? `${pt ? "Válida até" : "Valid until"} ${r.valid_until}`
+                          ? REWARD_TERMS_TXT[lang].validUntil(formatDay(r.valid_until, lang))
                           : null,
                       ].filter(Boolean);
                       return parts.length ? (
@@ -349,7 +350,12 @@ export function RewardsSection() {
           ) : (
             <ul className="divide-y">
               {rq.data.redemptions.map((d) => {
-                const rw = d.rewards as { title_pt: string; title_en: string | null } | null;
+                const rw = d.rewards as {
+                  title_pt: string;
+                  title_en: string | null;
+                  valid_until: string | null;
+                } | null;
+                const expired = !d.used_at && isPastDay(rw?.valid_until);
                 return (
                   <li key={d.id} className="py-2 flex items-center justify-between gap-3 text-sm">
                     <div className="min-w-0">
@@ -363,6 +369,18 @@ export function RewardsSection() {
                       <p className="text-xs text-muted-foreground">
                         {new Date(d.created_at).toLocaleDateString(pt ? "pt-PT" : "en-GB")} ·{" "}
                         {d.code}
+                        {rw?.valid_until && !d.used_at && (
+                          <>
+                            {" · "}
+                            {expired ? (
+                              <strong className="text-destructive">
+                                {REWARD_TERMS_TXT[lang].expired}
+                              </strong>
+                            ) : (
+                              REWARD_TERMS_TXT[lang].validUntil(formatDay(rw.valid_until, lang))
+                            )}
+                          </>
+                        )}
                       </p>
                     </div>
                     <span className="font-semibold text-destructive">-{d.cost_points}</span>

@@ -459,7 +459,9 @@ export async function fetchRewards() {
       .order("cost_points"),
     supabase
       .from("reward_redemptions")
-      .select("id, reward_id, cost_points, code, created_at, rewards(title_pt, title_en)")
+      .select(
+        "id, reward_id, cost_points, code, created_at, used_at, rewards(title_pt, title_en, valid_until)",
+      )
       .order("created_at", { ascending: false })
       .limit(100),
   ]);
