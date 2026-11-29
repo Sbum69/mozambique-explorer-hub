@@ -31,6 +31,8 @@ describe("ADM-2B page texts exist in PT and EN", () => {
         "BUSINESS_PROOF_TXT",
         "REWARDS_PROVINCE_TXT",
         "REWARD_TERMS_TXT",
+        "REWARD_CODES_TXT",
+        "REWARD_MEDIA_TXT",
         "ROUTE_PDF_TXT",
         "COMMISSION_TXT",
         "CONTENT_TXT",

@@ -1,8 +1,8 @@
 import { supabase } from "@/integrations/supabase/client";
 
 /**
- * Proof that a business is real (proposal 0084, NOT applied: docs/security/propostas/).
- * Off by default: VITE_BUSINESS_PROOF=on turns it on once the migration is approved and applied.
+ * Proof that a business is real (migration 0084, applied on 28/11/2026: drizzle/migrations/).
+ * Still off by default: VITE_BUSINESS_PROOF=on turns it on (decision pending, see the 0084 note).
  * Without the table or the bucket every call answers "unavailable" and registration still works.
  */
 export const BUSINESS_PROOF_ENABLED = import.meta.env.VITE_BUSINESS_PROOF === "on";
@@ -68,7 +68,7 @@ export function proofPath(
   return `${uid}/${businessId}/${kind}-${n}-${Date.now()}${ext ? `.${ext}` : ""}`;
 }
 
-/** The table and the bucket are not in types.ts until 0084 is applied: a narrow untyped client. */
+/** business_documents is not in types.ts (not regenerated for 0084): a narrow untyped client. */
 type Loose = {
   from: (t: string) => {
     insert: (row: Record<string, unknown>) => Promise<{ error: DbError | null }>;
@@ -92,7 +92,7 @@ interface DbError {
 }
 const loose = () => supabase as unknown as Loose;
 
-/** Missing table / function / bucket = the proposal is not applied yet. */
+/** Missing table / function / bucket = the feature is not available in this database. */
 export function isUnavailable(e: { code?: string; message?: string } | null | undefined): boolean {
   if (!e) return false;
   return (

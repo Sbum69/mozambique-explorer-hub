@@ -1,4 +1,4 @@
-/** Proof that a business is real (proposal 0084): registration form and admin panel. */
+/** Proof that a business is real (migration 0084): registration form and admin panel. */
 export const BUSINESS_PROOF_TXT = {
   pt: {
     title: "Prova de que és um negócio",
@@ -41,7 +41,7 @@ export const BUSINESS_PROOF_TXT = {
     adminShow: "Ver provas",
     adminHide: "Esconder provas",
     adminNone: "Este negócio não enviou provas.",
-    adminUnavailable: "Provas indisponíveis (a proposta 0084 ainda não foi aplicada).",
+    adminUnavailable: "Provas indisponíveis nesta base de dados (tabela ou bucket em falta).",
     adminLoadError: "Não foi possível carregar as provas.",
     adminOpen: "Abrir (link de 60 s)",
     adminApprove: "Aprovar prova",
@@ -90,7 +90,7 @@ export const BUSINESS_PROOF_TXT = {
     adminShow: "Show proofs",
     adminHide: "Hide proofs",
     adminNone: "This business sent no proofs.",
-    adminUnavailable: "Proofs unavailable (proposal 0084 is not applied yet).",
+    adminUnavailable: "Proofs unavailable in this database (table or bucket missing).",
     adminLoadError: "Couldn't load the proofs.",
     adminOpen: "Open (60 s link)",
     adminApprove: "Approve proof",

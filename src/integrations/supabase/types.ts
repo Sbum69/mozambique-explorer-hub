@@ -2135,11 +2135,54 @@ export type Database = {
         }
         Relationships: []
       }
+      reward_codes: {
+        Row: {
+          assigned_at: string | null
+          code: string
+          created_at: string
+          id: string
+          redemption_id: string | null
+          reward_id: string
+        }
+        Insert: {
+          assigned_at?: string | null
+          code: string
+          created_at?: string
+          id?: string
+          redemption_id?: string | null
+          reward_id: string
+        }
+        Update: {
+          assigned_at?: string | null
+          code?: string
+          created_at?: string
+          id?: string
+          redemption_id?: string | null
+          reward_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reward_codes_redemption_id_fkey"
+            columns: ["redemption_id"]
+            isOneToOne: true
+            referencedRelation: "reward_redemptions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reward_codes_reward_id_fkey"
+            columns: ["reward_id"]
+            isOneToOne: false
+            referencedRelation: "rewards"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reward_redemptions: {
         Row: {
           code: string
           cost_points: number
           created_at: string
+          delivered_code: string | null
           id: string
           request_id: string
           reward_id: string
@@ -2151,6 +2194,7 @@ export type Database = {
           code: string
           cost_points: number
           created_at?: string
+          delivered_code?: string | null
           id?: string
           request_id: string
           reward_id: string
@@ -2162,6 +2206,7 @@ export type Database = {
           code?: string
           cost_points?: number
           created_at?: string
+          delivered_code?: string | null
           id?: string
           request_id?: string
           reward_id?: string
@@ -2216,6 +2261,8 @@ export type Database = {
           description_en: string | null
           description_pt: string | null
           id: string
+          image_url: string | null
+          kind: string | null
           stock: number | null
           title_en: string | null
           title_pt: string
@@ -2230,6 +2277,8 @@ export type Database = {
           description_en?: string | null
           description_pt?: string | null
           id?: string
+          image_url?: string | null
+          kind?: string | null
           stock?: number | null
           title_en?: string | null
           title_pt: string
@@ -2244,6 +2293,8 @@ export type Database = {
           description_en?: string | null
           description_pt?: string | null
           id?: string
+          image_url?: string | null
+          kind?: string | null
           stock?: number | null
           title_en?: string | null
           title_pt?: string

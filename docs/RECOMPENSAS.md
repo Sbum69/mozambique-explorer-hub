@@ -46,15 +46,26 @@ Feito neste branch (só código, sem SQL):
 - **Custo em pontos:** texto de ajuda por baixo do campo, em PT/EN, só com os valores documentados
   acima (100 pontos ≈ uma reserva paga concluída, ou 5 paragens com fotografia de prova; um roteiro
   concluído dá 150). Sem equivalências em dinheiro. Campo com máximo de 100 000.
-- **Stock:** ajuda "vazio = ilimitado; cada resgate desconta 1".
-- **Prazo:** aviso no formulário ("depois da data «Válida até» deixam de poder ser resgatadas") e,
-  na criação, sugestão de preencher a data. "Válida até <data>" e o estado **Expirada** no cartão do
-  negócio, na lista e no histórico de resgates do turista e no ecrã do voucher.
-- **Ressalva:** hoje `validate_voucher` (0038) **ainda aceita** vouchers de recompensas expiradas.
-  O aviso não promete o contrário. A frase "os vouchers por usar deixam de ser aceites" e o estado
-  `expired` na validação ficam para quando a proposta 0087 for aplicada.
+- **Stock:** ajuda "vazio = ilimitado; se carregares códigos, o limite real passa a ser o número
+  de códigos livres; cada resgate desconta 1".
+- **Prazo:** aviso no formulário ("depois da data «Válida até» deixam de poder ser resgatadas e os
+  vouchers por usar deixam de ser aceites depois da data") e, na criação, sugestão de preencher a
+  data. "Válida até <data>" e o estado **Expirada** no cartão do negócio, na lista e no histórico de
+  resgates do turista e no ecrã do voucher.
 
-**Pendente (à espera do ficheiro da proposta 0087):** fotos nas recompensas (`reward-images`,
-`rewards.image_url`), códigos de voucher/desconto (`reward_codes`, `delivered_code` no resgate,
-`TOO_MANY_CODES`) e o estado `expired` em `validate_voucher`. O código destas partes não foi
-escrito para não inventar nomes de colunas, funções ou erros.
+## Migrações 0086 e 0087 (aplicadas em 28/11/2026)
+
+Registadas em `drizzle/migrations/` (journal idx 81 e 82), cópias byte a byte de
+`docs/security/propostas/` (sha256 `212e581b…6aa3` e `2183bee0…1f8a`).
+
+| Peça                                   | O que faz                                                                                                                                                                                                                                                                                                                                                                                           | Onde                                                    |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Tipo (`rewards.kind`, 0086)            | Produto, desconto, voucher ou serviço (opcional). Campo "Tipo" no formulário; etiqueta no cartão do negócio e na lista do turista                                                                                                                                                                                                                                                                   | `BusinessRewards.tsx`, `AchievementsSections.tsx`       |
+| Fotografia (`rewards.image_url`, 0087) | Opcional, JPG/PNG/WebP até 3 MB, com pré-visualização, trocar e remover. Vai para o bucket público `reward-images` em `<business_id>/<uuid>.<ext>` (só o dono escreve) e o URL público fica em `image_url` (máx. 500). A foto antiga é apagada depois de guardar. Sem foto (ou se não carregar) aparece o ícone de presente. Aparece no cartão do negócio, na lista do turista e no ecrã do voucher | `reward-images.ts`, `RewardImage.tsx`                   |
+| Códigos (`reward_codes`, 0087)         | Botão "Códigos" em cada recompensa: caixa de texto (um por linha) e importar .csv/.txt (primeira coluna). Tira espaços, passa a maiúsculas, ignora repetidos e os que já existem, aceita 3–64 caracteres. Contagem "livres / atribuídos"; só se apagam os livres (com confirmação). Máximo 1000 por recompensa: o formulário avisa antes e a BD recusa com `TOO_MANY_CODES`                         | `reward-codes.ts`, `RewardCodesPanel.tsx`               |
+| Resgate                                | `redeem_reward` devolve também `delivered_code` (o código do pool; `null` sem pool). Quando os códigos acabam, devolve `out_of_stock` ("Recompensa esgotada"). O turista vê o voucher EK-… (para o balcão) e o código do negócio, cada um com botão copiar, logo após o resgate, no histórico e no ecrã do voucher. Um pedido repetido (`duplicate=true`) mostra os mesmos códigos                  | `games.ts` (`parseRedemption`), `voucher.$rewardId.tsx` |
+| Validação                              | `validate_voucher` aceita o EK-… **ou** o código do pool e responde `validated`, `already_used` (com a data) ou `expired` ("Esta recompensa expirou em <data>"; o voucher **não** fica usado)                                                                                                                                                                                                       | `rewards.ts` (`voucherResultText`)                      |
+
+Fica por decidir: o crédito das fotografias das recompensas. São do próprio negócio (como a foto de
+perfil), por isso não entram em `photo-credits.ts`; o formulário pede que só use fotos suas ou com
+autorização.

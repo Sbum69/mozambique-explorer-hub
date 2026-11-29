@@ -453,14 +453,14 @@ export async function fetchRewards() {
     supabase
       .from("rewards")
       .select(
-        "id, title_pt, title_en, description_pt, description_en, cost_points, stock, active, valid_until, business_id, businesses(name, status, province_id, location)",
+        "id, title_pt, title_en, description_pt, description_en, cost_points, stock, active, valid_until, image_url, kind, business_id, businesses(name, status, province_id, location)",
       )
       .eq("active", true)
       .order("cost_points"),
     supabase
       .from("reward_redemptions")
       .select(
-        "id, reward_id, cost_points, code, created_at, used_at, rewards(title_pt, title_en, valid_until)",
+        "id, reward_id, cost_points, code, delivered_code, created_at, used_at, rewards(title_pt, title_en, valid_until)",
       )
       .order("created_at", { ascending: false })
       .limit(100),
@@ -479,13 +479,36 @@ export async function fetchRewards() {
   return { rewards, redemptions: rd.data ?? [] };
 }
 
+/** What redeem_reward (0087) answers: the EK-… voucher and, with a code pool, the business code. */
+export interface Redemption {
+  redemptionId: string;
+  code: string;
+  /** Code from the business pool; null when the reward has no codes. */
+  deliveredCode: string | null;
+  /** Same request_id sent again: the same redemption (and the same delivered code) comes back. */
+  duplicate: boolean;
+}
+
+export function parseRedemption(data: unknown): Redemption {
+  const d = (data ?? {}) as Record<string, unknown>;
+  if (typeof d.redemption_id !== "string" || typeof d.code !== "string")
+    throw new Error("redeem_invalid_response");
+  return {
+    redemptionId: d.redemption_id,
+    code: d.code,
+    deliveredCode:
+      typeof d.delivered_code === "string" && d.delivered_code ? d.delivered_code : null,
+    duplicate: d.duplicate === true,
+  };
+}
+
 export async function redeemReward(rewardId: string, requestId: string) {
   const { data, error } = await supabase.rpc("redeem_reward", {
     _reward_id: rewardId,
     _request_id: requestId,
   });
   if (error) throw new Error(error.message);
-  return data as unknown as { redemption_id: string; code: string; duplicate: boolean };
+  return parseRedemption(data);
 }
 
 /** Inputs for badge criteria, all read from server rows the user owns. */

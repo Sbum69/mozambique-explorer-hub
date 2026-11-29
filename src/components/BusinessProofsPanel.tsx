@@ -15,7 +15,7 @@ import {
 } from "@/lib/business-proof";
 import { BUSINESS_PROOF_TXT } from "@/lib/page-texts";
 
-/** Admin: the proofs a business sent (proposal 0084), opened by 60-second signed URLs. */
+/** Admin: the proofs a business sent (migration 0084), opened by 60-second signed URLs. */
 export function BusinessProofsPanel({ businessId }: { businessId: string }) {
   const { lang } = useLang();
   const t = BUSINESS_PROOF_TXT[lang];

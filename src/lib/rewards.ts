@@ -1,7 +1,17 @@
 import { z } from "zod";
 
 import { supabase } from "@/integrations/supabase/client";
-import { maputoToday } from "@/lib/maputo-date";
+import { formatDay, maputoToday } from "@/lib/maputo-date";
+import { REWARD_CODES_TXT } from "@/lib/texts/reward-codes";
+import { REWARD_IMAGE_URL_MAX } from "@/lib/reward-images";
+
+/** Reward type (0086 rewards.kind); null = no type. */
+export const REWARD_KINDS = ["product", "discount", "voucher", "service"] as const;
+export type RewardKind = (typeof REWARD_KINDS)[number];
+
+export function asRewardKind(v: string | null | undefined): RewardKind | null {
+  return (REWARD_KINDS as readonly string[]).includes(v ?? "") ? (v as RewardKind) : null;
+}
 
 /**
  * Business rewards: owners manage the rewards of their own business (RLS), tourists redeem them
@@ -22,6 +32,9 @@ export const rewardSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .nullable(),
   active: z.boolean(),
+  /** Public URL in the reward-images bucket (0087), null = no photo. */
+  imageUrl: z.string().url().max(REWARD_IMAGE_URL_MAX).nullable().default(null),
+  kind: z.enum(REWARD_KINDS).nullable().default(null),
 });
 export type RewardInput = z.infer<typeof rewardSchema>;
 
@@ -37,10 +50,12 @@ export interface BusinessReward {
   stock: number | null;
   validUntil: string | null;
   active: boolean;
+  imageUrl: string | null;
+  kind: RewardKind | null;
 }
 
 const REWARD_SELECT =
-  "id, business_id, title_pt, title_en, description_pt, description_en, cost_points, stock, valid_until, active, businesses(name)";
+  "id, business_id, title_pt, title_en, description_pt, description_en, cost_points, stock, valid_until, active, image_url, kind, businesses(name)";
 
 type RewardRow = {
   id: string;
@@ -53,6 +68,8 @@ type RewardRow = {
   stock: number | null;
   valid_until: string | null;
   active: boolean;
+  image_url: string | null;
+  kind: string | null;
   businesses: { name: string } | null;
 };
 
@@ -69,6 +86,8 @@ function mapReward(r: RewardRow): BusinessReward {
     stock: r.stock,
     validUntil: r.valid_until,
     active: r.active,
+    imageUrl: r.image_url,
+    kind: asRewardKind(r.kind),
   };
 }
 
@@ -121,6 +140,8 @@ export async function saveReward(input: RewardInput, id?: string): Promise<void>
     stock: v.stock,
     valid_until: v.validUntil,
     active: v.active,
+    image_url: v.imageUrl,
+    kind: v.kind,
   };
   const { error } = id
     ? await supabase.from("rewards").update(row).eq("id", id)
@@ -133,13 +154,29 @@ export async function setRewardActive(id: string, active: boolean): Promise<void
   if (error) throw new Error(error.message);
 }
 
-export interface VoucherCheck {
-  status: "validated" | "already_used";
-  used_at: string;
+interface VoucherBase {
   redeemed_at: string;
   title_pt: string;
   title_en: string;
   cost_points: number;
+}
+/** validate_voucher (0087): accepts the EK-… code or a pool code; expired never marks it used. */
+export type VoucherCheck =
+  | (VoucherBase & { status: "validated" | "already_used"; used_at: string })
+  | (VoucherBase & { status: "expired"; valid_until: string });
+
+/** The message the business sees for each validation result. */
+export function voucherResultText(
+  v: VoucherCheck,
+  lang: "pt" | "en",
+): { ok: boolean; text: string } {
+  const t = REWARD_CODES_TXT[lang];
+  if (v.status === "validated") return { ok: true, text: t.validated };
+  if (v.status === "expired") return { ok: false, text: t.expired(formatDay(v.valid_until, lang)) };
+  const when = new Date(v.used_at).toLocaleString(lang === "pt" ? "pt-PT" : "en-GB", {
+    timeZone: "Africa/Maputo",
+  });
+  return { ok: false, text: t.alreadyUsed(when) };
 }
 
 export async function validateVoucher(code: string): Promise<VoucherCheck> {

@@ -185,7 +185,7 @@ function BusinessRegisterPage() {
   const { categories, loading: loadingCategories } = useBusinessCategories();
   const [description, setDescription] = useState("");
   const [contact, setContact] = useState("");
-  // Proof of business (proposal 0084): only with the flag on.
+  // Proof of business (migration 0084): only with the flag on.
   const [proof, setProof] = useState<ProofState>(INITIAL_PROOF);
   const [proofOutcome, setProofOutcome] = useState<UploadOutcome | null>(null);
   const proofTxt = BUSINESS_PROOF_TXT[lang];

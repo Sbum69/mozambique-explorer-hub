@@ -1,6 +1,8 @@
-# Proposta 0084 — prova de que é negócio
+# Migração 0084 — prova de que é negócio
 
-Estado: **proposta, não aplicada**. SQL em `0084_business_proof.sql` (esta pasta); guião de teste em
+Estado: **aplicada em 28/11/2026** (`drizzle/migrations/0084_business_proof.sql`, cópia byte a byte de
+`0084_business_proof.sql` desta pasta, sha256 `45a2e1e6…dce260`; journal idx 80). O cabeçalho do
+SQL ainda diz "proposta, não aplicada" porque o ficheiro não pode mudar (o hash tem de bater). Guião de teste em
 `docs/security/testes/0084_business_proof.sql` (corre numa transação e termina em `ROLLBACK`).
 
 ## O que já está no código (desligado)
@@ -17,18 +19,20 @@ Estado: **proposta, não aplicada**. SQL em `0084_business_proof.sql` (esta past
   bucket não existirem, o registo continua e aparece "Provas indisponíveis". Se o envio falhar, o
   registo também continua e a pessoa é mandada contactar o suporte.
 - Painel do admin (Negócios): "Ver provas" em cada negócio com dono. Abre cada ficheiro por URL
-  assinada de 60 s, aprova ou rejeita com motivo (mín. 3 caracteres). Sem a proposta aplicada mostra
-  "Provas indisponíveis".
+  assinada de 60 s, aprova ou rejeita com motivo (mín. 3 caracteres). Se a tabela ou o bucket
+  faltarem (outra base de dados), mostra "Provas indisponíveis".
 - A regra atual não muda: o negócio fica pendente até o admin o aprovar (`admin_decide_business`), e
   só negócios aprovados publicam atividades.
 
 ## Para ligar
 
-1. Aprovar o SQL e correr o guião de teste (todas as linhas `[… OK]`).
-2. Aplicar como migração `drizzle/migrations/0084_business_proof.sql` (+ journal, snapshot, hash).
-3. Atualizar `src/integrations/supabase/types.ts` com a tabela e a função (e tirar o cliente
+1. ~~Aprovar o SQL e correr o guião de teste.~~ Feito.
+2. ~~Aplicar como migração `drizzle/migrations/0084_business_proof.sql` (+ journal, snapshot, hash).~~
+   Aplicada em 28/11/2026.
+3. Por fazer: atualizar `src/integrations/supabase/types.ts` com a tabela e a função (e tirar o cliente
    "solto" de `business-proof.ts`).
-4. Pôr `VITE_BUSINESS_PROOF=on` no build.
+4. Por fazer: pôr `VITE_BUSINESS_PROOF=on` no build. **Continua desligado por omissão** até as
+   decisões abaixo estarem tomadas.
 
 ## Decisões pendentes
 
