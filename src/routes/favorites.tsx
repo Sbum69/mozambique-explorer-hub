@@ -138,7 +138,7 @@ function FavoritesPage() {
             <BackButton fallback="/dashboard" />
             <div className="min-w-0">
               <h1 className="text-lg sm:text-2xl font-bold flex items-center gap-2 truncate">
-                <Bookmark className="size-5 sm:size-6 text-rose-600 dark:text-rose-400" />
+                <Bookmark className="size-5 sm:size-6 text-primary" />
                 {lang === "pt" ? "Meus Favoritos" : "My Favorites"}
               </h1>
               <p className="text-xs text-muted-foreground hidden sm:block">
@@ -290,7 +290,7 @@ function EmptyState({ lang, onAction }: { lang: "pt" | "en"; onAction: () => voi
   return (
     <div className="text-center py-20">
       <div className="inline-flex p-5 rounded-full bg-rose-50 dark:bg-rose-950/30 mb-5">
-        <Bookmark className="size-14 text-rose-300" />
+        <Bookmark className="size-14 text-muted-foreground" />
       </div>
       <h3 className="text-2xl font-bold mb-2">
         {lang === "pt" ? "Nenhum favorito ainda" : "No favorites yet"}
@@ -418,7 +418,7 @@ function FavoriteCard({
           </div>
           <div className="absolute top-3 right-3">
             <div className="size-8 bg-background/90 rounded-full flex items-center justify-center">
-              <Bookmark className="size-4 text-rose-600 dark:text-rose-400 fill-rose-600" />
+              <Bookmark className="size-4 text-primary fill-primary" />
             </div>
           </div>
         </div>

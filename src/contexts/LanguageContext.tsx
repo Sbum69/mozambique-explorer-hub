@@ -419,7 +419,7 @@ const dict = {
   overviewQuick: { pt: "Visão Geral Rápida", en: "Quick Overview" },
   pill11Provinces: { pt: "Impacto em 11 Províncias", en: "Impact in 11 Provinces" },
   pillResponsible: { pt: "Turismo 100% Responsável", en: "100% Responsible Tourism" },
-  pillOffline: { pt: "Funciona Offline", en: "Works Offline" },
+  pillOffline: { pt: "Implementações futuras", en: "Future implementations" },
   kpiRevenue: { pt: "Receita para Comunidades", en: "Community Revenue" },
   kpiArtisans: { pt: "Artesãos Apoiados", en: "Artisans Supported" },
   kpiCommunities: { pt: "Comunidades Ativas", en: "Active Communities" },

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Gift, Lock, Medal, Gamepad2, AlertCircle } from "lucide-react";
+import { Gift, Lock, Medal, Gamepad2, AlertCircle, MapPin } from "lucide-react";
 import { badgeIcon } from "@/lib/badge-icons";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,14 +12,34 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLang } from "@/contexts/LanguageContext";
 import { fetchMyPoints } from "@/lib/points";
+import { useProvinces } from "@/hooks/useProvinces";
+import { usePersonalPrefs } from "@/hooks/usePersonalPrefs";
+import {
+  REWARDS_PROVINCE_TXT,
+  REWARD_CODES_TXT,
+  REWARD_MEDIA_TXT,
+  REWARD_TERMS_TXT,
+} from "@/lib/page-texts";
+import { CopyCodeRow, RewardImage } from "@/components/RewardImage";
+import { asRewardKind } from "@/lib/rewards";
+import { formatDay, isPastDay } from "@/lib/maputo-date";
+import {
+  ALL_PROVINCES_FILTER,
+  defaultRewardProvince,
+  filterRewardsByProvince,
+  pickupAddress,
+  rewardProvinceId,
+} from "@/lib/reward-province";
 import {
   BADGES,
   badgeStatus,
+  progressText,
   fetchAchievements,
   fetchLeaderboard,
   fetchRewards,
   redeemReward,
   gameErrorText,
+  type Redemption,
 } from "@/lib/games";
 
 function useUid() {
@@ -108,7 +128,7 @@ export function ChallengesAndBadges() {
                       <p className="text-xs font-semibold mt-1">{b.name[lang]}</p>
                       <p className="text-[11px] text-muted-foreground">{b.requirement[lang]}</p>
                       <Badge variant="outline" className="mt-1 text-[10px]">
-                        {st.earned ? (pt ? "desbloqueado" : "unlocked") : `${st.have}/${st.need}`}
+                        {progressText(st.have, st.need, lang)}
                       </Badge>
                     </li>
                   );
@@ -181,15 +201,30 @@ export function RewardsSection() {
     enabled: !!uid,
   });
   const [busy, setBusy] = useState<string | null>(null);
+  const [last, setLast] = useState<Redemption | null>(null);
+  const ct = REWARD_CODES_TXT[lang];
+  const media = REWARD_MEDIA_TXT[lang];
+  // Province filter: the user's preferred province by default (businesses.province_id).
+  const { provinces } = useProvinces();
+  const prefs = usePersonalPrefs();
+  const [chosenProvince, setChosenProvince] = useState<string | null>(null);
+  const defaultProvince = defaultRewardProvince(prefs.provinces, provinces);
+  const provinceFilter = chosenProvince ?? defaultProvince;
+  const rp = REWARDS_PROVINCE_TXT[lang];
   if (!uid) return null;
   const balance = pq.data?.balance ?? 0;
+  const provinceName = (id: string | null) =>
+    id ? (provinces.find((p) => p.id === id)?.name[lang] ?? null) : null;
+  const shown = rq.data ? filterRewardsByProvince(rq.data.rewards, provinceFilter) : [];
 
   const redeem = async (id: string) => {
     if (busy) return;
     setBusy(id);
     try {
       const r = await redeemReward(id, crypto.randomUUID());
-      toast.success(pt ? `Resgatado! Código ${r.code}` : `Redeemed! Code ${r.code}`);
+      // Shown below with copy buttons (EK-… voucher and, with a pool, the business code).
+      setLast(r);
+      toast.success(r.duplicate ? ct.redeemedDuplicate : ct.redeemedTitle);
       qc.invalidateQueries({ queryKey: ["rewards", uid] });
       qc.invalidateQueries({ queryKey: ["my-points", uid] });
     } catch (e) {
@@ -215,34 +250,93 @@ export function RewardsSection() {
         <ErrorRow onRetry={() => rq.refetch()} />
       ) : (
         <>
+          {rq.data.rewards.length > 0 && (
+            <div className="mb-3">
+              <label htmlFor="reward-province" className="text-sm font-medium">
+                {rp.province}
+              </label>
+              <select
+                id="reward-province"
+                value={provinceFilter}
+                onChange={(e) => setChosenProvince(e.target.value)}
+                className="mt-1 block w-full sm:w-72 rounded-md border border-input bg-card px-3 py-2 text-sm"
+              >
+                <option value={ALL_PROVINCES_FILTER}>{rp.all}</option>
+                {provinces.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name[lang]}
+                  </option>
+                ))}
+              </select>
+              {chosenProvince === null && defaultProvince !== ALL_PROVINCES_FILTER && (
+                <p className="mt-1 text-xs text-muted-foreground">{rp.fromPrefs}</p>
+              )}
+            </div>
+          )}
           {rq.data.rewards.length === 0 ? (
             <p className="text-sm text-muted-foreground">
               {pt
                 ? "Ainda não há recompensas disponíveis. Os teus pontos ficam guardados até haver recompensas reais."
                 : "No rewards available yet. Your points stay saved until real rewards are added."}
             </p>
+          ) : shown.length === 0 ? (
+            <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+              <span>{rp.emptyProvince}</span>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setChosenProvince(ALL_PROVINCES_FILTER)}
+              >
+                {rp.seeAll}
+              </Button>
+            </div>
           ) : (
             <ul className="grid sm:grid-cols-2 gap-3">
-              {rq.data.rewards.map((r) => {
+              {shown.map((r) => {
                 const title = (lang === "en" && r.title_en) || r.title_pt;
                 const desc = (lang === "en" && r.description_en) || r.description_pt;
                 const soldOut = r.stock !== null && r.stock <= 0;
+                const kind = asRewardKind(r.kind);
                 return (
                   <li key={r.id} className="rounded-xl border p-4 flex flex-col gap-2">
-                    <p className="font-semibold">{title}</p>
+                    <RewardImage url={r.image_url} alt={title} className="aspect-video w-full" />
+                    <p className="font-semibold">
+                      {title}
+                      {kind && (
+                        <Badge variant="outline" className="ml-2 align-middle">
+                          {media.kinds[kind]}
+                        </Badge>
+                      )}
+                    </p>
                     {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
                     {(() => {
                       const biz = r.businesses as { name: string } | null;
                       const parts = [
                         biz?.name,
                         r.valid_until
-                          ? `${pt ? "Válida até" : "Valid until"} ${r.valid_until}`
+                          ? REWARD_TERMS_TXT[lang].validUntil(formatDay(r.valid_until, lang))
                           : null,
                       ].filter(Boolean);
                       return parts.length ? (
                         <p className="text-xs text-muted-foreground">{parts.join(" · ")}</p>
                       ) : null;
                     })()}
+                    <p className="text-xs text-muted-foreground flex items-start gap-1">
+                      <MapPin className="size-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>
+                        {r.business_id
+                          ? [
+                              provinceName(rewardProvinceId(r)),
+                              (() => {
+                                const a = pickupAddress(r.businesses?.location);
+                                return a ? rp.pickup(a) : rp.pickupUnknown;
+                              })(),
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")
+                          : rp.nationwide}
+                      </span>
+                    </p>
                     <div className="flex items-center justify-between mt-auto">
                       <span className="text-sm font-semibold text-primary">
                         {r.cost_points} {pt ? "pontos" : "points"}
@@ -268,6 +362,43 @@ export function RewardsSection() {
               })}
             </ul>
           )}
+          {last && (
+            <div
+              role="status"
+              className="mt-4 space-y-3 rounded-xl border border-primary p-4 text-center"
+            >
+              <p className="font-semibold">
+                {last.duplicate ? ct.redeemedDuplicate : ct.redeemedTitle}
+              </p>
+              <CopyCodeRow
+                label={ct.ekLabel}
+                code={last.code}
+                copyLabel={ct.copyEk}
+                copiedText={ct.copied}
+                failedText={ct.copyFailed}
+              />
+              {last.deliveredCode && (
+                <CopyCodeRow
+                  label={ct.deliveredLabel}
+                  code={last.deliveredCode}
+                  copyLabel={ct.copyDelivered}
+                  copiedText={ct.copied}
+                  failedText={ct.copyFailed}
+                  help={ct.deliveredHelp}
+                />
+              )}
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button asChild size="sm" variant="outline">
+                  <Link to="/voucher/$rewardId" params={{ rewardId: last.redemptionId }}>
+                    {ct.openVoucher}
+                  </Link>
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => setLast(null)}>
+                  {ct.close}
+                </Button>
+              </div>
+            </div>
+          )}
           <h3 className="text-sm font-semibold mt-5 mb-2">
             {pt ? "Histórico de resgates" : "Redemption history"}
           </h3>
@@ -278,7 +409,12 @@ export function RewardsSection() {
           ) : (
             <ul className="divide-y">
               {rq.data.redemptions.map((d) => {
-                const rw = d.rewards as { title_pt: string; title_en: string | null } | null;
+                const rw = d.rewards as {
+                  title_pt: string;
+                  title_en: string | null;
+                  valid_until: string | null;
+                } | null;
+                const expired = !d.used_at && isPastDay(rw?.valid_until);
                 return (
                   <li key={d.id} className="py-2 flex items-center justify-between gap-3 text-sm">
                     <div className="min-w-0">
@@ -292,6 +428,19 @@ export function RewardsSection() {
                       <p className="text-xs text-muted-foreground">
                         {new Date(d.created_at).toLocaleDateString(pt ? "pt-PT" : "en-GB")} ·{" "}
                         {d.code}
+                        {d.delivered_code && <> · {d.delivered_code}</>}
+                        {rw?.valid_until && !d.used_at && (
+                          <>
+                            {" · "}
+                            {expired ? (
+                              <strong className="text-destructive">
+                                {REWARD_TERMS_TXT[lang].expired}
+                              </strong>
+                            ) : (
+                              REWARD_TERMS_TXT[lang].validUntil(formatDay(rw.valid_until, lang))
+                            )}
+                          </>
+                        )}
                       </p>
                     </div>
                     <span className="font-semibold text-destructive">-{d.cost_points}</span>

@@ -6,6 +6,7 @@ import {
   activitySchema,
   availabilitySchema,
   slotAcceptsSchema,
+  slotDeleteSchema,
 } from "@/lib/business-management";
 
 export const getBusinessManagement = createServerFn({ method: "POST" })
@@ -230,4 +231,32 @@ export const setSlotAcceptsNewBookings = createServerFn({ method: "POST" })
       .single();
     if (error) throw new Error(error.message);
     return updated;
+  });
+
+/**
+ * Apaga um horário semanal. A BD (availability_integrity_guard, 0023) recusa com EXISTING_BOOKINGS
+ * se houver reservas futuras pendentes/confirmadas nesse horário; a RLS só deixa o dono apagar.
+ * Zero linhas apagadas = não é do utilizador (NOT_OWNED), nunca um "sucesso" silencioso.
+ */
+export const deleteBusinessAvailability = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => slotDeleteSchema.parse(input))
+  .handler(async ({ data, context }) => {
+    const { supabase, userId } = context;
+    const { data: activity } = await supabase
+      .from("experiences")
+      .select("id, businesses!inner(owner_id)")
+      .eq("id", data.experienceId)
+      .eq("businesses.owner_id", userId)
+      .maybeSingle();
+    if (!activity) throw new Error("NOT_OWNED");
+    const { data: deleted, error } = await supabase
+      .from("experience_availability")
+      .delete()
+      .eq("id", data.id)
+      .eq("experience_id", activity.id)
+      .select("id");
+    if (error) throw new Error(error.message);
+    if (!deleted?.length) throw new Error("NOT_OWNED");
+    return { ok: true };
   });

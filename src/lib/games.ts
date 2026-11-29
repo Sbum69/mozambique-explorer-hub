@@ -366,6 +366,81 @@ export function badgeStatus(b: BadgeDef, i: BadgeInput) {
   return { have: Math.min(have, need), need, earned: have >= need };
 }
 
+/** "2 de 5" / "2 of 5", or "Desbloqueado" / "Unlocked". */
+export function progressText(have: number, need: number, lang: "pt" | "en"): string {
+  if (have >= need) return lang === "pt" ? "Desbloqueado" : "Unlocked";
+  return lang === "pt" ? `${have} de ${need}` : `${have} of ${need}`;
+}
+
+/** Badges the user really earned (from server rows), in BADGES order. */
+export function earnedBadges(i: BadgeInput): BadgeDef[] {
+  return BADGES.filter((b) => badgeStatus(b, i).earned);
+}
+
+/**
+ * How to unlock a locked game: the game it waits for (unlock_after) and that game's real progress.
+ * null when the game is not locked.
+ */
+export function unlockRequirement(
+  g: CatalogGame,
+  state: Pick<GameState, "catalog" | "completed" | "progress">,
+): { after: string; have: number; need: number } | null {
+  if (isUnlocked(g, state.completed) || !g.unlockAfter) return null;
+  const prev = state.catalog.find((c) => c.key === g.unlockAfter);
+  const need = prev?.total ?? 1;
+  return { after: g.unlockAfter, have: Math.min(need, state.progress[g.unlockAfter] ?? 0), need };
+}
+
+/** "Conclui «X» primeiro (2 de 5)" / "Complete “X” first (2 of 5)". */
+export function unlockText(
+  req: { have: number; need: number },
+  title: string,
+  lang: "pt" | "en",
+): string {
+  const p = progressText(req.have, req.need, lang);
+  return lang === "pt" ? `Conclui «${title}» primeiro (${p})` : `Complete “${title}” first (${p})`;
+}
+
+export interface ProvinceGames {
+  /** Province code, or null for games valid anywhere in the country. */
+  province: string | null;
+  games: { game: CatalogGame; status: "completed" | "in_progress" | "available" | "locked" }[];
+}
+
+/**
+ * game_catalog grouped by its real province_id (provinces given in display order). Games with no
+ * province go in one "nationwide" group at the end. Provinces without games are left out.
+ */
+export function gamesByProvince(
+  state: Pick<GameState, "catalog" | "completed" | "progress">,
+  provinces: { id: string; code: string }[],
+): ProvinceGames[] {
+  const status = (g: CatalogGame): ProvinceGames["games"][number]["status"] =>
+    state.completed[g.key]
+      ? "completed"
+      : !isUnlocked(g, state.completed)
+        ? "locked"
+        : (state.progress[g.key] ?? 0) > 0
+          ? "in_progress"
+          : "available";
+  const groups: ProvinceGames[] = provinces
+    .map((p) => ({
+      province: p.code,
+      games: state.catalog
+        .filter((g) => g.provinceId === p.id)
+        .map((game) => ({ game, status: status(game) })),
+    }))
+    .filter((g) => g.games.length > 0);
+  const known = new Set(provinces.map((p) => p.id));
+  const national = state.catalog.filter((g) => !g.provinceId || !known.has(g.provinceId));
+  if (national.length)
+    groups.push({
+      province: null,
+      games: national.map((game) => ({ game, status: status(game) })),
+    });
+  return groups;
+}
+
 // ---------- Leaderboard & rewards ----------
 export async function fetchLeaderboard(limit = 20) {
   const { data, error } = await supabase.rpc("points_leaderboard", { _limit: limit });
@@ -378,13 +453,15 @@ export async function fetchRewards() {
     supabase
       .from("rewards")
       .select(
-        "id, title_pt, title_en, description_pt, description_en, cost_points, stock, active, valid_until, business_id, businesses(name, status)",
+        "id, title_pt, title_en, description_pt, description_en, cost_points, stock, active, valid_until, image_url, kind, business_id, businesses(name, status, province_id, location)",
       )
       .eq("active", true)
       .order("cost_points"),
     supabase
       .from("reward_redemptions")
-      .select("id, reward_id, cost_points, code, created_at, rewards(title_pt, title_en)")
+      .select(
+        "id, reward_id, cost_points, code, delivered_code, created_at, used_at, rewards(title_pt, title_en, valid_until)",
+      )
       .order("created_at", { ascending: false })
       .limit(100),
   ]);
@@ -402,13 +479,36 @@ export async function fetchRewards() {
   return { rewards, redemptions: rd.data ?? [] };
 }
 
+/** What redeem_reward (0087) answers: the EK-… voucher and, with a code pool, the business code. */
+export interface Redemption {
+  redemptionId: string;
+  code: string;
+  /** Code from the business pool; null when the reward has no codes. */
+  deliveredCode: string | null;
+  /** Same request_id sent again: the same redemption (and the same delivered code) comes back. */
+  duplicate: boolean;
+}
+
+export function parseRedemption(data: unknown): Redemption {
+  const d = (data ?? {}) as Record<string, unknown>;
+  if (typeof d.redemption_id !== "string" || typeof d.code !== "string")
+    throw new Error("redeem_invalid_response");
+  return {
+    redemptionId: d.redemption_id,
+    code: d.code,
+    deliveredCode:
+      typeof d.delivered_code === "string" && d.delivered_code ? d.delivered_code : null,
+    duplicate: d.duplicate === true,
+  };
+}
+
 export async function redeemReward(rewardId: string, requestId: string) {
   const { data, error } = await supabase.rpc("redeem_reward", {
     _reward_id: rewardId,
     _request_id: requestId,
   });
   if (error) throw new Error(error.message);
-  return data as unknown as { redemption_id: string; code: string; duplicate: boolean };
+  return parseRedemption(data);
 }
 
 /** Inputs for badge criteria, all read from server rows the user owns. */

@@ -26,6 +26,14 @@ describe("ADM-2B page texts exist in PT and EN", () => {
     expect(dictionaries.map(([n]) => n).sort()).toEqual(
       [
         "ASSISTANT_TXT",
+        "AVAILABILITY_TXT",
+        "BADGES_TXT",
+        "BUSINESS_PROOF_TXT",
+        "REWARDS_PROVINCE_TXT",
+        "REWARD_TERMS_TXT",
+        "REWARD_CODES_TXT",
+        "REWARD_MEDIA_TXT",
+        "ROUTE_PDF_TXT",
         "COMMISSION_TXT",
         "CONTENT_TXT",
         "FORGOT_TXT",
@@ -40,10 +48,12 @@ describe("ADM-2B page texts exist in PT and EN", () => {
         "PHOTOS_TXT",
         "PRICING_TXT",
         "RESET_TXT",
+        "REWARD_OFFER_TXT",
         "SETTINGS_TXT",
         "SIGNUP_TXT",
         "SPONSORED_TXT",
         "STORAGE_NOTICE_TXT",
+        "SUPPORT_TXT",
         "TREASURE_TXT",
       ].sort(),
     );

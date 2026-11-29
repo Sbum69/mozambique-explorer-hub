@@ -31,7 +31,7 @@ export type BusinessRegistrationError =
   | "ROLE_FAILED";
 
 export type BusinessRegistrationResult =
-  | { ok: true }
+  | { ok: true; businessId?: string }
   | { ok: false; error: BusinessRegistrationError };
 
 /**

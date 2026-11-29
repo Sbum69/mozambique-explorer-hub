@@ -34,6 +34,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { useConfirm } from "@/components/ConfirmDialog";
+import { BusinessProofsPanel } from "@/components/BusinessProofsPanel";
+import { BUSINESS_PROOF_ENABLED } from "@/lib/business-proof";
 
 type Status = "pending" | "approved" | "rejected" | "suspended";
 interface Row {
@@ -391,6 +393,9 @@ export function AdminBusinessesModal({ onClose }: { onClose: () => void }) {
                           {r.rejection_reason}
                         </p>
                       )}
+                    {BUSINESS_PROOF_ENABLED && r.owner_id && (
+                      <BusinessProofsPanel businessId={r.id} />
+                    )}
                   </div>
                   {r.status === "pending" && (
                     <div className="flex gap-2 shrink-0">

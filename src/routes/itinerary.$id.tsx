@@ -33,6 +33,10 @@ import { ClientOnly } from "@tanstack/react-router";
 const ItineraryMap = lazy(() =>
   import("@/components/ItineraryMap").then((m) => ({ default: m.ItineraryMap })),
 );
+// Loaded only for saved itineraries (and jsPDF only on click): no weight on this route (Bloco G).
+const RouteExportButton = lazy(() =>
+  import("@/components/RouteExportButton").then((m) => ({ default: m.RouteExportButton })),
+);
 import { useLang } from "@/contexts/LanguageContext";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useAuth } from "@/contexts/AuthContext";
@@ -929,6 +933,12 @@ function ItineraryDetailPage() {
                 >
                   <Copy className="h-4 w-4" /> {lang === "pt" ? "Copiar código" : "Copy code"}
                 </Button>
+                {/* Saved itinerary (own or with progress): export as PDF (Bloco G). */}
+                {(isMine || progress?.routeId === route.id) && (
+                  <Suspense fallback={null}>
+                    <RouteExportButton route={route} />
+                  </Suspense>
+                )}
                 {!isMine && route.isPublic && route.reviewStatus === "approved" && (
                   <Button
                     variant="outline"

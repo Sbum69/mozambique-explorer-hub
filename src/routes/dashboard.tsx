@@ -28,6 +28,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/contexts/AuthContext";
 import { PointsCard } from "@/components/PointsCard";
+import { EarnedBadges } from "@/components/EarnedBadges";
 import { useLang, type DictKey } from "@/contexts/LanguageContext";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
@@ -303,6 +304,10 @@ function DashboardPage() {
           <PointsCard />
         </div>
 
+        <div className="mt-6">
+          <EarnedBadges />
+        </div>
+
         {/* Personalized itinerary */}
         {!recommendedItinerary && (
           <Card
@@ -390,7 +395,7 @@ function DashboardPage() {
                       {d.stops.map((stop) => (
                         <div key={stop.id} className="flex items-start gap-2 text-sm">
                           {stop.kind === "experience" ? (
-                            <Sun className="size-4 text-amber-700 dark:text-amber-300 mt-0.5 shrink-0" />
+                            <Sun className="size-4 text-primary mt-0.5 shrink-0" />
                           ) : (
                             <MapPin className="size-4 text-primary mt-0.5 shrink-0" />
                           )}

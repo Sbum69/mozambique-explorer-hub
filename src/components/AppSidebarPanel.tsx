@@ -2,6 +2,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 
 import { BrandLogo } from "@/components/BrandLogo";
 import { LegalFooterLinks } from "@/components/LegalFooterLinks";
+import { SupportSection } from "@/components/SupportSection";
 import {
   X,
   Home,
@@ -276,6 +277,9 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
           </div>
         ))}
 
+        {/* Support: for everyone (guests too), on desktop and phone (same menu). */}
+        <SupportSection lang={lang} onNavigate={close} />
+
         {/* Premium card */}
         {SHOW_PLANS && user && user.role !== "guest" && (
           <div className="rounded-[10px] border border-border bg-card p-4">
@@ -285,8 +289,8 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
             </div>
             <p className="text-xs text-muted-foreground mb-3">
               {lang === "pt"
-                ? "Roteiros personalizados, sem anúncios e modo offline."
-                : "Custom itineraries, no ads and offline mode."}
+                ? "Roteiros personalizados e sem anúncios. Modo offline: implementações futuras."
+                : "Custom itineraries and no ads. Offline mode: future implementations."}
             </p>
             <Button size="sm" variant="secondary" className="w-full">
               {lang === "pt" ? "Ver Planos" : "View Plans"}

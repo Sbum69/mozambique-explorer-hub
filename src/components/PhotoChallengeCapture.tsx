@@ -98,7 +98,7 @@ export function PhotoChallengeCapture({ onPhoto }: Props) {
       {stage === "consent" && (
         <div className="space-y-3">
           <div className="flex gap-2 text-sm">
-            <ShieldCheck className="size-5 shrink-0 text-green-700 dark:text-green-300" />
+            <ShieldCheck className="size-5 shrink-0 text-success" />
             <p className="text-muted-foreground">
               Para confirmar este desafio precisas de tirar uma fotografia no local. A app vai pedir
               permissão para usar a câmara — a foto fica no teu dispositivo e serve apenas como

@@ -478,11 +478,11 @@ function ItinerariesPage() {
                 .map((s) => (
                   <div key={s.id} className="flex items-center gap-2 text-sm">
                     {s.kind === "community" ? (
-                      <Users className="h-4 w-4 text-emerald-700 dark:text-emerald-300 shrink-0" />
+                      <Users className="h-4 w-4 text-primary shrink-0" />
                     ) : s.kind === "experience" ? (
-                      <Store className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <Store className="h-4 w-4 text-primary shrink-0" />
                     ) : (
-                      <MapPin className="h-4 w-4 text-purple-600 dark:text-purple-400 shrink-0" />
+                      <MapPin className="h-4 w-4 text-primary shrink-0" />
                     )}
                     <span className="truncate flex-1">{stopTitle(s, lang)}</span>
                   </div>
@@ -1382,11 +1382,11 @@ function RouteFormModal({ open, editing, ownerId, onClose, onSaved }: FormProps)
                         #{stopIndex + 1}
                       </span>
                       {stop.kind === "community" ? (
-                        <Users className="size-4 text-emerald-700 dark:text-emerald-300" />
+                        <Users className="size-4 text-primary" />
                       ) : stop.kind === "experience" ? (
-                        <Store className="size-4 text-blue-600 dark:text-blue-400" />
+                        <Store className="size-4 text-primary" />
                       ) : (
-                        <MapPin className="size-4 text-purple-600 dark:text-purple-400" />
+                        <MapPin className="size-4 text-primary" />
                       )}
                       <span className="flex-1 text-sm truncate">{stop.title}</span>
                       <Button
