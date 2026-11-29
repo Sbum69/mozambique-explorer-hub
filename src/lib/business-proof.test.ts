@@ -68,7 +68,7 @@ describe("business proof (proposal 0084)", () => {
     expect(isUnavailable(null)).toBe(false);
   });
 
-  it("the proposal keeps RLS, gives anon nothing and is not a migration yet", () => {
+  it("0084 keeps RLS, gives anon nothing and is registered as a migration (applied 28/11/2026)", () => {
     const root = process.cwd();
     const sql = readFileSync(join(root, "docs/security/propostas/0084_business_proof.sql"), "utf8");
     expect(sql).toContain("ENABLE ROW LEVEL SECURITY");
@@ -79,7 +79,11 @@ describe("business proof (proposal 0084)", () => {
     expect(sql).toContain("'business-proofs', 'business-proofs', false, 5242880");
     expect(sql).toContain("INSERT INTO public.admin_audit");
     const journal = readFileSync(join(root, "drizzle/migrations/meta/_journal.json"), "utf8");
-    expect(journal).not.toContain("0084");
+    expect(journal).toContain('"tag": "0084_business_proof"');
+    // The migration file is the proposal, byte for byte.
+    expect(readFileSync(join(root, "drizzle/migrations/0084_business_proof.sql"), "utf8")).toBe(
+      sql,
+    );
     const test = readFileSync(join(root, "docs/security/testes/0084_business_proof.sql"), "utf8");
     expect(test.trimEnd()).toMatch(/ROLLBACK;[\s\S]*$/);
   });

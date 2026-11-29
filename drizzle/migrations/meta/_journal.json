@@ -561,6 +561,27 @@
       "when": 1796900000000,
       "tag": "0083_rewards_limits",
       "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1797000000000,
+      "tag": "0084_business_proof",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1797100000000,
+      "tag": "0086_reward_kind",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1797200000000,
+      "tag": "0087_reward_images_and_codes",
+      "breakpoints": true
     }
   ]
 }
