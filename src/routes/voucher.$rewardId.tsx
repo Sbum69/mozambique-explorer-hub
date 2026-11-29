@@ -1,9 +1,6 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Gift, Copy } from "lucide-react";
-import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLang } from "@/contexts/LanguageContext";
@@ -14,7 +11,8 @@ import { useAuth } from "@/contexts/AuthContext";
 import { requireAuthenticatedUser } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { BackButton } from "@/components/BackButton";
-import { REWARD_TERMS_TXT } from "@/lib/page-texts";
+import { REWARD_CODES_TXT, REWARD_TERMS_TXT } from "@/lib/page-texts";
+import { CopyCodeRow, RewardImage } from "@/components/RewardImage";
 import { formatDay, isPastDay } from "@/lib/maputo-date";
 
 export const Route = createFileRoute("/voucher/$rewardId")({
@@ -42,6 +40,7 @@ function VoucherPage() {
   const { lang } = useLang();
   const pt = lang === "pt";
   const { authUser } = useAuth();
+  const ct = REWARD_CODES_TXT[lang];
   const q = useQuery({
     queryKey: ["redemption", authUser?.id, rewardId],
     enabled: !!authUser?.id,
@@ -49,7 +48,7 @@ function VoucherPage() {
       const { data, error } = await supabase
         .from("reward_redemptions")
         .select(
-          "id, code, cost_points, created_at, used_at, rewards(title_pt, title_en, description_pt, description_en, valid_until, businesses(name))",
+          "id, code, delivered_code, cost_points, created_at, used_at, rewards(title_pt, title_en, description_pt, description_en, valid_until, image_url, businesses(name))",
         )
         .eq("id", rewardId)
         .maybeSingle();
@@ -64,6 +63,7 @@ function VoucherPage() {
         description_pt: string | null;
         description_en: string | null;
         valid_until: string | null;
+        image_url: string | null;
         businesses: { name: string } | null;
       }
     | null
@@ -88,7 +88,11 @@ function VoucherPage() {
           </Card>
         ) : (
           <Card className="p-6 border-0 shadow-[var(--shadow-soft)] space-y-3 text-center">
-            <Gift className="size-12 text-primary mx-auto" />
+            <RewardImage
+              url={rw?.image_url}
+              alt={(lang === "en" && rw?.title_en) || rw?.title_pt || ""}
+              className="mx-auto aspect-video w-full max-w-sm"
+            />
             <h1 className="text-xl font-bold">{(lang === "en" && rw?.title_en) || rw?.title_pt}</h1>
             {((lang === "en" && rw?.description_en) || rw?.description_pt) && (
               <p className="text-sm text-muted-foreground">
@@ -100,7 +104,24 @@ function VoucherPage() {
                 {pt ? "Válido em" : "Valid at"} <strong>{rw.businesses.name}</strong>
               </p>
             )}
-            <p className="font-mono text-2xl tracking-wider">{q.data.code}</p>
+            <CopyCodeRow
+              label={ct.ekLabel}
+              code={q.data.code}
+              copyLabel={ct.copyEk}
+              copiedText={ct.copied}
+              failedText={ct.copyFailed}
+              large
+            />
+            {q.data.delivered_code && (
+              <CopyCodeRow
+                label={ct.deliveredLabel}
+                code={q.data.delivered_code}
+                copyLabel={ct.copyDelivered}
+                copiedText={ct.copied}
+                failedText={ct.copyFailed}
+                help={ct.deliveredHelp}
+              />
+            )}
             {rw?.valid_until && (
               <p
                 className={`text-sm ${!q.data.used_at && isPastDay(rw.valid_until) ? "text-destructive font-medium" : "text-muted-foreground"}`}
@@ -119,18 +140,7 @@ function VoucherPage() {
                   ? "Por usar — mostra este código no negócio."
                   : "Not used yet — show this code at the business."}
             </p>
-            <Button
-              size="sm"
-              variant="outline"
-              className="gap-1"
-              onClick={() => {
-                navigator.clipboard?.writeText(q.data!.code);
-                toast.success(pt ? "Copiado" : "Copied");
-              }}
-            >
-              <Copy className="size-4" />
-              {pt ? "Copiar código" : "Copy code"}
-            </Button>
+            <p className="text-xs text-muted-foreground">{ct.singleUse}</p>
             <p className="text-xs text-muted-foreground">
               {new Date(q.data.created_at).toLocaleString(pt ? "pt-PT" : "en-GB")} · -
               {q.data.cost_points} {pt ? "pontos" : "points"}

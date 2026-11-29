@@ -14,7 +14,14 @@ import { useLang } from "@/contexts/LanguageContext";
 import { fetchMyPoints } from "@/lib/points";
 import { useProvinces } from "@/hooks/useProvinces";
 import { usePersonalPrefs } from "@/hooks/usePersonalPrefs";
-import { REWARDS_PROVINCE_TXT, REWARD_TERMS_TXT } from "@/lib/page-texts";
+import {
+  REWARDS_PROVINCE_TXT,
+  REWARD_CODES_TXT,
+  REWARD_MEDIA_TXT,
+  REWARD_TERMS_TXT,
+} from "@/lib/page-texts";
+import { CopyCodeRow, RewardImage } from "@/components/RewardImage";
+import { asRewardKind } from "@/lib/rewards";
 import { formatDay, isPastDay } from "@/lib/maputo-date";
 import {
   ALL_PROVINCES_FILTER,
@@ -32,6 +39,7 @@ import {
   fetchRewards,
   redeemReward,
   gameErrorText,
+  type Redemption,
 } from "@/lib/games";
 
 function useUid() {
@@ -193,6 +201,9 @@ export function RewardsSection() {
     enabled: !!uid,
   });
   const [busy, setBusy] = useState<string | null>(null);
+  const [last, setLast] = useState<Redemption | null>(null);
+  const ct = REWARD_CODES_TXT[lang];
+  const media = REWARD_MEDIA_TXT[lang];
   // Province filter: the user's preferred province by default (businesses.province_id).
   const { provinces } = useProvinces();
   const prefs = usePersonalPrefs();
@@ -211,7 +222,9 @@ export function RewardsSection() {
     setBusy(id);
     try {
       const r = await redeemReward(id, crypto.randomUUID());
-      toast.success(pt ? `Resgatado! Código ${r.code}` : `Redeemed! Code ${r.code}`);
+      // Shown below with copy buttons (EK-… voucher and, with a pool, the business code).
+      setLast(r);
+      toast.success(r.duplicate ? ct.redeemedDuplicate : ct.redeemedTitle);
       qc.invalidateQueries({ queryKey: ["rewards", uid] });
       qc.invalidateQueries({ queryKey: ["my-points", uid] });
     } catch (e) {
@@ -283,9 +296,18 @@ export function RewardsSection() {
                 const title = (lang === "en" && r.title_en) || r.title_pt;
                 const desc = (lang === "en" && r.description_en) || r.description_pt;
                 const soldOut = r.stock !== null && r.stock <= 0;
+                const kind = asRewardKind(r.kind);
                 return (
                   <li key={r.id} className="rounded-xl border p-4 flex flex-col gap-2">
-                    <p className="font-semibold">{title}</p>
+                    <RewardImage url={r.image_url} alt={title} className="aspect-video w-full" />
+                    <p className="font-semibold">
+                      {title}
+                      {kind && (
+                        <Badge variant="outline" className="ml-2 align-middle">
+                          {media.kinds[kind]}
+                        </Badge>
+                      )}
+                    </p>
                     {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
                     {(() => {
                       const biz = r.businesses as { name: string } | null;
@@ -340,6 +362,43 @@ export function RewardsSection() {
               })}
             </ul>
           )}
+          {last && (
+            <div
+              role="status"
+              className="mt-4 space-y-3 rounded-xl border border-primary p-4 text-center"
+            >
+              <p className="font-semibold">
+                {last.duplicate ? ct.redeemedDuplicate : ct.redeemedTitle}
+              </p>
+              <CopyCodeRow
+                label={ct.ekLabel}
+                code={last.code}
+                copyLabel={ct.copyEk}
+                copiedText={ct.copied}
+                failedText={ct.copyFailed}
+              />
+              {last.deliveredCode && (
+                <CopyCodeRow
+                  label={ct.deliveredLabel}
+                  code={last.deliveredCode}
+                  copyLabel={ct.copyDelivered}
+                  copiedText={ct.copied}
+                  failedText={ct.copyFailed}
+                  help={ct.deliveredHelp}
+                />
+              )}
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button asChild size="sm" variant="outline">
+                  <Link to="/voucher/$rewardId" params={{ rewardId: last.redemptionId }}>
+                    {ct.openVoucher}
+                  </Link>
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => setLast(null)}>
+                  {ct.close}
+                </Button>
+              </div>
+            </div>
+          )}
           <h3 className="text-sm font-semibold mt-5 mb-2">
             {pt ? "Histórico de resgates" : "Redemption history"}
           </h3>
@@ -369,6 +428,7 @@ export function RewardsSection() {
                       <p className="text-xs text-muted-foreground">
                         {new Date(d.created_at).toLocaleDateString(pt ? "pt-PT" : "en-GB")} ·{" "}
                         {d.code}
+                        {d.delivered_code && <> · {d.delivered_code}</>}
                         {rw?.valid_until && !d.used_at && (
                           <>
                             {" · "}

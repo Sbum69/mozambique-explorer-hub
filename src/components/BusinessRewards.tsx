@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Gift, Pencil, Plus, Ticket } from "lucide-react";
+import { Gift, ImagePlus, KeyRound, Pencil, Plus, Ticket, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { useAuth } from "@/contexts/AuthContext";
@@ -17,7 +17,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { RewardCodesPanel } from "@/components/RewardCodesPanel";
+import { RewardImage } from "@/components/RewardImage";
 import {
+  REWARD_KINDS,
+  asRewardKind,
+  voucherResultText,
   fetchOwnerRewards,
   isRewardRedeemable,
   rewardErrorText,
@@ -28,7 +33,18 @@ import {
   type BusinessReward,
   type VoucherCheck,
 } from "@/lib/rewards";
-import { REWARD_OFFER_TXT, REWARD_TERMS_TXT } from "@/lib/page-texts";
+import {
+  REWARD_CODES_TXT,
+  REWARD_MEDIA_TXT,
+  REWARD_OFFER_TXT,
+  REWARD_TERMS_TXT,
+} from "@/lib/page-texts";
+import {
+  REWARD_IMAGE_TYPES,
+  checkRewardImage,
+  removeRewardImage,
+  uploadRewardImage,
+} from "@/lib/reward-images";
 import { formatDay, isPastDay } from "@/lib/maputo-date";
 import { newRewardAction } from "@/lib/reward-offer";
 
@@ -69,12 +85,8 @@ const TXT = {
     saved: "Recompensa guardada.",
     invalid: "Verifica os campos: título PT (mín. 2) e custo inteiro a partir de 1.",
     voucherTitle: "Validar voucher",
-    voucherDesc:
-      "Escreve o código que o turista te mostra (ex.: EK-…). Cada voucher só é válido uma vez.",
     code: "Código",
     validate: "Validar",
-    validated: "Voucher válido — usado agora.",
-    alreadyUsed: "Este voucher já tinha sido usado em",
   },
   en: {
     title: "Rewards",
@@ -112,11 +124,8 @@ const TXT = {
     saved: "Reward saved.",
     invalid: "Check the fields: PT title (min. 2) and a whole cost from 1.",
     voucherTitle: "Validate voucher",
-    voucherDesc: "Type the code the tourist shows you (e.g. EK-…). Each voucher is valid once.",
     code: "Code",
     validate: "Validate",
-    validated: "Valid voucher — used now.",
-    alreadyUsed: "This voucher was already used on",
   },
 } as const;
 
@@ -131,6 +140,15 @@ interface FormState {
   stock: string;
   validUntil: string;
   active: boolean;
+  /** "" = no type. */
+  kind: string;
+  /** Saved photo URL (null = none). */
+  imageUrl: string | null;
+  /** New photo chosen in this form, with its local preview. */
+  file: File | null;
+  previewUrl: string | null;
+  /** The saved photo is to be removed on save. */
+  removeImage: boolean;
 }
 
 const emptyForm = (businessId: string): FormState => ({
@@ -143,6 +161,11 @@ const emptyForm = (businessId: string): FormState => ({
   stock: "",
   validUntil: "",
   active: true,
+  kind: "",
+  imageUrl: null,
+  file: null,
+  previewUrl: null,
+  removeImage: false,
 });
 
 export function BusinessRewards({
@@ -157,6 +180,8 @@ export function BusinessRewards({
   const { lang } = useLang();
   const t = TXT[lang];
   const terms = REWARD_TERMS_TXT[lang];
+  const media = REWARD_MEDIA_TXT[lang];
+  const ct = REWARD_CODES_TXT[lang];
   const qc = useQueryClient();
   const uid = authUser?.id ?? null;
   const q = useQuery({
@@ -170,6 +195,10 @@ export function BusinessRewards({
   const [code, setCode] = useState("");
   const [checking, setChecking] = useState(false);
   const [voucher, setVoucher] = useState<VoucherCheck | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const [codesOpen, setCodesOpen] = useState<string | null>(null);
+  const photoRef = useRef<HTMLInputElement>(null);
 
   const approved = (q.data?.businesses ?? []).filter((b) => b.status === "approved");
   const refresh = () => qc.invalidateQueries({ queryKey: ["owner-rewards", uid] });
@@ -201,6 +230,11 @@ export function BusinessRewards({
       stock: r.stock === null ? "" : String(r.stock),
       validUntil: r.validUntil ?? "",
       active: r.active,
+      kind: r.kind ?? "",
+      imageUrl: r.imageUrl,
+      file: null,
+      previewUrl: null,
+      removeImage: false,
     });
 
   const submit = async (e: FormEvent) => {
@@ -216,22 +250,64 @@ export function BusinessRewards({
       stock: form.stock.trim() === "" ? null : Number(form.stock),
       validUntil: form.validUntil || null,
       active: form.active,
+      imageUrl: form.removeImage ? null : form.imageUrl,
+      kind: asRewardKind(form.kind),
     });
     if (!parsed.success) {
       toast.error(t.invalid);
       return;
     }
     setSaving(true);
+    // A new photo is uploaded first; the old file is removed only after the reward is saved.
+    let uploaded: string | null = null;
     try {
-      await saveReward(parsed.data, form.id);
+      if (form.file) {
+        setUploading(true);
+        try {
+          uploaded = await uploadRewardImage(form.businessId, form.file);
+        } catch {
+          toast.error(media.uploadError);
+          return;
+        } finally {
+          setUploading(false);
+        }
+      }
+      await saveReward({ ...parsed.data, imageUrl: uploaded ?? parsed.data.imageUrl }, form.id);
+      if (form.imageUrl && (uploaded || form.removeImage)) await removeRewardImage(form.imageUrl);
       toast.success(t.saved);
-      setForm(null);
+      closeForm();
       await refresh();
     } catch (err) {
+      if (uploaded) await removeRewardImage(uploaded);
       toast.error(rewardErrorText(err instanceof Error ? err.message : "", lang));
     } finally {
       setSaving(false);
     }
+  };
+
+  const pickPhoto = (file: File | undefined) => {
+    if (!form || !file) return;
+    const problem = checkRewardImage(file);
+    if (problem) {
+      setPhotoError(problem === "type" ? media.wrongType : media.tooBig);
+      return;
+    }
+    setPhotoError(null);
+    if (form.previewUrl) URL.revokeObjectURL(form.previewUrl);
+    setForm({ ...form, file, previewUrl: URL.createObjectURL(file), removeImage: false });
+  };
+
+  const dropPhoto = () => {
+    if (!form) return;
+    if (form.previewUrl) URL.revokeObjectURL(form.previewUrl);
+    setPhotoError(null);
+    setForm({ ...form, file: null, previewUrl: null, removeImage: !!form.imageUrl });
+  };
+
+  const closeForm = () => {
+    if (form?.previewUrl) URL.revokeObjectURL(form.previewUrl);
+    setPhotoError(null);
+    setForm(null);
   };
 
   const toggle = async (r: BusinessReward) => {
@@ -259,9 +335,6 @@ export function BusinessRewards({
       setChecking(false);
     }
   };
-
-  const fmtDate = (d: string) =>
-    new Date(d).toLocaleString(lang === "pt" ? "pt-PT" : "en-GB", { timeZone: "Africa/Maputo" });
 
   return (
     <section id="business-rewards" className="space-y-6 scroll-mt-24">
@@ -315,22 +388,34 @@ export function BusinessRewards({
                       : t.active;
               return (
                 <li key={r.id} className="p-3 flex flex-wrap items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="font-medium break-words">
-                      {(lang === "en" && r.titleEn) || r.titlePt}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {r.costPoints} {t.points} · {t.stock}: {r.stock ?? t.unlimited}
-                      {" · "}
-                      {r.validUntil
-                        ? expired
-                          ? terms.expiredOn(formatDay(r.validUntil, lang))
-                          : terms.validUntil(formatDay(r.validUntil, lang))
-                        : terms.noDeadline}
-                      {r.businessName ? ` · ${r.businessName}` : ""}
-                    </p>
+                  <div className="flex min-w-0 items-start gap-3">
+                    <RewardImage
+                      url={r.imageUrl}
+                      alt={(lang === "en" && r.titleEn) || r.titlePt}
+                      className="size-14 shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <p className="font-medium break-words">
+                        {(lang === "en" && r.titleEn) || r.titlePt}
+                        {r.kind && (
+                          <Badge variant="outline" className="ml-2 align-middle">
+                            {media.kinds[r.kind]}
+                          </Badge>
+                        )}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {r.costPoints} {t.points} · {t.stock}: {r.stock ?? t.unlimited}
+                        {" · "}
+                        {r.validUntil
+                          ? expired
+                            ? terms.expiredOn(formatDay(r.validUntil, lang))
+                            : terms.validUntil(formatDay(r.validUntil, lang))
+                          : terms.noDeadline}
+                        {r.businessName ? ` · ${r.businessName}` : ""}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={redeemable ? "default" : expired ? "destructive" : "secondary"}>
                       {state}
                     </Badge>
@@ -346,7 +431,23 @@ export function BusinessRewards({
                     >
                       {r.active ? t.deactivate : t.activate}
                     </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="gap-1"
+                      aria-expanded={codesOpen === r.id}
+                      aria-controls={`codes-panel-${r.id}`}
+                      onClick={() => setCodesOpen(codesOpen === r.id ? null : r.id)}
+                    >
+                      <KeyRound className="size-4" aria-hidden="true" />
+                      {codesOpen === r.id ? ct.hide : ct.title}
+                    </Button>
                   </div>
+                  {codesOpen === r.id && (
+                    <div id={`codes-panel-${r.id}`} className="w-full">
+                      <RewardCodesPanel rewardId={r.id} />
+                    </div>
+                  )}
                 </li>
               );
             })}
@@ -359,11 +460,11 @@ export function BusinessRewards({
           <Ticket className="size-4" />
           {t.voucherTitle}
         </h3>
-        <p className="text-sm text-muted-foreground">{t.voucherDesc}</p>
+        <p className="text-sm text-muted-foreground">{ct.voucherDesc}</p>
         <div className="flex flex-wrap gap-2">
           <Input
             aria-label={t.code}
-            placeholder="EK-…"
+            placeholder={ct.voucherPlaceholder}
             value={code}
             onChange={(e) => setCode(e.target.value)}
             className="max-w-xs uppercase"
@@ -377,9 +478,7 @@ export function BusinessRewards({
             role="status"
             className={`text-sm ${voucher.status === "validated" ? "text-primary" : "text-destructive"}`}
           >
-            {voucher.status === "validated"
-              ? t.validated
-              : `${t.alreadyUsed} ${fmtDate(voucher.used_at)}.`}{" "}
+            {voucherResultText(voucher, lang).text}{" "}
             <strong>{lang === "en" ? voucher.title_en : voucher.title_pt}</strong> ·{" "}
             {voucher.cost_points} {t.points}
           </p>
@@ -389,10 +488,10 @@ export function BusinessRewards({
       <Dialog
         open={form !== null}
         onOpenChange={(open) => {
-          if (!open && !saving) setForm(null);
+          if (!open && !saving) closeForm();
         }}
       >
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{form?.id ? t.formTitleEdit : t.formTitleNew}</DialogTitle>
             <DialogDescription>
@@ -453,6 +552,81 @@ export function BusinessRewards({
                   onChange={(e) => setForm({ ...form, descriptionEn: e.target.value })}
                 />
               </div>
+              <div className="grid gap-1">
+                <Label htmlFor="rw-kind">{media.kind}</Label>
+                <select
+                  id="rw-kind"
+                  className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+                  value={form.kind}
+                  onChange={(e) => setForm({ ...form, kind: e.target.value })}
+                >
+                  <option value="">{media.kindNone}</option>
+                  {REWARD_KINDS.map((k) => (
+                    <option key={k} value={k}>
+                      {media.kinds[k]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <fieldset className="grid gap-2">
+                <legend className="text-sm font-medium">{media.photo}</legend>
+                <div className="flex flex-wrap items-center gap-3">
+                  <RewardImage
+                    url={form.previewUrl ?? (form.removeImage ? null : form.imageUrl)}
+                    alt={media.preview}
+                    className="size-20 shrink-0"
+                  />
+                  <div className="flex flex-wrap gap-2">
+                    <input
+                      ref={photoRef}
+                      type="file"
+                      accept={REWARD_IMAGE_TYPES.join(",")}
+                      className="sr-only"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      onChange={(e) => {
+                        pickPhoto(e.target.files?.[0]);
+                        e.target.value = "";
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="gap-1"
+                      aria-describedby="rw-photo-help"
+                      disabled={saving}
+                      onClick={() => photoRef.current?.click()}
+                    >
+                      <ImagePlus className="size-4" aria-hidden="true" />
+                      {form.previewUrl || (form.imageUrl && !form.removeImage)
+                        ? media.replace
+                        : media.choose}
+                    </Button>
+                    {(form.previewUrl || (form.imageUrl && !form.removeImage)) && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="gap-1"
+                        disabled={saving}
+                        onClick={dropPhoto}
+                      >
+                        <X className="size-4" aria-hidden="true" />
+                        {media.remove}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+                <p id="rw-photo-help" className="text-xs text-muted-foreground">
+                  {media.photoHelp}
+                </p>
+                {photoError && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {photoError}
+                  </p>
+                )}
+              </fieldset>
               <div className="grid sm:grid-cols-2 gap-3">
                 <div className="grid gap-1">
                   <Label htmlFor="rw-cost">{t.cost}</Label>
@@ -510,8 +684,8 @@ export function BusinessRewards({
                 />
                 {t.activeLabel}
               </label>
-              <Button type="submit" disabled={saving}>
-                {t.save}
+              <Button type="submit" disabled={saving} aria-busy={saving}>
+                {uploading ? media.uploading : t.save}
               </Button>
             </form>
           )}
