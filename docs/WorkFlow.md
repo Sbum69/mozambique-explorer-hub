@@ -5,10 +5,7 @@
 **Objetivo:** organizar o desenvolvimento conjunto, explicitar o que já existe, apontar o que falta e
 definir uma ordem segura para preparar, lançar e fazer crescer o EKAYA.
 
-> Este documento é uma análise estática do repositório e da documentação versionada. Não confirma
-> o estado atual do projeto Supabase/Lovable, das contas, dos fornecedores, das redes sociais, das
-> definições do GitHub ou de um eventual site publicado. Onde esses estados são importantes, estão
-> assinalados para confirmação pelos responsáveis.
+> Este documento é uma análise estática do repositório e da documentação versionada. Não confirma o estado atual do projeto Supabase/Lovable, das contas, dos fornecedores, das redes sociais, das definições do GitHub ou de um eventual site publicado. Onde esses estados são importantes, estão assinalados para confirmação pelos responsáveis.
 
 ## 1. Resumo executivo
 
@@ -18,7 +15,7 @@ O problema principal não parece ser falta de código ou de ideias. É a necessi
 
 ### Prioridades propostas
 
-1. **Confirmar o estado de lançamento e da base de dados.** O `roadmap.md` contém tarefas de lançamento abertas; outros documentos têm datas e estados diferentes.
+1. **Sincronizar `dev` com `main` e reconciliar documentação.** O website já se encontra publicado online e as migrações `0071` a `0076` já foram aplicadas na base de dados; falta apenas alinhar os documentos antigos (`roadmap.md` e guias de segurança) com este estado atual.
 2. **Acordar papéis e proteger o fluxo de alterações.** Toda a alteração deve passar por branch, PR, revisão e CI; as escritas na base de dados continuam sujeitas à aprovação definida pelo projeto.
 3. **Atualizar a documentação de segurança e ambiente.** Há documentos que descrevem estados já ultrapassados, e `.env` está versionado.
 4. **Fazer uma revisão independente de segurança antes de aumentar tráfego ou processar pagamentos.** Contratar um/a pentester com autorização e âmbito escritos — não procurar alguém para atacar o site em produção.
@@ -113,8 +110,8 @@ continua igual ao descrito pelos documentos.
 
 ### P0 — Confirmar antes de convidar utilizadores ou publicar
 
-1. **Estado real de lançamento.** O [roadmap](../roadmap.md) diz que a aplicação ainda não está publicada e lista itens por fazer. Confirmar no painel do projeto, no domínio e no branch de produção antes de anunciar uma data.
-2. **Migrações e dados.** O roadmap está datado de 04/11, enquanto documentos de lançamento e segurança mencionam alterações posteriores. Confirmar no ambiente real a última migração aplicada, os testes de BD recentes e se os branches de lançamento foram integrados. Não aplicar SQL sem a aprovação explícita já exigida pelo projeto.
+1. **Estado real de lançamento (Atualizado):** O website já está publicado online. Confirmar apenas a sincronização final entre o branch `dev` e `main` e garantir que a URL pública aponta para a versão mais recente.
+2. **Migrações e dados (Atualizado):** As migrações `0071` a `0076` já foram aplicadas. Confirmar no painel do Supabase se não existem migrações pendentes nos branches remotos e atualizar o `roadmap.md` para refletir este estado.
 3. **Oferta para o piloto.** O roadmap indica como mínimo cinco negócios aprovados e cinco atividades ativas, mas o valor documentado na altura era um negócio e zero atividades. Confirmar novamente no painel. Validar também conteúdo, horários, preços, localização, fotos e autorização de uso.
 4. **Administradores.** O roadmap aponta que faltava ativar 2FA para pelo menos um administrador. Confirmar todas as contas privilegiadas, o estado de `aal2` e quem mantém acessos.
 5. **Operação e conformidade.** Confirmar domínio, emails, redirects do Auth, endereço de apoio, backups e teste de restauro. Os documentos também deixam para validação profissional temas de entidade/NUIT, IVA, faturação, contratos, reembolsos, pagamentos e proteção de dados.
@@ -165,37 +162,33 @@ Para cada tarefa, designar **uma pessoa responsável** pela implementação, **u
 
 Usar GitHub Issues/Projects ou outro único quadro acordado. Cada tarefa tem estado, responsável, prioridade, critérios de aceitação e ligação ao PR. Não manter a mesma tarefa em várias folhas independentes.
 
-### Definition of Ready
+### Fluxo leve de trabalho (Versão inicial)
 
-Uma tarefa só começa quando:
+Para manter agilidade nesta fase, a equipa adota um fluxo simples baseado em **Issue → Branch → PR curto → Revisão → Release semanal**, dispensando formulários extensos de DoR/DoD até o projeto ganhar maior escala:
 
-- Há um problema/utilizador claramente descrito e um resultado observável.
-- O escopo e o que fica fora estão claros.
-- A pessoa responsável e revisora estão designadas.
-- Dependências, dados necessários, riscos e tratamento PT/EN são conhecidos.
-- Alterações de UI têm estados de loading, vazio e erro considerados.
-- Alterações de base de dados dizem se exigem aprovação de SQL, testes SQL e rollout.
-
-### Definition of Done
-
-Uma tarefa está concluída quando:
-
-- Os critérios de aceitação são satisfeitos e o fluxo funciona em português e inglês.
-- Foram considerados loading, vazio, erro, validação, acessibilidade, móvel e tema claro/escuro, conforme aplicável.
-- Os testes adequados foram executados; não se declara PASS para verificações não executadas.
-- `tsc`, lint, Vitest e build passam no CI; alterações de UI relevantes recebem QA de browser.
-- Alterações de RLS/RPC/schema incluem revisão de segurança e testes de base de dados, com aprovação explícita quando exigida.
-- A documentação/roadmap relevante foi atualizada; limitações e rollout estão descritos.
-- O PR foi aprovado e integrado por alguém autorizado; a tarefa e o branch são fechados após confirmação.
+- **Antes de começar:** a tarefa está descrita numa Issue com responsável e objetivo claros.
+- **Antes de fechar o PR:** o código compila, passa nos checks do CI, funciona em PT/EN e foi revisto por pelo menos um membro que não seja o autor.
 
 ## 7. Branches, commits e pull requests
 
 ### Branch principal
 
 - `main` é a linha estável de release; `dev` é a linha de integração e deve ser criada a partir da `main` atual. O trabalho normal entra primeiro em `dev`; `main` só recebe releases aprovados de `dev`.
+
 - Ninguém desenvolve diretamente em `main` ou `dev`. Criar um branch por tarefa a partir de `dev` atualizado e abrir o PR para `dev`. Não abrir PR de trabalho diretamente para `main`.
+
 - Não partilhar um branch de trabalho entre pessoas nem fazer force-push num branch que outra pessoa esteja a usar.
+
 - Criar `dev` uma vez, apontando para o commit atual de `main`, e publicar o branch no remoto. Nas definições do GitHub, proteger ambos os branches: exigir PR, pelo menos uma aprovação de alguém que não seja o autor, checks de CI obrigatórios e conversas resolvidas; bloquear force-push e eliminação. Confirmar estas regras nas definições do repositório, pois não são verificáveis apenas pelos ficheiros locais.
+
+- **Sincronização pendente (`dev` ↔ `main`):** Como `main` já recebeu atualizações de produção (incluindo migrações recentes), atualizar `dev` antes de abrir novos branches de trabalho:
+  ```sh
+  git switch dev
+  git pull --ff-only origin dev
+  git merge main
+  git push origin dev
+  ```
+
 - Se `dev` ainda não existir, criá-lo a partir da `main` atualizada e publicá-lo:
   ```sh
   git switch main
@@ -391,20 +384,12 @@ As fases são gates de trabalho: avançar só quando as evidências forem regist
 5. Confirmar backlog P0 e executar apenas os bloqueadores comprovados.
 6. Agendar avaliação de segurança independente e primeiras sessões de teste de interface, sem executar teste intrusivo nem recolher dados de clientes sem autorização.
 
-## 14. Decisões que a equipa deve tomar
+## 14. Decisões prioritárias para a próxima reunião
 
-- Quem é o maintainer e quem pode aprovar/integrar PRs?
-- Quem é o responsável técnico por deploy, secrets, backups e recuperação?
-- A aplicação será publicada pela Lovable, Cloudflare ou por outro processo? Qual documento é fonte de verdade para deploy e ambientes?
-- Quais branches remotos ainda têm trabalho válido, e qual é a regra para os arquivar?
-- Quem mantém o catálogo, contactos de negócio, créditos de foto e calendário social?
-- Qual região, público e objetivo mensurável definem o piloto?
-- Quais redes sociais serão realmente mantidas, com que cadência e quem responde a mensagens?
-- Qual monetização vai ser testada primeiro e quais validações legais/financeiras a bloqueiam?
-- Qual orçamento e âmbito são autorizados para o pentest independente?
-- O projeto quer manter o código privado ou publicar uma licença explícita?
-- O app deve mesmo funcionar offline? Se sim, quais páginas/dados podem ser guardados e como
-  proteger dados pessoais em dispositivos partilhados?
+1. **Maintainer do repositório:** Definir formalmente quem assume o papel de maintainer e aprovação final de PRs e releases (`dev` → `main`).
+2. **Plataforma oficial de deploy:** Decidir se o fluxo principal de publicação fica na **Lovable** ou no **Cloudflare** (`wrangler.jsonc`) e atualizar a documentação de deploy.
+3. **Orçamento do pentest:** Definir o teto orçamental e o âmbito autorizado para contratar a auditoria/pentest independente.
+4. **Região do piloto operacional:** Escolher entre **Maputo** ou **Inhambane** como foco inicial exclusivo para oferta, parcerias locais e campanha de marketing.
 
 ## 15. Referências internas
 
@@ -422,4 +407,4 @@ As fases são gates de trabalho: avançar só quando as evidências forem regist
 - [Estudo de monetização](./monetizacao/ESTUDO.md)
 - [Materiais de vendas](./sales/README.md)
 - [Guia de conteúdo](./content/GUIA-CONTEUDO.md)
-- [Marketing](../MARKETING.md)
+- - [Marketing](./MARKETING.md)
