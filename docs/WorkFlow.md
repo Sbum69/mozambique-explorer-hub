@@ -407,4 +407,4 @@ As fases são gates de trabalho: avançar só quando as evidências forem regist
 - [Estudo de monetização](./monetizacao/ESTUDO.md)
 - [Materiais de vendas](./sales/README.md)
 - [Guia de conteúdo](./content/GUIA-CONTEUDO.md)
-- Marketing](./MARKETING.md)
+- [Marketing](./MARKETING.md)
