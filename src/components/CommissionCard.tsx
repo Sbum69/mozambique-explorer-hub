@@ -66,8 +66,8 @@ export function CommissionCard({
     });
 
   return (
-    <Card className="p-5 space-y-4">
-      <h2 className="flex items-center gap-2 text-lg font-bold">
+    <Card className="p-5 space-y-4 rounded-lg shadow-none">
+      <h2 className="flex items-center gap-2 text-lg">
         <Percent className="size-5 text-primary" aria-hidden="true" />
         {t.cardTitle}
       </h2>
@@ -79,7 +79,7 @@ export function CommissionCard({
       )}
       <div>
         <p className="text-sm font-medium mb-2">{t.example(formatCents(gross, lang))}</p>
-        <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
+        <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm [&_dd]:font-mono">
           <dt>{t.commission(formatBp(bp, lang))}</dt>
           <dd className="text-right tabular-nums">− {formatCents(s.commissionCents, lang)}</dd>
           <dt>

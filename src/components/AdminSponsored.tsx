@@ -123,9 +123,9 @@ export function AdminSponsored() {
         </Button>
       </div>
       {!list.length && <p className="text-sm text-muted-foreground">{t.empty}</p>}
-      <ul className="space-y-3">
+      <ul className="divide-y divide-border rounded-lg border border-border">
         {list.map((p) => (
-          <li key={p.id} className="rounded-[10px] border border-border p-4 space-y-2">
+          <li key={p.id} className="p-4 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-medium break-words">
                 {p.businessName} ·{" "}
@@ -133,7 +133,14 @@ export function AdminSponsored() {
                   ? `${t[`campaign_${p.campaignType ?? "experience"}`]}: ${p.titlePt ?? ""}`
                   : t.kindHighlight}
               </p>
-              <Badge variant={p.status === "active" ? "default" : "secondary"}>
+              <Badge
+                variant="outline"
+                className={
+                  p.status === "active"
+                    ? "border-transparent bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground"
+                }
+              >
                 {t[`status_${p.status}`]}
               </Badge>
             </div>
@@ -218,7 +225,7 @@ function PaymentForm({ current, onSaved }: { current: PaymentConfig | null; onSa
   };
   return (
     <Card className="p-4 space-y-3">
-      <h3 className="font-semibold">{t.paymentTitle}</h3>
+      <h3 className="eyebrow text-muted-foreground">{t.paymentTitle}</h3>
       <p className="text-sm text-muted-foreground">
         {current ? t.paymentCurrent(current.version) : t.paymentNone}
       </p>
@@ -304,7 +311,7 @@ function LimitsForm({ current, onSaved }: { current: CommercialConfig; onSaved: 
   };
   return (
     <Card className="p-4 space-y-3">
-      <h3 className="font-semibold">{t.limitsTitle}</h3>
+      <h3 className="eyebrow text-muted-foreground">{t.limitsTitle}</h3>
       <p className="text-sm text-muted-foreground">
         {t.limitsCurrent(current.sponsoredSlotsPerScope, current.sponsoredPerPage)}
       </p>

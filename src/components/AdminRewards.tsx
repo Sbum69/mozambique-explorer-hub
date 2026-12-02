@@ -104,9 +104,9 @@ export function AdminRewardsModal({ onClose }: { onClose: () => void }) {
         ) : !q.data.length ? (
           <p className="text-sm text-muted-foreground">{t.empty}</p>
         ) : (
-          <ul className="divide-y">
+          <ul className="divide-y divide-border rounded-lg border border-border">
             {q.data.map((r) => (
-              <li key={r.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+              <li key={r.id} className="p-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-medium break-words">
                     {(lang === "en" && r.titleEn) || r.titlePt}
@@ -118,7 +118,14 @@ export function AdminRewardsModal({ onClose }: { onClose: () => void }) {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Badge variant={isRewardRedeemable(r) ? "default" : "secondary"}>
+                  <Badge
+                    variant="outline"
+                    className={
+                      isRewardRedeemable(r)
+                        ? "border-transparent bg-warning text-warning-foreground"
+                        : "border-border text-muted-foreground"
+                    }
+                  >
                     {!r.active ? t.inactive : isRewardRedeemable(r) ? t.active : t.unavailable}
                   </Badge>
                   <Button

@@ -149,11 +149,11 @@ export function AdminAssistant() {
             <Plus className="size-4" aria-hidden="true" />
             {t.newEntry}
           </Button>
-          <ul className="space-y-2">
+          <ul className="divide-y divide-border rounded-lg border border-border">
             {q.data.faq.map((e) => {
               const s = q.data.stats[e.slug];
               return (
-                <li key={e.id} className="rounded-[10px] border border-border p-3 space-y-1">
+                <li key={e.id} className="p-3 space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-medium break-words">{lang === "pt" ? e.qPt : e.qEn}</p>
                     <div className="flex flex-wrap gap-1">
@@ -182,9 +182,9 @@ export function AdminAssistant() {
         <div className="space-y-3">
           <p className="text-sm text-muted-foreground">{t.unansweredIntro}</p>
           {!q.data.unanswered.length && <p className="text-sm">{t.noUnanswered}</p>}
-          <ul className="space-y-2">
+          <ul className="divide-y divide-border rounded-lg border border-border">
             {q.data.unanswered.map((u) => (
-              <li key={u.id} className="rounded-[10px] border border-border p-3 space-y-2">
+              <li key={u.id} className="p-3 space-y-2">
                 <p className="text-sm break-words">{u.question}</p>
                 <p className="text-xs text-muted-foreground">
                   {u.lang.toUpperCase()} ·{" "}

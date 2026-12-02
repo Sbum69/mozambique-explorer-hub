@@ -104,6 +104,15 @@ function decisionError(message: string, pt: boolean): string {
   return pt ? "Não foi possível atualizar a reserva." : "Could not update the booking.";
 }
 
+// Booking status chip (Expedição): pending outline in attention, confirmed filled primary,
+// rejected in destructive, the rest neutral. Always with text.
+function statusChipClass(status: BookingStatus): string {
+  if (status === "pending") return "border-attention text-attention bg-transparent";
+  if (status === "confirmed") return "border-transparent bg-primary text-primary-foreground";
+  if (status === "rejected") return "border-destructive text-destructive bg-transparent";
+  return "border-border text-muted-foreground bg-transparent";
+}
+
 function BusinessDashboardPage() {
   const navigate = useNavigate();
   const { logout, authUser, isLoading } = useAuth();
@@ -224,8 +233,23 @@ function BusinessDashboardPage() {
         </div>
       </header>
       <main className="max-w-6xl mx-auto px-4 py-8 space-y-10">
+        <div className="space-y-2">
+          <p className="eyebrow text-muted-foreground">
+            {pt ? "Balcão" : "Front desk"} ·{" "}
+            <time dateTime={new Date().toISOString().slice(0, 10)}>
+              {new Date().toLocaleDateString(pt ? "pt-PT" : "en-GB", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              })}
+            </time>
+          </p>
+          <h1 className="text-3xl sm:text-4xl">
+            {pt ? "Painel do negócio" : "Business dashboard"}
+          </h1>
+        </div>
         <section className="space-y-4" aria-label={pt ? "Resumo de reservas" : "Bookings summary"}>
-          <h2 className="text-xl font-bold">{pt ? "Resumo de reservas" : "Bookings summary"}</h2>
+          <h2 className="text-xl">{pt ? "Resumo de reservas" : "Bookings summary"}</h2>
           {loading ? (
             <p aria-busy="true">{pt ? "A carregar reservas…" : "Loading bookings…"}</p>
           ) : error ? (
@@ -237,20 +261,28 @@ function BusinessDashboardPage() {
             </div>
           ) : (
             <>
-              <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                {STATUS_FILTERS.map((s) => (
-                  <div key={s} className="border-l-2 border-primary pl-3">
-                    <dt className="text-sm text-muted-foreground">
-                      {pt ? "Reservas" : "Bookings"} · {filterLabels[s]}
-                    </dt>
-                    <dd className="text-2xl font-bold tabular-nums">{counts[s]}</dd>
-                  </div>
-                ))}
-                <div className="border-l-2 border-primary pl-3">
-                  <dt className="text-sm text-muted-foreground">
-                    {pt ? "Confirmadas futuras" : "Upcoming confirmed"}
+              <dl className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                <div className="rounded-lg bg-foreground text-background p-5 flex flex-col justify-between gap-4">
+                  <dt className="eyebrow text-background/80">
+                    {pt ? "Pedidos pendentes" : "Pending requests"}
                   </dt>
-                  <dd className="text-2xl font-bold tabular-nums">{counts.upcoming}</dd>
+                  <dd className="font-mono text-5xl font-bold tabular-nums text-background">
+                    {counts.pending}
+                  </dd>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {STATUS_FILTERS.filter((s) => s !== "pending").map((s) => (
+                    <div key={s} className="bg-card border border-border rounded-lg p-3">
+                      <dt className="eyebrow text-muted-foreground">{filterLabels[s]}</dt>
+                      <dd className="font-mono text-3xl font-bold tabular-nums">{counts[s]}</dd>
+                    </div>
+                  ))}
+                  <div className="bg-card border border-border rounded-lg p-3">
+                    <dt className="eyebrow text-muted-foreground">
+                      {pt ? "Confirmadas futuras" : "Upcoming confirmed"}
+                    </dt>
+                    <dd className="font-mono text-3xl font-bold tabular-nums">{counts.upcoming}</dd>
+                  </div>
                 </div>
               </dl>
               {!bookings.length && (
@@ -274,15 +306,18 @@ function BusinessDashboardPage() {
         <BusinessManagement />
         {!loading && !error && (
           <section className="space-y-3">
-            <h2 className="text-xl font-bold">{pt ? "Reservas recentes" : "Recent bookings"}</h2>
+            <p className="eyebrow text-muted-foreground">
+              {pt ? "Últimos pedidos" : "Latest requests"}
+            </p>
+            <h2 className="text-xl">{pt ? "Reservas recentes" : "Recent bookings"}</h2>
             {!bookings.length ? (
               <p className="text-muted-foreground">
                 {pt ? "Sem reservas recentes." : "No recent bookings."}
               </p>
             ) : (
-              <ul className="divide-y">
+              <ul className="divide-y divide-border bg-card border border-border rounded-lg">
                 {bookings.slice(0, 5).map((b) => (
-                  <li key={b.id} className="py-3">
+                  <li key={b.id} className="px-4 py-3">
                     <Button
                       variant="link"
                       className="h-auto p-0 whitespace-normal text-left"
@@ -290,9 +325,13 @@ function BusinessDashboardPage() {
                     >
                       {b.experienceTitle[lang] || b.code}
                     </Button>
-                    <p className="text-sm text-muted-foreground">
-                      {b.code} · {new Date(b.createdAt).toLocaleString(pt ? "pt-PT" : "en-GB")} ·{" "}
-                      {labels[b.status]}
+                    <p className="text-sm text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-mono tabular-nums">
+                        {b.code} · {new Date(b.createdAt).toLocaleString(pt ? "pt-PT" : "en-GB")}
+                      </span>
+                      <Badge variant="outline" className={statusChipClass(b.status)}>
+                        {labels[b.status]}
+                      </Badge>
                     </p>
                   </li>
                 ))}
@@ -305,7 +344,12 @@ function BusinessDashboardPage() {
             className="flex justify-between items-center gap-3 flex-wrap"
             data-guide="biz-bookings"
           >
-            <h2 className="text-xl font-bold">{pt ? "Reservas" : "Bookings"}</h2>
+            <div>
+              <p className="eyebrow text-muted-foreground">
+                {pt ? "Balcão · pedidos" : "Front desk · requests"}
+              </p>
+              <h2 className="text-xl">{pt ? "Reservas" : "Bookings"}</h2>
+            </div>
             <Button
               variant="ghost"
               size="sm"
@@ -328,7 +372,10 @@ function BusinessDashboardPage() {
                 onClick={() => setFilter(s)}
                 aria-pressed={filter === s}
               >
-                {filterLabels[s]} ({loading || error ? "—" : counts[s]})
+                {filterLabels[s]}{" "}
+                <span className="font-mono tabular-nums">
+                  ({loading || error ? "—" : counts[s]})
+                </span>
               </Button>
             ))}
           </div>
@@ -346,9 +393,9 @@ function BusinessDashboardPage() {
               {pt ? "Sem reservas neste estado." : "No bookings in this state."}
             </p>
           ) : (
-            <ul className="space-y-3">
+            <ul className="divide-y divide-border bg-card border border-border rounded-lg">
               {filtered.map((b) => (
-                <li key={b.id} className="border rounded-lg p-4 space-y-3">
+                <li key={b.id} className="p-4 space-y-2">
                   <div className="flex justify-between gap-3 flex-wrap">
                     <Button
                       variant="link"
@@ -357,12 +404,20 @@ function BusinessDashboardPage() {
                     >
                       {b.experienceTitle[lang]}
                     </Button>
-                    <Badge variant="secondary">{labels[b.status]}</Badge>
+                    <Badge variant="outline" className={statusChipClass(b.status)}>
+                      {labels[b.status]}
+                    </Badge>
                   </div>
                   <p className="font-mono text-xs text-muted-foreground">{b.code}</p>
                   <p className="text-sm">
-                    {b.date} · {b.time} · {b.people} {pt ? "pessoas" : "people"} ·{" "}
-                    {pt ? "criada em" : "created"} {new Date(b.createdAt).toLocaleDateString(lang)}
+                    <span className="font-mono tabular-nums">
+                      {b.date} · {b.time}
+                    </span>{" "}
+                    · <span className="font-mono tabular-nums">{b.people}</span>{" "}
+                    {pt ? "pessoas" : "people"} · {pt ? "criada em" : "created"}{" "}
+                    <span className="font-mono tabular-nums">
+                      {new Date(b.createdAt).toLocaleDateString(lang)}
+                    </span>
                   </p>
                   <p className="text-sm break-words">
                     {b.customerName}
@@ -376,7 +431,9 @@ function BusinessDashboardPage() {
                     </p>
                   )}
                   <div className="flex justify-between gap-3 items-center flex-wrap">
-                    <strong>{b.totalMzn.toLocaleString(lang)} MZN</strong>
+                    <strong className="font-mono tabular-nums">
+                      {b.totalMzn.toLocaleString(lang)} MZN
+                    </strong>
                     <div className="flex gap-2 flex-wrap">
                       <Button variant="ghost" size="sm" onClick={() => setDetail(b)}>
                         {pt ? "Detalhes" : "Details"}

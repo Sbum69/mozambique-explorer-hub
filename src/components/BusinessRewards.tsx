@@ -341,8 +341,11 @@ export function BusinessRewards({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3" data-guide="biz-rewards">
           <div>
-            <h2 className="text-xl font-bold flex items-center gap-2">
-              <Gift className="size-5" />
+            <p className="eyebrow text-muted-foreground">
+              {lang === "pt" ? "Recompensas · pontos" : "Rewards · points"}
+            </p>
+            <h2 className="text-xl flex items-center gap-2">
+              <Gift className="size-5" aria-hidden="true" />
               {t.title}
             </h2>
             <p className="text-sm text-muted-foreground">{t.desc}</p>
@@ -373,7 +376,7 @@ export function BusinessRewards({
         ) : !q.data?.rewards.length ? (
           <p className="text-sm text-muted-foreground">{t.empty}</p>
         ) : (
-          <ul className="divide-y rounded-lg border">
+          <ul className="divide-y divide-border rounded-lg border border-border bg-card">
             {q.data.rewards.map((r) => {
               const redeemable = isRewardRedeemable(r);
               const expired = isPastDay(r.validUntil);
@@ -404,7 +407,8 @@ export function BusinessRewards({
                         )}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {r.costPoints} {t.points} · {t.stock}: {r.stock ?? t.unlimited}
+                        <span className="font-mono tabular-nums">{r.costPoints}</span> {t.points} ·{" "}
+                        {t.stock}: {r.stock ?? t.unlimited}
                         {" · "}
                         {r.validUntil
                           ? expired
@@ -416,7 +420,16 @@ export function BusinessRewards({
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant={redeemable ? "default" : expired ? "destructive" : "secondary"}>
+                    <Badge
+                      variant="outline"
+                      className={
+                        redeemable
+                          ? "border-transparent bg-warning text-warning-foreground"
+                          : expired
+                            ? "border-destructive text-destructive"
+                            : "border-border text-muted-foreground"
+                      }
+                    >
                       {state}
                     </Badge>
                     <Button variant="ghost" size="sm" onClick={() => openEdit(r)}>
@@ -455,7 +468,7 @@ export function BusinessRewards({
         )}
       </div>
 
-      <form onSubmit={check} className="space-y-2">
+      <form onSubmit={check} className="space-y-2 bg-card border border-border rounded-lg p-4">
         <h3 className="font-semibold flex items-center gap-2">
           <Ticket className="size-4" />
           {t.voucherTitle}

@@ -101,7 +101,7 @@ function Item({
 }) {
   const Icon = ready ? CheckCircle2 : CircleDashed;
   return (
-    <div className="rounded-[10px] border border-border p-3">
+    <div className="rounded-lg border border-border p-3">
       <div className="flex flex-wrap items-center gap-2">
         <Icon
           className={`size-5 shrink-0 ${ready ? "text-primary" : "text-muted-foreground"}`}

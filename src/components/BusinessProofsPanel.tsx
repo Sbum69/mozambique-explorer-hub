@@ -66,7 +66,7 @@ export function BusinessProofsPanel({ businessId }: { businessId: string }) {
       </Button>
       {open && (
         <div className="mt-2 rounded-md border border-border p-3 text-sm">
-          <p className="font-medium">{t.adminTitle}</p>
+          <p className="eyebrow text-muted-foreground">{t.adminTitle}</p>
           {q.isLoading ? (
             <Loader2 className="mt-2 size-4 animate-spin text-muted-foreground" />
           ) : q.isError ? (
@@ -81,7 +81,16 @@ export function BusinessProofsPanel({ businessId }: { businessId: string }) {
                 <li key={d.id} className="border-t border-border pt-2 first:border-0 first:pt-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-medium">{t.kinds[d.kind]}</span>
-                    <Badge variant={d.status === "rejected" ? "destructive" : "outline"}>
+                    <Badge
+                      variant="outline"
+                      className={
+                        d.status === "rejected"
+                          ? "border-destructive text-destructive"
+                          : d.status === "pending"
+                            ? "border-attention text-attention"
+                            : "border-transparent bg-primary text-primary-foreground"
+                      }
+                    >
                       {t.status[d.status]}
                     </Badge>
                     <Button

@@ -42,7 +42,10 @@ export function BusinessFreeActivities({
   return (
     <section id="business-free-activities" className="space-y-3">
       <div>
-        <h2 className="text-xl font-bold">
+        <p className="eyebrow text-muted-foreground">
+          {pt ? "Grátis · província" : "Free · province"}
+        </p>
+        <h2 className="text-xl">
           {pt
             ? "O que podes fazer gratuitamente nesta província"
             : "What you can do for free in this province"}

@@ -22,7 +22,7 @@ export function BusinessProofFields({
   const set = (p: Partial<ProofState>) => onChange({ ...value, ...p });
 
   return (
-    <fieldset className="mt-6 rounded-[10px] border border-border p-4">
+    <fieldset className="mt-6 rounded-lg border border-border p-4">
       <legend className="px-1 font-semibold flex items-center gap-2">
         <FileCheck2 className="size-4 text-primary" aria-hidden="true" />
         {t.title}

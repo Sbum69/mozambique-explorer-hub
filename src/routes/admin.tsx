@@ -183,7 +183,7 @@ const localeOf = (lang: Lang) => (lang === "pt" ? "pt-PT" : "en-GB");
 
 const TONE = {
   success: "bg-success/15 text-success",
-  warning: "bg-warning/30 text-foreground",
+  warning: "border border-attention text-attention",
   danger: "bg-destructive/15 text-destructive",
   info: "bg-accent text-accent-foreground",
   neutral: "bg-muted text-muted-foreground",
@@ -191,7 +191,7 @@ const TONE = {
 
 const TONE_TEXT = {
   success: "text-success",
-  warning: "text-foreground font-semibold",
+  warning: "text-attention font-semibold",
   danger: "text-destructive",
 } as const;
 
@@ -269,14 +269,16 @@ function AdminPage() {
       <header className="border-b bg-card text-card-foreground">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="size-10 sm:size-12 shrink-0 rounded-xl bg-accent text-accent-foreground flex items-center justify-center shadow-[var(--shadow-soft)]">
+            <div className="size-10 sm:size-12 shrink-0 rounded-md bg-foreground text-background flex items-center justify-center">
               <Shield className="size-6" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-base sm:text-lg font-bold">
+              <p className="eyebrow text-muted-foreground truncate">
+                EKAYA · {pt ? "Sala de controlo" : "Control room"}
+              </p>
+              <h1 className="truncate text-base sm:text-lg font-expanded uppercase leading-tight">
                 {pt ? "Painel de Administração" : "Administration"}
               </h1>
-              <p className="text-xs text-muted-foreground">EKAYA</p>
             </div>
           </div>
           {/* Phones: icon-only actions (names kept for screen readers). */}
@@ -305,9 +307,16 @@ function AdminPage() {
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-6 py-6 space-y-6">
-        <section className="flex flex-wrap justify-between gap-3">
-          <h2 className="text-2xl font-bold">{pt ? "Resumo da plataforma" : "Platform summary"}</h2>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <section className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow text-muted-foreground">
+              {pt ? "Sala de controlo · resumo" : "Control room · summary"}
+            </p>
+            <h2 className="text-2xl sm:text-3xl">
+              {pt ? "Resumo da plataforma" : "Platform summary"}
+            </h2>
+          </div>
           <Button variant="outline" onClick={() => navigate({ to: "/home" })}>
             {pt ? "Ver site principal" : "View main site"}
           </Button>
@@ -324,46 +333,75 @@ function AdminPage() {
           </div>
         )}
         {summary.data && (
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {kpis.map((k) => (
-              <div key={k.label} className="border-l-2 border-primary pl-3">
-                <k.icon className="size-5 text-primary" />
-                <dt className="text-sm text-muted-foreground mt-2">{k.label}</dt>
-                <dd className="text-2xl font-bold">{k.value}</dd>
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {kpis.map((k, i) => (
+              <div key={k.label} className="bg-card border border-border rounded-lg p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="eyebrow text-muted-foreground" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <k.icon className="size-4 text-primary" aria-hidden="true" />
+                </div>
+                <dt className="text-sm text-muted-foreground mt-3">{k.label}</dt>
+                <dd className="font-mono text-3xl sm:text-4xl font-bold tabular-nums">{k.value}</dd>
               </div>
             ))}
           </dl>
         )}
         <div className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <section className="space-y-3">
+            <section className="space-y-3 bg-card border border-border rounded-lg p-4">
+              <p className="eyebrow text-muted-foreground">{pt ? "Fila" : "Queue"}</p>
               <h3 className="font-bold">
                 {pt ? "Aprovações de negócios pendentes" : "Pending business approvals"}
               </h3>
-              <p>{summary.data?.pending ?? "—"}</p>
+              <p className="font-mono text-4xl font-bold tabular-nums text-attention">
+                {summary.data?.pending ?? "—"}
+              </p>
               <Button variant="outline" onClick={() => setActiveModal("businesses")}>
                 {pt ? "Aprovação de Negócios" : "Business approvals"}
               </Button>
             </section>
             <section className="space-y-3">
+              <p className="eyebrow text-muted-foreground">{pt ? "Registos" : "Sign-ups"}</p>
               <h3 className="font-bold">{pt ? "Negócios recentes" : "Recent businesses"}</h3>
               {summary.data?.recent.length === 0 && (
                 <p>{pt ? "Sem negócios registados." : "No registered businesses."}</p>
               )}
-              <ul className="divide-y">
+              <ul
+                className={
+                  summary.data?.recent.length
+                    ? "divide-y divide-border bg-card border border-border rounded-lg"
+                    : "hidden"
+                }
+              >
                 {summary.data?.recent.map((b) => (
-                  <li key={b.id} className="py-3">
-                    <p className="font-medium break-words">{b.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {new Date(b.created_at).toLocaleString(pt ? "pt-PT" : "en-GB")} ·{" "}
-                      {
+                  <li key={b.id} className="px-4 py-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <p className="font-medium break-words flex-1 min-w-[10rem]">{b.name}</p>
+                    <p className="text-sm text-muted-foreground flex flex-wrap items-center gap-2">
+                      <span className="font-mono tabular-nums">
+                        {new Date(b.created_at).toLocaleString(pt ? "pt-PT" : "en-GB")}
+                      </span>
+                      <span
+                        className={`eyebrow rounded-sm border px-1.5 py-0.5 ${
+                          b.status === "pending"
+                            ? "border-attention text-attention"
+                            : b.status === "approved"
+                              ? "border-transparent bg-primary text-primary-foreground"
+                              : b.status === "rejected"
+                                ? "border-destructive text-destructive"
+                                : "border-border text-muted-foreground"
+                        }`}
+                      >
                         {
-                          pending: pt ? "Pendente" : "Pending",
-                          approved: pt ? "Aprovado" : "Approved",
-                          rejected: pt ? "Rejeitado" : "Rejected",
-                          suspended: pt ? "Suspenso" : "Suspended",
-                        }[b.status]
-                      }
+                          {
+                            pending: pt ? "Pendente" : "Pending",
+                            approved: pt ? "Aprovado" : "Approved",
+                            rejected: pt ? "Rejeitado" : "Rejected",
+                            suspended: pt ? "Suspenso" : "Suspended",
+                          }[b.status]
+                        }
+                      </span>
                     </p>
                   </li>
                 ))}
@@ -371,15 +409,19 @@ function AdminPage() {
             </section>
           </div>
           <section className="space-y-3">
+            <p className="eyebrow text-muted-foreground">{pt ? "Módulos" : "Modules"}</p>
             <h3 className="font-bold">{pt ? "Ações rápidas" : "Quick actions"}</h3>
-            <div className="grid gap-2">
-              {quickActions.map((a) => (
+            <div className="grid gap-px rounded-lg border border-border bg-border overflow-hidden">
+              {quickActions.map((a, i) => (
                 <Button
                   key={a.key}
-                  variant="outline"
-                  className="justify-start h-auto py-3 whitespace-normal text-left"
+                  variant="ghost"
+                  className="justify-start h-auto py-3 whitespace-normal text-left rounded-none bg-card hover:bg-muted"
                   onClick={() => setActiveModal(a.key)}
                 >
+                  <span className="eyebrow text-muted-foreground w-6 shrink-0" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <a.icon className="size-4 shrink-0" />
                   {pt
                     ? a.label
@@ -409,7 +451,7 @@ function AdminPage() {
             </div>
           </section>
         </div>
-      </div>
+      </main>
 
       {activeModal === "content" && (
         <ModalShell
@@ -536,11 +578,11 @@ function ModalShell({
       <DialogPortal>
         <DialogOverlay className="bg-black/60 backdrop-blur-sm" />
         <DialogPrimitive.Content
-          className={`fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] ${maxWidth} max-h-[90vh] rounded-[10px] border border-border shadow-[var(--shadow-overlay)] overflow-hidden bg-card text-card-foreground flex flex-col focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95`}
+          className={`fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] ${maxWidth} max-h-[90vh] rounded-lg border border-border shadow-[var(--shadow-overlay)] overflow-hidden bg-card text-card-foreground flex flex-col focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95`}
         >
           <div className="border-b border-border p-5 flex items-center justify-between gap-4">
             <div className="flex-1 min-w-0">
-              <DialogPrimitive.Title className="text-lg font-bold break-words">
+              <DialogPrimitive.Title className="text-lg font-expanded uppercase leading-tight break-words">
                 {title}
               </DialogPrimitive.Title>
               <DialogPrimitive.Description
@@ -682,7 +724,7 @@ function ProvincesModal({ onClose }: { onClose: () => void }) {
           <ul className="divide-y divide-border">
             {provinces.map((p) => (
               <li key={p.id} className="flex items-center gap-3 py-3">
-                <span className="size-9 rounded-lg bg-accent text-accent-foreground flex items-center justify-center">
+                <span className="size-9 rounded-md bg-muted text-foreground flex items-center justify-center">
                   <MapPin className="size-4" aria-hidden="true" />
                 </span>
                 <div className="flex-1 min-w-0">
@@ -851,12 +893,9 @@ function UsersModal({ onClose }: { onClose: () => void }) {
         </div>
       )}
       {!loading && !error && (
-        <ul className="space-y-3">
+        <ul className="divide-y divide-border rounded-lg border border-border">
           {filtered.map((u) => (
-            <li
-              key={u.id}
-              className="flex flex-wrap items-center gap-3 rounded-xl border border-border p-3 hover:bg-muted/50"
-            >
+            <li key={u.id} className="flex flex-wrap items-center gap-3 p-3 hover:bg-muted/50">
               <span
                 className="size-10 rounded-full bg-accent text-accent-foreground font-bold flex items-center justify-center shrink-0"
                 aria-hidden="true"
@@ -971,9 +1010,9 @@ function ReportsModal({ onClose }: { onClose: () => void }) {
             [pt ? "Atividades" : "Activities", data.activities],
             [pt ? "Reservas" : "Bookings", data.bookings],
           ].map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="text-xl font-bold">{value}</dd>
+            <div key={label} className="border border-border rounded-lg p-3">
+              <dt className="eyebrow text-muted-foreground">{label}</dt>
+              <dd className="font-mono text-3xl font-bold tabular-nums">{value}</dd>
             </div>
           ))}
         </dl>
@@ -1241,7 +1280,7 @@ function RoutesModal({ onClose }: { onClose: () => void }) {
           </div>
 
           {days.map((day, dayIndex) => (
-            <div key={dayIndex} className="rounded-xl border border-border p-3">
+            <div key={dayIndex} className="rounded-lg border border-border p-3">
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-xs font-bold text-muted-foreground">
                   {t.dayUpper(dayIndex + 1)}
@@ -1353,9 +1392,9 @@ function RoutesModal({ onClose }: { onClose: () => void }) {
           {filtered.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t.empty}</p>
           ) : (
-            <ul className="space-y-2">
+            <ul className="divide-y divide-border rounded-lg border border-border">
               {filtered.map((route) => (
-                <li key={route.id} className="rounded-xl border border-border p-3">
+                <li key={route.id} className="p-3">
                   <div className="flex items-start gap-3 flex-wrap">
                     <div className="flex-1 min-w-[200px]">
                       <p className="font-semibold text-sm break-words">
@@ -1605,9 +1644,9 @@ function CommunityModerationModal({ onClose }: { onClose: () => void }) {
       ) : posts.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t.empty}</p>
       ) : (
-        <ul className="space-y-3">
+        <ul className="divide-y divide-border rounded-lg border border-border">
           {posts.map((p) => (
-            <li key={p.id} className="rounded-xl border border-border p-3">
+            <li key={p.id} className="p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`${CHIP} ${POST_STATUS_COLOR[p.status]}`}>
                   {POST_STATUS_LABEL[lang][p.status]}
@@ -1755,9 +1794,9 @@ function CommunityReportsModal({ onClose }: { onClose: () => void }) {
       ) : reports.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t.empty}</p>
       ) : (
-        <ul className="space-y-3">
+        <ul className="divide-y divide-border rounded-lg border border-border">
           {reports.map((r) => (
-            <li key={r.id} className="rounded-xl border border-border p-3">
+            <li key={r.id} className="p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`${CHIP} ${REPORT_STATUS_COLOR[r.status]}`}>
                   {REPORT_STATUS_LABEL[lang][r.status]}
@@ -2011,7 +2050,7 @@ function CommunityExperiencesModal({ onClose }: { onClose: () => void }) {
     >
       {confirmDialog}
       <div className="space-y-5">
-        <div className="rounded-[10px] border border-border p-4 space-y-3 bg-muted/40">
+        <div className="rounded-lg border border-border p-4 space-y-3 bg-muted/40">
           <p className="font-semibold">{editingId ? t.edit : t.add}</p>
           <div className="grid gap-2 sm:grid-cols-2">
             <input

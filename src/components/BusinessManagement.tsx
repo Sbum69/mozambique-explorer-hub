@@ -170,11 +170,23 @@ export function BusinessManagement() {
           options={data.businesses.map((b) => ({ value: b.id, label: b.name }))}
         />
       )}
-      <section className="space-y-4 border-b pb-6">
+      <section className="space-y-4 bg-card border border-border rounded-lg p-5">
         <div className="flex justify-between items-start gap-3 flex-wrap">
           <div>
-            <h1 className="text-2xl font-bold break-words">{business.name}</h1>
-            <Badge variant="secondary" className="mt-2">
+            <p className="eyebrow text-muted-foreground">{pt ? "O meu negócio" : "My business"}</p>
+            <h2 className="text-2xl break-words">{business.name}</h2>
+            <Badge
+              variant="outline"
+              className={
+                business.status === "approved"
+                  ? "mt-2 border-transparent bg-primary text-primary-foreground"
+                  : business.status === "pending"
+                    ? "mt-2 border-attention text-attention"
+                    : business.status === "rejected"
+                      ? "mt-2 border-destructive text-destructive"
+                      : "mt-2 border-border text-muted-foreground"
+              }
+            >
               {statusText(business.status, pt)}
             </Badge>
           </div>
@@ -197,7 +209,7 @@ export function BusinessManagement() {
           </p>
         )}
         <p className="whitespace-pre-line text-muted-foreground">{business.description}</p>
-        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground border-t border-border pt-3">
           <span>{business.category}</span>
           <span>{business.province}</span>
           <span>{obj(business.location, "address")}</span>
@@ -209,7 +221,10 @@ export function BusinessManagement() {
         className="space-y-4"
         aria-label={pt ? "Resumo de atividades e horários" : "Activities and schedules summary"}
       >
-        <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        <p className="eyebrow text-muted-foreground">
+          {pt ? "Atividades · horários" : "Activities · schedules"}
+        </p>
+        <dl className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {[
             [pt ? "Atividades comerciais" : "Commercial activities", metrics.total],
             [pt ? "Atividades ativas" : "Active activities", metrics.active],
@@ -227,9 +242,9 @@ export function BusinessManagement() {
               metrics.unavailable,
             ],
           ].map(([label, value]) => (
-            <div key={label} className="border-l-2 border-primary pl-3">
+            <div key={label} className="bg-card border border-border rounded-lg p-3">
               <dt className="text-sm text-muted-foreground">{label}</dt>
-              <dd className="text-2xl font-bold tabular-nums">{value}</dd>
+              <dd className="font-mono text-3xl font-bold tabular-nums">{value}</dd>
             </div>
           ))}
         </dl>
@@ -277,7 +292,10 @@ export function BusinessManagement() {
       </Suspense>
       <section id="business-ready" className="space-y-3 scroll-mt-24">
         <div className="flex justify-between gap-3 flex-wrap items-center">
-          <h2 className="text-xl font-bold">{CONTENT_TXT[lang].readyTitle}</h2>
+          <div>
+            <p className="eyebrow text-muted-foreground">{pt ? "Publicação" : "Publishing"}</p>
+            <h2 className="text-xl">{CONTENT_TXT[lang].readyTitle}</h2>
+          </div>
           <Button variant="outline" onClick={() => setPhotos("business")}>
             <ImageIcon className="size-4" />
             {CONTENT_TXT[lang].photos}
@@ -298,7 +316,10 @@ export function BusinessManagement() {
       </section>
       <section id="business-activities" className="space-y-4 scroll-mt-24">
         <div className="flex justify-between gap-3 flex-wrap items-center">
-          <h2 className="text-xl font-bold">{pt ? "As Minhas Atividades" : "My Activities"}</h2>
+          <div>
+            <p className="eyebrow text-muted-foreground">{pt ? "Catálogo" : "Catalogue"}</p>
+            <h2 className="text-xl">{pt ? "As Minhas Atividades" : "My Activities"}</h2>
+          </div>
           <Button data-guide="biz-create" onClick={() => setEditor("new")}>
             <Plus className="size-4" />
             {pt ? "Criar atividade" : "Create activity"}
@@ -309,9 +330,15 @@ export function BusinessManagement() {
             {pt ? "Ainda não tens atividades." : "You have no activities yet."}
           </p>
         )}
-        <ul className="grid gap-3">
+        <ul
+          className={
+            activities.length
+              ? "divide-y divide-border bg-card border border-border rounded-lg"
+              : "hidden"
+          }
+        >
           {activities.map((a) => (
-            <li key={a.id} className="border rounded-lg p-4 flex gap-4 flex-wrap items-center">
+            <li key={a.id} className="p-4 flex gap-4 flex-wrap items-center">
               {a.images?.[0] && (
                 <img src={a.images[0]} alt="" className="size-16 rounded-md object-cover" />
               )}
@@ -319,11 +346,11 @@ export function BusinessManagement() {
                 <h3 className="font-semibold break-words">
                   {lang === "pt" ? a.title_pt : (a.title_en ?? a.title_pt)}
                 </h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground font-mono tabular-nums">
                   {formatPrice(Number(a.price_mzn), lang)} · {a.duration_hours}h · {a.capacity}{" "}
                   {pt ? "pessoas" : "people"}
                 </p>
-                <p className="text-xs mt-1">
+                <p className="eyebrow mt-1 text-muted-foreground">
                   {a.active ? (pt ? "Ativa" : "Active") : pt ? "Desativada" : "Inactive"} ·{" "}
                   {a.active && business.status === "approved"
                     ? pt
@@ -784,10 +811,13 @@ function AvailabilityForm({
         </p>
       )}
       {slots.length ? (
-        <ul className="space-y-2" aria-busy={working !== null}>
+        <ul
+          className="divide-y divide-border border border-border rounded-lg"
+          aria-busy={working !== null}
+        >
           {slots.map((s) => (
-            <li className="border-b pb-2 flex items-center gap-2 flex-wrap" key={s.id}>
-              <span className="text-sm flex-1 min-w-[12rem]">
+            <li className="px-3 py-2 flex items-center gap-2 flex-wrap" key={s.id}>
+              <span className="text-sm flex-1 min-w-[12rem] font-mono tabular-nums">
                 {slotLabel(s)} · {t.seats(s.capacity)} · {s.active ? t.active : t.inactive}
                 {!s.accepts_new_bookings && (
                   <>

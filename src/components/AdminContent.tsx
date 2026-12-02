@@ -152,7 +152,7 @@ export function AdminContent() {
   return (
     <section className="space-y-6" aria-labelledby="admin-content-title">
       <div>
-        <h2 id="admin-content-title" className="text-xl font-bold">
+        <h2 id="admin-content-title" className="text-xl font-expanded uppercase">
           {t.title}
         </h2>
         <p className="text-sm text-muted-foreground">{t.intro}</p>
@@ -170,16 +170,19 @@ export function AdminContent() {
         </div>
       ) : (
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <Stat label={t.summaryBusinesses} value={businesses.length} />
+          <Stat index={1} label={t.summaryBusinesses} value={businesses.length} />
           <Stat
+            index={2}
             label={`${t.summaryBusinesses} ${t.summaryApproved}`}
             value={businesses.filter((b) => b.status === "approved").length}
           />
           <Stat
+            index={3}
             label={`${t.summaryBusinesses} ${t.summaryNoOwner}`}
             value={businesses.filter((b) => !b.owner_id).length}
           />
           <Stat
+            index={4}
             label={`${t.summaryExperiences} ${t.summaryActive}`}
             value={list.data?.experiences.filter((e) => e.active).length ?? 0}
           />
@@ -189,7 +192,7 @@ export function AdminContent() {
       <ImportPanel t={t} onImported={refresh} />
 
       <Card className="p-4 sm:p-5 space-y-4">
-        <h3 className="font-semibold">{t.readyTitle}</h3>
+        <h3 className="eyebrow text-muted-foreground">{t.readyTitle}</h3>
         <div className="space-y-1">
           <Label htmlFor="content-business">{t.selectBusiness}</Label>
           <select
@@ -214,11 +217,14 @@ export function AdminContent() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
+function Stat({ index, label, value }: { index: number; label: string; value: number }) {
   return (
-    <div className="rounded-[10px] border border-border p-3">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-2xl font-bold">{value}</dd>
+    <div className="rounded-lg border border-border bg-card p-3">
+      <span className="eyebrow text-muted-foreground" aria-hidden="true">
+        {String(index).padStart(2, "0")}
+      </span>
+      <dt className="text-xs text-muted-foreground mt-1">{label}</dt>
+      <dd className="font-mono text-3xl font-bold tabular-nums">{value}</dd>
     </div>
   );
 }
@@ -285,7 +291,7 @@ function ImportPanel({ t, onImported }: { t: Txt; onImported: () => Promise<void
 
   return (
     <Card className="p-4 sm:p-5 space-y-4">
-      <h3 className="font-semibold">{t.importTitle}</h3>
+      <h3 className="eyebrow text-muted-foreground">{t.importTitle}</h3>
       <p className="text-sm text-muted-foreground">{t.importIntro}</p>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" onClick={downloadTemplate}>
@@ -319,18 +325,18 @@ function ImportPanel({ t, onImported }: { t: Txt; onImported: () => Promise<void
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left border-b border-border">
-                  <th className="py-2 pr-3">{t.row}</th>
-                  <th className="py-2 pr-3">{t.kind}</th>
-                  <th className="py-2 pr-3">{t.businessLabel}</th>
-                  <th className="py-2 pr-3">{t.status}</th>
-                  <th className="py-2">{t.problems}</th>
+                <tr className="text-left border-b border-border eyebrow text-muted-foreground">
+                  <th className="py-2 pr-3 font-normal">{t.row}</th>
+                  <th className="py-2 pr-3 font-normal">{t.kind}</th>
+                  <th className="py-2 pr-3 font-normal">{t.businessLabel}</th>
+                  <th className="py-2 pr-3 font-normal">{t.status}</th>
+                  <th className="py-2 font-normal">{t.problems}</th>
                 </tr>
               </thead>
               <tbody>
                 {results.map((r, i) => (
                   <tr key={r.row} className="border-b border-border align-top">
-                    <td className="py-2 pr-3">{r.row + 1}</td>
+                    <td className="py-2 pr-3 font-mono tabular-nums">{r.row + 1}</td>
                     <td className="py-2 pr-3">
                       {r.kind === "business"
                         ? t.kindBusiness

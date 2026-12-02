@@ -102,12 +102,19 @@ export function AdminLeads() {
         ))}
       </div>
       {!list.length && <p className="text-sm text-muted-foreground">{t.empty}</p>}
-      <ul className="space-y-3">
+      <ul className="divide-y divide-border rounded-lg border border-border">
         {list.map((l) => (
-          <li key={l.id} className="rounded-[10px] border border-border p-4 space-y-2">
+          <li key={l.id} className="p-4 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-medium break-words">{l.businessName}</p>
-              <Badge variant={l.status === "new" ? "default" : "secondary"}>
+              <Badge
+                variant="outline"
+                className={
+                  l.status === "new"
+                    ? "border-attention text-attention"
+                    : "border-border text-muted-foreground"
+                }
+              >
                 {t[`status_${l.status}`]}
               </Badge>
             </div>

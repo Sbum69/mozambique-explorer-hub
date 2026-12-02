@@ -63,7 +63,7 @@ export function AdminLaunchStatus() {
         {checks.map((c) => (
           <li
             key={c.key}
-            className="flex items-start gap-2 rounded-[10px] border border-border p-3 text-sm"
+            className="flex items-start gap-2 rounded-lg border border-border bg-card p-3 text-sm"
           >
             {c.ok ? (
               <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function AdminLaunchStatus() {
       </p>
 
       <section className="space-y-3" aria-labelledby="launch-biz">
-        <h3 id="launch-biz" className="font-semibold">
+        <h3 id="launch-biz" className="eyebrow text-muted-foreground">
           {t.businessesTitle}
         </h3>
         {!s.businesses.length && <p className="text-sm text-muted-foreground">{t.noBusinesses}</p>}
@@ -98,7 +98,7 @@ export function AdminLaunchStatus() {
       </section>
 
       <section className="space-y-2" aria-labelledby="launch-errors">
-        <h3 id="launch-errors" className="font-semibold">
+        <h3 id="launch-errors" className="eyebrow text-muted-foreground">
           {t.errorsTitle(s.errors7d)}
         </h3>
         <p className="text-xs text-muted-foreground">{t.errorsIntro}</p>
