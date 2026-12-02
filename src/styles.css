@@ -19,8 +19,10 @@
  */
 
 @theme inline {
-  --font-sans: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -48,6 +50,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+  --color-attention: var(--attention);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -68,116 +71,193 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* DESIGN-1 "Capulana e Índico" (docs/DESIGN.md). Every text pair ≥ 4.5:1, control borders ≥ 3:1. */
+/* "Expedição" (docs/DESIGN.md). Light = areia + tinta, Mangal for actions; dark = noite do Índico,
+   Lagoa for actions. Caju is reserved for gamification (XP, levels, rewards). Every text pair ≥ 4.5:1,
+   control borders ≥ 3:1. */
 :root {
-  --radius: 0.625rem;
-  --background: #f5f7f6;
-  --foreground: #15211f;
-  --card: #ffffff;
-  --card-foreground: #15211f;
-  --popover: #ffffff;
-  --popover-foreground: #15211f;
-  /* Índico — the one action colour (buttons, links, focus). */
-  --primary: #0a6670;
-  --primary-foreground: #ffffff;
-  --primary-glow: #08525a;
-  /* Mangrove green — second colour and positive states. */
-  --secondary: #2c6a43;
-  --secondary-foreground: #ffffff;
-  --muted: #e8eeec;
-  --muted-foreground: #4e5d59;
-  --accent: #e2eeee;
-  --accent-foreground: #0a3f45;
-  --success: #2c6a43;
-  --success-foreground: #ffffff;
-  /* Capulana ochre — highlights only, dark text on it. */
-  --warning: #e2a12b;
-  --warning-foreground: #15211f;
-  /* Capulana red — errors, cancel, delete. */
-  --destructive: #b3372b;
-  --destructive-foreground: #ffffff;
-  --border: #d3dcd9;
+  --radius: 0.375rem;
+  --background: #f4eee2;
+  --foreground: #0b1512;
+  --card: #fbf8f2;
+  --card-foreground: #0b1512;
+  --popover: #fbf8f2;
+  --popover-foreground: #0b1512;
+  /* Mangal — the one action colour in the light theme (buttons, links, focus). */
+  --primary: #0e4b3b;
+  --primary-foreground: #f4eee2;
+  --primary-glow: #0a3a2d;
+  /* Lagoa (dark) — second colour, map routes and links on tinted surfaces. */
+  --secondary: #0e6e63;
+  --secondary-foreground: #f4eee2;
+  --muted: #eae1d0;
+  --muted-foreground: #4a5650;
+  --accent: #eae1d0;
+  --accent-foreground: #0b1512;
+  --success: #1d6b52;
+  --success-foreground: #f4eee2;
+  /* Caju — gamification only (XP, levels, rewards); dark text on it. */
+  --warning: #f2b544;
+  --warning-foreground: #0b1512;
+  --destructive: #b3261e;
+  --destructive-foreground: #fbf8f2;
+  --border: #d6cab3;
   /* Field and control borders need 3:1 against the page (WCAG 1.4.11). */
-  --input: #7f908b;
-  --ring: #0a6670;
-  /* No colour gradients: the old gradient tokens are flat now (photo veils use black/alpha). */
+  --input: #7d7462;
+  --ring: #0e4b3b;
+  /* Brasa — attention (pending, alerts); text-safe on light surfaces. */
+  --attention: #b8441f;
+  --texture-topo: url("/textures/topo-light.svg");
+  /* No colour gradients: the old gradient tokens are flat (photo veils use black/alpha). */
   --gradient-hero: linear-gradient(var(--primary), var(--primary));
   --gradient-sunset: linear-gradient(var(--primary), var(--primary));
   --gradient-ocean: linear-gradient(var(--primary), var(--primary));
   --gradient-savanna: linear-gradient(var(--secondary), var(--secondary));
   --gradient-card: linear-gradient(var(--card), var(--card));
-  /* Cards are set off by a 1px outline, not a shadow; one elevation for menus and dialogs. */
+  /* Surfaces are set off by a 1px line, not a shadow; one elevation for menus and dialogs. */
   --shadow-soft: 0 0 0 1px var(--border);
   --shadow-elegant: 0 0 0 1px var(--input);
   --shadow-glow: none;
-  --shadow-overlay: 0 12px 32px -8px rgb(13 22 21 / 0.25);
+  --shadow-overlay: 0 12px 32px -8px rgb(11 21 18 / 0.25);
   --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  --chart-1: #0a6670;
-  --chart-2: #e2a12b;
-  --chart-3: #2c6a43;
-  --chart-4: #b3372b;
-  --chart-5: #4e5d59;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #15211f;
-  --sidebar-primary: #0a6670;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e2eeee;
-  --sidebar-accent-foreground: #0a3f45;
-  --sidebar-border: #d3dcd9;
-  --sidebar-ring: #0a6670;
+  --chart-1: #0e4b3b;
+  --chart-2: #f2b544;
+  --chart-3: #0e6e63;
+  --chart-4: #b8441f;
+  --chart-5: #4a5650;
+  --sidebar: #eae1d0;
+  --sidebar-foreground: #0b1512;
+  --sidebar-primary: #0e4b3b;
+  --sidebar-primary-foreground: #f4eee2;
+  --sidebar-accent: #f4eee2;
+  --sidebar-accent-foreground: #0b1512;
+  --sidebar-border: #d6cab3;
+  --sidebar-ring: #0e4b3b;
 }
 
 .dark {
-  --background: #0d1615;
-  --foreground: #e7eeec;
-  --card: #15201f;
-  --card-foreground: #e7eeec;
-  --popover: #15201f;
-  --popover-foreground: #e7eeec;
-  --primary: #4fb9c2;
-  --primary-foreground: #062326;
-  --primary-glow: #6ccad2;
-  --secondary: #6cc08a;
-  --secondary-foreground: #062326;
-  --muted: #22302e;
-  --muted-foreground: #9db0ab;
-  --accent: #1e3436;
-  --accent-foreground: #e7eeec;
+  --background: #0b1512;
+  --foreground: #eef2ec;
+  --card: #10201b;
+  --card-foreground: #eef2ec;
+  --popover: #142822;
+  --popover-foreground: #eef2ec;
+  /* Lagoa — the one action colour in the dark theme. */
+  --primary: #3fc1b0;
+  --primary-foreground: #0b1512;
+  --primary-glow: #6fd3c5;
+  --secondary: #7fb89a;
+  --secondary-foreground: #0b1512;
+  --muted: #1b332b;
+  --muted-foreground: #a8b8af;
+  --accent: #1b332b;
+  --accent-foreground: #eef2ec;
   --success: #6cc08a;
-  --success-foreground: #062326;
-  --warning: #f0b44a;
-  --warning-foreground: #062326;
-  --destructive: #f07a6c;
-  --destructive-foreground: #062326;
-  --border: #2a3836;
-  --input: #5e716c;
-  --ring: #4fb9c2;
+  --success-foreground: #0b1512;
+  --warning: #f2b544;
+  --warning-foreground: #0b1512;
+  --destructive: #ff7a6b;
+  --destructive-foreground: #0b1512;
+  --border: #24443a;
+  --input: #5f7d72;
+  --ring: #3fc1b0;
+  --attention: #f0643c;
+  --texture-topo: url("/textures/topo-dark.svg");
   --shadow-soft: 0 0 0 1px var(--border);
   --shadow-elegant: 0 0 0 1px var(--input);
   --shadow-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.6);
-  --chart-1: #4fb9c2;
-  --chart-2: #f0b44a;
-  --chart-3: #6cc08a;
-  --chart-4: #f07a6c;
-  --chart-5: #9db0ab;
-  --sidebar: #15201f;
-  --sidebar-foreground: #e7eeec;
-  --sidebar-primary: #4fb9c2;
-  --sidebar-primary-foreground: #062326;
-  --sidebar-accent: #1e3436;
-  --sidebar-accent-foreground: #e7eeec;
-  --sidebar-border: #2a3836;
-  --sidebar-ring: #4fb9c2;
+  --chart-1: #3fc1b0;
+  --chart-2: #f2b544;
+  --chart-3: #7fb89a;
+  --chart-4: #f0643c;
+  --chart-5: #a8b8af;
+  --sidebar: #10201b;
+  --sidebar-foreground: #eef2ec;
+  --sidebar-primary: #3fc1b0;
+  --sidebar-primary-foreground: #0b1512;
+  --sidebar-accent: #1b332b;
+  --sidebar-accent-foreground: #eef2ec;
+  --sidebar-border: #24443a;
+  --sidebar-ring: #3fc1b0;
 }
 
-/* Fonts (Bricolage Grotesque, Atkinson Hyperlegible) are declared in public/fonts/fonts.css and
-   loaded after the first paint (src/lib/brand-fonts.ts); until then the system fallbacks show. */
+/* Fonts (Archivo, Instrument Serif, JetBrains Mono) are declared in public/fonts/fonts.css and loaded
+   after the first paint (src/lib/brand-fonts.ts); until then the system fallbacks show. */
 
-/* Thin band inspired by the capulana border: header, sidebar and section dividers only. */
+/* Former capulana band: now a plain 1px line, the Expedição separator. */
 @utility capulana-band {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 8 6 0 12 8z' fill='%230A6670'/%3E%3Cpath d='M12 8 18 0 24 8z' fill='%23E2A12B'/%3E%3Cpath d='M6 0h12L12 8z' fill='%23B3372B'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: 24px 6px;
+  background-image: linear-gradient(var(--color-border), var(--color-border));
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100% 1px;
+}
+
+/* Topographic contour texture (behind heroes and bands, never behind running text without a panel). */
+@utility texture-topo {
+  background-image: var(--texture-topo);
+  background-size: 800px;
+}
+
+/* Small mono label above titles, data readouts and coordinates. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Expanded display face (echoes the EKAYA wordmark). */
+@utility font-expanded {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+}
+
+/* One serif italic word inside a display title. */
+@utility accent-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Hexagon medallion for levels and badges. */
+@utility hex {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+
+/* Map-frame corner marks: an element with this utility draws L-brackets at its four corners. */
+@utility hud-frame {
+  position: relative;
+  background-image:
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(var(--color-primary), var(--color-primary)),
+    linear-gradient(var(--color-primary), var(--color-primary));
+  background-repeat: no-repeat;
+  background-size:
+    14px 2px,
+    2px 14px,
+    14px 2px,
+    2px 14px,
+    14px 2px,
+    2px 14px,
+    14px 2px,
+    2px 14px;
+  background-position:
+    top left,
+    top left,
+    top right,
+    top right,
+    bottom left,
+    bottom left,
+    bottom right,
+    bottom right;
 }
 
 @layer base {
@@ -195,8 +275,26 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 700;
     text-wrap: balance;
     letter-spacing: -0.01em;
+  }
+
+  /* Page and section titles in the page body: expanded, uppercase (the Expedição display style).
+     Dialogs and popovers render outside <main> and keep the plain style. */
+  main h1,
+  main h2 {
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 0.95;
+  }
+
+  /* Numbers line up in tables, stats and points. */
+  table,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
   }
 
   /* Visible keyboard focus everywhere; components with their own ring (outline-none + ring) override it. */
@@ -234,6 +332,14 @@
   }
   .leaflet-control-attribution a {
     color: var(--color-foreground);
+  }
+
+  /* OSM tiles toned to the palette (sand by day, night ocean in the dark theme). */
+  .leaflet-tile-pane {
+    filter: sepia(0.25) saturate(0.85);
+  }
+  .dark .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(160deg) brightness(0.85) contrast(0.9) saturate(0.6);
   }
 }
 
