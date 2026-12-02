@@ -1,33 +1,42 @@
 /* Self-hosted fonts (SIL Open Font License, see OFL.txt). Loaded after the first paint by
-   src/lib/brand-fonts.ts so they never delay it; headings use one static weight (700, latin). */
+   src/lib/brand-fonts.ts so they never delay it. Latin subset only (covers Portuguese and English). */
 @font-face {
-  font-family: "Atkinson Hyperlegible";
+  font-family: "Archivo";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
-  src: url("/fonts/atkinson-hyperlegible-400.woff2") format("woff2");
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible";
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/atkinson-hyperlegible-400-italic.woff2") format("woff2");
+  src: url("/fonts/instrument-serif-400-italic.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Atkinson Hyperlegible";
+  font-family: "JetBrains Mono";
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
   font-display: swap;
-  src: url("/fonts/atkinson-hyperlegible-700.woff2") format("woff2");
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/bricolage-grotesque-700.woff2") format("woff2");
+  src: url("/fonts/jetbrains-mono-700.woff2") format("woff2");
 }
