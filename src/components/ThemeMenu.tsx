@@ -49,7 +49,9 @@ export default function ThemeMenu({
         {trigger}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuLabel>{labels.label}</DropdownMenuLabel>
+        <DropdownMenuLabel className="eyebrow text-muted-foreground">
+          {labels.label}
+        </DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={value}
           onValueChange={(v) => onValueChange(v as ThemePreference)}

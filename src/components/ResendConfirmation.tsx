@@ -82,11 +82,11 @@ export function ResendConfirmation({ initialEmail = "" }: { initialEmail?: strin
   return (
     <form
       onSubmit={submit}
-      className="space-y-2 rounded-xl border bg-card p-4 text-left"
+      className="space-y-2 rounded-lg border border-border bg-background p-4 text-left"
       noValidate
     >
       <p className="font-semibold text-sm flex items-center gap-2">
-        <MailCheck className="size-4 text-primary" /> {t.title}
+        <MailCheck className="size-4 text-primary" aria-hidden="true" /> {t.title}
       </p>
       <Label htmlFor="resend-email" className="text-xs text-muted-foreground font-normal">
         {t.hint}

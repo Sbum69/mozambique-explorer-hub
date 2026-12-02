@@ -38,7 +38,7 @@ export function UserMenu({ className }: { className?: string }) {
       }
       onPointerEnter={() => setWanted(true)}
       className={cn(
-        "flex shrink-0 items-center gap-2 rounded-full p-0.5 sm:pr-3 sm:bg-muted text-sm text-foreground hover:ring-2 hover:ring-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "flex shrink-0 items-center gap-2 rounded-full p-0.5 sm:pr-3 sm:border sm:border-border sm:bg-card text-sm text-foreground hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >
@@ -77,7 +77,7 @@ export function UserAvatar({
       <img
         src={url}
         alt=""
-        className={cn(box, "shrink-0 rounded-full object-cover bg-muted")}
+        className={cn(box, "shrink-0 rounded-full object-cover bg-muted border border-border")}
         loading="lazy"
         decoding="async"
       />
@@ -87,7 +87,7 @@ export function UserAvatar({
       aria-hidden="true"
       className={cn(
         box,
-        "shrink-0 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center",
+        "shrink-0 rounded-full bg-primary text-primary-foreground font-mono font-bold flex items-center justify-center",
       )}
     >
       {name.charAt(0).toUpperCase()}

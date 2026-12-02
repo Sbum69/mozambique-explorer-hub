@@ -38,25 +38,26 @@ export function NotificationsBell({ variant = "default" }: Props) {
           variant="ghost"
           size="sm"
           className={cn(
-            "relative gap-1.5",
+            "relative size-9 gap-1.5 p-0",
             variant === "onDark" && "text-white hover:bg-white/10 hover:text-white",
           )}
           aria-label={pt ? "Notificações" : "Notifications"}
           onPointerEnter={prefetch}
           onFocus={prefetch}
         >
-          <Bell className="size-5" />
+          <Bell className="size-5" aria-hidden="true" />
           {unreadCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 size-5 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center ring-2 ring-background">
+            <span className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-attention text-primary-foreground font-mono tabular-nums text-[10px] font-bold flex items-center justify-center ring-2 ring-background">
               {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           )}
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md overflow-y-auto">
-        <SheetHeader>
-          <SheetTitle className="flex items-center gap-2">
-            <Bell className="size-5 text-primary" />
+        <SheetHeader className="border-b border-border pb-4">
+          <p className="eyebrow text-muted-foreground">EKAYA · {pt ? "Avisos" : "Alerts"}</p>
+          <SheetTitle className="flex items-center gap-2 font-expanded uppercase">
+            <Bell className="size-5 text-primary" aria-hidden="true" />
             {pt ? "Notificações" : "Notifications"}
           </SheetTitle>
           <SheetDescription>

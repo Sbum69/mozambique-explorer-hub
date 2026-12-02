@@ -37,7 +37,7 @@ export default function UserMenuDropdown({
     <DropdownMenu open={open} onOpenChange={onOpenChange}>
       <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="truncate">{user.displayName}</DropdownMenuLabel>
+        <DropdownMenuLabel className="truncate font-semibold">{user.displayName}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link to="/settings" hash="profile" className="gap-2">

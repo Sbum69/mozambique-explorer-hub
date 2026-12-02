@@ -84,42 +84,47 @@ function LoginPage() {
           className="absolute inset-0 size-full object-cover"
           sizes="50vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/45 via-black/35 to-black/70" />
+        <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
         <PhotoCredit photo={HERO_PHOTO} />
         <div className="relative h-full flex flex-col justify-between p-12 text-white">
           <div className="flex h-9 items-center">
             <BrandLogo onDark className="h-8" />
           </div>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-5xl font-bold leading-tight tracking-tight max-w-md">
+          <div>
+            <h1 className="font-expanded uppercase text-5xl leading-[0.95] max-w-md">
               {t("heroTitle")}
             </h1>
             <p className="mt-4 text-lg text-white/90 max-w-md">{t("heroSub")}</p>
-          </motion.div>
-          <div className="text-sm text-white/70">
+          </div>
+          <div className="eyebrow tabular-nums text-white/80">
             {lang === "pt" ? "Moçambique" : "Mozambique"} · {new Date().getFullYear()}
           </div>
         </div>
       </div>
 
       {/* Right form */}
-      <div className="relative flex items-center justify-center p-6 sm:p-10 bg-background">
-        <div className="absolute top-4 right-4">
+      <div className="relative flex items-center justify-center p-4 pt-20 sm:p-10 sm:pt-24 bg-background texture-topo">
+        <div className="absolute top-4 right-4 flex items-center gap-1">
           <ThemeToggle />
           <LanguageToggle />
         </div>
         {/* Largest element of the page: shown at once (no entrance fade) so it paints with the first render. */}
-        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
-          <div className="text-center mb-8">
-            <div className="flex h-16 items-center justify-center">
-              <BrandLogo className="h-10" />
+        <motion.div
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
+          className="w-full max-w-md rounded-lg border border-border bg-card p-6 text-card-foreground sm:p-8"
+        >
+          <div className="mb-8">
+            <div className="flex h-12 items-center">
+              <BrandLogo className="h-8" />
             </div>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight">{t("welcomeBack")}</h2>
-            <p className="text-muted-foreground text-sm mt-1">{t("loginSubtitle")}</p>
+            <p className="eyebrow mt-6 text-primary">
+              EKAYA · {lang === "pt" ? "Entrar" : "Sign in"}
+            </p>
+            <h2 className="mt-2 font-expanded uppercase text-3xl leading-[0.95]">
+              {t("welcomeBack")}
+            </h2>
+            <p className="text-muted-foreground text-sm mt-2">{t("loginSubtitle")}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -170,12 +175,7 @@ function LoginPage() {
               </div>
             </div>
 
-            <Button
-              type="submit"
-              size="lg"
-              disabled={loading}
-              className="w-full h-11 bg-primary text-primary-foreground shadow-[var(--shadow-elegant)] hover:opacity-95"
-            >
+            <Button type="submit" size="lg" disabled={loading} className="w-full h-11">
               {loading ? "..." : t("login")}
             </Button>
           </form>
@@ -187,9 +187,9 @@ function LoginPage() {
             </div>
           )}
 
-          <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
+          <div className="eyebrow my-5 flex items-center gap-3 text-muted-foreground">
             <div className="h-px bg-border flex-1" />
-            ou
+            {lang === "pt" ? "ou" : "or"}
             <div className="h-px bg-border flex-1" />
           </div>
 
@@ -208,7 +208,7 @@ function LoginPage() {
               asChild
               variant="outline"
               size="lg"
-              className="w-full h-11 gap-2 bg-success/5 border-success/30 text-success hover:bg-success/10 hover:text-success"
+              className="w-full h-11 gap-2 text-success hover:text-success"
             >
               <Link to="/business-register">
                 <Store className="size-4" />
@@ -219,7 +219,7 @@ function LoginPage() {
 
           <Link
             to="/signup"
-            className="mt-3 flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-input text-primary font-semibold hover:bg-accent transition-colors"
+            className="mt-3 flex items-center justify-center gap-2 w-full py-3 rounded-md border border-border text-primary font-semibold hover:bg-accent transition-colors"
           >
             <UserPlus className="size-4" />
             {lang === "pt"

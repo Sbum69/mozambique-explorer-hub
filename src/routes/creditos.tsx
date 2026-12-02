@@ -33,11 +33,11 @@ function CreditsPage() {
   const t = PHOTOS_TXT[lang];
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <BackButton fallback="auto" />
-            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">
+            <h1 className="min-w-0 truncate font-expanded uppercase text-base sm:text-lg ml-1">
               {t.creditsTitle}
             </h1>
           </div>
@@ -50,10 +50,15 @@ function CreditsPage() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-8 space-y-6">
-        <p className="max-w-prose text-muted-foreground">{t.creditsIntro}</p>
+        <div className="space-y-1">
+          <p className="eyebrow text-primary">
+            EKAYA · {lang === "pt" ? "Fotografias" : "Photographs"}
+          </p>
+          <p className="max-w-prose text-muted-foreground">{t.creditsIntro}</p>
+        </div>
         <ul className="grid gap-4 sm:grid-cols-2">
           {ALL_PHOTOS.map((p) => (
-            <li key={p.id} className="overflow-hidden rounded-xl border border-border bg-card">
+            <li key={p.id} className="overflow-hidden rounded-lg border border-border bg-card">
               <img
                 src={p.thumb ?? p.src}
                 alt={p.shows[lang]}
@@ -61,7 +66,7 @@ function CreditsPage() {
                 decoding="async"
                 className="aspect-[16/9] w-full object-cover"
               />
-              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 p-4 text-sm">
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 border-t border-border px-4 py-2 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-1.5 [&>dd:last-of-type]:border-0 [&>dt]:eyebrow [&>dt]:border-b [&>dt]:border-border [&>dt]:py-1.5 [&>dt:last-of-type]:border-0">
                 <dt className="text-muted-foreground">{t.shows}</dt>
                 <dd className="min-w-0">{p.shows[lang]}</dd>
                 <dt className="text-muted-foreground">{t.author}</dt>

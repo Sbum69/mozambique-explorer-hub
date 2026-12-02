@@ -118,7 +118,7 @@ export function MfaSettings({ required }: { required: boolean }) {
       {confirmDialog}
       <p className="text-sm text-muted-foreground">{t.intro}</p>
       {required && (
-        <p role="note" className="rounded-md border border-foreground/40 p-3 text-sm">
+        <p role="note" className="rounded-md border border-attention p-3 text-sm">
           {t.required}
         </p>
       )}
@@ -159,7 +159,7 @@ export function MfaSettings({ required }: { required: boolean }) {
           )}
 
           {enrollment && (
-            <div className="space-y-4 rounded-[10px] border border-border p-4">
+            <div className="space-y-4 rounded-lg border border-border bg-background p-4">
               <p className="text-sm">{t.step1}</p>
               {/* Fixed white behind the QR in both themes: scanners need dark modules on light. */}
               <img
@@ -172,7 +172,7 @@ export function MfaSettings({ required }: { required: boolean }) {
               <div className="space-y-1">
                 <p className="text-sm text-muted-foreground">{t.manual}</p>
                 <div className="flex flex-wrap items-center gap-2">
-                  <code className="break-all rounded-md border border-border px-2 py-1 text-sm">
+                  <code className="break-all rounded-sm border border-border px-2 py-1 font-mono text-sm">
                     {enrollment.secret}
                   </code>
                   <Button variant="ghost" size="sm" onClick={() => void copySecret()}>
@@ -191,7 +191,7 @@ export function MfaSettings({ required }: { required: boolean }) {
                   maxLength={7}
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
-                  className="h-11 max-w-40 tracking-widest"
+                  className="h-11 max-w-40 font-mono tabular-nums tracking-widest"
                   aria-invalid={!!error}
                   aria-describedby={error ? "mfa-error" : undefined}
                 />

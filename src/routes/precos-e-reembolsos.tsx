@@ -56,11 +56,13 @@ function PricingPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <BackButton fallback="/para-negocios" />
-            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">{t.title}</h1>
+            <h1 className="min-w-0 truncate font-expanded uppercase text-base sm:text-lg ml-1">
+              {t.title}
+            </h1>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <ThemeToggle />
@@ -70,8 +72,11 @@ function PricingPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-8 space-y-8">
-        <Card role="note" className="p-4 flex items-start gap-3 border-foreground/40">
-          <FileWarning className="size-5 shrink-0 text-foreground mt-0.5" aria-hidden="true" />
+        <Card
+          role="note"
+          className="p-4 flex items-start gap-3 rounded-lg border-attention bg-card shadow-none"
+        >
+          <FileWarning className="size-5 shrink-0 text-attention mt-0.5" aria-hidden="true" />
           <p className="font-semibold">{t.draft}</p>
         </Card>
         <p className="text-muted-foreground">{t.intro}</p>
@@ -89,18 +94,24 @@ function PricingPage() {
 
         {c && (
           <>
-            <p className="text-sm text-muted-foreground">
+            <p className="eyebrow tabular-nums text-muted-foreground">
               {t.version(c.version, day(c.createdAt))}
             </p>
-            <section className="space-y-3" aria-labelledby="pr-commission">
-              <h2 id="pr-commission" className="text-xl font-bold">
+            <section
+              className="space-y-3 border-t border-border pt-6"
+              aria-labelledby="pr-commission"
+            >
+              <h2 id="pr-commission" className="text-xl">
                 {t.commissionTitle}
               </h2>
               <p>{t.commissionBody}</p>
               <CommissionCard />
             </section>
-            <section className="space-y-2" aria-labelledby="pr-highlights">
-              <h2 id="pr-highlights" className="text-xl font-bold">
+            <section
+              className="space-y-2 border-t border-border pt-6"
+              aria-labelledby="pr-highlights"
+            >
+              <h2 id="pr-highlights" className="text-xl">
                 {t.highlightsTitle}
               </h2>
               <p>
@@ -111,8 +122,11 @@ function PricingPage() {
               </p>
             </section>
             {c.founderCap > 0 && (
-              <section className="space-y-2" aria-labelledby="pr-founder">
-                <h2 id="pr-founder" className="text-xl font-bold">
+              <section
+                className="space-y-2 border-t border-border pt-6"
+                aria-labelledby="pr-founder"
+              >
+                <h2 id="pr-founder" className="text-xl">
                   {t.founderTitle}
                 </h2>
                 <p>
@@ -125,8 +139,8 @@ function PricingPage() {
                 </p>
               </section>
             )}
-            <section className="space-y-2" aria-labelledby="pr-plan">
-              <h2 id="pr-plan" className="text-xl font-bold">
+            <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-plan">
+              <h2 id="pr-plan" className="text-xl">
                 {t.planTitle}
               </h2>
               <p>{t.planBody(formatCents(c.planMonthCents, lang))}</p>
@@ -134,8 +148,8 @@ function PricingPage() {
           </>
         )}
 
-        <section className="space-y-2" aria-labelledby="pr-pay">
-          <h2 id="pr-pay" className="text-xl font-bold">
+        <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-pay">
+          <h2 id="pr-pay" className="text-xl">
             {t.payTitle}
           </h2>
           <ul className="list-disc pl-5 space-y-1">
@@ -145,8 +159,8 @@ function PricingPage() {
           </ul>
         </section>
 
-        <section className="space-y-2" aria-labelledby="pr-refund">
-          <h2 id="pr-refund" className="text-xl font-bold">
+        <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-refund">
+          <h2 id="pr-refund" className="text-xl">
             {t.refundTitle}
           </h2>
           <p>{t.refundBefore}</p>
@@ -154,8 +168,8 @@ function PricingPage() {
           <p>{t.refundAdmin}</p>
         </section>
 
-        <section className="space-y-2" aria-labelledby="pr-deadline">
-          <h2 id="pr-deadline" className="text-xl font-bold">
+        <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-deadline">
+          <h2 id="pr-deadline" className="text-xl">
             {t.deadlineTitle}
           </h2>
           <p>{t.deadlineBody(SUPPORT_EMAIL)}</p>

@@ -181,10 +181,10 @@ export default function OnboardingGuide({
             : { width: cardWidth, transform: `translate3d(${cardLeft}px, ${cardTop}px, 0)` }
         }
       >
-        <p className="text-xs font-semibold uppercase tracking-wide text-primary">
+        <p className="eyebrow tabular-nums text-primary">
           {pt ? `Passo ${index + 1} de ${steps.length}` : `Step ${index + 1} of ${steps.length}`}
         </p>
-        <h2 id={titleId} className="mt-1 font-display text-xl font-bold tracking-tight">
+        <h2 id={titleId} className="mt-1 font-expanded uppercase text-xl leading-[0.95]">
           {step.title[lang]}
         </h2>
         <p id={bodyId} className="mt-1 text-sm text-muted-foreground">
@@ -194,7 +194,7 @@ export default function OnboardingGuide({
           {steps.map((s, i) => (
             <span
               key={s.target}
-              className={`h-1.5 rounded-full ${i === index ? "w-6 bg-primary" : "w-1.5 bg-border"}`}
+              className={`h-1.5 ${i === index ? "w-6 bg-primary" : "w-1.5 bg-border"}`}
             />
           ))}
         </div>

@@ -110,15 +110,17 @@ function InvitePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <Button asChild variant="ghost" size="icon" aria-label={LEGAL_TXT[lang].back}>
               <Link to="/home">
-                <ArrowLeft className="size-5" />
+                <ArrowLeft className="size-5" aria-hidden="true" />
               </Link>
             </Button>
-            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">{t.claimTitle}</h1>
+            <h1 className="min-w-0 truncate font-expanded uppercase text-base sm:text-lg ml-1">
+              {t.claimTitle}
+            </h1>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <ThemeToggle />
@@ -127,8 +129,15 @@ function InvitePage() {
         </div>
       </header>
       <main className="max-w-xl mx-auto px-4 py-10">
-        <Card className="p-6 space-y-4">
-          <Store className="size-8 text-primary" aria-hidden="true" />
+        <Card className="p-6 space-y-4 rounded-lg border border-border bg-card shadow-none">
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 items-center justify-center rounded-md border border-border text-primary">
+              <Store className="size-5" aria-hidden="true" />
+            </span>
+            <p className="eyebrow text-muted-foreground">
+              EKAYA · {lang === "pt" ? "Convite" : "Invitation"}
+            </p>
+          </div>
           {body}
         </Card>
       </main>

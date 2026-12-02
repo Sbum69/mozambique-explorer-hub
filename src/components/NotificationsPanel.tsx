@@ -86,7 +86,7 @@ export function NotificationsPanel({ close }: { close: () => void }) {
 
       <div className="mt-6 space-y-3">
         {isGuest && (
-          <div className="rounded-xl border bg-card p-4 text-center">
+          <div className="rounded-lg border border-border bg-card p-4 text-center">
             <p className="text-sm text-muted-foreground">
               {pt ? "Esta funcionalidade requer uma conta." : "This feature requires an account."}
             </p>
@@ -94,7 +94,7 @@ export function NotificationsPanel({ close }: { close: () => void }) {
               <Button asChild size="sm" onClick={() => close()}>
                 <Link to="/login">{pt ? "Entrar" : "Sign in"}</Link>
               </Button>
-              <Button asChild size="sm" variant="secondary" onClick={() => close()}>
+              <Button asChild size="sm" variant="outline" onClick={() => close()}>
                 <Link to="/signup">{pt ? "Criar conta" : "Create account"}</Link>
               </Button>
             </div>
@@ -109,7 +109,7 @@ export function NotificationsPanel({ close }: { close: () => void }) {
         )}
 
         {!isGuest && !loading && error && (
-          <div className="rounded-xl border bg-card p-4 text-center">
+          <div className="rounded-lg border border-border bg-card p-4 text-center">
             <p className="text-sm text-muted-foreground">
               {pt ? "Não foi possível carregar." : "Could not load."}
             </p>
@@ -134,14 +134,14 @@ export function NotificationsPanel({ close }: { close: () => void }) {
               <div
                 key={n.id}
                 className={cn(
-                  "rounded-xl border p-3 transition-shadow hover:shadow-sm",
-                  n.read ? "bg-card/60" : "bg-card border-primary/40 shadow-sm",
+                  "rounded-lg border p-3 transition-colors",
+                  n.read ? "border-border bg-background" : "border-primary bg-card",
                 )}
               >
                 <div className="flex items-start gap-3">
                   <span
                     className={cn(
-                      "size-9 rounded-lg flex items-center justify-center shrink-0",
+                      "size-9 rounded-md flex items-center justify-center shrink-0",
                       TONE[n.type] ?? "bg-muted text-muted-foreground",
                     )}
                   >
@@ -149,11 +149,14 @@ export function NotificationsPanel({ close }: { close: () => void }) {
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <Badge variant="secondary" className="text-[10px] uppercase tracking-wide">
+                      <Badge
+                        variant="outline"
+                        className="eyebrow rounded-sm px-1.5 py-0 text-[10px]"
+                      >
                         {notificationTypeLabel(n.type, lang)}
                       </Badge>
-                      {!n.read && <span className="size-2 rounded-full bg-primary" />}
-                      <span className="text-[11px] text-muted-foreground">
+                      {!n.read && <span className="size-1.5 bg-primary" aria-hidden="true" />}
+                      <span className="font-mono tabular-nums text-[11px] text-muted-foreground">
                         {formatNotificationDate(n.createdAt, lang)}
                       </span>
                     </div>
@@ -204,7 +207,7 @@ export function NotificationsPanel({ close }: { close: () => void }) {
       </div>
 
       {!isGuest && !showingAll && notifications.length > 0 && (
-        <div className="mt-6 pt-4 border-t">
+        <div className="mt-6 pt-4 border-t border-border">
           <Button variant="outline" className="w-full" onClick={() => void loadAll()}>
             {pt ? "Ver todas as notificações" : "View all notifications"}
             <ArrowRight className="size-4 ml-2" />
