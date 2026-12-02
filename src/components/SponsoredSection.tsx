@@ -131,7 +131,7 @@ export function SponsoredSection({
           {!q.data.placements.length && <p className="text-sm text-muted-foreground">{t.empty}</p>}
           <ul className="space-y-3">
             {q.data.placements.map((p) => (
-              <li key={p.id} className="rounded-[10px] border border-border p-4 space-y-2">
+              <li key={p.id} className="rounded-lg border border-border p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-medium break-words">
                     {p.kind === "campaign"

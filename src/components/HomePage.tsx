@@ -12,7 +12,7 @@ import {
   Heart,
   Star,
   Clock,
-  Newspaper,
+  Store,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,9 @@ import { interestIcon } from "@/lib/interest-icons";
 import { BrandLogo } from "@/components/BrandLogo";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { LegalFooterLinks } from "@/components/LegalFooterLinks";
-import { PHOTOS_TXT } from "@/lib/page-texts";
+import { CONTENT_TXT, PHOTOS_TXT } from "@/lib/page-texts";
+import { ATLAS_SRC, atlasPoint, formatCoords } from "@/lib/atlas";
+import { LEVELS } from "@/lib/points";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { LazyChoiceSelect } from "@/components/LazyChoiceSelect";
@@ -219,6 +221,18 @@ export function HomePage() {
 
   const recoStories = STORY_STOPS.slice(0, 3);
 
+  // Hero atlas: pins only for destinations whose real coordinates fall on the drawing.
+  const atlasPins = useMemo(
+    () =>
+      destinations.flatMap((d) => {
+        const p = atlasPoint(d.coords[0], d.coords[1]);
+        return p ? [{ id: d.id, slug: d.slug, name: d.name, coords: d.coords, ...p }] : [];
+      }),
+    [destinations],
+  );
+  const featuredPin = destId === "any" ? undefined : atlasPins.find((p) => p.slug === destId);
+  const pt = lang === "pt";
+
   return (
     <div className="min-h-screen bg-background">
       {/* ============ STORY (approved motion; first frame = hero, server HTML) ============ */}
@@ -247,7 +261,7 @@ export function HomePage() {
                   <Button
                     asChild
                     size="sm"
-                    className="bg-card text-foreground hover:bg-card/90 font-semibold shadow-[var(--shadow-soft)] gap-1.5"
+                    className="bg-card text-foreground hover:bg-card/90 font-semibold gap-1.5"
                   >
                     <Link to="/login">{lang === "pt" ? "Entrar" : "Sign in"}</Link>
                   </Button>
@@ -265,17 +279,59 @@ export function HomePage() {
           </nav>
         }
         intro={
-          <div className="max-w-6xl">
-            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl leading-[1.05]">
-              {lang === "pt"
-                ? "Explora Moçambique para além da superfície."
-                : "Explore Mozambique beyond the surface."}
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-white/85 max-w-2xl">
-              {lang === "pt"
-                ? "Escolhe o destino, os dias e o tipo de experiência. Nós tratamos do resto."
-                : "Pick a destination, your days and the kind of experience you want. We handle the rest."}
-            </p>
+          // `dark` scope: the intro always sits on the dark photo veil, so tokens use the night values.
+          <div className="dark max-w-6xl lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
+            <div>
+              <p className="eyebrow text-primary">
+                {pt ? "Atlas · 11 províncias" : "Atlas · 11 provinces"}
+              </p>
+              <h1 className="mt-4 font-expanded uppercase text-4xl sm:text-5xl lg:text-6xl max-w-3xl leading-[0.95]">
+                {pt ? (
+                  <>
+                    Explora <span className="accent-word">Moçambique</span> para além da superfície.
+                  </>
+                ) : (
+                  <>
+                    Explore <span className="accent-word">Mozambique</span> beyond the surface.
+                  </>
+                )}
+              </h1>
+              <p className="mt-5 text-base sm:text-lg text-white/85 max-w-2xl">
+                {pt
+                  ? "Escolhe o destino, os dias e o tipo de experiência. Nós tratamos do resto."
+                  : "Pick a destination, your days and the kind of experience you want. We handle the rest."}
+              </p>
+            </div>
+            {/* Real atlas of Mozambique; pins from the destinations in the database (decorative:
+                the same destinations are listed in the rail below). The corner marks re-read
+                --primary here so they take the night value of this `dark` scope. */}
+            <div
+              className="hud-frame hidden lg:block w-52 xl:w-60 bg-black/40 p-3 [--color-primary:var(--primary)]"
+              aria-hidden="true"
+            >
+              <div className="relative aspect-[560/860]">
+                <img src={ATLAS_SRC.dark} alt="" className="absolute inset-0 size-full" />
+                {atlasPins.map((p) => (
+                  <span
+                    key={p.id}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ${
+                      featuredPin?.id === p.id
+                        ? "size-3.5 border-2 border-white"
+                        : "size-2.5 border border-background"
+                    }`}
+                    style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                  />
+                ))}
+              </div>
+              <p className="eyebrow mt-2 text-white/85">
+                {pt ? "Atlas · Moçambique" : "Atlas · Mozambique"}
+              </p>
+              {featuredPin && (
+                <p className="eyebrow mt-1 text-white tabular-nums">
+                  {featuredPin.name} · {formatCoords(featuredPin.coords[0], featuredPin.coords[1])}
+                </p>
+              )}
+            </div>
           </div>
         }
       />
@@ -285,18 +341,20 @@ export function HomePage() {
 
       {/* ============ PLAN: destination, days, interests ============ */}
       <section id={HOME_PLAN_ID} className="px-4 sm:px-10 pt-10 max-w-6xl mx-auto scroll-mt-4">
-        <div className="rounded-[10px] bg-card text-card-foreground border border-border p-5 sm:p-6">
+        <div className="rounded-lg bg-card text-card-foreground border border-border p-5 sm:p-6">
+          <p className="eyebrow text-primary">{pt ? "Consola de viagem" : "Trip console"}</p>
           <h2
             id="home-plan-title"
             tabIndex={-1}
-            className="font-display text-2xl sm:text-3xl font-bold tracking-tight mb-4 focus:outline-none"
+            className="mt-2 font-expanded uppercase text-2xl sm:text-3xl leading-[0.95] mb-5 focus:outline-none"
           >
             {lang === "pt" ? "Para onde vais?" : "Where are you going?"}
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_auto] lg:items-end">
+          {/* Console: fields side by side in one 1 px frame, the primary button joined on the right (lg). */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_auto] lg:gap-0 lg:rounded-md lg:border lg:border-border lg:divide-x lg:divide-border">
             {/* Destination */}
-            <div>
-              <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5 mb-1.5">
+            <div className="lg:p-3">
+              <label className="eyebrow text-muted-foreground flex items-center gap-1.5 mb-1.5">
                 <MapPin className="size-3.5" />
                 {lang === "pt" ? "Destino" : "Destination"}
               </label>
@@ -324,8 +382,8 @@ export function HomePage() {
             </div>
 
             {/* Days */}
-            <div>
-              <label className="text-xs font-medium text-muted-foreground flex items-center gap-1.5 mb-1.5">
+            <div className="lg:p-3">
+              <label className="eyebrow text-muted-foreground flex items-center gap-1.5 mb-1.5">
                 <Calendar className="size-3.5" />
                 {lang === "pt" ? "Quantos dias?" : "How many days?"}
               </label>
@@ -337,7 +395,11 @@ export function HomePage() {
               />
             </div>
 
-            <Button size="lg" onClick={applyFilters} className="h-11 gap-2">
+            <Button
+              size="lg"
+              onClick={applyFilters}
+              className="h-11 gap-2 lg:h-auto lg:self-stretch lg:rounded-l-none lg:px-6"
+            >
               {lang === "pt" ? "Ver recomendações" : "Show recommendations"}
               <ArrowRight className="size-4" />
             </Button>
@@ -345,7 +407,7 @@ export function HomePage() {
 
           {/* Interests pills */}
           <div className="mt-5">
-            <p className="text-xs font-medium text-muted-foreground mb-2">
+            <p className="eyebrow text-muted-foreground mb-2">
               {lang === "pt" ? "O que procuras?" : "What are you looking for?"}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -394,7 +456,10 @@ export function HomePage() {
       <section id="reco" className="px-6 sm:px-10 py-16 max-w-6xl mx-auto">
         <div className="flex items-end justify-between flex-wrap gap-4">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+            <p className="eyebrow text-muted-foreground">
+              {pt ? "03 / Descobrir" : "03 / Discover"}
+            </p>
+            <h2 className="mt-2 font-expanded uppercase text-3xl sm:text-4xl leading-[0.95]">
               {personalised
                 ? lang === "pt"
                   ? "Sugestões para a tua viagem"
@@ -430,7 +495,7 @@ export function HomePage() {
         >
           {recoItineraries.map((it) => (
             <div key={it.id}>
-              <Card className="overflow-hidden h-full hover:shadow-[var(--shadow-elegant)] transition-shadow">
+              <Card className="overflow-hidden h-full hover:border-primary transition-colors">
                 <div className="relative aspect-[16/10]">
                   <img
                     src={routeCover(it)}
@@ -445,12 +510,12 @@ export function HomePage() {
                   )}
                 </div>
                 <CardContent className="p-4">
-                  <p className="text-xs font-mono text-muted-foreground mb-1.5">{it.code}</p>
+                  <p className="eyebrow text-muted-foreground mb-1.5">{it.code}</p>
                   <h3 className="font-semibold leading-tight">{routeTitle(it, lang)}</h3>
                   <p className="mt-1 text-sm text-muted-foreground line-clamp-2">
                     {routeDescription(it, lang)}
                   </p>
-                  <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+                  <div className="mt-3 flex items-center gap-3 text-xs font-mono tabular-nums text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="size-3.5" /> {it.durationDays}{" "}
                       {lang === "pt" ? "dias" : "days"}
@@ -460,7 +525,7 @@ export function HomePage() {
                       {lang === "pt" ? "paragens" : "stops"}
                     </span>
                     {routePriceMzn(it) > 0 && (
-                      <span className="ml-auto font-semibold text-foreground">
+                      <span className="ml-auto font-mono tabular-nums font-semibold text-foreground">
                         {routePriceMzn(it).toLocaleString("pt-MZ")} MZN
                       </span>
                     )}
@@ -491,7 +556,7 @@ export function HomePage() {
         >
           {recoExperiences.map((e) => (
             <div key={e.id}>
-              <Card className="overflow-hidden h-full hover:shadow-[var(--shadow-elegant)] transition-shadow">
+              <Card className="overflow-hidden h-full hover:border-primary transition-colors">
                 <div className="relative aspect-[16/10]">
                   <img
                     src={e.image}
@@ -513,11 +578,11 @@ export function HomePage() {
                   <p className="mt-2 text-sm text-muted-foreground line-clamp-2">
                     {e.description[lang as Lang]}
                   </p>
-                  <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+                  <div className="mt-3 flex items-center gap-3 text-xs font-mono tabular-nums text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="size-3.5" /> {e.durationHours}h
                     </span>
-                    <span className="ml-auto font-semibold text-foreground">
+                    <span className="ml-auto font-mono tabular-nums font-semibold text-foreground">
                       {formatPrice(e.priceMzn, lang)}
                     </span>
                   </div>
@@ -550,7 +615,7 @@ export function HomePage() {
           <RecoRow title={lang === "pt" ? "Locais imperdíveis" : "Unmissable places"}>
             {recoStories.map((s) => (
               <div key={s.id}>
-                <Card className="h-full hover:shadow-[var(--shadow-elegant)] transition-shadow">
+                <Card className="h-full hover:border-primary transition-colors">
                   <CardContent className="p-5">
                     <div className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-0.5 text-xs text-accent-foreground">
                       <Sparkles className="size-3" />
@@ -581,12 +646,15 @@ export function HomePage() {
       </section>
 
       {/* ============ HOW IT WORKS ============ */}
-      <section className="bg-muted/40 border-y border-border">
+      <section className="bg-muted texture-topo border-y border-border">
         <div className="px-6 sm:px-10 py-16 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold tracking-tight text-center">
+          <p className="eyebrow text-muted-foreground">
+            {pt ? "04 / Como funciona" : "04 / How it works"}
+          </p>
+          <h2 className="mt-2 font-expanded uppercase text-3xl sm:text-4xl leading-[0.95]">
             {lang === "pt" ? "Como funciona" : "How it works"}
           </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
               {
                 icon: Compass,
@@ -613,10 +681,15 @@ export function HomePage() {
                     : "Complete activities and proven routes to level up.",
               },
             ].map((step, i) => (
-              <Card key={i} className="text-center">
+              <Card key={i}>
                 <CardContent className="p-6">
-                  <div className="mx-auto size-12 rounded-xl bg-primary/10 text-primary grid place-content-center">
-                    <step.icon className="size-6" />
+                  <div className="flex items-center justify-between">
+                    <div className="size-11 rounded-md border border-border text-primary grid place-content-center">
+                      <step.icon className="size-5" aria-hidden="true" />
+                    </div>
+                    <span className="eyebrow text-muted-foreground tabular-nums" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                   </div>
                   <h3 className="mt-4 font-semibold">{step.title}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">{step.desc}</p>
@@ -624,15 +697,37 @@ export function HomePage() {
               </Card>
             ))}
           </div>
+          {/* The real level path (src/lib/points.ts), as hex medallions. */}
+          <div className="mt-4 rounded-lg border border-border bg-card p-5 sm:p-6">
+            <p className="eyebrow text-muted-foreground">{pt ? "Níveis" : "Levels"}</p>
+            <ol className="mt-4 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:grid-cols-5">
+              {LEVELS.map((l) => (
+                <li key={l.level} className="flex items-center gap-3 sm:flex-col sm:text-center">
+                  <span
+                    className="hex grid size-12 shrink-0 place-content-center bg-warning font-mono text-lg font-bold text-warning-foreground"
+                    aria-hidden="true"
+                  >
+                    {l.level}
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold">{l.name[lang as Lang]}</span>
+                    <span className="eyebrow block text-muted-foreground tabular-nums">
+                      {pt ? `Nível ${l.level}` : `Level ${l.level}`} · {l.minPoints} pts
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
       {/* ============ NEWS & UPDATES ============ */}
       <section className="px-6 sm:px-10 py-16 max-w-6xl mx-auto">
-        <div className="flex items-end justify-between mb-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
-              <Newspaper className="size-6 text-primary" />
+            <p className="eyebrow text-muted-foreground">{pt ? "05 / Notícias" : "05 / News"}</p>
+            <h2 className="mt-2 font-expanded uppercase text-2xl sm:text-3xl leading-[0.95]">
               {lang === "pt"
                 ? "Notícias e atualizações de Moçambique"
                 : "News & updates from Mozambique"}
@@ -654,11 +749,11 @@ export function HomePage() {
       </section>
 
       {/* ============ OFFLINE + IMPACT ============ */}
-      <section className="px-6 sm:px-10 py-16 max-w-6xl mx-auto grid gap-6 md:grid-cols-2">
+      <section className="px-6 sm:px-10 pb-16 max-w-6xl mx-auto grid gap-4 md:grid-cols-2">
         <Card>
           <CardContent className="p-6">
-            <div className="size-11 rounded-xl bg-secondary text-secondary-foreground grid place-content-center">
-              <Signal className="size-5" />
+            <div className="size-11 rounded-md border border-border text-primary grid place-content-center">
+              <Signal className="size-5" aria-hidden="true" />
             </div>
             <h3 className="mt-4 text-xl font-semibold">
               {lang === "pt" ? "Pensada para redes fracas" : "Built for weak networks"}
@@ -672,8 +767,8 @@ export function HomePage() {
         </Card>
         <Card>
           <CardContent className="p-6">
-            <div className="size-11 rounded-xl bg-primary/10 text-primary grid place-content-center">
-              <Heart className="size-5" />
+            <div className="size-11 rounded-md border border-border text-primary grid place-content-center">
+              <Heart className="size-5" aria-hidden="true" />
             </div>
             <h3 className="mt-4 text-xl font-semibold">
               {lang === "pt" ? "Impacto nas comunidades" : "Impact on communities"}
@@ -690,7 +785,40 @@ export function HomePage() {
         </Card>
       </section>
 
-      <footer className="border-t border-border">
+      {/* ============ FOR BUSINESSES (contrast band; same texts as JoinEkayaCard) ============ */}
+      <section className="bg-primary text-primary-foreground" aria-labelledby="home-business">
+        <div className="px-6 sm:px-10 py-12 max-w-6xl mx-auto flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4">
+            <div className="size-11 shrink-0 rounded-md border border-primary-foreground/50 grid place-content-center">
+              <Store className="size-5" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="eyebrow">{pt ? "Para negócios" : "For businesses"}</p>
+              <h2
+                id="home-business"
+                className="mt-2 font-expanded uppercase text-2xl sm:text-3xl leading-[0.95]"
+              >
+                {CONTENT_TXT[lang as Lang].joinTitle}
+              </h2>
+              <p className="mt-2 max-w-xl text-sm sm:text-base">
+                {CONTENT_TXT[lang as Lang].joinBody}
+              </p>
+            </div>
+          </div>
+          <Button
+            asChild
+            size="lg"
+            className="shrink-0 gap-2 bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+          >
+            <Link to="/para-negocios">
+              {CONTENT_TXT[lang as Lang].joinCta}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <footer className="border-t border-border bg-card">
         <div className="max-w-6xl mx-auto px-4 py-6">
           <LegalFooterLinks />
         </div>
@@ -725,7 +853,7 @@ function RecoRow({
   return (
     <div className="mt-10">
       <div className="flex items-end justify-between mb-4">
-        <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
+        <h3 className="font-expanded uppercase text-lg tracking-tight">{title}</h3>
         {link && (
           <Button asChild variant="ghost" size="sm">
             <Link to={link.to}>
@@ -768,8 +896,10 @@ function PersonalSection({
   return (
     <section className="px-6 sm:px-10 pt-14 max-w-6xl mx-auto">
       <div>
-        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight inline-flex items-center gap-2">
-          <Sparkles className="size-6 text-primary" />
+        <p className="eyebrow text-muted-foreground">
+          {lang === "pt" ? "02 / Para ti" : "02 / For you"}
+        </p>
+        <h2 className="mt-2 font-expanded uppercase text-3xl sm:text-4xl leading-[0.95]">
           {personalised
             ? lang === "pt"
               ? "Recomendado para ti"
@@ -829,7 +959,7 @@ function PersonalSection({
           {recommendedExperiences.map(({ item, reasons, matchesProvince }) => (
             <Card
               key={item.id}
-              className="overflow-hidden h-full hover:shadow-[var(--shadow-elegant)] transition-shadow"
+              className="overflow-hidden h-full hover:border-primary transition-colors"
             >
               <div className="relative aspect-[16/10]">
                 <img
@@ -857,11 +987,11 @@ function PersonalSection({
                       : (preferredDestination?.name ?? item.province ?? "")}
                   </p>
                 )}
-                <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
+                <div className="mt-3 flex items-center gap-3 text-xs font-mono tabular-nums text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="size-3.5" /> {item.durationHours}h
                   </span>
-                  <span className="ml-auto font-semibold text-foreground">
+                  <span className="ml-auto font-mono tabular-nums font-semibold text-foreground">
                     {formatPrice(item.priceMzn, lang)}
                   </span>
                 </div>
@@ -877,10 +1007,7 @@ function PersonalSection({
       {!loading && !error && personalised && recommendedDestinations.length > 0 && (
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {recommendedDestinations.map(({ item, reasons }) => (
-            <Card
-              key={item.id}
-              className="overflow-hidden hover:shadow-[var(--shadow-elegant)] transition-shadow"
-            >
+            <Card key={item.id} className="overflow-hidden hover:border-primary transition-colors">
               <div className="relative aspect-[16/9]">
                 <img
                   src={item.image}
@@ -911,7 +1038,7 @@ function PersonalSection({
       {!loading && !error && personalised && recommendedCommunity.length > 0 && (
         <div className="mt-8">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-xl font-semibold">
+            <h3 className="font-expanded uppercase text-lg">
               {lang === "pt" ? "Grátis e sem reserva" : "Free, no booking"}
             </h3>
             <Link to="/community-experiences" className="text-sm text-primary hover:underline">
@@ -959,7 +1086,7 @@ function HomeLiveNews({ lang, enabled }: { lang: Lang; enabled: boolean }) {
     return (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
         {[0, 1, 2].map((k) => (
-          <div key={k} className="h-40 rounded-xl border bg-card animate-pulse" />
+          <div key={k} className="h-40 rounded-lg border border-border bg-card animate-pulse" />
         ))}
       </div>
     );
@@ -969,7 +1096,7 @@ function HomeLiveNews({ lang, enabled }: { lang: Lang; enabled: boolean }) {
     return (
       <p
         role="status"
-        className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground"
+        className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground"
       >
         {pt
           ? "Não foi possível carregar as notícias agora. Tenta novamente mais tarde."
@@ -982,13 +1109,13 @@ function HomeLiveNews({ lang, enabled }: { lang: Lang; enabled: boolean }) {
       {items.map((n) => (
         <Card
           key={n.link}
-          className="h-full flex flex-col p-5 hover:shadow-[var(--shadow-elegant)] transition-shadow"
+          className="h-full flex flex-col p-5 hover:border-primary transition-colors"
         >
           <div className="flex items-center justify-between gap-2 mb-3">
-            <Badge variant="secondary" className="text-[10px] uppercase truncate max-w-[60%]">
-              {n.source}
-            </Badge>
-            <span className="text-xs text-muted-foreground">{fmt(n.pubDate)}</span>
+            <span className="eyebrow truncate max-w-[60%] text-muted-foreground">{n.source}</span>
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              {fmt(n.pubDate)}
+            </span>
           </div>
           <h3 className="font-bold text-base leading-tight mb-2 flex-1 line-clamp-4">{n.title}</h3>
           <Button asChild variant="link" size="sm" className="self-start mt-3 p-0">

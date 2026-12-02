@@ -15,7 +15,8 @@ export function JoinEkayaCard({ message }: { message: string }) {
       <Store className="size-10 mx-auto text-muted-foreground" aria-hidden="true" />
       <p className="text-muted-foreground">{message}</p>
       <div className="mx-auto max-w-md space-y-2 border-t border-border pt-4">
-        <h2 className="text-lg font-bold">{t.joinTitle}</h2>
+        <p className="eyebrow text-primary">{lang === "pt" ? "Para negócios" : "For businesses"}</p>
+        <h2 className="font-expanded uppercase text-lg leading-tight">{t.joinTitle}</h2>
         <p className="text-sm">{t.joinBody}</p>
         <Button asChild>
           <Link to="/para-negocios">{t.joinCta}</Link>
