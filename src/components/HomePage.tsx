@@ -148,14 +148,14 @@ export function HomePage() {
   useEffect(() => {
     if (showOnboarding) setOnboardingMounted(true);
   }, [showOnboarding]);
-  // Everything below the story waits until the visitor gets near it: the first load is the story
-  // (server HTML) only, without the catalogue requests and their rendering.
+  // Destinations load at once: the hero (trip console and atlas) needs them on the first screen.
+  // Everything else below the hero waits until the visitor gets near it.
   const [belowFold, near] = useNearViewport<HTMLDivElement>();
   const {
     destinations,
     loading: loadingDestinations,
     error: destinationsError,
-  } = useDestinations(undefined, { enabled: near });
+  } = useDestinations();
   const {
     experiences,
     loading: loadingExperiences,
@@ -437,7 +437,7 @@ export function HomePage() {
 
           {/* Real atlas of Mozambique; pins from the destinations in the database. The corner marks
               re-read --primary here so they take the night value of this `dark` scope. */}
-          <div className="hud-frame hidden flex-col gap-3 rounded-md border border-input bg-background/85 p-5 lg:flex [--color-primary:var(--primary)]">
+          <div className="hud-frame flex flex-col gap-3 rounded-md border border-input bg-background/85 p-4 sm:p-5 [--color-primary:var(--primary)]">
             <div className="eyebrow flex justify-between gap-2 text-muted-foreground">
               <span>{pt ? "Atlas · Moçambique" : "Atlas · Mozambique"}</span>
               {atlasPins.length > 0 && (
@@ -446,7 +446,10 @@ export function HomePage() {
                 </span>
               )}
             </div>
-            <div className="relative mx-auto aspect-[560/860] w-[78%]" aria-hidden="true">
+            <div
+              className="relative mx-auto aspect-[560/860] w-[55%] max-w-56 lg:w-[78%] lg:max-w-none"
+              aria-hidden="true"
+            >
               <img src={ATLAS_SRC.dark} alt="" className="absolute inset-0 size-full" />
               {atlasPins.map((p) => (
                 <span
