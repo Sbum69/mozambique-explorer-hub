@@ -90,7 +90,7 @@ function ReceiptPage() {
           {t.print}
         </Button>
       </div>
-      <Card className="p-6 space-y-5 print:border-0 print:shadow-none">
+      <Card className="p-6 space-y-5 rounded-lg border-border shadow-none print:border-0">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h1 className="text-2xl font-bold">{t.receiptTitle}</h1>
           <p className="rounded-md border-2 border-foreground px-3 py-1 text-sm font-bold uppercase">
@@ -98,23 +98,25 @@ function ReceiptPage() {
           </p>
         </div>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-muted-foreground">{t.reference}</dt>
+          <dt className="eyebrow text-muted-foreground self-center">{t.reference}</dt>
           <dd className="font-mono">{p.reference}</dd>
-          <dt className="text-muted-foreground">{t.business}</dt>
+          <dt className="eyebrow text-muted-foreground self-center">{t.business}</dt>
           <dd>{d.businessName}</dd>
-          <dt className="text-muted-foreground">{t.item}</dt>
+          <dt className="eyebrow text-muted-foreground self-center">{t.item}</dt>
           <dd>
             {service} · {t[`scope_${p.scope}`]}
           </dd>
-          <dt className="text-muted-foreground">{t.duration}</dt>
-          <dd>{t.period(formatDay(p.startsOn, lang), formatDay(p.endsOn, lang))}</dd>
-          <dt className="text-muted-foreground">{t.amount}</dt>
-          <dd className="font-semibold">
+          <dt className="eyebrow text-muted-foreground self-center">{t.duration}</dt>
+          <dd className="font-mono tabular-nums">
+            {t.period(formatDay(p.startsOn, lang), formatDay(p.endsOn, lang))}
+          </dd>
+          <dt className="eyebrow text-muted-foreground self-center">{t.amount}</dt>
+          <dd className="font-mono font-semibold tabular-nums">
             {p.free ? t.priceFree : formatCents(p.priceCents, lang)}
           </dd>
-          <dt className="text-muted-foreground">{t.paidOn}</dt>
-          <dd>{p.paidAt ? formatDay(p.paidAt, lang) : ""}</dd>
-          <dt className="text-muted-foreground">{t.issuedBy}</dt>
+          <dt className="eyebrow text-muted-foreground self-center">{t.paidOn}</dt>
+          <dd className="font-mono tabular-nums">{p.paidAt ? formatDay(p.paidAt, lang) : ""}</dd>
+          <dt className="eyebrow text-muted-foreground self-center">{t.issuedBy}</dt>
           <dd>
             {LEGAL_ENTITY.name}
             {LEGAL_ENTITY.responsible ? ` · ${LEGAL_ENTITY.responsible}` : ""}

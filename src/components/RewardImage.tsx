@@ -21,7 +21,7 @@ export function RewardImage({
       <div
         aria-hidden="true"
         className={cn(
-          "flex items-center justify-center rounded-md border border-border bg-muted text-muted-foreground",
+          "texture-topo flex items-center justify-center rounded-md border border-border bg-muted text-muted-foreground",
           className,
         )}
       >
@@ -69,11 +69,11 @@ export function CopyCodeRow({
   };
   return (
     <div className="space-y-1">
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+      <p className="eyebrow text-muted-foreground">{label}</p>
       <div className="flex flex-wrap items-center justify-center gap-2">
         <span
           className={cn(
-            "font-mono tracking-wider break-all select-all",
+            "font-mono font-bold tabular-nums tracking-wider break-all select-all",
             large ? "text-2xl" : "text-base",
           )}
         >

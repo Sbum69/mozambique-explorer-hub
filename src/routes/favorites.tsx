@@ -131,14 +131,17 @@ function FavoritesPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-md shadow-sm">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <AppSidebar />
             <BackButton fallback="/dashboard" />
             <div className="min-w-0">
+              <p className="eyebrow text-primary hidden sm:block">
+                {lang === "pt" ? "A minha casa · Favoritos" : "My home · Favourites"}
+              </p>
               <h1 className="text-lg sm:text-2xl font-bold flex items-center gap-2 truncate">
-                <Bookmark className="size-5 sm:size-6 text-primary" />
+                <Bookmark className="size-5 sm:size-6 text-primary" aria-hidden="true" />
                 {lang === "pt" ? "Meus Favoritos" : "My Favorites"}
               </h1>
               <p className="text-xs text-muted-foreground hidden sm:block">
@@ -149,8 +152,8 @@ function FavoritesPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="hidden sm:block px-3 py-1.5 bg-rose-100 dark:bg-rose-950/40 rounded-full">
-              <span className="text-rose-700 dark:text-rose-300 text-sm font-semibold">
+            <div className="hidden sm:block px-3 py-1.5 border border-border rounded-full">
+              <span className="font-mono tabular-nums text-sm font-semibold">
                 {favorites.length} {lang === "pt" ? "itens" : "items"}
               </span>
             </div>
@@ -185,8 +188,8 @@ function FavoritesPage() {
                   {lang === "pt" ? t.pt : t.en}
                   <span
                     className={cn(
-                      "px-1.5 py-0.5 rounded-full text-[10px] font-bold",
-                      active ? "bg-white/20" : "bg-background",
+                      "px-1.5 py-0.5 rounded-full font-mono text-[10px] font-bold tabular-nums",
+                      active ? "bg-primary-foreground/20" : "bg-background",
                     )}
                   >
                     {count}
@@ -205,13 +208,13 @@ function FavoritesPage() {
                 className="pl-9 h-9"
               />
             </div>
-            <div className="flex gap-1 rounded-lg border p-0.5">
+            <div className="flex gap-1 rounded-md border border-border p-0.5">
               <button
                 onClick={() => setView("grid")}
                 className={cn(
                   "p-1.5 rounded-md transition-colors",
                   view === "grid"
-                    ? "bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400"
+                    ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted",
                 )}
                 aria-label={lang === "pt" ? "Vista em grelha" : "Grid view"}
@@ -224,7 +227,7 @@ function FavoritesPage() {
                 className={cn(
                   "p-1.5 rounded-md transition-colors",
                   view === "list"
-                    ? "bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400"
+                    ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted",
                 )}
                 aria-label={lang === "pt" ? "Vista em lista" : "List view"}
@@ -241,7 +244,7 @@ function FavoritesPage() {
         {loading ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-busy="true">
             {[0, 1, 2].map((k) => (
-              <div key={k} className="h-72 rounded-xl border bg-card animate-pulse" />
+              <div key={k} className="h-72 rounded-lg border border-border bg-card animate-pulse" />
             ))}
           </div>
         ) : error ? (
@@ -288,9 +291,9 @@ function FavoritesPage() {
 
 function EmptyState({ lang, onAction }: { lang: "pt" | "en"; onAction: () => void }) {
   return (
-    <div className="text-center py-20">
-      <div className="inline-flex p-5 rounded-full bg-rose-50 dark:bg-rose-950/30 mb-5">
-        <Bookmark className="size-14 text-muted-foreground" />
+    <div className="texture-topo rounded-lg border border-border text-center py-20 px-4">
+      <div className="inline-flex p-5 rounded-full border border-border bg-card mb-5">
+        <Bookmark className="size-14 text-muted-foreground" aria-hidden="true" />
       </div>
       <h3 className="text-2xl font-bold mb-2">
         {lang === "pt" ? "Nenhum favorito ainda" : "No favorites yet"}
@@ -352,27 +355,34 @@ function FavoriteCard({
           : "Itinerary";
 
   const typeColor: Record<FavoriteType, string> = {
-    place: "bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300",
-    experience: "bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300",
-    itinerary: "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+    place: "border-border text-muted-foreground",
+    experience: "border-border text-muted-foreground",
+    itinerary: "border-border text-muted-foreground",
   };
 
   if (view === "list") {
     return (
-      <Card className="p-3 sm:p-4 flex gap-4 hover:shadow-md transition-shadow">
+      <Card className="p-3 sm:p-4 flex gap-4 rounded-lg border-border shadow-none hover:border-primary transition-colors">
         {image && (
           <img
             loading="lazy"
             decoding="async"
             src={image}
             alt={title}
-            className="size-20 sm:size-24 rounded-lg object-cover shrink-0"
+            className="size-20 sm:size-24 rounded-md object-cover shrink-0"
           />
         )}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1">
-            <Badge className={cn(typeColor[item.type], "border-0 text-[10px]")}>{typeLabel}</Badge>
-            <span className="text-[11px] text-muted-foreground">{formatDate(item.savedDate)}</span>
+            <Badge
+              variant="outline"
+              className={cn(typeColor[item.type], "eyebrow text-[10px] bg-transparent")}
+            >
+              {typeLabel}
+            </Badge>
+            <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+              {formatDate(item.savedDate)}
+            </span>
           </div>
           <h3 className="font-bold truncate">{title}</h3>
           {location && (
@@ -393,7 +403,8 @@ function FavoriteCard({
             size="sm"
             variant="ghost"
             onClick={onRemove}
-            className="text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
+            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+            aria-label={lang === "pt" ? "Remover dos favoritos" : "Remove from favorites"}
           >
             <Trash2 className="size-4" />
           </Button>
@@ -403,7 +414,7 @@ function FavoriteCard({
   }
 
   return (
-    <Card className="overflow-hidden border-0 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)] transition-all h-full flex flex-col">
+    <Card className="overflow-hidden rounded-lg border-border shadow-none hover:border-primary transition-colors h-full flex flex-col">
       {image && (
         <div className="relative h-44 overflow-hidden">
           <img
@@ -411,19 +422,22 @@ function FavoriteCard({
             decoding="async"
             src={image}
             alt={title}
-            className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover"
           />
           <div className="absolute top-3 left-3">
-            <Badge className={cn(typeColor[item.type], "border-0")}>{typeLabel}</Badge>
+            <span className="eyebrow rounded-sm bg-black/55 px-2 py-1 text-[10px] text-white">
+              {typeLabel}
+            </span>
           </div>
           <div className="absolute top-3 right-3">
-            <div className="size-8 bg-background/90 rounded-full flex items-center justify-center">
-              <Bookmark className="size-4 text-primary fill-primary" />
+            <div className="size-8 bg-black/55 rounded-full flex items-center justify-center">
+              <Bookmark className="size-4 text-white fill-white" aria-hidden="true" />
             </div>
           </div>
         </div>
       )}
       <div className="p-5 flex-1 flex flex-col">
+        {!image && <p className="eyebrow text-muted-foreground mb-1">{typeLabel}</p>}
         <h3 className="font-bold text-lg leading-tight">{title}</h3>
         {location && (
           <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
@@ -439,8 +453,8 @@ function FavoriteCard({
             </span>
           )}
           {typeof d.priceMzn === "number" && (
-            <span className="flex items-center gap-1">
-              <DollarSign className="size-3" />
+            <span className="flex items-center gap-1 font-mono tabular-nums">
+              <DollarSign className="size-3" aria-hidden="true" />
               {formatPrice(d.priceMzn, lang)}
             </span>
           )}
@@ -448,10 +462,10 @@ function FavoriteCard({
         {description && (
           <p className="text-sm text-muted-foreground line-clamp-3 mt-3 flex-1">{description}</p>
         )}
-        <p className="text-[11px] text-muted-foreground mt-3">
+        <p className="eyebrow text-[11px] text-muted-foreground mt-3 tabular-nums">
           {lang === "pt" ? "Guardado em" : "Saved on"} {formatDate(item.savedDate)}
         </p>
-        <div className="flex items-center gap-2 mt-4 pt-4 border-t">
+        <div className="flex items-center gap-2 mt-4 pt-4 border-t border-border">
           <Button onClick={onOpen} className="flex-1" disabled={d.unavailable}>
             {lang === "pt" ? "Abrir" : "Open"}
           </Button>
@@ -470,7 +484,7 @@ function FavoriteCard({
             variant="ghost"
             size="icon"
             onClick={onRemove}
-            className="text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
+            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
             aria-label={lang === "pt" ? "Remover dos favoritos" : "Remove from favorites"}
           >
             <Trash2 className="size-4" />

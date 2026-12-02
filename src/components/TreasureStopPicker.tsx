@@ -34,7 +34,7 @@ export function TreasureStopPicker({ gameId, doneIds, selectedId, onSelect }: Pr
   const en = lang === "en";
 
   return (
-    <div className="rounded-xl border bg-muted/30 p-4">
+    <div className="rounded-md border bg-muted/30 p-4">
       <p className="text-xs font-bold uppercase text-muted-foreground mb-1 flex items-center gap-1">
         <MapPin className="size-3.5" /> {t.title}
       </p>
@@ -56,7 +56,7 @@ export function TreasureStopPicker({ gameId, doneIds, selectedId, onSelect }: Pr
               onClick={() => onSelect(active ? null : s.id)}
               className={`w-full text-left rounded-lg border p-3 transition ${
                 done
-                  ? "opacity-60 bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-800 cursor-default"
+                  ? "opacity-60 bg-success/10 border-success cursor-default"
                   : active
                     ? "border-primary bg-primary/5 ring-2 ring-primary/30"
                     : "bg-background hover:bg-muted/60"

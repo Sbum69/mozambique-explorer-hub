@@ -32,14 +32,14 @@ export function EarnedBadges() {
   return (
     <section
       aria-labelledby="earned-badges"
-      className="rounded-[10px] border border-border bg-card p-5"
+      className="rounded-lg border border-border bg-card p-5"
     >
       <div className="flex items-center justify-between gap-3">
         <h2 id="earned-badges" className="font-semibold flex items-center gap-2">
           <Medal className="size-5 text-primary" aria-hidden />
           {tx.myBadges}
           {q.data && (
-            <span className="text-sm font-normal text-muted-foreground tabular-nums">
+            <span className="font-mono text-sm font-normal text-muted-foreground tabular-nums">
               {tx.count(earned.length, BADGES.length)}
             </span>
           )}
@@ -66,9 +66,14 @@ export function EarnedBadges() {
             return (
               <li
                 key={b.id}
-                className="flex items-center gap-2 rounded-full border border-border bg-accent px-3 py-1.5 text-sm text-accent-foreground"
+                className="flex items-center gap-2 rounded-full border border-border bg-card py-1 pl-1 pr-3 text-sm"
               >
-                <I className="size-4 text-primary" aria-hidden />
+                <span
+                  className="hex size-7 bg-warning text-warning-foreground flex items-center justify-center"
+                  aria-hidden
+                >
+                  <I className="size-3.5" />
+                </span>
                 {b.name[lang]}
               </li>
             );

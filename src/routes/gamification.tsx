@@ -86,21 +86,30 @@ function GamificationPage() {
         </div>
       </nav>
       <main className="max-w-4xl mx-auto px-4 py-8 space-y-6">
-        <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-          <Trophy className="size-7 text-primary" /> {pt ? "Pontos e níveis" : "Points and levels"}
-        </h1>
+        <header>
+          <p className="eyebrow text-primary">
+            {pt ? "A minha casa · Conquistas" : "My home · Achievements"}
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+            <Trophy className="size-7 text-primary" aria-hidden="true" />{" "}
+            {pt ? "Pontos e níveis" : "Points and levels"}
+          </h1>
+        </header>
         <PointsCard historyLimit={20} showLevels />
         <ChallengesAndBadges />
         <Leaderboard />
         <RewardsSection />
-        <Card className="p-6 border-0 shadow-[var(--shadow-soft)]">
+        <Card className="p-6 rounded-lg border-border shadow-none">
+          <p className="eyebrow text-muted-foreground">XP</p>
           <h2 className="font-semibold mb-3">{pt ? "Como ganhar pontos" : "How to earn points"}</h2>
-          <ul className="space-y-3">
+          <ul className="divide-y divide-border">
             {rules.map((r) => (
-              <li key={r.text} className="flex items-start gap-3 text-sm">
-                <r.icon className="size-5 text-primary shrink-0 mt-0.5" />
+              <li key={r.text} className="flex items-start gap-3 py-3 text-sm">
+                <r.icon className="size-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="flex-1">{r.text}</span>
-                <span className="font-semibold text-primary">{r.pts ? `+${r.pts}` : "XP"}</span>
+                <span className="shrink-0 rounded-sm bg-warning px-2 py-0.5 font-mono text-sm font-bold tabular-nums text-warning-foreground">
+                  {r.pts ? `+${r.pts}` : "XP"}
+                </span>
               </li>
             ))}
           </ul>

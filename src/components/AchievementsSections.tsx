@@ -7,7 +7,6 @@ import { badgeIcon } from "@/lib/badge-icons";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLang } from "@/contexts/LanguageContext";
@@ -73,15 +72,19 @@ export function ChallengesAndBadges() {
   });
   if (!uid) return null;
   return (
-    <Card className="p-6 border-0 shadow-[var(--shadow-soft)]">
+    <Card className="p-6 rounded-lg border-border shadow-none">
       <div className="flex items-center justify-between gap-2 mb-3">
         <h2 className="font-semibold flex items-center gap-2">
           <Medal className="size-5 text-primary" />
           {pt ? "Desafios e selos" : "Challenges and badges"}
         </h2>
-        <Button asChild size="sm" variant="outline" className="gap-1">
+        <Button
+          asChild
+          size="sm"
+          className="gap-1 bg-warning text-warning-foreground hover:bg-warning/90"
+        >
           <Link to="/games">
-            <Gamepad2 className="size-4" />
+            <Gamepad2 className="size-4" aria-hidden="true" />
             {pt ? "Jogar" : "Play"}
           </Link>
         </Button>
@@ -103,31 +106,51 @@ export function ChallengesAndBadges() {
                   ? `Jogos verificados concluídos: ${doneV}/${verifiable.length} · em progresso: ${started}`
                   : `Verified games completed: ${doneV}/${verifiable.length} · in progress: ${started}`}
               </p>
-              <Progress
-                value={verifiable.length ? (doneV / verifiable.length) * 100 : 0}
-                className="h-2 mt-2"
-              />
+              {(() => {
+                const pct = verifiable.length ? (doneV / verifiable.length) * 100 : 0;
+                const filled = Math.floor(pct / 10);
+                return (
+                  <div
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(pct)}
+                    aria-label={pt ? "Jogos verificados concluídos" : "Verified games completed"}
+                    className="mt-2 grid grid-cols-10 gap-1"
+                  >
+                    {Array.from({ length: 10 }, (_, i) => (
+                      <span
+                        key={i}
+                        className={`h-2 rounded-sm ${i < filled ? "bg-warning" : "bg-muted"}`}
+                      />
+                    ))}
+                  </div>
+                );
+              })()}
               <ul className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {BADGES.map((b) => {
                   const st = badgeStatus(b, badgeInput);
                   return (
                     <li
                       key={b.id}
-                      className={`rounded-xl border p-3 text-center ${st.earned ? "bg-accent/40" : "border-dashed bg-muted/30"}`}
+                      className={`rounded-lg border p-3 text-center ${st.earned ? "border-border" : "border-dashed border-border"}`}
                     >
-                      <div className="text-2xl" aria-hidden="true">
+                      <div
+                        className={`hex mx-auto size-14 flex items-center justify-center ${st.earned ? "bg-warning text-warning-foreground" : "bg-muted text-muted-foreground"}`}
+                        aria-hidden="true"
+                      >
                         {st.earned ? (
                           (() => {
                             const I = badgeIcon(b.id);
-                            return <I className="size-6 mx-auto text-primary" />;
+                            return <I className="size-6" />;
                           })()
                         ) : (
-                          <Lock className="size-6 mx-auto text-muted-foreground" />
+                          <Lock className="size-6" />
                         )}
                       </div>
-                      <p className="text-xs font-semibold mt-1">{b.name[lang]}</p>
+                      <p className="text-xs font-semibold mt-2">{b.name[lang]}</p>
                       <p className="text-[11px] text-muted-foreground">{b.requirement[lang]}</p>
-                      <Badge variant="outline" className="mt-1 text-[10px]">
+                      <Badge variant="outline" className="mt-1 font-mono text-[10px] tabular-nums">
                         {progressText(st.have, st.need, lang)}
                       </Badge>
                     </li>
@@ -153,7 +176,7 @@ export function Leaderboard() {
   });
   if (!uid) return null;
   return (
-    <Card className="p-6 border-0 shadow-[var(--shadow-soft)]">
+    <Card className="p-6 rounded-lg border-border shadow-none">
       <h2 className="font-semibold mb-1">{pt ? "Placar" : "Leaderboard"}</h2>
       <p className="text-xs text-muted-foreground mb-3">
         {pt
@@ -169,18 +192,18 @@ export function Leaderboard() {
           {pt ? "Ainda ninguém ganhou XP." : "Nobody has earned XP yet."}
         </p>
       ) : (
-        <ol className="divide-y">
+        <ol className="divide-y divide-border">
           {q.data!.map((r) => (
             <li
               key={`${r.rank}-${r.isMe}-${r.name}`}
               className={`py-2 flex items-center gap-3 text-sm ${r.isMe ? "font-semibold text-primary" : ""}`}
             >
-              <span className="w-8 text-right">#{r.rank}</span>
+              <span className="w-8 text-right font-mono tabular-nums">#{r.rank}</span>
               <span className="flex-1 truncate">
                 {r.name ?? (pt ? "Viajante" : "Traveller")}
                 {r.isMe ? (pt ? " (tu)" : " (you)") : ""}
               </span>
-              <span>{r.xp.toLocaleString()} XP</span>
+              <span className="font-mono tabular-nums">{r.xp.toLocaleString()} XP</span>
             </li>
           ))}
         </ol>
@@ -235,14 +258,17 @@ export function RewardsSection() {
   };
 
   return (
-    <Card className="p-6 border-0 shadow-[var(--shadow-soft)]">
+    <Card className="p-6 rounded-lg border-border shadow-none">
       <h2 className="font-semibold flex items-center gap-2 mb-1">
         <Gift className="size-5 text-primary" />
         {pt ? "Recompensas" : "Rewards"}
       </h2>
       <p className="text-sm mb-3">
         {pt ? "Saldo resgatável" : "Redeemable balance"}:{" "}
-        <strong>{pq.isLoading ? "…" : balance.toLocaleString()}</strong> {pt ? "pontos" : "points"}
+        <strong className="font-mono tabular-nums">
+          {pq.isLoading ? "…" : balance.toLocaleString()}
+        </strong>{" "}
+        {pt ? "pontos" : "points"}
       </p>
       {rq.isLoading ? (
         <Skeleton className="h-20 w-full" />
@@ -291,58 +317,69 @@ export function RewardsSection() {
               </Button>
             </div>
           ) : (
-            <ul className="grid sm:grid-cols-2 gap-3">
+            <ul className="grid lg:grid-cols-2 gap-3">
               {shown.map((r) => {
                 const title = (lang === "en" && r.title_en) || r.title_pt;
                 const desc = (lang === "en" && r.description_en) || r.description_pt;
                 const soldOut = r.stock !== null && r.stock <= 0;
                 const kind = asRewardKind(r.kind);
                 return (
-                  <li key={r.id} className="rounded-xl border p-4 flex flex-col gap-2">
-                    <RewardImage url={r.image_url} alt={title} className="aspect-video w-full" />
-                    <p className="font-semibold">
-                      {title}
-                      {kind && (
-                        <Badge variant="outline" className="ml-2 align-middle">
-                          {media.kinds[kind]}
-                        </Badge>
-                      )}
-                    </p>
-                    {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
-                    {(() => {
-                      const biz = r.businesses as { name: string } | null;
-                      const parts = [
-                        biz?.name,
-                        r.valid_until
-                          ? REWARD_TERMS_TXT[lang].validUntil(formatDay(r.valid_until, lang))
-                          : null,
-                      ].filter(Boolean);
-                      return parts.length ? (
-                        <p className="text-xs text-muted-foreground">{parts.join(" · ")}</p>
-                      ) : null;
-                    })()}
-                    <p className="text-xs text-muted-foreground flex items-start gap-1">
-                      <MapPin className="size-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>
-                        {r.business_id
-                          ? [
-                              provinceName(rewardProvinceId(r)),
-                              (() => {
-                                const a = pickupAddress(r.businesses?.location);
-                                return a ? rp.pickup(a) : rp.pickupUnknown;
-                              })(),
-                            ]
-                              .filter(Boolean)
-                              .join(" · ")
-                          : rp.nationwide}
-                      </span>
-                    </p>
-                    <div className="flex items-center justify-between mt-auto">
-                      <span className="text-sm font-semibold text-primary">
-                        {r.cost_points} {pt ? "pontos" : "points"}
+                  <li
+                    key={r.id}
+                    className="rounded-lg border border-border flex flex-col sm:flex-row overflow-hidden"
+                  >
+                    <div className="flex-1 min-w-0 p-4 flex flex-col gap-2">
+                      <RewardImage url={r.image_url} alt={title} className="aspect-video w-full" />
+                      <p className="font-semibold">
+                        {title}
+                        {kind && (
+                          <Badge variant="outline" className="ml-2 align-middle">
+                            {media.kinds[kind]}
+                          </Badge>
+                        )}
+                      </p>
+                      {desc && <p className="text-xs text-muted-foreground">{desc}</p>}
+                      {(() => {
+                        const biz = r.businesses as { name: string } | null;
+                        const parts = [
+                          biz?.name,
+                          r.valid_until
+                            ? REWARD_TERMS_TXT[lang].validUntil(formatDay(r.valid_until, lang))
+                            : null,
+                        ].filter(Boolean);
+                        return parts.length ? (
+                          <p className="text-xs text-muted-foreground">{parts.join(" · ")}</p>
+                        ) : null;
+                      })()}
+                      <p className="text-xs text-muted-foreground flex items-start gap-1">
+                        <MapPin className="size-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>
+                          {r.business_id
+                            ? [
+                                provinceName(rewardProvinceId(r)),
+                                (() => {
+                                  const a = pickupAddress(r.businesses?.location);
+                                  return a ? rp.pickup(a) : rp.pickupUnknown;
+                                })(),
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")
+                            : rp.nationwide}
+                        </span>
+                      </p>
+                    </div>
+                    <div className="flex sm:flex-col items-center justify-between sm:justify-center gap-3 p-4 border-t-2 sm:border-t-0 sm:border-l-2 border-dashed border-border sm:w-36 shrink-0">
+                      <span className="text-center">
+                        <span className="block font-mono text-2xl font-bold tabular-nums">
+                          {r.cost_points}
+                        </span>
+                        <span className="eyebrow text-muted-foreground">
+                          {pt ? "pontos" : "points"}
+                        </span>
                       </span>
                       <Button
                         size="sm"
+                        className="bg-warning text-warning-foreground hover:bg-warning/90"
                         disabled={soldOut || balance < r.cost_points || busy === r.id}
                         onClick={() => redeem(r.id)}
                       >
@@ -365,7 +402,7 @@ export function RewardsSection() {
           {last && (
             <div
               role="status"
-              className="mt-4 space-y-3 rounded-xl border border-primary p-4 text-center"
+              className="mt-4 space-y-3 rounded-lg border border-primary p-4 text-center"
             >
               <p className="font-semibold">
                 {last.duplicate ? ct.redeemedDuplicate : ct.redeemedTitle}
@@ -407,7 +444,7 @@ export function RewardsSection() {
               {pt ? "Ainda sem resgates." : "No redemptions yet."}
             </p>
           ) : (
-            <ul className="divide-y">
+            <ul className="divide-y divide-border">
               {rq.data.redemptions.map((d) => {
                 const rw = d.rewards as {
                   title_pt: string;
@@ -425,7 +462,7 @@ export function RewardsSection() {
                       >
                         {(lang === "en" && rw?.title_en) || rw?.title_pt}
                       </Link>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-muted-foreground font-mono tabular-nums">
                         {new Date(d.created_at).toLocaleDateString(pt ? "pt-PT" : "en-GB")} ·{" "}
                         {d.code}
                         {d.delivered_code && <> · {d.delivered_code}</>}
@@ -443,7 +480,9 @@ export function RewardsSection() {
                         )}
                       </p>
                     </div>
-                    <span className="font-semibold text-destructive">-{d.cost_points}</span>
+                    <span className="font-mono font-semibold tabular-nums text-destructive">
+                      -{d.cost_points}
+                    </span>
                   </li>
                 );
               })}

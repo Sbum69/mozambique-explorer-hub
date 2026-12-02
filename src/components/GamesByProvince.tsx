@@ -66,10 +66,10 @@ export function GamesByProvince({
           {groups.map(({ province, games }) => {
             const done = games.filter((g) => g.status === "completed").length;
             return (
-              <li key={province} className="rounded-[10px] border border-border bg-card p-4">
+              <li key={province} className="rounded-lg border border-border bg-card p-4">
                 <div className="flex items-baseline justify-between gap-2">
                   <p className="font-semibold">{name(province)}</p>
-                  <span className="text-xs text-muted-foreground tabular-nums">
+                  <span className="font-mono text-xs text-muted-foreground tabular-nums">
                     {tx.count(done, games.length)}
                   </span>
                 </div>
