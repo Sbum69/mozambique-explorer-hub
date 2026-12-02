@@ -211,6 +211,10 @@
   font-weight: 800;
   font-stretch: 118%;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  @media (max-width: 480px) {
+    font-stretch: 100%;
+  }
 }
 
 /* One serif italic word inside a display title. */
@@ -289,6 +293,17 @@
     letter-spacing: -0.02em;
     text-transform: uppercase;
     line-height: 0.95;
+    /* Long Portuguese words in expanded capitals must never push past a phone screen. */
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  /* Phones: narrower stretch so headings fit 320–430 px without being cut. */
+  @media (max-width: 480px) {
+    main h1,
+    main h2 {
+      font-stretch: 100%;
+    }
   }
 
   /* Numbers line up in tables, stats and points. */
