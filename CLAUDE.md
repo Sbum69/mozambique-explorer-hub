@@ -174,11 +174,15 @@ Se um pedido disser "só AUDIT", não alterar código.
   (`src/components/ConfirmDialog.tsx`), nunca `confirm()`/`prompt()`/`alert()`.
 - **Textos PT/EN**: textos novos em dicionários (`LanguageContext`, `src/lib/admin-texts.ts`,
   `src/lib/page-texts.ts`) cobertos pelos testes de paridade.
-- **Identidade visual** (`docs/DESIGN.md`, "Capulana e Índico"): sem emojis na interface (ícones
-  Lucide; interesses e categorias com `InterestIcon`), sem gradientes de cor (só véus escuros sobre
-  fotos), uma cor de ação (`primary`), raio 10 px em cartões e 6 px em controlos, contorno em vez de
-  sombras, sem animações decorativas. As fontes (`public/fonts`, OFL) carregam depois da primeira
-  pintura (`src/lib/brand-fonts.ts`): não as pôr no CSS crítico.
+- **Identidade visual** (`docs/DESIGN.md`, "Expedição"): tema claro (areia e tinta) e escuro (noite
+  do Índico) com o mesmo peso; uma cor de ação (`primary`: Mangal no claro, Lagoa no escuro); Caju
+  (`warning`) só para gamificação; Brasa (`attention`) para pendentes e avisos. Títulos display em
+  Archivo expandido e maiúsculas, dados e rótulos em JetBrains Mono (`eyebrow`), acento em
+  Instrument Serif. Raio 6 px em cartões e 4 px em controlos, linhas de 1 px em vez de sombras, sem
+  emojis (ícones Lucide; interesses e categorias com `InterestIcon`), sem gradientes de cor (só véus
+  escuros sobre fotos), sem animações decorativas. Utilitários do sistema: `texture-topo`, `eyebrow`,
+  `font-expanded`, `accent-word`, `hex`, `hud-frame`. As fontes (`public/fonts`, OFL) carregam
+  depois da primeira pintura (`src/lib/brand-fonts.ts`): não as pôr no CSS crítico.
 - **Fotografias**: só com licença livre e do sítio certo (sem foto fiel, fica sem foto ou com a da
   província, identificada como tal). Cada foto tem entrada em `src/lib/photo-credits.ts` (autor,
   licença, origem) e aparece em `/creditos`; o crédito "© autor · licença" fica visível
