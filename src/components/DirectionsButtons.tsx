@@ -27,7 +27,7 @@ export function DirectionsButtons({ coords }: { coords: [number, number] | null 
           ["Apple Maps", u.apple],
         ] as const
       ).map(([label, href]) => (
-        <Button key={label} asChild variant="outline" size="sm">
+        <Button key={label} asChild variant="outline" size="sm" className="font-mono text-xs">
           <a href={href} target="_blank" rel="noopener noreferrer">
             <Navigation className="size-4 mr-1" />
             {label}

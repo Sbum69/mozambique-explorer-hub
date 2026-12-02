@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate, ClientOnly } from "@tanstack/react-router
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import {
-  MapPin,
   Check,
   Navigation,
   X,
@@ -17,7 +16,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { InterestIcon } from "@/components/InterestIcon";
 import { PhotoCredit } from "@/components/PhotoCredit";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLang } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
@@ -42,6 +40,7 @@ import {
 } from "@/lib/community-experiences";
 import { addVisit, directionsUrls, fetchMyVisits, hasValidCoords, removeVisit } from "@/lib/visits";
 import { BackButton } from "@/components/BackButton";
+import { formatCoords } from "@/lib/atlas";
 
 const InteractiveMap = lazy(() =>
   import("@/components/InteractiveMap").then((m) => ({ default: m.InteractiveMap })),
@@ -296,7 +295,7 @@ function MapPage() {
 
   const MAP_PLACEHOLDER = (
     <div className="h-full w-full flex items-center justify-center bg-muted">
-      <div className="animate-pulse text-muted-foreground">
+      <div className="eyebrow animate-pulse text-muted-foreground">
         {lang === "pt" ? "A carregar mapa..." : "Loading map..."}
       </div>
     </div>
@@ -320,150 +319,147 @@ function MapPage() {
       </nav>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight flex items-center gap-3">
-            <MapPin className="size-8 text-primary" /> {t("mapTitle")}
-          </h1>
-          <p className="text-muted-foreground mt-2">{t("mapSub")}</p>
-        </motion.div>
-
-        <div
-          className="mb-4 flex flex-wrap items-center gap-2 text-sm"
-          aria-label={pt ? "Legenda do mapa" : "Map legend"}
-        >
-          <button
-            type="button"
-            aria-pressed={showDestinations}
-            onClick={() => setShowDestinations((v) => !v)}
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 transition-opacity ${showDestinations ? "" : "opacity-50"}`}
+        <div className="grid lg:grid-cols-[360px_1fr] gap-6">
+          {/* Atlas panel: header, layers, filters and results (phones: above the map, so the page
+              shows content before the map loads) */}
+          <aside
+            className="rounded-lg border border-border bg-card flex flex-col lg:max-h-[760px] min-w-0"
+            aria-label={pt ? "Filtros e resultados do mapa" : "Map filters and results"}
           >
-            <span className="size-3 rounded-full bg-success" aria-hidden />{" "}
-            {pt ? "Destinos" : "Destinations"} ·{" "}
-            <span className="size-3 rounded-full bg-primary" aria-hidden />{" "}
-            {pt ? "selecionado" : "selected"}
-          </button>
-          <button
-            type="button"
-            aria-pressed={showCommunity}
-            onClick={() => setShowCommunity((v) => !v)}
-            className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 transition-opacity ${showCommunity ? "" : "opacity-50"}`}
-          >
-            <span
-              className="size-3 rotate-45 rounded-[3px]"
-              style={{ background: "oklch(0.55 0.16 245)" }}
-              aria-hidden
-            />{" "}
-            {pt ? "Experiências Comunitárias" : "Community Experiences"} ({filteredCommunity.length}
-            )
-          </button>
-          <span className="inline-flex items-center gap-2 rounded-full border border-dashed px-3 py-1.5 text-muted-foreground">
-            <span className="size-3 rounded-sm bg-warning" aria-hidden />{" "}
-            {pt
-              ? "Negócios: ainda sem coordenadas registadas"
-              : "Businesses: no coordinates registered yet"}
-          </span>
-        </div>
+            <div className="texture-topo border-b border-border p-5">
+              <p className="eyebrow text-primary">
+                {pt ? "Atlas · 11 províncias" : "Atlas · 11 provinces"}
+              </p>
+              <h1 className="mt-2 text-3xl leading-tight">
+                {pt ? "Explora por " : "Explore by "}
+                <span className="accent-word text-primary">{pt ? "província" : "province"}</span>
+              </h1>
+              <p className="text-sm text-muted-foreground mt-2">{t("mapSub")}</p>
+            </div>
 
-        <div
-          className="mb-4 flex flex-wrap gap-2"
-          role="tablist"
-          aria-label={
-            pt ? "Categoria das experiências comunitárias" : "Community experience category"
-          }
-        >
-          {COMMUNITY_CATEGORIES.map((c) => (
-            <Button
-              key={c.id}
-              size="sm"
-              role="tab"
-              aria-selected={communityCategory === c.id}
-              variant={communityCategory === c.id ? "default" : "outline"}
-              onClick={() => {
-                setCommunityCategory(c.id);
-                setShowCommunity(true);
-                navigate({
-                  to: "/map",
-                  search: (prev) => ({ ...prev, category: c.id === "all" ? undefined : c.id }),
-                  replace: true,
-                });
-              }}
+            {/* Layers */}
+            <div
+              className="border-b border-border p-5 space-y-2"
+              aria-label={pt ? "Legenda do mapa" : "Map legend"}
+              role="group"
             >
-              <InterestIcon id={c.id} /> {c.label[lang]}
-            </Button>
-          ))}
-        </div>
-
-        <div className="grid lg:grid-cols-[1fr_360px] gap-6">
-          {/* Map */}
-          <Card
-            ref={mapBox.ref}
-            className="relative overflow-hidden border-0 shadow-[var(--shadow-elegant)] h-[420px] sm:h-[500px] lg:h-[640px] p-0"
-          >
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={locateMe}
-              disabled={locating}
-              className="absolute bottom-4 left-4 z-[500] shadow-md"
-            >
-              {locating ? (
-                <Loader2 className="size-4 animate-spin" />
-              ) : (
-                <LocateFixed className="size-4" />
-              )}
-              {locating
-                ? pt
-                  ? "A localizar..."
-                  : "Locating..."
-                : origin
-                  ? pt
-                    ? "Atualizar localização"
-                    : "Update location"
-                  : pt
-                    ? "A minha localização"
-                    : "My location"}
-            </Button>
-            {/* Leaflet needs the browser: the server sends the placeholder (same size), and the map
-                loads once its box is on screen and the page has painted. */}
-            <ClientOnly fallback={MAP_PLACEHOLDER}>
-              {!mapBox.ready ? (
-                MAP_PLACEHOLDER
-              ) : (
-                <Suspense fallback={MAP_PLACEHOLDER}>
-                  <InteractiveMap
-                    destinations={showDestinations ? mappable : []}
-                    community={showCommunity ? filteredCommunity : []}
-                    highlightCommunityId={selectedCommunityId}
-                    onSelectCommunity={(c) => setSelectedCommunityId(c.id)}
-                    onOpenCommunity={(c) =>
-                      navigate({ to: "/community-experiences", search: { open: c.id } })
-                    }
-                    selectedId={selected?.id ?? null}
-                    onPick={(d) => {
-                      setSelected(d);
-                      setDirectionsOpen(false);
-                    }}
-                    onSelect={showDetails}
-                    onDirections={openDirections}
-                    origin={origin}
-                    visitedIds={visited}
-                    focus={focus}
+              <p className="eyebrow text-muted-foreground">{pt ? "Camadas" : "Layers"}</p>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={showDestinations}
+                onClick={() => setShowDestinations((v) => !v)}
+                className="flex w-full min-h-11 items-center gap-3 rounded-sm px-1 text-left text-sm hover:bg-muted"
+              >
+                <span
+                  aria-hidden
+                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${showDestinations ? "border-primary bg-primary" : "border-input bg-muted"}`}
+                >
+                  <span
+                    className={`size-3.5 rounded-full transition-transform ${showDestinations ? "translate-x-4 bg-primary-foreground" : "translate-x-0.5 bg-muted-foreground"}`}
                   />
-                </Suspense>
-              )}
-            </ClientOnly>
-          </Card>
+                </span>
+                <span className="flex-1 min-w-0">
+                  {pt ? "Destinos" : "Destinations"}
+                  <span className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
+                    <span className="size-2.5 rounded-full bg-secondary" aria-hidden />
+                    <span className="size-2.5 rounded-full bg-primary" aria-hidden />
+                    {pt ? "selecionado" : "selected"}
+                  </span>
+                </span>
+              </button>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={showCommunity}
+                onClick={() => setShowCommunity((v) => !v)}
+                className="flex w-full min-h-11 items-center gap-3 rounded-sm px-1 text-left text-sm hover:bg-muted"
+              >
+                <span
+                  aria-hidden
+                  className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${showCommunity ? "border-primary bg-primary" : "border-input bg-muted"}`}
+                >
+                  <span
+                    className={`size-3.5 rounded-full transition-transform ${showCommunity ? "translate-x-4 bg-primary-foreground" : "translate-x-0.5 bg-muted-foreground"}`}
+                  />
+                </span>
+                <span className="flex-1 min-w-0">
+                  {pt ? "Experiências Comunitárias" : "Community Experiences"}
+                  <span className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
+                    <span
+                      className="size-2.5 rotate-45 rounded-[2px]"
+                      style={{ background: "oklch(0.55 0.16 245)" }}
+                      aria-hidden
+                    />
+                    <span className="font-mono tabular-nums">{filteredCommunity.length}</span>
+                  </span>
+                </span>
+              </button>
+              <p className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
+                <span
+                  className="size-2.5 rounded-sm border border-dashed border-input"
+                  aria-hidden
+                />
+                {pt
+                  ? "Negócios: ainda sem coordenadas registadas"
+                  : "Businesses: no coordinates registered yet"}
+              </p>
+            </div>
 
-          {/* Sidebar list (phones: above the map, so the page shows content before the map loads) */}
-          <div className="space-y-3 lg:max-h-[640px] lg:overflow-y-auto pr-1 order-first lg:order-none">
-            <div className="flex items-center justify-between gap-2 px-1">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-                {visibleDestinations.length} {lang === "pt" ? "destinos" : "destinations"}
+            {/* Community categories */}
+            <div className="border-b border-border p-5">
+              <p className="eyebrow text-muted-foreground mb-2">{pt ? "Categoria" : "Category"}</p>
+              <div
+                className="grid grid-cols-2 gap-1.5"
+                role="tablist"
+                aria-label={
+                  pt ? "Categoria das experiências comunitárias" : "Community experience category"
+                }
+              >
+                {COMMUNITY_CATEGORIES.map((c) => {
+                  const active = communityCategory === c.id;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        setCommunityCategory(c.id);
+                        setShowCommunity(true);
+                        navigate({
+                          to: "/map",
+                          search: (prev) => ({
+                            ...prev,
+                            category: c.id === "all" ? undefined : c.id,
+                          }),
+                          replace: true,
+                        });
+                      }}
+                      className={`flex min-h-11 items-center gap-2 rounded-sm border px-2.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "border-primary text-foreground" : "border-border text-muted-foreground hover:border-input hover:text-foreground"}`}
+                    >
+                      <span
+                        aria-hidden
+                        className={`size-1.5 shrink-0 rounded-full ${active ? "bg-primary" : "bg-transparent"}`}
+                      />
+                      <InterestIcon id={c.id} />
+                      <span className="truncate">{c.label[lang]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Results */}
+            <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+              <h2 className="eyebrow text-muted-foreground">
+                <span className="font-mono tabular-nums">{visibleDestinations.length}</span>{" "}
+                {lang === "pt" ? "destinos" : "destinations"}
               </h2>
               {hasProvincePrefs && (
                 <button
                   onClick={() => mapFilters.set((cur) => ({ onlyMine: !cur.onlyMine }))}
-                  className="text-xs text-primary hover:underline"
+                  className="min-h-11 text-xs text-primary hover:underline"
                 >
                   {showAllDestinations
                     ? lang === "pt"
@@ -475,77 +471,145 @@ function MapPage() {
                 </button>
               )}
             </div>
-            {loadingDestinations && (
-              <Card className="border-0 shadow-[var(--shadow-soft)] p-4 text-sm text-muted-foreground animate-pulse">
-                {lang === "pt" ? "A carregar destinos..." : "Loading destinations..."}
-              </Card>
-            )}
-            {destinationsError && (
-              <Card className="border-0 shadow-[var(--shadow-soft)] p-4 space-y-3">
-                <p className="text-sm text-muted-foreground">
-                  {lang === "pt"
-                    ? "Não foi possível carregar os destinos. Verifica a ligação e tenta novamente."
-                    : "We couldn't load the destinations. Check your connection and try again."}
+            <div className="lg:overflow-y-auto lg:min-h-0 lg:flex-1 px-2 pb-2">
+              {loadingDestinations && (
+                <p className="px-3 py-4 text-sm text-muted-foreground animate-pulse">
+                  {lang === "pt" ? "A carregar destinos..." : "Loading destinations..."}
                 </p>
-                <Button size="sm" variant="outline" onClick={() => void reload()}>
-                  {lang === "pt" ? "Tentar novamente" : "Try again"}
-                </Button>
-              </Card>
-            )}
-            {isEmpty && (
-              <Card className="border-0 shadow-[var(--shadow-soft)] p-4 text-sm text-muted-foreground">
-                {lang === "pt"
-                  ? "Ainda não existem destinos disponíveis."
-                  : "No destinations available yet."}
-              </Card>
-            )}
-            {visibleDestinations.map((d, i) => (
-              <motion.div
-                key={d.id}
-                initial={serverDestinations ? false : { opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
+              )}
+              {destinationsError && (
+                <div className="px-3 py-4 space-y-3">
+                  <p className="text-sm text-muted-foreground">
+                    {lang === "pt"
+                      ? "Não foi possível carregar os destinos. Verifica a ligação e tenta novamente."
+                      : "We couldn't load the destinations. Check your connection and try again."}
+                  </p>
+                  <Button size="sm" variant="outline" onClick={() => void reload()}>
+                    {lang === "pt" ? "Tentar novamente" : "Try again"}
+                  </Button>
+                </div>
+              )}
+              {isEmpty && (
+                <p className="px-3 py-4 text-sm text-muted-foreground">
+                  {lang === "pt"
+                    ? "Ainda não existem destinos disponíveis."
+                    : "No destinations available yet."}
+                </p>
+              )}
+              <ul className="divide-y divide-border">
+                {visibleDestinations.map((d, i) => {
+                  const isSel = selected?.id === d.id;
+                  return (
+                    <motion.li
+                      key={d.id}
+                      initial={serverDestinations ? false : { opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.05 }}
+                    >
+                      <div
+                        onClick={() => {
+                          setSelected(d);
+                          if (hasValidCoords(d.coords)) setFocus(d.coords);
+                        }}
+                        className={`flex cursor-pointer gap-3 rounded-sm border-l-2 p-3 transition-colors ${isSel ? "border-primary bg-muted" : "border-transparent hover:bg-muted"}`}
+                      >
+                        {/* The first row is in the first screen on phones: load it at once. */}
+                        <img
+                          loading={i === 0 ? "eager" : "lazy"}
+                          fetchPriority={i === 0 ? "high" : "auto"}
+                          decoding="async"
+                          src={d.thumbnail}
+                          alt={d.name}
+                          className="size-14 shrink-0 rounded-sm object-cover"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-semibold truncate">{d.name}</h3>
+                          <p className="text-xs text-muted-foreground truncate">{d.region[lang]}</p>
+                          {hasValidCoords(d.coords) && (
+                            <p className="font-mono tabular-nums text-[11px] text-muted-foreground mt-0.5">
+                              {formatCoords(d.coords[0], d.coords[1])}
+                            </p>
+                          )}
+                          <p className="text-xs text-muted-foreground line-clamp-1 mt-1">
+                            {d.description[lang]}
+                          </p>
+                          {isVisited(d.id) && (
+                            <Badge className="mt-1.5 text-[10px] px-1.5 py-0 bg-success text-success-foreground">
+                              <Check className="size-2.5 mr-1" />
+                              {pt ? "Visitado" : "Visited"}
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </div>
+          </aside>
+
+          {/* Map stage */}
+          <div
+            ref={mapBox.ref}
+            className="hud-frame relative overflow-hidden rounded-lg border border-border bg-card p-1.5 h-[420px] sm:h-[500px] lg:h-[760px]"
+          >
+            <div className="relative h-full w-full overflow-hidden rounded-sm">
+              <p className="eyebrow pointer-events-none absolute top-3 right-3 z-[500] rounded-sm border border-border bg-card/90 px-2 py-1 text-muted-foreground">
+                {t("mapTitle")} · Leaflet · OSM
+              </p>
+              <Button
+                variant="outline"
+                onClick={locateMe}
+                disabled={locating}
+                className="absolute bottom-4 left-4 z-[500] min-h-11 bg-card"
               >
-                <Card
-                  onClick={() => {
-                    setSelected(d);
-                    if (hasValidCoords(d.coords)) setFocus(d.coords);
-                  }}
-                  className={`overflow-hidden border-0 cursor-pointer transition-all ${selected?.id === d.id ? "ring-2 ring-primary shadow-[var(--shadow-elegant)]" : "shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)]"}`}
-                >
-                  <div className="flex">
-                    {/* The first card is in the first screen on phones: load it at once. */}
-                    <img
-                      loading={i === 0 ? "eager" : "lazy"}
-                      fetchPriority={i === 0 ? "high" : "auto"}
-                      decoding="async"
-                      src={d.thumbnail}
-                      alt={d.name}
-                      className="size-24 object-cover"
+                {locating ? (
+                  <Loader2 className="size-4 animate-spin" />
+                ) : (
+                  <LocateFixed className="size-4" />
+                )}
+                {locating
+                  ? pt
+                    ? "A localizar..."
+                    : "Locating..."
+                  : origin
+                    ? pt
+                      ? "Atualizar localização"
+                      : "Update location"
+                    : pt
+                      ? "A minha localização"
+                      : "My location"}
+              </Button>
+              {/* Leaflet needs the browser: the server sends the placeholder (same size), and the map
+                  loads once its box is on screen and the page has painted. */}
+              <ClientOnly fallback={MAP_PLACEHOLDER}>
+                {!mapBox.ready ? (
+                  MAP_PLACEHOLDER
+                ) : (
+                  <Suspense fallback={MAP_PLACEHOLDER}>
+                    <InteractiveMap
+                      destinations={showDestinations ? mappable : []}
+                      community={showCommunity ? filteredCommunity : []}
+                      highlightCommunityId={selectedCommunityId}
+                      onSelectCommunity={(c) => setSelectedCommunityId(c.id)}
+                      onOpenCommunity={(c) =>
+                        navigate({ to: "/community-experiences", search: { open: c.id } })
+                      }
+                      selectedId={selected?.id ?? null}
+                      onPick={(d) => {
+                        setSelected(d);
+                        setDirectionsOpen(false);
+                      }}
+                      onSelect={showDetails}
+                      onDirections={openDirections}
+                      origin={origin}
+                      visitedIds={visited}
+                      focus={focus}
                     />
-                    <div className="flex-1 p-3 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-bold truncate">{d.name}</h3>
-                        <span className="text-[10px] text-muted-foreground shrink-0">
-                          {d.region[lang]}
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground line-clamp-2 mt-1">
-                        {d.description[lang]}
-                      </p>
-                      <div className="flex flex-wrap gap-1 mt-2">
-                        {isVisited(d.id) && (
-                          <Badge className="text-[9px] px-1.5 py-0 bg-success text-success-foreground">
-                            <Check className="size-2.5 mr-1" />
-                            {pt ? "Visitado" : "Visited"}
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
+                  </Suspense>
+                )}
+              </ClientOnly>
+            </div>
           </div>
         </div>
 
@@ -558,7 +622,7 @@ function MapPage() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-6"
           >
-            <Card className="overflow-hidden border-0 shadow-[var(--shadow-elegant)]">
+            <div className="overflow-hidden rounded-lg border border-border bg-card">
               <div className="grid md:grid-cols-2">
                 <div className="relative">
                   <img
@@ -572,14 +636,17 @@ function MapPage() {
                   </div>
                 </div>
                 <div className="p-6">
-                  <p className="text-xs uppercase tracking-wide text-primary font-semibold">
-                    {selected.region[lang]}
-                  </p>
-                  <h2 className="text-2xl font-bold mt-1">{selected.name}</h2>
+                  <p className="eyebrow text-primary">{selected.region[lang]}</p>
+                  {hasValidCoords(selected.coords) && (
+                    <p className="font-mono tabular-nums text-xs text-muted-foreground mt-1">
+                      {formatCoords(selected.coords[0], selected.coords[1])}
+                    </p>
+                  )}
+                  <h2 className="text-2xl mt-2">{selected.name}</h2>
                   <p className="text-muted-foreground mt-2">{selected.description[lang]}</p>
 
                   <div className="mt-4">
-                    <p className="text-xs uppercase tracking-wide text-muted-foreground mb-2">
+                    <p className="eyebrow text-muted-foreground mb-2">
                       {lang === "pt" ? "Destaques" : "Highlights"}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -596,7 +663,6 @@ function MapPage() {
                       onClick={() => void toggleVisit(selected)}
                       disabled={savingVisit}
                       variant={isVisited(selected.id) ? "outline" : "default"}
-                      className={isVisited(selected.id) ? "" : ""}
                     >
                       {savingVisit ? (
                         <Loader2 className="size-4 animate-spin" />
@@ -633,7 +699,7 @@ function MapPage() {
                   </div>
 
                   {directionsOpen && hasValidCoords(selected.coords) && (
-                    <div className="mt-6 rounded-xl border bg-accent/30 p-4">
+                    <div className="mt-6 rounded-lg border border-border bg-muted p-4">
                       <div className="flex items-center justify-between mb-3">
                         <h3 className="font-semibold flex items-center gap-2">
                           <Navigation className="size-4 text-primary" />{" "}
@@ -658,7 +724,7 @@ function MapPage() {
                               ["Waze", u.waze],
                             ] as const
                           ).map(([label, href]) => (
-                            <Button key={label} asChild variant="outline" className="bg-background">
+                            <Button key={label} asChild variant="outline" className="bg-card">
                               <a href={href} target="_blank" rel="noopener noreferrer">
                                 <ExternalLink className="size-4" /> {label}
                               </a>
@@ -675,7 +741,7 @@ function MapPage() {
                   )}
                 </div>
               </div>
-            </Card>
+            </div>
           </motion.div>
         )}
       </main>

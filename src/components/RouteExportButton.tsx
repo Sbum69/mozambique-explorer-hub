@@ -75,8 +75,12 @@ export function RouteExportButton({ route }: { route: ItineraryRoute }) {
   };
 
   return (
-    <div className="mb-2 rounded-md border px-3 py-2" role="group" aria-label={t.export}>
-      <p className="text-sm font-medium flex items-center gap-2">
+    <div
+      className="mb-2 rounded-sm border border-border px-3 py-2"
+      role="group"
+      aria-label={t.export}
+    >
+      <p className="eyebrow text-muted-foreground flex items-center gap-2">
         <FileDown className="h-4 w-4" aria-hidden="true" /> {t.export}
       </p>
       <div className="mt-2 grid grid-cols-2 gap-2">

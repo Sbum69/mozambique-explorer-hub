@@ -82,6 +82,7 @@ import {
   routeStopCount,
   routeAllStops,
   routeInProvince,
+  routeGivesPassport,
   routeTitle,
   stopTitle,
   recommendRoutes,
@@ -371,9 +372,9 @@ function ItinerariesPage() {
         transition={{ delay: Math.min(idx * 0.06, 0.4), duration: 0.4 }}
         // Off-screen cards skip layout and paint until they get near the viewport (no visual
         // change); the intrinsic size keeps the scroll height stable.
-        className="rounded-[10px] [content-visibility:auto] [contain-intrinsic-size:auto_440px]"
+        className="rounded-lg [content-visibility:auto] [contain-intrinsic-size:auto_440px]"
       >
-        <Card className="overflow-hidden h-full flex flex-col">
+        <article className="overflow-hidden h-full flex flex-col rounded-lg border border-border bg-card">
           <div className="relative h-48 overflow-hidden bg-muted">
             {cover ? (
               <>
@@ -410,15 +411,17 @@ function ItinerariesPage() {
               )}
             </div>
             <div className="absolute top-3 right-3 flex items-center gap-2">
-              <div className="bg-black/60 text-white px-2 py-1 rounded-md text-xs font-mono">
+              <div className="bg-black/60 text-white px-2 py-1 rounded-sm text-xs font-mono tabular-nums">
                 {route.code}
               </div>
               <FavoriteButton itemId={route.id} itemType="itinerary" size="sm" />
             </div>
             <div className="absolute bottom-3 left-3 right-3 text-white">
-              <h3 className="text-xl font-bold">{routeTitle(route, lang)}</h3>
+              <h3 className="font-expanded uppercase text-lg leading-tight">
+                {routeTitle(route, lang)}
+              </h3>
               {route.provinces.length > 0 && (
-                <p className="text-xs text-white/80">
+                <p className="eyebrow mt-1 text-white/85">
                   {route.provinces.map((p) => p.name[lang]).join(" → ")}
                 </p>
               )}
@@ -426,9 +429,16 @@ function ItinerariesPage() {
           </div>
 
           <div className="p-5 flex-1 flex flex-col">
+            {routeGivesPassport(route) && (
+              <p className="mb-3 w-fit -rotate-2 rounded-sm border-2 border-warning px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-foreground">
+                {lang === "pt"
+                  ? "Curado pelo EKAYA · dá pontos"
+                  : "Curated by EKAYA · earns points"}
+              </p>
+            )}
             {isMine(route) && route.isPublic && route.reviewStatus !== "approved" && (
               <div
-                className={`mb-3 rounded-md px-3 py-2 text-xs ${route.reviewStatus === "pending" ? "bg-amber-100 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200" : "bg-destructive/10 text-destructive"}`}
+                className={`mb-3 rounded-sm border px-3 py-2 text-xs ${route.reviewStatus === "pending" ? "border-attention text-attention" : "border-destructive text-destructive"}`}
               >
                 {route.reviewStatus === "pending"
                   ? lang === "pt"
@@ -438,10 +448,7 @@ function ItinerariesPage() {
               </div>
             )}
             {route.requiresValidation && (
-              <Badge
-                variant="secondary"
-                className="mb-3 w-fit bg-amber-100 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-0"
-              >
+              <Badge variant="outline" className="mb-3 w-fit border-attention text-attention">
                 {lang === "pt"
                   ? "Catálogo-base — requer validação"
                   : "Base catalogue — needs validation"}
@@ -451,7 +458,7 @@ function ItinerariesPage() {
               <p className="text-sm text-muted-foreground mb-4">{routeDescription(route, lang)}</p>
             )}
 
-            <div className="grid grid-cols-3 gap-2 mb-4 text-sm">
+            <div className="grid grid-cols-3 gap-2 mb-4 border-y border-border py-2 font-mono text-xs tabular-nums uppercase">
               <div className="flex items-center gap-1">
                 <Clock className="h-4 w-4 text-muted-foreground" />
                 <span>
@@ -475,8 +482,11 @@ function ItinerariesPage() {
             <div className="space-y-1.5 mb-4">
               {routeAllStops(route)
                 .slice(0, 3)
-                .map((s) => (
+                .map((s, si) => (
                   <div key={s.id} className="flex items-center gap-2 text-sm">
+                    <span className="w-5 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
+                      {String(si + 1).padStart(2, "0")}
+                    </span>
                     {s.kind === "community" ? (
                       <Users className="h-4 w-4 text-primary shrink-0" />
                     ) : s.kind === "experience" ? (
@@ -537,7 +547,7 @@ function ItinerariesPage() {
               )}
             </div>
           </div>
-        </Card>
+        </article>
       </motion.div>
     );
   };
@@ -563,7 +573,10 @@ function ItinerariesPage() {
       <div className="container mx-auto px-4 py-8">
         <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-4xl md:text-5xl font-bold">
+            <p className="eyebrow text-primary">
+              {lang === "pt" ? "Atlas · roteiros" : "Atlas · itineraries"}
+            </p>
+            <h1 className="mt-2 text-4xl md:text-5xl">
               {lang === "pt" ? "Roteiros" : "Itineraries"}
             </h1>
             <p className="text-muted-foreground mt-2">
@@ -613,7 +626,7 @@ function ItinerariesPage() {
         {!personalMode && (
           <>
             {/* Quick code search */}
-            <Card className="p-4 mb-4 border-dashed border-primary/30 bg-primary/5">
+            <Card className="p-4 mb-4 rounded-lg border-dashed border-border bg-card shadow-none">
               <div className="flex items-center gap-2 mb-2">
                 <Sparkles className="size-4 text-primary" />
                 <p className="text-sm font-semibold">
@@ -712,7 +725,7 @@ function ItinerariesPage() {
             </div>
 
             {recommended.length > 0 && (
-              <Card className="p-4 mb-6 bg-primary/5 border-primary/20">
+              <Card className="p-4 mb-6 rounded-lg border-border bg-card shadow-none">
                 <p className="font-semibold mb-2 flex items-center gap-2">
                   <Sparkles className="size-4 text-primary" />
                   {lang === "pt" ? "Recomendados para ti" : "Recommended for you"}
@@ -721,7 +734,10 @@ function ItinerariesPage() {
                   {recommended.map((r) => (
                     <Button key={r.id} asChild size="sm" variant="secondary">
                       <Link to="/itinerary/$id" params={{ id: r.id }}>
-                        {routeTitle(r, lang)} · {r.durationDays} {lang === "pt" ? "dias" : "days"}
+                        {routeTitle(r, lang)} ·{" "}
+                        <span className="font-mono tabular-nums">
+                          {r.durationDays} {lang === "pt" ? "dias" : "days"}
+                        </span>
                       </Link>
                     </Button>
                   ))}

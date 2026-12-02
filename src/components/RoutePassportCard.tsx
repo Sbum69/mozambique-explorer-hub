@@ -4,7 +4,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { routeGivesPassport, type ItineraryRoute, type RouteProgress } from "@/lib/routes";
 
 /**
@@ -61,9 +60,15 @@ export function RoutePassportCard({
   };
 
   return (
-    <Card className="p-5">
-      <h3 className="font-bold flex items-center gap-2">
-        <Stamp className="size-5 text-primary" aria-hidden />
+    <section className="rounded-lg border border-border bg-card p-5">
+      <p className="eyebrow text-muted-foreground">{pt ? "Passaporte" : "Passport"}</p>
+      <h3 className="mt-2 font-expanded uppercase flex items-center gap-3 leading-tight">
+        <span
+          className="hex flex size-10 shrink-0 items-center justify-center bg-warning text-warning-foreground"
+          aria-hidden
+        >
+          <Stamp className="size-5" />
+        </span>
         {name}
       </h3>
       <p className="text-sm text-muted-foreground mt-1">
@@ -72,7 +77,11 @@ export function RoutePassportCard({
           : "Complete every stop with an approved photo to win this game."}
       </p>
       {progress?.status === "completed" && (
-        <Button className="w-full mt-3 gap-2" disabled={busy} onClick={() => void claim()}>
+        <Button
+          className="w-full mt-3 gap-2 bg-warning text-warning-foreground hover:bg-warning/90"
+          disabled={busy}
+          onClick={() => void claim()}
+        >
           {busy ? <Loader2 className="size-4 animate-spin" /> : <Stamp className="size-4" />}
           {pt ? "Receber" : "Claim"}
         </Button>
@@ -83,6 +92,6 @@ export function RoutePassportCard({
       >
         {pt ? "Ver passaportes" : "See passports"}
       </Link>
-    </Card>
+    </section>
   );
 }
