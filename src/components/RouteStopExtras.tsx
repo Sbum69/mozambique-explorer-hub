@@ -31,14 +31,12 @@ export function TravelLegCard({ stop, lang }: { stop: RouteStop; lang: "pt" | "e
         : `${stop.travelMinutes} min`
       : null;
   return (
-    <div className="flex items-start gap-3 rounded-[10px] border border-dashed border-border px-4 py-3 text-sm">
+    <div className="flex items-start gap-3 rounded-lg border border-dashed border-border bg-card px-4 py-3 text-sm">
       <ArrowRight className="size-4 mt-0.5 shrink-0 text-muted-foreground" aria-hidden />
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase text-muted-foreground">
-          {lang === "pt" ? "Deslocação" : "Travel"}
-        </p>
+        <p className="eyebrow text-muted-foreground">{lang === "pt" ? "Deslocação" : "Travel"}</p>
         <p className="font-medium">{stopTitle(stop, lang)}</p>
-        <p className="text-muted-foreground">
+        <p className={time ? "font-mono text-xs tabular-nums" : "text-muted-foreground"}>
           {time ?? (lang === "pt" ? "Tempo de viagem a confirmar" : "Travel time to be confirmed")}
         </p>
         {time && <StopSourceLink stop={stop} lang={lang} />}

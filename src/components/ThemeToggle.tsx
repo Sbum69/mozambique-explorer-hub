@@ -39,7 +39,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       // A click while the menu is still loading opens it as soon as it arrives; then Radix takes over.
       onClick={menuReady ? undefined : () => setOpen(true)}
     >
-      <Icon className="size-4" />
+      <Icon className="size-4" aria-hidden="true" />
     </Button>
   );
 

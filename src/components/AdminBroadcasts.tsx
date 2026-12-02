@@ -130,7 +130,7 @@ export function AdminBroadcastsModal({ onClose }: { onClose: () => void }) {
         </DialogHeader>
 
         <section className="space-y-4" aria-labelledby={`${id}-new`}>
-          <h3 id={`${id}-new`} className="font-semibold">
+          <h3 id={`${id}-new`} className="eyebrow text-muted-foreground">
             {t.newNotice}
           </h3>
 
@@ -199,7 +199,10 @@ export function AdminBroadcastsModal({ onClose }: { onClose: () => void }) {
                     </p>
                   )}
                   {matches.length > 0 && (
-                    <ul className="rounded-md border divide-y" aria-label={t.userLabel}>
+                    <ul
+                      className="rounded-md border border-border divide-y divide-border"
+                      aria-label={t.userLabel}
+                    >
                       {matches.map((u) => (
                         <li key={u.id}>
                           <button
@@ -333,7 +336,7 @@ export function AdminBroadcastsModal({ onClose }: { onClose: () => void }) {
         </section>
 
         <section className="space-y-3 border-t pt-4" aria-labelledby={`${id}-history`}>
-          <h3 id={`${id}-history`} className="font-semibold">
+          <h3 id={`${id}-history`} className="eyebrow text-muted-foreground">
             {t.history}
           </h3>
           {history.isPending ? (
@@ -350,9 +353,9 @@ export function AdminBroadcastsModal({ onClose }: { onClose: () => void }) {
           ) : !history.data?.length ? (
             <p className="text-sm text-muted-foreground">{t.empty}</p>
           ) : (
-            <ul className="divide-y">
+            <ul className="divide-y divide-border rounded-lg border border-border">
               {history.data.map((b) => (
-                <li key={b.id} className="py-3 space-y-1">
+                <li key={b.id} className="p-3 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-medium break-words">
                       {lang === "pt" ? b.titlePt : b.titleEn}

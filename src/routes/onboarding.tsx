@@ -34,7 +34,7 @@ function OnboardingPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-muted">
+    <div className="min-h-screen bg-background texture-topo">
       <OnboardingModal
         open
         // What the visitor picked on the Home before signing up (destination, days, interests).

@@ -110,7 +110,7 @@ export function PostEditor({
         aria-modal="true"
         aria-labelledby="community-editor-title"
         onClick={(e) => e.stopPropagation()}
-        className="bg-card rounded-[10px] shadow-[var(--shadow-overlay)] w-full max-w-lg overflow-hidden my-8"
+        className="bg-card rounded-lg border border-border shadow-[var(--shadow-overlay)] w-full max-w-lg overflow-hidden my-8"
       >
         <div className="border-b border-border p-5 flex items-center justify-between">
           <h3 id="community-editor-title" className="font-bold">
@@ -181,7 +181,7 @@ export function PostEditor({
           </Field>
           <p className="text-xs text-muted-foreground">{t("communityImageSoon")}</p>
         </div>
-        <div className="p-5 border-t flex justify-end gap-2">
+        <div className="p-5 border-t border-border flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose}>
             {t("cancel")}
           </Button>

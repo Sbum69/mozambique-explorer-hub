@@ -356,20 +356,23 @@ export function AdminBusinessesModal({ onClose }: { onClose: () => void }) {
         ) : list.length === 0 ? (
           <p className="text-center text-sm text-muted-foreground py-10">{t.empty}</p>
         ) : (
-          <ul className="space-y-3">
+          <ul className="divide-y divide-border rounded-lg border border-border bg-card">
             {list.map((r) => (
-              <li key={r.id} className="rounded-lg border border-border bg-card p-4">
+              <li key={r.id} className="p-4">
                 <div className="flex flex-col sm:flex-row sm:items-start gap-3 justify-between">
                   <div className="min-w-0 space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <p className="font-semibold">{r.name}</p>
                       <Badge
-                        variant={
+                        variant="outline"
+                        className={
                           r.status === "approved"
-                            ? "default"
+                            ? "border-transparent bg-primary text-primary-foreground"
                             : r.status === "rejected" || r.status === "suspended"
-                              ? "destructive"
-                              : "secondary"
+                              ? "border-destructive text-destructive"
+                              : r.status === "pending"
+                                ? "border-attention text-attention"
+                                : "border-border text-muted-foreground"
                         }
                       >
                         {t[r.status] ?? r.status}

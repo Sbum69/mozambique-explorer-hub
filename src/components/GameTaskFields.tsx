@@ -32,7 +32,7 @@ function Wrap({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border bg-muted/30 p-4">
+    <div className="rounded-md border bg-muted/30 p-4">
       <p className="text-xs font-bold uppercase text-muted-foreground mb-1 flex items-center gap-1">
         <Icon className="size-3.5" /> {title}
       </p>

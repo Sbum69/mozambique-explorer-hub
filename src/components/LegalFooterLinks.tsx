@@ -44,7 +44,7 @@ export function LegalFooterLinks({
             {t.credits}
           </Link>
         </li>
-        <li>v{APP_VERSION}</li>
+        <li className="font-mono tabular-nums">v{APP_VERSION}</li>
       </ul>
       {/* Who provides the service (from app-info.ts). */}
       <p className="mt-1">

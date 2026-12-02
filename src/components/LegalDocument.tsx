@@ -27,11 +27,16 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <BackButton fallback="auto" />
-            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">{doc.title}</h1>
+            <div className="ml-1 min-w-0">
+              <p className="eyebrow text-muted-foreground">EKAYA · LEGAL</p>
+              <h1 className="truncate font-expanded uppercase text-base sm:text-lg leading-tight">
+                {doc.title}
+              </h1>
+            </div>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <ThemeToggle />
@@ -41,23 +46,29 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-        <Card role="note" className="p-4 flex items-start gap-3 border-foreground/40">
-          <FileWarning className="size-5 shrink-0 text-foreground mt-0.5" aria-hidden="true" />
+        <Card
+          role="note"
+          className="p-4 flex items-start gap-3 rounded-lg border-attention bg-card shadow-none"
+        >
+          <FileWarning className="size-5 shrink-0 text-attention mt-0.5" aria-hidden="true" />
           <div>
             <p className="font-semibold">{t.draft}</p>
             <p className="text-sm text-muted-foreground mt-1">{t.draftBody}</p>
           </div>
         </Card>
 
-        <p className="text-sm text-muted-foreground">{t.version(date)}</p>
+        <p className="eyebrow text-muted-foreground">{t.version(date)}</p>
 
-        <nav aria-labelledby="legal-contents">
-          <h2 id="legal-contents" className="font-semibold mb-2">
+        <nav
+          aria-labelledby="legal-contents"
+          className="rounded-lg border border-border bg-card p-4"
+        >
+          <h2 id="legal-contents" className="eyebrow mb-2 font-normal text-muted-foreground">
             {t.contents}
           </h2>
-          <ol className="space-y-1 text-sm">
+          <ol className="divide-y divide-border text-sm">
             {doc.sections.map((s) => (
-              <li key={s.id}>
+              <li key={s.id} className="py-1.5">
                 <a href={`#${s.id}`} className="text-primary underline-offset-4 hover:underline">
                   {s.heading}
                 </a>
@@ -71,19 +82,19 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
             key={s.id}
             id={s.id}
             aria-labelledby={`${s.id}-h`}
-            className="scroll-mt-20 space-y-3"
+            className="scroll-mt-20 space-y-3 border-t border-border pt-6"
           >
-            <h2 id={`${s.id}-h`} className="text-lg font-bold">
+            <h2 id={`${s.id}-h`} className="text-lg">
               {s.heading}
             </h2>
             {s.blocks.map((b, i) =>
               typeof b === "object" && "table" in b ? (
-                <div key={i} className="overflow-x-auto rounded-[10px] border border-border">
+                <div key={i} className="overflow-x-auto rounded-lg border border-border">
                   <table className="w-full text-left text-sm">
                     <thead className="bg-muted">
                       <tr>
                         {b.table[0].map((h) => (
-                          <th key={h} scope="col" className="p-2 font-semibold">
+                          <th key={h} scope="col" className="eyebrow p-2 font-normal">
                             {h}
                           </th>
                         ))}

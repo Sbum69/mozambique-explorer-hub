@@ -112,7 +112,7 @@ export function InteractiveMap({
     <MapContainer
       center={[-18.5, 35.5]}
       zoom={6}
-      style={{ height: "100%", width: "100%", borderRadius: "1rem" }}
+      style={{ height: "100%", width: "100%", borderRadius: 4 }}
       scrollWheelZoom
     >
       <MapResizer />
@@ -151,14 +151,23 @@ export function InteractiveMap({
                 loading="lazy"
                 src={d.image}
                 alt={d.name}
-                style={{ width: "100%", height: 100, objectFit: "cover", borderRadius: 8 }}
+                style={{ width: "100%", height: 100, objectFit: "cover", borderRadius: 4 }}
               />
               <h3 style={{ margin: "8px 0 4px", fontWeight: 700, fontSize: 16 }}>{d.name}</h3>
-              <p style={{ fontSize: 12, color: "#666", margin: "0 0 8px" }}>
+              <p
+                style={{ fontSize: 12, color: "var(--color-muted-foreground)", margin: "0 0 8px" }}
+              >
                 {d.description[lang]}
               </p>
               {visitedIds?.has(d.id) && (
-                <p style={{ fontSize: 11, color: "#16a34a", fontWeight: 600, margin: "0 0 6px" }}>
+                <p
+                  style={{
+                    fontSize: 11,
+                    color: "var(--color-success)",
+                    fontWeight: 600,
+                    margin: "0 0 6px",
+                  }}
+                >
                   <Check
                     size={12}
                     aria-hidden="true"
@@ -173,10 +182,11 @@ export function InteractiveMap({
                   style={{
                     width: "100%",
                     padding: "6px 12px",
-                    background: "linear-gradient(135deg, oklch(0.68 0.19 45), oklch(0.74 0.16 50))",
-                    color: "white",
+                    minHeight: 36,
+                    background: "var(--color-primary)",
+                    color: "var(--color-primary-foreground)",
                     border: "none",
-                    borderRadius: 6,
+                    borderRadius: 4,
                     fontSize: 12,
                     fontWeight: 600,
                     cursor: "pointer",
@@ -192,10 +202,11 @@ export function InteractiveMap({
                     width: "100%",
                     marginTop: 6,
                     padding: "6px 12px",
-                    background: "white",
-                    color: "oklch(0.55 0.19 45)",
-                    border: "1px solid oklch(0.68 0.19 45)",
-                    borderRadius: 6,
+                    minHeight: 36,
+                    background: "var(--color-card)",
+                    color: "var(--color-foreground)",
+                    border: "1px solid var(--color-input)",
+                    borderRadius: 4,
                     fontSize: 12,
                     fontWeight: 600,
                     cursor: "pointer",
@@ -229,17 +240,36 @@ export function InteractiveMap({
           >
             <Popup>
               <div style={{ minWidth: 200 }}>
-                <p style={{ fontSize: 11, fontWeight: 600, color: "#15803d", margin: 0 }}>
+                <p
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 600,
+                    color: "var(--color-success)",
+                    margin: 0,
+                  }}
+                >
                   <InterestIcon id={c.category} className="mr-1" />
                   {lang === "pt"
                     ? "Experiência comunitária · grátis"
                     : "Community experience · free"}
                 </p>
                 <h3 style={{ margin: "4px 0", fontWeight: 700, fontSize: 15 }}>{c.title[lang]}</h3>
-                <p style={{ fontSize: 11, color: "#888", margin: "0 0 4px" }}>
+                <p
+                  style={{
+                    fontSize: 11,
+                    color: "var(--color-muted-foreground)",
+                    margin: "0 0 4px",
+                  }}
+                >
                   {c.provinceName[lang]} · {communityLocation(c, lang)}
                 </p>
-                <p style={{ fontSize: 12, color: "#666", margin: "0 0 8px" }}>
+                <p
+                  style={{
+                    fontSize: 12,
+                    color: "var(--color-muted-foreground)",
+                    margin: "0 0 8px",
+                  }}
+                >
                   {c.description[lang]}
                 </p>
                 <p
@@ -278,7 +308,7 @@ export function InteractiveMap({
                       background: "oklch(0.55 0.16 245)",
                       color: "white",
                       border: "none",
-                      borderRadius: 6,
+                      borderRadius: 4,
                       fontSize: 12,
                       fontWeight: 600,
                       cursor: "pointer",

@@ -9,7 +9,7 @@ export function CommunityMiniMap({ lat, lng }: { lat: number; lng: number }) {
     <MapContainer
       center={[lat, lng]}
       zoom={11}
-      style={{ height: "100%", width: "100%", borderRadius: "0.75rem" }}
+      style={{ height: "100%", width: "100%", borderRadius: 4 }}
       scrollWheelZoom={false}
     >
       <TileLayer {...BASEMAP} />

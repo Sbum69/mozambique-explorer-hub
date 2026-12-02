@@ -137,11 +137,14 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
 
   return (
     <Dialog open={open} onOpenChange={() => {}}>
-      <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto p-0 gap-0 border-0 bg-card [&>button]:hidden">
+      <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto rounded-lg p-0 gap-0 border border-border bg-card [&>button]:hidden">
         {/* Header */}
-        <div className="px-6 sm:px-10 pt-8 pb-4 bg-muted">
+        <div className="px-6 sm:px-10 pt-8 pb-5 bg-background border-b border-border">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <Badge variant="outline" className="bg-card font-medium">
+            <Badge
+              variant="outline"
+              className="eyebrow rounded-sm bg-card font-normal tabular-nums"
+            >
               {t("step")} {step + 1} {t("of")} {totalSteps}
             </Badge>
             <Button
@@ -153,7 +156,9 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
               {t("skip")}
             </Button>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">{t("personalize")}</h2>
+          <h2 className="font-expanded uppercase text-3xl sm:text-4xl leading-[0.95]">
+            {t("personalize")}
+          </h2>
           <p className="text-muted-foreground mt-2">{t("personalizeSub")}</p>
           {/* Progress */}
           <div className="mt-5 flex gap-2">
@@ -161,7 +166,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
               <div
                 key={i}
                 className={cn(
-                  "h-1.5 flex-1 rounded-full transition-all duration-500",
+                  "h-1.5 flex-1 transition-colors",
                   i <= step ? "bg-primary" : "bg-border",
                 )}
               />
@@ -179,7 +184,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h3 className="text-xl font-semibold mb-5 flex items-center gap-2">
+                <h3 className="font-expanded uppercase text-xl mb-5 flex items-center gap-2">
                   <MapPin className="size-5 text-primary" /> {t("chooseDestination")}
                 </h3>
                 {loadingDestinations && (
@@ -220,10 +225,8 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                         onClick={() => pickDestination(d.slug, d.province)}
                         aria-pressed={selected}
                         className={cn(
-                          "group relative text-left rounded-[10px] overflow-hidden border-2 transition-all duration-300 bg-card",
-                          selected
-                            ? "border-primary shadow-[var(--shadow-elegant)]"
-                            : "border-border hover:border-primary/40 shadow-[var(--shadow-soft)]",
+                          "group relative text-left rounded-lg overflow-hidden border-2 transition-colors bg-card",
+                          selected ? "border-primary" : "border-border hover:border-primary/40",
                         )}
                       >
                         <div className="relative h-36 overflow-hidden">
@@ -238,7 +241,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                             <motion.div
                               initial={{ scale: 0 }}
                               animate={{ scale: 1 }}
-                              className="absolute top-2 right-2 size-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-[var(--shadow-soft)]"
+                              className="absolute top-2 right-2 size-7 rounded-sm bg-primary text-primary-foreground flex items-center justify-center"
                             >
                               <Check className="size-4" />
                             </motion.div>
@@ -310,7 +313,9 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                 exit={{ opacity: 0, x: -20 }}
                 className="max-w-xl mx-auto pt-8"
               >
-                <h3 className="text-xl font-semibold mb-8 text-center">{t("duration")}</h3>
+                <h3 className="font-expanded uppercase text-xl mb-8 text-center">
+                  {t("duration")}
+                </h3>
                 <div className="text-center mb-10">
                   <motion.div
                     key={days}
@@ -318,10 +323,10 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                     animate={{ scale: 1, opacity: 1 }}
                     className="inline-flex flex-col items-center"
                   >
-                    <span className="text-7xl sm:text-8xl font-bold bg-primary text-primary-foreground bg-clip-text text-transparent">
+                    <span className="font-mono tabular-nums text-7xl sm:text-8xl font-bold text-primary">
                       {days}
                     </span>
-                    <span className="text-lg text-muted-foreground font-medium mt-1">
+                    <span className="eyebrow text-muted-foreground mt-2">
                       {days === 1 ? t("day") : t("days")}
                     </span>
                   </motion.div>
@@ -334,7 +339,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                   step={1}
                   className="mb-4"
                 />
-                <div className="flex justify-between text-xs text-muted-foreground font-medium px-1">
+                <div className="flex justify-between font-mono tabular-nums text-xs text-muted-foreground px-1">
                   <button
                     type="button"
                     onClick={() => setDays(2)}
@@ -374,7 +379,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h3 className="text-xl font-semibold mb-1">{t("interests")}</h3>
+                <h3 className="font-expanded uppercase text-xl mb-1">{t("interests")}</h3>
                 <p className="text-sm text-muted-foreground mb-6">{t("interestsSub")}</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                   {INTERESTS.map((it, i) => {
@@ -389,9 +394,9 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                         whileTap={{ scale: 0.96 }}
                         onClick={() => toggleInterest(it.id)}
                         className={cn(
-                          "relative rounded-[10px] p-4 border-2 transition-all duration-300 text-left",
+                          "relative rounded-lg p-4 border-2 transition-colors text-left",
                           selected
-                            ? "border-primary bg-primary/5 shadow-[var(--shadow-soft)]"
+                            ? "border-primary bg-primary/5"
                             : "border-border hover:border-primary/40 bg-card",
                         )}
                       >
@@ -401,7 +406,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                           <motion.div
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
-                            className="absolute top-2 right-2 size-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center"
+                            className="absolute top-2 right-2 size-5 rounded-sm bg-primary text-primary-foreground flex items-center justify-center"
                           >
                             <Check className="size-3" />
                           </motion.div>
@@ -421,7 +426,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
         </div>
 
         {/* Footer */}
-        <div className="px-6 sm:px-10 py-5 border-t bg-muted/30 flex items-center justify-between">
+        <div className="px-6 sm:px-10 py-5 border-t border-border bg-background flex items-center justify-between">
           <Button
             variant="ghost"
             onClick={() => setStep((s) => Math.max(0, s - 1))}
@@ -430,12 +435,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
           >
             <ChevronLeft className="size-4" /> {t("back")}
           </Button>
-          <Button
-            onClick={handleNext}
-            disabled={!canNext || saving}
-            size="lg"
-            className="gap-1.5 bg-primary text-primary-foreground shadow-[var(--shadow-elegant)] hover:opacity-95 transition-all"
-          >
+          <Button onClick={handleNext} disabled={!canNext || saving} size="lg" className="gap-1.5">
             {step === totalSteps - 1 ? t("confirm") : t("next")}
             <ChevronRight className="size-4" />
           </Button>

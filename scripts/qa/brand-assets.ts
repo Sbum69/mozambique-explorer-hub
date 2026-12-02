@@ -102,13 +102,13 @@ const manifest = {
 writeFileSync(`${PUB}/site.webmanifest`, JSON.stringify(manifest, null, 2) + "\n");
 
 // ---- Open Graph image 1200 × 630: logo on sand with "Descobre Moçambique" (brand font) ----
-const font = readFileSync(`${PUB}/fonts/bricolage-grotesque-700.woff2`).toString("base64");
+const font = readFileSync(`${PUB}/fonts/archivo-latin.woff2`).toString("base64");
 const html = `<!doctype html><html><head><style>
-@font-face{font-family:B;font-weight:700;src:url(data:font/woff2;base64,${font}) format("woff2")}
+@font-face{font-family:B;font-weight:100 900;font-stretch:62% 125%;src:url(data:font/woff2;base64,${font}) format("woff2")}
 html,body{margin:0;width:1200px;height:630px;background:${C.sand}}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px}
 svg{width:620px;height:auto;display:block}
-p{margin:0;font:700 60px/1 B;color:${C.deep};letter-spacing:-0.01em}
+p{margin:0;font:800 60px/1 B;font-stretch:118%;text-transform:uppercase;color:${C.deep};letter-spacing:-0.02em}
 </style></head><body>${logoSvg()}<p>Descobre Moçambique</p></body></html>`;
 const browser = await chromium.launch({ channel: "msedge" });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

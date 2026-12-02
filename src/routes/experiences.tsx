@@ -309,15 +309,22 @@ function ExperiencesPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Largest element of the page: shown at once (no entrance fade) so it paints with the first render. */}
-        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight flex items-center gap-3">
-            <Compass className="size-8 text-primary" /> {t("expTitle")}
+        <motion.div
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6 border-b border-border pb-6"
+        >
+          <p className="eyebrow text-primary">
+            {lang === "pt" ? "04 / Atividades locais" : "04 / Local activities"}
+          </p>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight flex items-center gap-3">
+            <Compass className="size-8 text-primary" aria-hidden="true" /> {t("expTitle")}
           </h1>
           <p className="text-muted-foreground mt-2">{t("expSub")}</p>
         </motion.div>
 
         {hasProvincePrefs && (
-          <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-primary/20 bg-accent px-4 py-3 flex-wrap">
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3 flex-wrap">
             <p className="text-sm">
               <Sparkles className="inline size-4 text-primary mr-1" />
               {showAllDestinations
@@ -355,10 +362,11 @@ function ExperiencesPage() {
             <button
               key={c.id}
               onClick={() => setFilter(c.id)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+              aria-pressed={filter === c.id}
+              className={`px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
                 filter === c.id
-                  ? "bg-primary text-primary-foreground shadow-[var(--shadow-elegant)]"
-                  : "bg-background border border-border hover:border-primary/40"
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-card border-border hover:border-primary"
               }`}
             >
               <InterestIcon id={c.id} className="mr-1.5" />
@@ -372,14 +380,14 @@ function ExperiencesPage() {
             {[0, 1, 2].map((i) => (
               <Card
                 key={i}
-                className="h-72 animate-pulse border-0 shadow-[var(--shadow-soft)] bg-muted/40"
+                className="h-72 animate-pulse border border-border shadow-none bg-muted/40"
               />
             ))}
           </div>
         )}
 
         {error && (
-          <Card className="border-0 shadow-[var(--shadow-soft)] p-6 text-center space-y-3">
+          <Card className="border border-border shadow-none p-6 text-center space-y-3">
             <p className="text-sm text-muted-foreground">
               {lang === "pt"
                 ? "Não foi possível carregar as experiências. Verifica a ligação e tenta novamente."
@@ -394,7 +402,8 @@ function ExperiencesPage() {
         {isEmpty && <JoinEkayaCard message={CONTENT_TXT[lang].emptyExperiences} />}
 
         {!loading && !error && !isEmpty && filtered.length === 0 && (
-          <Card className="border-0 shadow-[var(--shadow-soft)] p-6 text-center text-sm text-muted-foreground">
+          <Card className="texture-topo border border-border bg-card shadow-none p-8 text-center text-sm text-muted-foreground">
+            <Compass className="mx-auto mb-3 size-8 text-primary" aria-hidden="true" />
             {lang === "pt"
               ? "Nenhuma experiência corresponde a estes filtros."
               : "No experience matches these filters."}
@@ -412,49 +421,54 @@ function ExperiencesPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
               >
-                <Card className="overflow-hidden border-0 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)] transition-all h-full flex flex-col">
-                  <div className="relative h-48 overflow-hidden">
+                <Card className="overflow-hidden border border-border shadow-none hover:border-primary transition-colors h-full flex flex-col">
+                  <div className="relative h-48 overflow-hidden border-b border-border">
                     <img
                       src={exp.image}
                       alt={exp.title[lang]}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover"
                       loading="lazy"
                       decoding="async"
                     />
                     <PhotoCredit src={exp.image} />
                     <div className="absolute top-3 right-3 flex items-center gap-2">
-                      <Badge className="bg-primary text-primary-foreground border-0">
-                        <InterestIcon id={exp.category} className="mr-1" />
-                        {lang === "pt"
-                          ? CATEGORIES.find((c) => c.id === exp.category)?.labelPt
-                          : CATEGORIES.find((c) => c.id === exp.category)?.labelEn}
-                      </Badge>
                       <FavoriteButton itemId={exp.id} itemType="experience" size="sm" />
                     </div>
                   </div>
 
                   <div className="p-5 flex-1 flex flex-col">
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-2">
-                      <MapPin className="size-3" /> {exp.location}
-                    </div>
+                    <p className="eyebrow text-primary flex items-center gap-1.5 mb-2">
+                      <InterestIcon id={exp.category} />
+                      {[
+                        exp.province,
+                        lang === "pt"
+                          ? CATEGORIES.find((c) => c.id === exp.category)?.labelPt
+                          : CATEGORIES.find((c) => c.id === exp.category)?.labelEn,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
                     <h3 className="font-bold text-lg leading-tight">{exp.title[lang]}</h3>
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
+                      <MapPin className="size-3" aria-hidden="true" /> {exp.location}
+                    </div>
                     <p className="text-sm text-muted-foreground mt-2 line-clamp-3 flex-1">
                       {exp.description[lang]}
                     </p>
 
-                    <div className="flex items-center gap-4 text-xs text-muted-foreground mt-4">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono tabular-nums text-xs text-muted-foreground mt-4 pt-3 border-t border-border">
                       <span className="flex items-center gap-1">
-                        <Clock className="size-3" /> {exp.durationHours}{" "}
+                        <Clock className="size-3" aria-hidden="true" /> {exp.durationHours}{" "}
                         {exp.durationHours === 1 ? t("hour") : t("hours")}
                       </span>
                       <span className="flex items-center gap-1">
-                        <Users className="size-3" /> {exp.host}
+                        <Users className="size-3" aria-hidden="true" /> {exp.host}
                       </span>
                     </div>
 
-                    <div className="flex items-end justify-between mt-5 pt-4 border-t">
+                    <div className="flex items-end justify-between mt-4 pt-4 border-t border-border">
                       <div>
-                        <div className="text-2xl font-bold text-primary">
+                        <div className="font-mono tabular-nums text-2xl font-bold text-primary">
                           {exp.priceMzn === 0 ? (
                             formatPrice(0, lang)
                           ) : (
@@ -551,7 +565,7 @@ function ExperiencesPage() {
 
                 {form.date && (
                   <div className="col-span-2 rounded-lg border bg-muted/30 p-3">
-                    <p className="text-xs font-semibold uppercase text-muted-foreground mb-2">
+                    <p className="eyebrow text-muted-foreground mb-2">
                       {lang === "pt" ? "Escolhe o horário" : "Choose a time"} *
                     </p>
                     {loadingSlots && (
@@ -580,7 +594,7 @@ function ExperiencesPage() {
                           type="button"
                           disabled={!slot.available}
                           onClick={() => setForm((f) => ({ ...f, time: slot.startTime }))}
-                          className={`rounded-full border px-3 py-1.5 text-xs transition ${
+                          className={`rounded-full border px-3 py-1.5 font-mono tabular-nums text-xs transition-colors ${
                             form.time === slot.startTime
                               ? "border-primary bg-primary/10 font-semibold"
                               : "bg-background hover:bg-muted/60"
@@ -596,7 +610,7 @@ function ExperiencesPage() {
                       ))}
                     </div>
                     {selectedSlot && !selectedSlot.available && (
-                      <p className="mt-2 text-xs text-rose-600 dark:text-rose-400">
+                      <p className="mt-2 text-xs text-destructive">
                         {lang === "pt"
                           ? "Sem lugares disponíveis para este horário."
                           : "No seats available for this time."}
@@ -674,11 +688,11 @@ function ExperiencesPage() {
                 </div>
               </div>
 
-              <div className="mt-2 flex items-center justify-between rounded-lg bg-accent p-3">
+              <div className="mt-2 flex items-center justify-between rounded-lg border border-border bg-muted p-3">
                 <span className="text-sm text-muted-foreground">
                   {lang === "pt" ? "Total estimado" : "Estimated total"}
                 </span>
-                <span className="text-xl font-bold text-primary">
+                <span className="font-mono tabular-nums text-xl font-bold text-primary">
                   {formatPrice(openExp.priceMzn * form.people, lang)}
                 </span>
               </div>
@@ -712,7 +726,7 @@ function ExperiencesPage() {
           {confirmedBooking && (
             <>
               <DialogHeader>
-                <DialogTitle className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+                <DialogTitle className="flex items-center gap-2 text-success">
                   <CheckCircle2 className="size-6" />
                   {lang === "pt" ? "Pedido enviado!" : "Request sent!"}
                 </DialogTitle>
@@ -723,18 +737,21 @@ function ExperiencesPage() {
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="rounded-xl border bg-muted p-4 space-y-3">
+              <div className="rounded-lg border border-border bg-card p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs uppercase tracking-wide text-muted-foreground">
+                  <span className="eyebrow text-muted-foreground">
                     {lang === "pt" ? "Código" : "Code"}
                   </span>
                   <span className="font-mono font-bold text-primary">{confirmedBooking.code}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs uppercase tracking-wide text-muted-foreground">
+                  <span className="eyebrow text-muted-foreground">
                     {lang === "pt" ? "Estado" : "Status"}
                   </span>
-                  <Badge className="bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-0">
+                  <Badge
+                    variant="outline"
+                    className="border-attention text-attention bg-transparent"
+                  >
                     {lang === "pt" ? "Aguarda confirmação" : "Awaiting confirmation"}
                   </Badge>
                 </div>
@@ -798,7 +815,7 @@ function ExperiencesPage() {
                   <span className="text-sm text-muted-foreground">
                     {lang === "pt" ? "Total" : "Total"}
                   </span>
-                  <span className="text-2xl font-bold text-primary">
+                  <span className="font-mono tabular-nums text-2xl font-bold text-primary">
                     {confirmedBooking.totalMzn.toLocaleString()} MZN
                   </span>
                 </div>
@@ -840,7 +857,7 @@ function DetailRow({
     <div className="flex items-start gap-2">
       <span className="text-muted-foreground mt-0.5">{icon}</span>
       <div className="flex-1 min-w-0">
-        <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</p>
+        <p className="eyebrow text-muted-foreground">{label}</p>
         <p className="font-medium truncate">{value}</p>
       </div>
     </div>

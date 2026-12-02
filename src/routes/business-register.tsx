@@ -245,31 +245,34 @@ function BusinessRegisterPage() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-lg w-full bg-card rounded-[10px] shadow-[var(--shadow-soft)] p-10 text-center"
+          className="max-w-lg w-full bg-card border border-border rounded-lg p-10 text-center"
         >
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 200 }}
-            className="mx-auto size-24 rounded-full bg-success text-success-foreground flex items-center justify-center shadow-[var(--shadow-soft)]"
+            className="mx-auto size-24 rounded-full bg-success text-success-foreground flex items-center justify-center"
           >
             <Check className="size-12" />
           </motion.div>
-          <h1 className="mt-6 text-3xl font-bold">{t.successTitle}</h1>
+          <p className="mt-6 eyebrow text-muted-foreground">
+            {lang === "pt" ? "Registo · enviado" : "Registration · sent"}
+          </p>
+          <h1 className="mt-2 text-3xl font-expanded uppercase leading-none">{t.successTitle}</h1>
           <p className="mt-2 text-muted-foreground">{t.successBody}</p>
 
-          <div className="mt-6 flex items-start gap-3 text-left rounded-[10px] border border-border bg-accent p-4">
-            <Shield className="size-5 text-primary shrink-0 mt-0.5" />
+          <div className="mt-6 flex items-start gap-3 text-left rounded-md border border-attention bg-attention/10 p-4">
+            <Shield className="size-5 text-attention shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-accent-foreground">{t.pendingTitle}</p>
-              <p className="text-sm text-accent-foreground mt-1">{t.pendingBody}</p>
+              <p className="font-semibold text-foreground">{t.pendingTitle}</p>
+              <p className="text-sm text-foreground mt-1">{t.pendingBody}</p>
             </div>
           </div>
 
           {proofOutcome && (
             <p
               role="status"
-              className="mt-4 flex items-start gap-2 text-left text-sm rounded-[10px] border border-border bg-card p-4"
+              className="mt-4 flex items-start gap-2 text-left text-sm rounded-md border border-border p-4"
             >
               <FileCheck2 className="size-4 shrink-0 mt-0.5 text-primary" aria-hidden="true" />
               {proofOutcome.status === "ok"
@@ -284,11 +287,9 @@ function BusinessRegisterPage() {
           {showRewardOffer && (
             <section
               aria-labelledby="reward-offer-title"
-              className="mt-4 text-left rounded-[10px] border border-border bg-card p-4"
+              className="mt-4 text-left rounded-md border border-border p-4"
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {offer.optional}
-              </p>
+              <p className="eyebrow text-muted-foreground">{offer.optional}</p>
               <h2 id="reward-offer-title" className="mt-1 font-semibold flex items-center gap-2">
                 <Gift className="size-4 text-primary shrink-0" aria-hidden="true" />
                 {offer.title}
@@ -313,7 +314,7 @@ function BusinessRegisterPage() {
 
           <button
             onClick={() => navigate({ to: "/business-dashboard", search: { status: "all" } })}
-            className="mt-6 w-full py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-[var(--shadow-soft)] hover:opacity-95 transition"
+            className="mt-6 w-full py-3 rounded-md bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition"
           >
             {t.goDashboard}
           </button>
@@ -335,11 +336,14 @@ function BusinessRegisterPage() {
           </button>
           {isAuthenticated && (
             <div className="flex items-center gap-2">
+              <span className="eyebrow text-muted-foreground tabular-nums">
+                {lang === "pt" ? "Passo" : "Step"} 0{step} / 02
+              </span>
               <div
-                className={`h-2 w-12 rounded-full transition ${step >= 1 ? "bg-teal-600" : "bg-muted"}`}
+                className={`h-1.5 w-10 rounded-sm transition ${step >= 1 ? "bg-primary" : "bg-muted"}`}
               />
               <div
-                className={`h-2 w-12 rounded-full transition ${step >= 2 ? "bg-teal-600" : "bg-muted"}`}
+                className={`h-1.5 w-10 rounded-sm transition ${step >= 2 ? "bg-primary" : "bg-muted"}`}
               />
             </div>
           )}
@@ -362,204 +366,223 @@ function BusinessRegisterPage() {
         </div>
       </div>
 
-      {/* Hero */}
-      <div className="max-w-4xl mx-auto px-6 pt-10 text-center">
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring" }}
-          className="mx-auto size-20 rounded-[10px] bg-primary text-primary-foreground flex items-center justify-center shadow-[var(--shadow-soft)]"
-        >
-          <Store className="size-10" />
-        </motion.div>
-        <h1 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight">{t.heroTitle}</h1>
-        <p className="mt-2 text-muted-foreground">{t.heroSub}</p>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-6 py-10">
-        {isLoading ? (
-          <p className="text-center text-sm text-muted-foreground">{t.loading}</p>
-        ) : !isAuthenticated ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-lg mx-auto bg-card shadow-[var(--shadow-soft)] rounded-[10px] p-8 text-center"
-          >
-            <h2 className="text-xl font-bold">{t.gateTitle}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{t.gateBody}</p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <Link
-                to="/signup"
-                search={RETURN_SEARCH}
-                className="inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-primary-foreground font-semibold shadow-[var(--shadow-soft)] hover:opacity-95 transition"
-              >
-                <UserPlus className="size-4" /> {t.createAccount}
-              </Link>
-              <Link
-                to="/login"
-                search={RETURN_SEARCH}
-                className="inline-flex items-center justify-center gap-2 py-3 rounded-xl border border-border bg-card text-foreground font-semibold hover:bg-muted transition"
-              >
-                <LogIn className="size-4" /> {t.signIn}
-              </Link>
+      <main>
+        {/* Hero */}
+        <div className="texture-topo bg-background border-b border-border">
+          <div className="max-w-4xl mx-auto px-6 py-10">
+            <div className="bg-card border border-border rounded-lg p-6 text-center">
+              <div className="mx-auto size-16 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
+                <Store className="size-8" />
+              </div>
+              <p className="mt-4 eyebrow text-muted-foreground">
+                {lang === "pt" ? "Para negócios · registo" : "For businesses · registration"}
+              </p>
+              <h1 className="mt-2 text-3xl md:text-4xl">{t.heroTitle}</h1>
+              <p className="mt-2 text-muted-foreground">{t.heroSub}</p>
             </div>
-          </motion.div>
-        ) : (
-          <AnimatePresence mode="wait">
-            {step === 1 && (
-              <motion.div
-                key="step1"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                className="grid md:grid-cols-2 gap-6"
-              >
-                <motion.button
-                  onClick={() => {
-                    setBusinessType("large");
-                    setStep(2);
-                  }}
-                  className="text-left bg-card shadow-[var(--shadow-soft)] rounded-[10px] p-8 border-2 border-transparent hover:border-teal-500 transition"
+          </div>
+        </div>
+
+        <div className="max-w-4xl mx-auto px-6 py-10">
+          {isLoading ? (
+            <p className="text-center text-sm text-muted-foreground">{t.loading}</p>
+          ) : !isAuthenticated ? (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="max-w-lg mx-auto bg-card border border-border rounded-lg p-8 text-center"
+            >
+              <h2 className="text-xl">{t.gateTitle}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{t.gateBody}</p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <Link
+                  to="/signup"
+                  search={RETURN_SEARCH}
+                  className="inline-flex items-center justify-center gap-2 py-3 rounded-md bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition"
                 >
-                  <div className="size-16 rounded-[10px] bg-primary text-primary-foreground flex items-center justify-center">
-                    <Building2 className="size-8" />
-                  </div>
-                  <h3 className="mt-4 text-xl font-bold">{t.large}</h3>
-                  <p className="mt-1 text-muted-foreground text-sm">{t.largeDesc}</p>
-                  <div className="mt-4 flex items-center gap-2 text-teal-700 dark:text-teal-300 font-semibold">
-                    <Sparkles className="size-4" /> {t.select}
-                  </div>
-                </motion.button>
-
-                <motion.button
-                  onClick={() => {
-                    setBusinessType("small");
-                    setStep(2);
-                  }}
-                  className="text-left bg-card shadow-[var(--shadow-soft)] rounded-[10px] p-8 border-2 border-transparent hover:border-primary transition"
+                  <UserPlus className="size-4" /> {t.createAccount}
+                </Link>
+                <Link
+                  to="/login"
+                  search={RETURN_SEARCH}
+                  className="inline-flex items-center justify-center gap-2 py-3 rounded-md border border-input bg-card text-foreground font-semibold hover:bg-muted transition"
                 >
-                  <div className="size-16 rounded-[10px] bg-accent text-accent-foreground flex items-center justify-center">
-                    <ShoppingBag className="size-8" />
-                  </div>
-                  <h3 className="mt-4 text-xl font-bold">{t.small}</h3>
-                  <p className="mt-1 text-muted-foreground text-sm">{t.smallDesc}</p>
-                  <div className="mt-4 flex items-center gap-2 text-primary font-semibold">
-                    <Sparkles className="size-4" /> {t.select}
-                  </div>
-                </motion.button>
-              </motion.div>
-            )}
+                  <LogIn className="size-4" /> {t.signIn}
+                </Link>
+              </div>
+            </motion.div>
+          ) : (
+            <AnimatePresence mode="wait">
+              {step === 1 && (
+                <motion.div
+                  key="step1"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="grid md:grid-cols-2 gap-6"
+                >
+                  <motion.button
+                    onClick={() => {
+                      setBusinessType("large");
+                      setStep(2);
+                    }}
+                    className="text-left bg-card rounded-lg p-8 border border-border hover:border-primary transition"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="size-14 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
+                        <Building2 className="size-7" />
+                      </div>
+                      <span className="eyebrow text-muted-foreground" aria-hidden="true">
+                        01
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-xl font-expanded uppercase">{t.large}</h3>
+                    <p className="mt-1 text-muted-foreground text-sm">{t.largeDesc}</p>
+                    <div className="mt-4 flex items-center gap-2 text-primary font-semibold">
+                      <Sparkles className="size-4" /> {t.select}
+                    </div>
+                  </motion.button>
 
-            {step === 2 && businessType && (
-              <motion.form
-                key="step2"
-                initial={{ x: 100, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: -100, opacity: 0 }}
-                onSubmit={handleSubmit}
-                className="bg-card shadow-[var(--shadow-soft)] rounded-[10px] p-8"
-              >
-                <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold bg-accent text-accent-foreground">
-                  {businessType === "large" ? t.large : t.small}
-                </span>
+                  <motion.button
+                    onClick={() => {
+                      setBusinessType("small");
+                      setStep(2);
+                    }}
+                    className="text-left bg-card rounded-lg p-8 border border-border hover:border-primary transition"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="size-14 rounded-md bg-muted text-foreground flex items-center justify-center">
+                        <ShoppingBag className="size-7" />
+                      </div>
+                      <span className="eyebrow text-muted-foreground" aria-hidden="true">
+                        02
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-xl font-expanded uppercase">{t.small}</h3>
+                    <p className="mt-1 text-muted-foreground text-sm">{t.smallDesc}</p>
+                    <div className="mt-4 flex items-center gap-2 text-primary font-semibold">
+                      <Sparkles className="size-4" /> {t.select}
+                    </div>
+                  </motion.button>
+                </motion.div>
+              )}
 
-                <h2 className="mt-4 text-xl font-bold">{t.info}</h2>
-                <div className="mt-4 grid gap-4">
-                  <Field icon={<Store className="size-4" />} label={t.name}>
-                    <input
-                      value={businessName}
-                      onChange={(e) => setBusinessName(e.target.value)}
-                      className={inputClass}
-                      required
-                    />
-                  </Field>
-                  <Field icon={<Tag className="size-4" />} label={t.category}>
-                    <select
-                      value={category}
-                      onChange={(e) => setCategory(e.target.value)}
-                      className={inputClass}
-                      required
-                    >
-                      <option value="">
-                        {loadingCategories ? t.loading : t.selectPlaceholder}
-                      </option>
-                      {categories.map((c) => (
-                        <option key={c.code} value={c.code}>
-                          {c.name[lang]}
+              {step === 2 && businessType && (
+                <motion.form
+                  key="step2"
+                  initial={{ x: 100, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  exit={{ x: -100, opacity: 0 }}
+                  onSubmit={handleSubmit}
+                  className="bg-card border border-border rounded-lg p-8"
+                >
+                  <span className="eyebrow inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-muted-foreground">
+                    {businessType === "large" ? t.large : t.small}
+                  </span>
+
+                  <p className="mt-4 eyebrow text-muted-foreground" aria-hidden="true">
+                    02 / 02
+                  </p>
+                  <h2 className="mt-1 text-xl">{t.info}</h2>
+                  <div className="mt-4 grid gap-4 border-t border-border pt-4">
+                    <Field icon={<Store className="size-4" />} label={t.name}>
+                      <input
+                        value={businessName}
+                        onChange={(e) => setBusinessName(e.target.value)}
+                        className={inputClass}
+                        required
+                      />
+                    </Field>
+                    <Field icon={<Tag className="size-4" />} label={t.category}>
+                      <select
+                        value={category}
+                        onChange={(e) => setCategory(e.target.value)}
+                        className={inputClass}
+                        required
+                      >
+                        <option value="">
+                          {loadingCategories ? t.loading : t.selectPlaceholder}
                         </option>
-                      ))}
-                    </select>
-                  </Field>
-                  <Field icon={<MapPin className="size-4" />} label={t.province}>
-                    <select
-                      value={provinceCode}
-                      onChange={(e) => setProvinceCode(e.target.value)}
-                      className={inputClass}
-                      required
-                    >
-                      <option value="">{loadingProvinces ? t.loading : t.selectPlaceholder}</option>
-                      {provinces.map((p) => (
-                        <option key={p.id} value={p.code}>
-                          {p.name[lang]}
+                        {categories.map((c) => (
+                          <option key={c.code} value={c.code}>
+                            {c.name[lang]}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field icon={<MapPin className="size-4" />} label={t.province}>
+                      <select
+                        value={provinceCode}
+                        onChange={(e) => setProvinceCode(e.target.value)}
+                        className={inputClass}
+                        required
+                      >
+                        <option value="">
+                          {loadingProvinces ? t.loading : t.selectPlaceholder}
                         </option>
-                      ))}
-                    </select>
-                  </Field>
-                  <Field icon={<MapPin className="size-4" />} label={t.location}>
-                    <input
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
-                      className={inputClass}
-                      required
-                    />
-                  </Field>
-                  <Field icon={<FileText className="size-4" />} label={t.description}>
-                    <textarea
-                      value={description}
-                      onChange={(e) => setDescription(e.target.value)}
-                      rows={4}
-                      className={inputClass}
-                      required
-                    />
-                  </Field>
-                  <Field icon={<Phone className="size-4" />} label={t.contact}>
-                    <input
-                      type="tel"
-                      value={contact}
-                      onChange={(e) => setContact(e.target.value)}
-                      placeholder="+258 84 123 4567"
-                      className={inputClass}
-                      required
-                    />
-                  </Field>
-                </div>
+                        {provinces.map((p) => (
+                          <option key={p.id} value={p.code}>
+                            {p.name[lang]}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field icon={<MapPin className="size-4" />} label={t.location}>
+                      <input
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                        className={inputClass}
+                        required
+                      />
+                    </Field>
+                    <Field icon={<FileText className="size-4" />} label={t.description}>
+                      <textarea
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        rows={4}
+                        className={inputClass}
+                        required
+                      />
+                    </Field>
+                    <Field icon={<Phone className="size-4" />} label={t.contact}>
+                      <input
+                        type="tel"
+                        value={contact}
+                        onChange={(e) => setContact(e.target.value)}
+                        placeholder="+258 84 123 4567"
+                        className={inputClass}
+                        required
+                      />
+                    </Field>
+                  </div>
 
-                {BUSINESS_PROOF_ENABLED && (
-                  <BusinessProofFields value={proof} onChange={setProof} />
-                )}
+                  {BUSINESS_PROOF_ENABLED && (
+                    <BusinessProofFields value={proof} onChange={setProof} />
+                  )}
 
-                <div className="mt-6">
-                  <CommissionCard />
-                </div>
+                  <div className="mt-6">
+                    <CommissionCard />
+                  </div>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="mt-8 w-full py-4 rounded-md bg-primary text-primary-foreground font-semibold hover:bg-primary-glow transition disabled:opacity-70"
-                >
-                  {submitting ? t.submitting : t.submit}
-                </button>
-              </motion.form>
-            )}
-          </AnimatePresence>
-        )}
-      </div>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="mt-8 w-full py-4 rounded-md bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition disabled:opacity-70"
+                  >
+                    {submitting ? t.submitting : t.submit}
+                  </button>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          )}
+        </div>
+      </main>
     </div>
   );
 }
 
 const inputClass =
-  "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition";
+  "w-full rounded-sm border border-input bg-background px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring focus:border-ring transition";
 
 function Field({
   icon,
@@ -573,7 +596,7 @@ function Field({
   return (
     <label className="block">
       <span className="flex items-center gap-2 text-sm font-semibold text-foreground mb-1">
-        <span className="text-teal-700 dark:text-teal-300">{icon}</span> {label}
+        <span className="text-primary">{icon}</span> {label}
       </span>
       {children}
     </label>

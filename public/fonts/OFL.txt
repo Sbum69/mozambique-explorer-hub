@@ -1,8 +1,9 @@
 Fonts in this folder:
-- Atkinson Hyperlegible: Copyright 2020 Braille Institute of America, Inc.
-- Bricolage Grotesque: Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+- Archivo: Copyright 2019 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+- Instrument Serif: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+- JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
-Both are licensed under the SIL Open Font License, Version 1.1 (text below).
+All are licensed under the SIL Open Font License, Version 1.1 (text below).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

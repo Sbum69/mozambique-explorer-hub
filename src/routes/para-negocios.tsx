@@ -73,32 +73,43 @@ function ForBusinessPage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 py-10 space-y-12">
-        <section className="space-y-4 max-w-3xl">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">{t.heroTitle}</h1>
-          <p className="text-lg text-muted-foreground">{t.heroBody}</p>
-          <div className="flex flex-wrap gap-2">
-            <Button asChild>
-              <a href="#pedido">{t.ctaInterest}</a>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/business-register">{t.ctaRegister}</Link>
-            </Button>
-            <Button asChild variant="ghost">
-              <Link to="/precos-e-reembolsos">{LEGAL_TXT[lang].pricing}</Link>
-            </Button>
+        <section className="texture-topo bg-background border border-border rounded-lg p-4 sm:p-8">
+          <div className="space-y-4 max-w-3xl bg-card border border-border rounded-lg p-6">
+            <p className="eyebrow text-muted-foreground">
+              {lang === "pt" ? "EKAYA · para negócios" : "EKAYA · for businesses"}
+            </p>
+            <h1 className="text-3xl sm:text-4xl">{t.heroTitle}</h1>
+            <p className="text-lg text-muted-foreground">{t.heroBody}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild>
+                <a href="#pedido">{t.ctaInterest}</a>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/business-register">{t.ctaRegister}</Link>
+              </Button>
+              <Button asChild variant="ghost">
+                <Link to="/precos-e-reembolsos">{LEGAL_TXT[lang].pricing}</Link>
+              </Button>
+            </div>
           </div>
         </section>
 
-        <section className="grid gap-6 md:grid-cols-2" aria-label={t.freeTitle}>
-          <Card className="p-5 space-y-2">
-            <h2 className="flex items-center gap-2 text-lg font-bold">
+        <section className="grid gap-4 md:grid-cols-2" aria-label={t.freeTitle}>
+          <Card className="p-5 space-y-2 rounded-lg border-border shadow-none">
+            <p className="eyebrow text-muted-foreground" aria-hidden="true">
+              01
+            </p>
+            <h2 className="flex items-center gap-2 text-lg">
               <Store className="size-5 text-primary" aria-hidden="true" />
               {t.freeTitle}
             </h2>
             <p className="text-sm">{t.freeBody}</p>
           </Card>
-          <Card className="p-5 space-y-2">
-            <h2 className="flex items-center gap-2 text-lg font-bold">
+          <Card className="p-5 space-y-2 rounded-lg border-border shadow-none">
+            <p className="eyebrow text-muted-foreground" aria-hidden="true">
+              02
+            </p>
+            <h2 className="flex items-center gap-2 text-lg">
               <Megaphone className="size-5 text-primary" aria-hidden="true" />
               {t.highlightsTitle}
             </h2>
@@ -118,7 +129,10 @@ function ForBusinessPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-2xl font-bold">{t.commissionTitle}</h2>
+          <p className="eyebrow text-muted-foreground">
+            {lang === "pt" ? "03 / Comissão" : "03 / Commission"}
+          </p>
+          <h2 className="text-2xl">{t.commissionTitle}</h2>
           <p className="text-muted-foreground">{t.commissionBody}</p>
           <div className="max-w-xl">
             <CommissionCard />
@@ -127,7 +141,7 @@ function ForBusinessPage() {
 
         {cfg.data && cfg.data.founderCap > 0 && (
           <section className="space-y-2 max-w-3xl">
-            <h2 className="flex items-center gap-2 text-2xl font-bold">
+            <h2 className="flex items-center gap-2 text-2xl">
               <BadgeCheck className="size-6 text-primary" aria-hidden="true" />
               {t.founderTitle}
             </h2>
@@ -139,7 +153,7 @@ function ForBusinessPage() {
                 cfg.data.founderFreeHighlights,
               )}
             </p>
-            <p className="font-semibold" role="status">
+            <p className="font-semibold font-mono tabular-nums" role="status">
               {places.isError
                 ? t.founderUnknown
                 : places.data != null
@@ -150,10 +164,13 @@ function ForBusinessPage() {
         )}
 
         <section className="space-y-3 max-w-3xl" aria-labelledby="faq-h">
-          <h2 id="faq-h" className="text-2xl font-bold">
+          <p className="eyebrow text-muted-foreground">
+            {lang === "pt" ? "Perguntas" : "Questions"}
+          </p>
+          <h2 id="faq-h" className="text-2xl">
             {t.faqTitle}
           </h2>
-          <div className="divide-y divide-border rounded-[10px] border border-border">
+          <div className="divide-y divide-border rounded-lg border border-border bg-card">
             {t.faq.map((f) => (
               <details key={f.q} className="group p-4">
                 <summary className="cursor-pointer font-semibold">{f.q}</summary>
@@ -231,16 +248,19 @@ function LeadForm() {
 
   return (
     <section id="pedido" className="scroll-mt-20 max-w-2xl space-y-3" aria-labelledby="pedido-h">
-      <h2 id="pedido-h" className="text-2xl font-bold">
+      <p className="eyebrow text-muted-foreground">
+        {lang === "pt" ? "Pedido de contacto" : "Contact request"}
+      </p>
+      <h2 id="pedido-h" className="text-2xl">
         {t.formTitle}
       </h2>
       {sent ? (
-        <Card role="status" className="p-5 flex items-start gap-3">
+        <Card role="status" className="p-5 flex items-start gap-3 rounded-lg shadow-none">
           <CheckCircle2 className="size-5 text-primary shrink-0" aria-hidden="true" />
           <p>{t.sent}</p>
         </Card>
       ) : (
-        <Card className="p-5">
+        <Card className="p-5 rounded-lg shadow-none">
           <p className="text-sm text-muted-foreground mb-4">{t.formIntro}</p>
           <form
             className="grid gap-4 sm:grid-cols-2"

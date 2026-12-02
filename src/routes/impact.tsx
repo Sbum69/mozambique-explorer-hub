@@ -63,7 +63,7 @@ function ImpactPage() {
             <BackButton fallback="auto" />
             <div className="min-w-0">
               <h1 className="font-bold text-base sm:text-lg truncate">{t("impactTitle")}</h1>
-              <p className="text-xs text-muted-foreground truncate">{t("impactSubtitle")}</p>
+              <p className="eyebrow text-muted-foreground truncate">{t("impactSubtitle")}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -112,7 +112,7 @@ class ErrorCatcher extends Component<
     if (!this.state.err) return this.props.children;
     const pt = this.props.lang === "pt";
     return (
-      <Card className="p-6 text-center space-y-3" role="alert">
+      <Card className="p-6 text-center space-y-3 border border-border shadow-none" role="alert">
         <p>
           {pt ? "Não foi possível carregar as estatísticas." : "Could not load the statistics."}
         </p>
@@ -229,8 +229,8 @@ function Stats() {
   ];
 
   const Source = () => (
-    <p className="text-xs text-muted-foreground flex items-center gap-1.5 mt-1">
-      <Database className="size-3.5" />
+    <p className="eyebrow tabular-nums text-muted-foreground flex items-center gap-1.5 mt-2">
+      <Database className="size-3.5" aria-hidden="true" />
       {lang === "pt"
         ? `Dados de ${when} · Base de dados EKAYA, contagem em tempo real`
         : `Data as of ${when} · EKAYA database, live count`}
@@ -240,6 +240,9 @@ function Stats() {
   return (
     <>
       <section aria-labelledby="platform-h">
+        <p className="eyebrow text-primary mb-2">
+          {lang === "pt" ? "01 / Plataforma" : "01 / Platform"}
+        </p>
         <h2 id="platform-h" className="text-2xl sm:text-3xl font-bold">
           {lang === "pt" ? "Métricas da plataforma" : "Platform metrics"}
         </h2>
@@ -249,19 +252,26 @@ function Stats() {
             : "What exists today in the catalogue and platform. This is not realised tourism."}
         </p>
         <Source />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px mt-5 overflow-hidden rounded-lg border border-border bg-border">
           {platform.map((k) => (
-            <Card key={k.label.en} className="p-5">
-              <k.icon className="size-6 text-primary" aria-hidden />
-              <p className="mt-3 text-3xl font-bold tabular-nums">{k.n.toLocaleString()}</p>
-              <p className="text-sm font-medium">{tx(k.label)}</p>
+            <div key={k.label.en} className="bg-card p-5">
+              <p className="eyebrow text-muted-foreground flex items-center gap-1.5">
+                <k.icon className="size-3.5 text-primary" aria-hidden />
+                {tx(k.label)}
+              </p>
+              <p className="mt-3 font-mono text-4xl font-bold tabular-nums">
+                {k.n.toLocaleString()}
+              </p>
               {k.note && <p className="text-xs text-muted-foreground mt-1">{tx(k.note)}</p>}
-            </Card>
+            </div>
           ))}
         </div>
       </section>
 
       <section aria-labelledby="verified-h">
+        <p className="eyebrow text-primary mb-2">
+          {lang === "pt" ? "02 / Verificado" : "02 / Verified"}
+        </p>
         <h2 id="verified-h" className="text-2xl sm:text-3xl font-bold">
           {lang === "pt" ? "Impacto verificado" : "Verified impact"}
         </h2>
@@ -272,7 +282,7 @@ function Stats() {
         </p>
         <Source />
         {!view.hasVerifiedImpact && (
-          <Card className="p-5 mt-5 border-dashed">
+          <Card className="texture-topo p-5 mt-5 border border-dashed border-border shadow-none">
             <p className="font-medium">
               {lang === "pt"
                 ? "Ainda não há impacto verificado registado."
@@ -285,14 +295,18 @@ function Stats() {
             </p>
           </Card>
         )}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px mt-5 overflow-hidden rounded-lg border border-border bg-border">
           {verified.map((k) => (
-            <Card key={k.label.en} className="p-5">
-              <k.icon className="size-6 text-primary" aria-hidden />
-              <p className="mt-3 text-3xl font-bold tabular-nums">{k.n.toLocaleString()}</p>
-              <p className="text-sm font-medium">{tx(k.label)}</p>
+            <div key={k.label.en} className="bg-card p-5">
+              <p className="eyebrow text-muted-foreground flex items-center gap-1.5">
+                <k.icon className="size-3.5 text-primary" aria-hidden />
+                {tx(k.label)}
+              </p>
+              <p className="mt-3 font-mono text-4xl font-bold tabular-nums">
+                {k.n.toLocaleString()}
+              </p>
               <p className="text-xs text-muted-foreground mt-1">{tx(k.rule)}</p>
-            </Card>
+            </div>
           ))}
         </div>
         <p className="text-xs text-muted-foreground mt-4">
@@ -316,10 +330,13 @@ function ProvinceSection({
   const { lang } = useLang();
   return (
     <section aria-labelledby="prov-h">
+      <p className="eyebrow text-primary mb-2">
+        {lang === "pt" ? "03 / Províncias" : "03 / Provinces"}
+      </p>
       <h2 id="prov-h" className="text-2xl sm:text-3xl font-bold">
         {lang === "pt" ? "Atividades ativas por província" : "Active activities by province"}
       </h2>
-      <Card className="p-6 mt-5">
+      <Card className="p-6 mt-5 border border-border shadow-none">
         {view.provinceRows.length === 0 ? (
           <p className="text-muted-foreground">
             {lang === "pt" ? "Ainda não há atividades ativas." : "No active activities yet."}
@@ -330,18 +347,18 @@ function ProvinceSection({
               <div key={r.name}>
                 <div className="flex justify-between text-sm font-medium mb-1.5">
                   <span className="capitalize">{r.name}</span>
-                  <span className="text-muted-foreground">
+                  <span className="font-mono tabular-nums text-muted-foreground">
                     {r.count} · {r.pct}%
                   </span>
                 </div>
-                <div className="h-3 w-full bg-muted rounded-full overflow-hidden">
-                  <div className="h-full bg-primary rounded-full" style={{ width: `${r.pct}%` }} />
+                <div className="h-2 w-full bg-muted rounded-sm overflow-hidden" aria-hidden="true">
+                  <div className="h-full bg-primary" style={{ width: `${r.pct}%` }} />
                 </div>
               </div>
             ))}
           </div>
         )}
-        <p className="text-sm text-muted-foreground mt-5">
+        <p className="text-sm text-muted-foreground mt-5 pt-4 border-t border-border">
           {view.verifiedProvinceRows.length === 0
             ? lang === "pt"
               ? "Reservas concluídas por província: aparecem quando uma província tiver pelo menos 3 (para proteger a privacidade)."
@@ -384,10 +401,13 @@ function Areas() {
   const { t, lang } = useLang();
   return (
     <section>
+      <p className="eyebrow text-primary mb-2">
+        {lang === "pt" ? "04 / Áreas de impacto" : "04 / Impact areas"}
+      </p>
       <h2 className="text-2xl sm:text-3xl font-bold mb-5">{t("impactAreas")}</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {AREAS.map((a) => (
-          <Card key={a.title.en} className="p-6 h-full">
+          <Card key={a.title.en} className="p-6 h-full border border-border shadow-none">
             <a.icon className="size-7 text-primary mb-3" aria-hidden />
             <h3 className="font-bold text-lg">{a.title[lang]}</h3>
             <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{a.desc[lang]}</p>

@@ -15,10 +15,7 @@ export function SupportSection({ lang, onNavigate }: { lang: Lang; onNavigate?: 
     "flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   return (
     <section aria-labelledby={headingId}>
-      <h3
-        id={headingId}
-        className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground px-2 mb-2"
-      >
+      <h3 id={headingId} className="eyebrow text-muted-foreground px-2 mb-2">
         {t.title}
       </h3>
       <p className="px-3 mb-2 text-xs text-muted-foreground">{t.when}</p>
@@ -26,14 +23,14 @@ export function SupportSection({ lang, onNavigate }: { lang: Lang; onNavigate?: 
         <li>
           <a href={c.mailto} className={link} aria-label={t.emailLabel(c.email)}>
             <Mail className="size-4 shrink-0" aria-hidden="true" />
-            <span className="flex-1 break-all">{c.email}</span>
+            <span className="flex-1 break-all font-mono text-xs">{c.email}</span>
           </a>
         </li>
         {c.phone && (
           <li>
             <a href={c.phone.tel} className={link} aria-label={t.phoneLabel(c.phone.label)}>
               <Phone className="size-4 shrink-0" aria-hidden="true" />
-              <span className="flex-1">{c.phone.label}</span>
+              <span className="flex-1 font-mono text-xs tabular-nums">{c.phone.label}</span>
             </a>
           </li>
         )}

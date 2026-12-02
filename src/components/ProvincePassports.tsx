@@ -52,7 +52,7 @@ export function ProvincePassports({ state, lang }: { state: GameState; lang: "pt
       </p>
 
       {grand && (
-        <div className="mt-4 rounded-[10px] border border-border bg-card p-4 flex flex-wrap items-center gap-3">
+        <div className="mt-4 rounded-lg border border-border bg-card p-4 flex flex-wrap items-center gap-3">
           <div className="flex-1 min-w-[12rem]">
             <p className="font-semibold">{pt ? "Grande Viagem" : "Grand Tour"}</p>
             <p className="text-sm text-muted-foreground">
@@ -74,16 +74,26 @@ export function ProvincePassports({ state, lang }: { state: GameState; lang: "pt
 
       {regions.map(({ region, items }) => (
         <div key={region} className="mt-5">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {REGION_LABEL[region][lang]}
-          </h3>
+          <h3 className="eyebrow text-muted-foreground">{REGION_LABEL[region][lang]}</h3>
           <ul className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {items.map(({ code, name, game }) => (
               <li
                 key={code}
-                className={`rounded-[10px] border p-4 ${state.completed[game.key] ? "border-primary bg-accent" : "border-border bg-card"}`}
+                className={`rounded-lg border bg-card p-4 ${state.completed[game.key] ? "border-primary" : "border-dashed border-border"}`}
               >
-                <p className="font-semibold">{name}</p>
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`hex size-10 shrink-0 flex items-center justify-center ${state.completed[game.key] ? "bg-warning text-warning-foreground" : "bg-muted text-muted-foreground"}`}
+                    aria-hidden
+                  >
+                    {state.completed[game.key] ? (
+                      <CheckCircle2 className="size-4" />
+                    ) : (
+                      <RouteIcon className="size-4" />
+                    )}
+                  </div>
+                  <p className="font-semibold">{name}</p>
+                </div>
                 <div className="mt-2">
                   <PassportStatus done={dateOf(game.key)} xp={game.xp} pt={pt} />
                 </div>
@@ -118,7 +128,7 @@ function PassportStatus({ done, xp, pt }: { done: string | null; xp: number; pt:
       {pt ? `Ganho a ${done}` : `Won on ${done}`}
     </Badge>
   ) : (
-    <Badge variant="outline">
+    <Badge variant="outline" className="font-mono tabular-nums">
       {pt ? "Por ganhar" : "Not yet won"} · {xp} XP
     </Badge>
   );

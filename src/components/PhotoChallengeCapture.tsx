@@ -90,7 +90,7 @@ export function PhotoChallengeCapture({ onPhoto }: Props) {
   };
 
   return (
-    <div className="rounded-xl border bg-muted/30 p-4">
+    <div className="rounded-md border bg-muted/30 p-4">
       <p className="text-xs font-bold uppercase text-muted-foreground mb-2 flex items-center gap-1">
         <Camera className="size-3.5" /> Prova fotográfica obrigatória
       </p>
@@ -119,7 +119,7 @@ export function PhotoChallengeCapture({ onPhoto }: Props) {
 
       {stage === "live" && (
         <div className="space-y-3">
-          <div className="relative rounded-xl overflow-hidden bg-black aspect-[3/4] max-h-64 mx-auto">
+          <div className="relative rounded-md overflow-hidden bg-black aspect-[3/4] max-h-64 mx-auto">
             <video ref={videoRef} playsInline muted className="w-full h-full object-cover" />
           </div>
           <Button onClick={shoot} className="w-full">
@@ -134,7 +134,7 @@ export function PhotoChallengeCapture({ onPhoto }: Props) {
           animate={{ opacity: 1, scale: 1 }}
           className="space-y-3"
         >
-          <div className="relative rounded-xl overflow-hidden border">
+          <div className="relative rounded-md overflow-hidden border">
             <img
               src={photo}
               alt={lang === "pt" ? "Prova fotográfica do desafio" : "Photo proof for the challenge"}

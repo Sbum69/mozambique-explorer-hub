@@ -35,7 +35,7 @@ function PreferencesPage() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-muted">
+    <div className="min-h-screen bg-background texture-topo">
       <OnboardingModal
         open
         initial={{

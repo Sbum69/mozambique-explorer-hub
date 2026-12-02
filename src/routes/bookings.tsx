@@ -1,6 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import {
   Calendar,
   CalendarCheck,
@@ -48,6 +47,7 @@ import {
   type BookingStatus,
 } from "@/lib/bookings";
 import { requireAuthenticatedUser } from "@/lib/auth";
+import { isPastDay } from "@/lib/maputo-date";
 import { BackButton } from "@/components/BackButton";
 
 export const Route = createFileRoute("/bookings")({
@@ -76,28 +76,32 @@ const STATUS_STYLE: Record<BookingStatus, { pt: string; en: string; className: s
   pending: {
     pt: "Pendente",
     en: "Pending",
-    className: "bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300",
+    className: "bg-transparent border-attention text-attention",
   },
   confirmed: {
     pt: "Confirmada",
     en: "Confirmed",
-    className: "bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300",
+    className: "bg-primary border-primary text-primary-foreground",
   },
   rejected: {
     pt: "Rejeitada",
     en: "Rejected",
-    className: "bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400",
+    className: "bg-transparent border-destructive text-destructive",
   },
-  cancelled: { pt: "Cancelada", en: "Cancelled", className: "bg-muted text-muted-foreground" },
+  cancelled: {
+    pt: "Cancelada",
+    en: "Cancelled",
+    className: "bg-transparent border-border text-muted-foreground",
+  },
   completed: {
     pt: "Concluída",
     en: "Completed",
-    className: "bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400",
+    className: "bg-transparent border-border text-muted-foreground",
   },
   no_show: {
     pt: "Não compareceu",
     en: "No-show",
-    className: "bg-orange-100 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300",
+    className: "bg-transparent border-border text-muted-foreground",
   },
 };
 
@@ -151,6 +155,20 @@ function BookingsPage() {
 
   const open = bookings.find((b) => b.id === openId) ?? null;
 
+  // Next booking (pending or confirmed, today or later in Mozambique time): the list comes newest
+  // date first, so the next one is the last match.
+  const featured = useMemo(() => {
+    const upcoming = visible.filter(
+      (b) => (b.status === "pending" || b.status === "confirmed") && !isPastDay(b.date),
+    );
+    return upcoming.length ? upcoming[upcoming.length - 1] : null;
+  }, [visible]);
+  const others = featured ? visible.filter((b) => b.id !== featured.id) : visible;
+  const openBooking = (id: string) => {
+    setCancelError(null);
+    setOpenId(id);
+  };
+
   const doCancel = async () => {
     if (!open) return;
     setCancelling(true);
@@ -192,9 +210,12 @@ function BookingsPage() {
       </nav>
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
+        <header className="mb-6">
+          <p className="eyebrow text-primary">
+            {pt ? "A minha casa · Reservas" : "My home · Bookings"}
+          </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight flex items-center gap-3">
-            <CalendarCheck className="size-8 text-primary" />
+            <CalendarCheck className="size-8 text-primary" aria-hidden="true" />
             {pt ? "As minhas reservas" : "My bookings"}
           </h1>
           <p className="text-muted-foreground mt-2">
@@ -202,7 +223,7 @@ function BookingsPage() {
               ? "Todas as reservas que fizeste, com o respetivo código e estado."
               : "Every booking you made, with its code and status."}
           </p>
-        </motion.div>
+        </header>
 
         <Tabs value={tab} onValueChange={(v) => setTab(v as TabId)} className="mb-5">
           <TabsList className="h-auto flex-wrap justify-start">
@@ -210,7 +231,10 @@ function BookingsPage() {
               const count = bookings.filter((b) => t.match(b.status)).length;
               return (
                 <TabsTrigger key={t.id} value={t.id} className="text-xs sm:text-sm">
-                  {pt ? t.pt : t.en} <span className="ml-1 text-muted-foreground">({count})</span>
+                  {pt ? t.pt : t.en}{" "}
+                  <span className="ml-1 font-mono tabular-nums text-muted-foreground">
+                    ({count})
+                  </span>
                 </TabsTrigger>
               );
             })}
@@ -222,14 +246,14 @@ function BookingsPage() {
             {[0, 1, 2].map((i) => (
               <Card
                 key={i}
-                className="h-28 animate-pulse border-0 shadow-[var(--shadow-soft)] bg-muted/40"
+                className="h-28 animate-pulse rounded-lg border-border shadow-none bg-muted/40"
               />
             ))}
           </div>
         )}
 
         {!loading && error && (
-          <Card className="border-0 shadow-[var(--shadow-soft)] p-6 text-center space-y-3">
+          <Card className="rounded-lg border-border shadow-none p-6 text-center space-y-3">
             <p className="text-sm text-muted-foreground">
               {pt
                 ? "Não foi possível carregar as tuas reservas."
@@ -242,7 +266,7 @@ function BookingsPage() {
         )}
 
         {!loading && !error && visible.length === 0 && (
-          <Card className="border-0 shadow-[var(--shadow-soft)] p-8 text-center space-y-3">
+          <Card className="texture-topo rounded-lg border-border shadow-none p-8 text-center space-y-3">
             <Calendar className="size-10 mx-auto text-muted-foreground/40" />
             <p className="font-semibold">{pt ? "Sem reservas" : "No bookings"}</p>
             <p className="text-sm text-muted-foreground">
@@ -265,84 +289,130 @@ function BookingsPage() {
           </Card>
         )}
 
-        {!loading && !error && (
-          <div className="space-y-4">
-            {visible.map((b, i) => {
+        {!loading && !error && featured && (
+          <section aria-labelledby="next-booking" className="mb-6">
+            <p id="next-booking" className="eyebrow text-muted-foreground mb-2">
+              {pt ? "Próxima reserva" : "Next booking"}
+            </p>
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label={`${pt ? "Abrir reserva" : "Open booking"} ${featured.code}`}
+              onClick={() => openBooking(featured.id)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") setOpenId(featured.id);
+              }}
+              className="flex flex-col md:flex-row rounded-lg border border-border bg-card text-card-foreground overflow-hidden cursor-pointer hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <div className="flex-1 min-w-0 flex flex-col sm:flex-row">
+                {featured.image && (
+                  <img
+                    src={featured.image}
+                    alt=""
+                    className="h-36 sm:h-auto sm:w-40 object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div className="flex-1 min-w-0 p-5">
+                  <Badge variant="outline" className={STATUS_STYLE[featured.status].className}>
+                    {STATUS_STYLE[featured.status][lang]}
+                  </Badge>
+                  <h2 className="mt-2 font-bold text-xl leading-tight">
+                    {featured.experienceTitle[lang]}
+                  </h2>
+                  <p className="text-sm text-muted-foreground mt-1">{featured.host}</p>
+                  <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
+                    <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">
+                      {featured.destinationName ?? featured.location}
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-3 p-5 md:w-72 shrink-0 border-t-2 md:border-t-0 md:border-l-2 border-dashed border-border">
+                <div>
+                  <dt className="eyebrow text-muted-foreground">{pt ? "Data" : "Date"}</dt>
+                  <dd className="font-mono tabular-nums font-semibold">{featured.date}</dd>
+                </div>
+                <div>
+                  <dt className="eyebrow text-muted-foreground">{pt ? "Hora" : "Time"}</dt>
+                  <dd className="font-mono tabular-nums font-semibold">{featured.time}</dd>
+                </div>
+                <div>
+                  <dt className="eyebrow text-muted-foreground">{pt ? "Pessoas" : "People"}</dt>
+                  <dd className="font-mono tabular-nums font-semibold">{featured.people}</dd>
+                </div>
+                <div>
+                  <dt className="eyebrow text-muted-foreground">Total</dt>
+                  <dd className="font-mono tabular-nums font-semibold">
+                    {featured.totalMzn.toLocaleString()} MZN
+                  </dd>
+                </div>
+                <div className="col-span-2">
+                  <dt className="eyebrow text-muted-foreground">{pt ? "Código" : "Code"}</dt>
+                  <dd className="font-mono tabular-nums text-lg font-bold tracking-wider">
+                    {featured.code}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+        )}
+
+        {!loading && !error && others.length > 0 && (
+          <ul className="rounded-lg border border-border bg-card divide-y divide-border">
+            {others.map((b) => {
               const status = STATUS_STYLE[b.status];
               return (
-                <motion.div
-                  key={b.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.04 }}
-                >
-                  <Card
+                <li key={b.id}>
+                  <div
                     role="button"
                     tabIndex={0}
                     aria-label={`${pt ? "Abrir reserva" : "Open booking"} ${b.code}`}
-                    onClick={() => {
-                      setCancelError(null);
-                      setOpenId(b.id);
-                    }}
+                    onClick={() => openBooking(b.id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") setOpenId(b.id);
                     }}
-                    className="overflow-hidden border-0 shadow-[var(--shadow-soft)] cursor-pointer hover:shadow-[var(--shadow-card)] transition-shadow"
+                    className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 cursor-pointer hover:bg-muted/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <div className="flex flex-col sm:flex-row">
-                      {b.image && (
-                        <img
-                          src={b.image}
-                          alt=""
-                          className="h-36 sm:h-auto sm:w-40 object-cover"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      )}
-                      <div className="flex-1 p-5">
-                        <div className="flex items-start justify-between gap-3 flex-wrap">
-                          <div className="min-w-0">
-                            <p className="font-mono text-xs text-muted-foreground">
-                              {pt ? "Código" : "Code"}: {b.code}
-                            </p>
-                            <h2 className="font-bold text-lg leading-tight">
-                              {b.experienceTitle[lang]}
-                            </h2>
-                            <p className="text-xs text-muted-foreground mt-1">{b.host}</p>
-                          </div>
-                          <Badge className={`border-0 ${status.className}`}>{status[lang]}</Badge>
-                        </div>
-                        <div className="grid grid-cols-2 gap-x-4 gap-y-1 mt-3 text-xs text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <Calendar className="size-3" />
-                            {b.date}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Clock className="size-3" />
-                            {b.time}
-                          </span>
-                          <span className="flex items-center gap-1 truncate">
-                            <MapPin className="size-3" />
-                            {b.destinationName ?? b.location}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Users className="size-3" />
-                            {peopleLabel(b.people)}
-                          </span>
-                        </div>
-                        <div className="mt-4 pt-3 border-t flex items-center justify-between">
-                          <span className="text-xs text-muted-foreground">Total</span>
-                          <span className="text-xl font-bold text-primary">
-                            {b.totalMzn.toLocaleString()} MZN
-                          </span>
-                        </div>
-                      </div>
+                    <div className="min-w-0 flex-1 basis-56">
+                      <p className="font-mono text-xs text-muted-foreground tabular-nums">
+                        {b.code}
+                      </p>
+                      <p className="font-semibold leading-tight truncate">
+                        {b.experienceTitle[lang]}
+                      </p>
+                      <p className="text-xs text-muted-foreground truncate">
+                        {b.host} · {b.destinationName ?? b.location}
+                      </p>
                     </div>
-                  </Card>
-                </motion.div>
+                    <div className="font-mono text-xs tabular-nums text-muted-foreground flex items-center gap-3">
+                      <span className="flex items-center gap-1">
+                        <Calendar className="size-3" aria-hidden="true" />
+                        {b.date}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="size-3" aria-hidden="true" />
+                        {b.time}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Users className="size-3" aria-hidden="true" />
+                        <span className="sr-only">{peopleLabel(b.people)}</span>
+                        <span aria-hidden="true">{b.people}</span>
+                      </span>
+                    </div>
+                    <span className="font-mono tabular-nums font-semibold w-28 text-right">
+                      {b.totalMzn.toLocaleString()} MZN
+                    </span>
+                    <Badge variant="outline" className={status.className}>
+                      {status[lang]}
+                    </Badge>
+                  </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
       </main>
 
@@ -360,7 +430,7 @@ function BookingsPage() {
                   <span className="font-mono text-xs text-muted-foreground">
                     {pt ? "Código" : "Code"}: {open.code}
                   </span>
-                  <Badge className={`border-0 ${STATUS_STYLE[open.status].className}`}>
+                  <Badge variant="outline" className={STATUS_STYLE[open.status].className}>
                     {STATUS_STYLE[open.status][lang]}
                   </Badge>
                 </div>
@@ -508,7 +578,7 @@ function BookingsPage() {
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dt className="eyebrow text-muted-foreground">{label}</dt>
       <dd className="font-medium">{value || "—"}</dd>
     </div>
   );

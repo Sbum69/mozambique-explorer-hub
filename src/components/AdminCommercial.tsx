@@ -76,7 +76,7 @@ export function AdminCommercial() {
       <ConfigForm key={current.version} t={t} current={current} onSaved={refresh} />
 
       <Card className="p-4 sm:p-5 space-y-3">
-        <h3 className="font-semibold">{t.history}</h3>
+        <h3 className="eyebrow text-muted-foreground">{t.history}</h3>
         <ul className="text-sm space-y-1">
           {configs.map((c) => (
             <li key={c.version}>
@@ -96,7 +96,7 @@ export function AdminCommercial() {
       />
 
       <Card className="p-4 sm:p-5 space-y-3">
-        <h3 className="font-semibold">{t.audit}</h3>
+        <h3 className="eyebrow text-muted-foreground">{t.audit}</h3>
         {audit.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t.auditEmpty}</p>
         ) : (
@@ -197,7 +197,7 @@ function ConfigForm({
 
   return (
     <Card className="p-4 sm:p-5 space-y-4">
-      <h3 className="font-semibold">{t.current(current.version)}</h3>
+      <h3 className="eyebrow text-muted-foreground">{t.current(current.version)}</h3>
       <div className="grid sm:grid-cols-3 gap-3">
         {field("commission", t.fieldCommission)}
         {field("founderCommission", t.fieldFounderCommission)}
@@ -274,9 +274,9 @@ function Founders({
   return (
     <Card className="p-4 sm:p-5 space-y-3">
       {confirmDialog}
-      <h3 className="font-semibold">{t.foundersTitle}</h3>
+      <h3 className="eyebrow text-muted-foreground">{t.foundersTitle}</h3>
       <p className="text-sm text-muted-foreground">{t.foundersCount(used, cap)}</p>
-      <ul className="divide-y divide-border">
+      <ul className="divide-y divide-border rounded-lg border border-border">
         {businesses.map((b) => {
           const term = terms.find((x) => x.business_id === b.id) ?? null;
           const active = isFounderActive(
@@ -289,7 +289,7 @@ function Founders({
               : null,
           );
           return (
-            <li key={b.id} className="flex flex-wrap items-center gap-2 py-2 text-sm">
+            <li key={b.id} className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm">
               <span className="flex-1 min-w-0 break-words font-medium">{b.name}</span>
               <span className="text-muted-foreground">
                 {active && term?.founder_until

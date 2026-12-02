@@ -95,11 +95,15 @@ export function PersonalSections({ routes, loading, error, lang, renderCard, onS
 
   return (
     <div className="space-y-8 mb-10">
-      <Card className="p-4 bg-primary/5 border-primary/20 flex flex-wrap items-center gap-3 justify-between">
+      <Card className="p-4 rounded-lg border-border bg-card shadow-none flex flex-wrap items-center gap-3 justify-between">
         <p className="text-sm">
           <Sparkles className="size-4 text-primary inline mr-1" />
           <strong>{provinceNames}</strong>
-          {days ? ` · ${days} ${pt ? "dias" : "days"}` : ""}
+          {days ? (
+            <span className="font-mono tabular-nums">{` · ${days} ${pt ? "dias" : "days"}`}</span>
+          ) : (
+            ""
+          )}
           {interestNames ? ` · ${interestNames}` : ""}
         </p>
         <div className="flex gap-2">
@@ -113,7 +117,7 @@ export function PersonalSections({ routes, loading, error, lang, renderCard, onS
       </Card>
 
       <section className="space-y-4">
-        <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+        <h2 className="text-2xl flex items-center gap-2">
           <Compass className="size-6 text-primary" />
           {pt ? "Roteiros para ti" : "Itineraries for you"}
         </h2>
@@ -126,7 +130,7 @@ export function PersonalSections({ routes, loading, error, lang, renderCard, onS
         )}
         {res.exact.length > 0 && <Grid routes={res.exact} renderCard={renderCard} />}
         {days && res.exact.length === 0 && res.otherDuration.length > 0 && (
-          <Card className="p-4 border-amber-300 dark:border-amber-800 bg-amber-50 text-amber-900 dark:bg-amber-950/40 dark:text-amber-200 text-sm">
+          <Card className="p-4 rounded-lg border-attention bg-card text-attention shadow-none text-sm">
             {pt
               ? `Não há roteiros de exatamente ${days} dias. Vê abaixo alternativas com outra duração.`
               : `No itineraries of exactly ${days} days. See alternatives with a different length below.`}
@@ -158,8 +162,8 @@ export function PersonalSections({ routes, loading, error, lang, renderCard, onS
       </section>
 
       {res.otherRegions.length > 0 && (
-        <section className="space-y-4 border-t pt-8">
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2">
+        <section className="space-y-4 border-t border-border pt-8">
+          <h2 className="text-2xl flex items-center gap-2">
             <MapPinned className="size-6 text-primary" />
             {pt ? "Descobre outras regiões de Moçambique" : "Discover other regions of Mozambique"}
           </h2>

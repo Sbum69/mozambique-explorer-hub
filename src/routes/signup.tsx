@@ -122,7 +122,7 @@ function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-background">
+    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-background texture-topo">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -141,7 +141,7 @@ function SignupPage() {
             <LanguageToggle />
           </div>
         </div>
-        <Card className="p-8 shadow-[var(--shadow-soft)] border-0">
+        <Card className="p-6 sm:p-8 rounded-lg border border-border bg-card shadow-none">
           <AnimatePresence mode="wait">
             {success ? (
               <motion.div
@@ -150,15 +150,12 @@ function SignupPage() {
                 animate={{ opacity: 1 }}
                 className="text-center py-8"
               >
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                  className="mx-auto size-20 rounded-full bg-success text-success-foreground flex items-center justify-center shadow-[var(--shadow-soft)]"
-                >
-                  <Check className="size-10" />
-                </motion.div>
-                <h2 className="mt-6 text-2xl font-bold">{t.created}</h2>
+                <div className="mx-auto size-16 rounded-md bg-success text-success-foreground flex items-center justify-center">
+                  <Check className="size-8" aria-hidden="true" />
+                </div>
+                <h2 className="mt-6 font-expanded uppercase text-2xl leading-[0.95]">
+                  {t.created}
+                </h2>
                 <p className="mt-2 text-muted-foreground">{t.welcome(displayName)}</p>
                 <p className="mt-4 text-sm text-muted-foreground">
                   {needsConfirmation ? t.confirmEmail : t.preparing}
@@ -175,12 +172,17 @@ function SignupPage() {
               </motion.div>
             ) : (
               <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                <div className="text-center mb-6">
-                  <div className="flex h-14 items-center justify-center">
-                    <BrandLogo className="h-9" />
+                <div className="mb-6">
+                  <div className="flex h-12 items-center">
+                    <BrandLogo className="h-8" />
                   </div>
-                  <h1 className="mt-4 text-2xl font-bold tracking-tight">{t.title}</h1>
-                  <p className="mt-1 text-sm text-muted-foreground">{t.subtitle}</p>
+                  <p className="eyebrow mt-6 text-primary">
+                    EKAYA · {lang === "pt" ? "Criar conta" : "Create account"}
+                  </p>
+                  <h1 className="mt-2 font-expanded uppercase text-3xl leading-[0.95]">
+                    {t.title}
+                  </h1>
+                  <p className="mt-2 text-sm text-muted-foreground">{t.subtitle}</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3" noValidate>
@@ -294,8 +296,7 @@ function SignupPage() {
                   <motion.button
                     type="submit"
                     disabled={loading}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full mt-4 py-4 rounded-xl bg-primary text-primary-foreground font-semibold text-lg shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)] transition-shadow flex items-center justify-center gap-2 disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                    className="w-full mt-4 h-11 rounded-md bg-primary text-primary-foreground font-semibold text-base hover:bg-primary/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   >
                     {loading ? (
                       <Loader2 className="size-5 animate-spin" />

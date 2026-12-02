@@ -131,9 +131,9 @@ export function AdminExperiencesModal({ onClose }: { onClose: () => void }) {
         ) : list.length === 0 ? (
           <p className="text-sm text-muted-foreground py-6 text-center">{t.empty}</p>
         ) : (
-          <ul className="divide-y">
+          <ul className="divide-y divide-border rounded-lg border border-border">
             {list.map((e) => (
-              <li key={e.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+              <li key={e.id} className="p-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-medium break-words">
                     {(lang === "en" && e.titleEn) || e.titlePt}
@@ -145,7 +145,12 @@ export function AdminExperiencesModal({ onClose }: { onClose: () => void }) {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge
-                    variant={e.active && e.businessStatus === "approved" ? "default" : "secondary"}
+                    variant="outline"
+                    className={
+                      e.active && e.businessStatus === "approved"
+                        ? "border-transparent bg-primary text-primary-foreground"
+                        : "border-border text-muted-foreground"
+                    }
                   >
                     {!e.active ? t.inactive : e.businessStatus === "approved" ? t.active : t.hidden}
                   </Badge>

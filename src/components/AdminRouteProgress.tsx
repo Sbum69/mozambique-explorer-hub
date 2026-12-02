@@ -387,7 +387,7 @@ function ProgressDetail({ row, onBack }: { row: ProgressRow; onBack: () => void 
       </div>
       {row.route.days.map((day) => (
         <div key={day.id} className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <h3 className="eyebrow text-muted-foreground">
             {day.isUnassigned
               ? t.unassigned
               : `${t.day(day.dayNumber)}${day.title ? ` — ${day.title}` : ""}`}
@@ -503,12 +503,13 @@ function StopLine({
               {status && (
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge
-                    variant={
+                    variant="outline"
+                    className={
                       status === "rejected"
-                        ? "destructive"
+                        ? "border-destructive text-destructive"
                         : status === "pending"
-                          ? "secondary"
-                          : "default"
+                          ? "border-attention text-attention"
+                          : "border-transparent bg-primary text-primary-foreground"
                     }
                   >
                     {pt ? "Prova: " : "Proof: "}

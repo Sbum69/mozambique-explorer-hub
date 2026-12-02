@@ -106,17 +106,17 @@ function NewsAlertsPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-md shadow-sm">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <AppSidebar />
             <BackButton fallback="auto" />
             <div className="min-w-0">
-              <h1 className="text-lg sm:text-2xl font-bold flex items-center gap-2 truncate">
-                <Newspaper className="size-5 sm:size-6 text-destructive" />
+              <h1 className="font-expanded uppercase text-lg sm:text-2xl flex items-center gap-2 truncate">
+                <Newspaper className="size-5 sm:size-6 text-primary" aria-hidden="true" />
                 {lang === "pt" ? "Notícias & Avisos" : "News & Alerts"}
               </h1>
-              <p className="text-xs text-muted-foreground hidden sm:block">
+              <p className="eyebrow text-muted-foreground hidden sm:block">
                 {lang === "pt"
                   ? "Mantenha-se informado sobre Moçambique"
                   : "Stay informed about Mozambique"}
@@ -124,22 +124,12 @@ function NewsAlertsPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <motion.div
-              animate={{
-                boxShadow: [
-                  "0 0 0 0 rgba(239,68,68,0.45)",
-                  "0 0 0 10px rgba(239,68,68,0)",
-                  "0 0 0 0 rgba(239,68,68,0)",
-                ],
-              }}
-              transition={{ repeat: Infinity, duration: 2 }}
-              className="hidden sm:flex px-3 py-1.5 bg-destructive rounded-full items-center gap-1.5"
-            >
-              <span className="size-2 rounded-full bg-destructive-foreground animate-pulse" />
-              <span className="text-destructive-foreground text-xs font-semibold">
+            <div className="hidden sm:flex px-3 py-1.5 border border-attention rounded-full items-center gap-1.5">
+              <span className="size-2 rounded-full bg-attention" aria-hidden="true" />
+              <span className="eyebrow text-attention font-semibold">
                 {lang === "pt" ? "AO VIVO" : "LIVE"}
               </span>
-            </motion.div>
+            </div>
             <NotificationsBell />
             <ThemeToggle />
             <LanguageToggle />
@@ -149,7 +139,7 @@ function NewsAlertsPage() {
       </header>
 
       {/* Tabs */}
-      <div className="sticky top-[57px] sm:top-[73px] z-40 border-b bg-background/95 backdrop-blur-sm">
+      <div className="sticky top-[57px] sm:top-[73px] z-40 border-b border-border bg-background/95 backdrop-blur-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3">
           <div className="flex gap-2 overflow-x-auto pb-1">
             {TABS.map((t) => {
@@ -159,11 +149,12 @@ function NewsAlertsPage() {
                 <button
                   key={t.id}
                   onClick={() => setTab(t.id)}
+                  aria-pressed={active}
                   className={cn(
-                    "flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-all",
+                    "flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium whitespace-nowrap transition-colors",
                     active
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground hover:bg-muted/70",
+                      ? "bg-primary text-primary-foreground border-primary"
+                      : "bg-card border-border text-muted-foreground hover:border-primary hover:text-foreground",
                   )}
                 >
                   <Icon className="size-4" />
@@ -279,13 +270,12 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
       <section className="mb-8">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-lg font-bold flex items-center gap-2">
-            <span className="relative flex size-2.5">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-destructive opacity-75 animate-ping" />
-              <span className="relative inline-flex rounded-full size-2.5 bg-destructive" />
+            <span className="relative flex size-2.5" aria-hidden="true">
+              <span className="relative inline-flex rounded-full size-2.5 bg-attention" />
             </span>
             {lang === "pt" ? "Últimas notícias em tempo real" : "Live news right now"}
           </h2>
-          <span className="text-[11px] text-muted-foreground text-right">
+          <span className="eyebrow tabular-nums text-muted-foreground text-right">
             {lang === "pt" ? "Fonte: Google News" : "Source: Google News"}
             {live.fetchedAt && (
               <>
@@ -300,7 +290,10 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
         {live.loading && (
           <div className="grid sm:grid-cols-2 gap-3">
             {[0, 1, 2, 3].map((k) => (
-              <div key={k} className="rounded-xl border bg-card p-4 animate-pulse space-y-2">
+              <div
+                key={k}
+                className="rounded-lg border border-border bg-card p-4 animate-pulse space-y-2"
+              >
                 <div className="h-4 bg-muted rounded w-3/4" />
                 <div className="h-3 bg-muted rounded w-full" />
                 <div className="h-3 bg-muted rounded w-1/2" />
@@ -310,7 +303,7 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
         )}
 
         {!live.loading && live.error && (
-          <div className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
+          <div className="texture-topo rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground">
             {lang === "pt"
               ? "Não foi possível carregar as notícias agora. Tenta novamente mais tarde."
               : "Couldn't load the news right now. Please try again later."}
@@ -328,7 +321,7 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.03 }}
-                className="group flex gap-3 rounded-xl border bg-card p-3 hover:shadow-md transition-all"
+                className="group flex gap-3 rounded-lg border border-border bg-card p-3 hover:border-primary transition-colors"
               >
                 {it.thumbnail ? (
                   <img
@@ -336,18 +329,18 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
                     decoding="async"
                     src={it.thumbnail}
                     alt={it.title}
-                    className="size-20 rounded-lg object-cover shrink-0"
+                    className="size-20 rounded-md object-cover shrink-0"
                     onError={(e) => (e.currentTarget.style.display = "none")}
                   />
                 ) : (
-                  <div className="size-20 rounded-md bg-accent text-accent-foreground flex items-center justify-center shrink-0">
-                    <Newspaper className="size-8" />
+                  <div className="texture-topo size-20 rounded-md border border-border bg-muted text-muted-foreground flex items-center justify-center shrink-0">
+                    <Newspaper className="size-8" aria-hidden="true" />
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 text-[10px] font-semibold text-destructive mb-1">
-                    <span className="uppercase truncate">{it.source}</span>
-                    <span className="text-muted-foreground font-normal">
+                  <div className="eyebrow flex items-center gap-1.5 text-primary mb-1">
+                    <span className="truncate">{it.source}</span>
+                    <span className="tabular-nums text-muted-foreground">
                       · {fmtLive(it.pubDate)}
                     </span>
                   </div>
@@ -370,7 +363,9 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
         {lang === "pt" ? "Notícias em destaque" : "Featured stories"}
       </h2>
       <div className="space-y-4">
-        {live.loading && <div className="rounded-[10px] border bg-card h-48 animate-pulse" />}
+        {live.loading && (
+          <div className="rounded-lg border border-border bg-card h-48 animate-pulse" />
+        )}
         {featured.map((n, i) => {
           const liked = likes.mine.has(n.link);
           const count = likes.counts[n.link] ?? 0;
@@ -380,9 +375,9 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
-              className="bg-card rounded-[10px] shadow-sm border overflow-hidden grid md:grid-cols-3 gap-0"
+              className="bg-card rounded-lg border border-border overflow-hidden grid md:grid-cols-3 gap-0"
             >
-              <div className="relative h-48 md:h-auto bg-muted">
+              <div className="relative h-48 md:h-auto bg-muted border-b md:border-b-0 md:border-r border-border">
                 {n.thumbnail ? (
                   <img
                     src={n.thumbnail}
@@ -392,36 +387,32 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
                     decoding="async"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <Newspaper className="size-16 text-muted-foreground" />
+                  <div className="texture-topo w-full h-full flex items-center justify-center">
+                    <Newspaper className="size-16 text-muted-foreground" aria-hidden="true" />
                   </div>
                 )}
                 {i === 0 && (
-                  <div className="absolute top-3 left-3 bg-destructive text-destructive-foreground px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1">
+                  <div className="absolute top-3 left-3 bg-attention text-background px-2.5 py-1 rounded-full font-mono text-[10px] font-bold flex items-center gap-1">
                     <TrendingUp className="size-3" /> {lang === "pt" ? "MAIS RECENTE" : "LATEST"}
                   </div>
                 )}
                 <div className="absolute bottom-3 left-3">
-                  <Badge variant="outline" className="bg-background/90">
+                  <Badge variant="outline" className="bg-background/90 font-mono">
                     {n.source}
                   </Badge>
                 </div>
               </div>
               <div className="md:col-span-2 p-5">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mb-2">
+                <div className="flex flex-wrap items-center gap-3 font-mono tabular-nums text-xs text-muted-foreground mb-2">
                   <span className="flex items-center gap-1">
-                    <Clock className="size-3" />
+                    <Clock className="size-3" aria-hidden="true" />
                     {fmtLive(n.pubDate)}
                   </span>
                 </div>
                 <h3 className="text-xl font-bold leading-tight mb-2">{n.title}</h3>
                 <p className="text-sm text-muted-foreground line-clamp-3 mb-4">{n.description}</p>
                 <div className="flex items-center gap-2">
-                  <Button
-                    size="sm"
-                    onClick={() => setSelected(n)}
-                    className="bg-primary text-primary-foreground hover:opacity-90"
-                  >
+                  <Button size="sm" onClick={() => setSelected(n)}>
                     {lang === "pt" ? "Ler mais" : "Read more"}
                     <ChevronRight className="size-4" />
                   </Button>
@@ -438,7 +429,7 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
                     className="gap-1"
                   >
                     <Heart className={cn("size-4", liked && "fill-destructive text-destructive")} />
-                    <span className="text-xs">{count}</span>
+                    <span className="font-mono tabular-nums text-xs">{count}</span>
                   </Button>
                 </div>
               </div>
@@ -517,15 +508,18 @@ function WeatherTab({ lang }: { lang: "pt" | "en" }) {
     return (
       <div className="grid sm:grid-cols-2 gap-5" aria-busy="true">
         {[0, 1, 2, 3].map((k) => (
-          <div key={k} className="rounded-xl border bg-card h-56 animate-pulse" />
+          <div key={k} className="rounded-lg border border-border bg-card h-56 animate-pulse" />
         ))}
       </div>
     );
   }
   if (q.isError || !report || report.status !== "ok") {
     return (
-      <div role="status" className="rounded-[10px] border border-dashed bg-card p-8 text-center">
-        <Thermometer className="size-8 mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
+      <div
+        role="status"
+        className="texture-topo rounded-lg border border-dashed border-border bg-card p-8 text-center"
+      >
+        <Thermometer className="size-8 mx-auto mb-3 text-primary" aria-hidden="true" />
         <p className="font-semibold">{pt ? "Meteorologia indisponível" : "Weather unavailable"}</p>
         <p className="text-sm text-muted-foreground mt-1">
           {pt
@@ -538,7 +532,7 @@ function WeatherTab({ lang }: { lang: "pt" | "en" }) {
 
   return (
     <div>
-      <p className="text-xs text-muted-foreground mb-4">
+      <p className="eyebrow text-muted-foreground mb-4">
         {pt ? "Dados da " : "Data from "}
         <a
           href={WEATHER_SOURCE_URL}
@@ -575,30 +569,33 @@ function WeatherTab({ lang }: { lang: "pt" | "en" }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="p-5 h-full">
+            <Card className="p-5 h-full border border-border shadow-none">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="text-xl font-bold">{w.name}</h3>
-                  <p className="text-sm text-muted-foreground">{WEATHER_LABEL[w.kind][lang]}</p>
+                  <p className="eyebrow text-muted-foreground">{WEATHER_LABEL[w.kind][lang]}</p>
                 </div>
                 <WeatherIcon kind={w.kind} className="size-10" />
               </div>
               <div className="mt-3 flex items-end gap-4">
-                <span className="text-5xl font-bold">{w.tempC}°C</span>
-                <span className="flex items-center gap-1.5 text-sm text-muted-foreground mb-1.5">
+                <span className="font-mono tabular-nums text-5xl font-bold">{w.tempC}°C</span>
+                <span className="flex items-center gap-1.5 font-mono tabular-nums text-sm text-muted-foreground mb-1.5">
                   <Wind className="size-4" aria-hidden="true" />
                   {w.windKmh} km/h
                 </span>
               </div>
               {w.days.length > 1 && (
-                <div className="mt-4 border-t pt-4">
-                  <div className="text-xs font-semibold mb-2">
+                <div className="mt-4 border-t border-border pt-4">
+                  <div className="eyebrow text-muted-foreground mb-2">
                     {pt ? "Próximos dias" : "Next days"}
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     {w.days.slice(1, 4).map((d) => (
-                      <div key={d.date} className="rounded-lg bg-muted/60 p-2 text-center">
-                        <div className="text-[11px] text-muted-foreground mb-1">
+                      <div
+                        key={d.date}
+                        className="rounded-md border border-border bg-muted p-2 text-center"
+                      >
+                        <div className="eyebrow text-muted-foreground mb-1">
                           {new Date(`${d.date}T12:00:00`).toLocaleDateString(locale, {
                             weekday: "short",
                             day: "2-digit",
@@ -606,7 +603,7 @@ function WeatherTab({ lang }: { lang: "pt" | "en" }) {
                         </div>
                         <WeatherIcon kind={d.kind} className="size-5 mx-auto mb-1" />
                         <span className="sr-only">{WEATHER_LABEL[d.kind][lang]}: </span>
-                        <div className="text-sm font-bold">
+                        <div className="font-mono tabular-nums text-sm font-bold">
                           {d.maxC}°{" "}
                           <span className="font-normal text-muted-foreground">/ {d.minC}°</span>
                         </div>
@@ -629,9 +626,9 @@ function RoadsTab({ lang }: { lang: "pt" | "en" }) {
   return (
     <div
       role="status"
-      className="rounded-[10px] border border-dashed bg-card p-8 text-center max-w-xl mx-auto"
+      className="texture-topo rounded-lg border border-dashed border-border bg-card p-8 text-center max-w-xl mx-auto"
     >
-      <Hourglass className="size-8 mx-auto mb-3 text-muted-foreground" aria-hidden="true" />
+      <Hourglass className="size-8 mx-auto mb-3 text-attention" aria-hidden="true" />
       <p className="font-semibold text-lg">{pt ? "Brevemente" : "Coming soon"}</p>
       <p className="text-sm text-muted-foreground mt-1">
         {pt
@@ -663,17 +660,15 @@ function TipsTab({ lang }: { lang: "pt" | "en" }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.05 }}
           >
-            <Card className="p-5 border-0 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)] transition-all h-full">
+            <Card className="p-5 border border-border shadow-none hover:border-primary transition-colors h-full">
               <div className="flex items-start gap-4">
-                <div className="size-12 bg-accent text-accent-foreground rounded-md flex items-center justify-center shrink-0">
-                  <Icon className="size-6" />
+                <div className="size-12 border border-border bg-muted text-primary rounded-md flex items-center justify-center shrink-0">
+                  <Icon className="size-6" aria-hidden="true" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 flex-wrap mb-1.5">
                     <h3 className="font-bold">{t.title[lang]}</h3>
-                    <span className="px-2 py-0.5 bg-accent text-accent-foreground rounded-full text-[10px] font-semibold">
-                      {t.category[lang]}
-                    </span>
+                    <span className="eyebrow text-primary">{t.category[lang]}</span>
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed">{t.body[lang]}</p>
                 </div>

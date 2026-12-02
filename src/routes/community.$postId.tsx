@@ -102,7 +102,7 @@ function CommunityPostPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md shadow-sm border-b">
+      <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md border-b border-border">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <AppSidebar />
@@ -122,24 +122,22 @@ function CommunityPostPage() {
             <Loader2 className="size-5 animate-spin" /> {t("communityLoading")}
           </div>
         ) : !post ? (
-          <Card className="p-10 text-center rounded-[10px] border-dashed">
+          <Card className="texture-topo p-10 text-center border border-border shadow-none">
             <p className="text-muted-foreground">{t("communityFeedEmpty")}</p>
           </Card>
         ) : (
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-            <Card className="p-6 rounded-[10px] shadow-[var(--shadow-soft)] border border-border bg-card">
+            <Card className="p-6 shadow-none border border-border bg-card">
               <div className="flex flex-wrap items-center gap-2">
                 {post.categoryName && (
-                  <span className="text-[11px] px-2 py-0.5 rounded-full font-medium bg-accent text-accent-foreground">
-                    {post.categoryName[lang]}
-                  </span>
+                  <span className="eyebrow text-primary">{post.categoryName[lang]}</span>
                 )}
                 {post.provinceName && (
-                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                    <MapPin className="size-3" /> {post.provinceName[lang]}
+                  <span className="eyebrow inline-flex items-center gap-1 text-muted-foreground">
+                    <MapPin className="size-3" aria-hidden="true" /> {post.provinceName[lang]}
                   </span>
                 )}
-                <span className="text-xs text-muted-foreground">
+                <span className="font-mono tabular-nums text-xs text-muted-foreground">
                   {new Date(post.createdAt).toLocaleDateString(pt ? "pt-PT" : "en-US", {
                     day: "2-digit",
                     month: "short",
@@ -149,10 +147,14 @@ function CommunityPostPage() {
               </div>
 
               <h2 className="mt-3 text-2xl font-bold text-foreground">{post.title}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{post.authorName}</p>
+              <p className="mt-2 text-sm font-medium text-muted-foreground">{post.authorName}</p>
 
               {post.imageUrl && (
-                <img src={post.imageUrl} alt="" className="mt-4 rounded-xl w-full object-cover" />
+                <img
+                  src={post.imageUrl}
+                  alt=""
+                  className="mt-4 rounded-md border border-border w-full object-cover"
+                />
               )}
 
               <p className="mt-4 text-foreground leading-relaxed whitespace-pre-line">
@@ -161,9 +163,7 @@ function CommunityPostPage() {
 
               {(post.destinationName || post.experienceTitle || post.routeTitle) && (
                 <div className="mt-6 border-t border-border pt-4">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    {t("communityRelated")}
-                  </p>
+                  <p className="eyebrow text-muted-foreground">{t("communityRelated")}</p>
                   <ul className="mt-2 space-y-1 text-sm text-foreground">
                     {post.destinationName && (
                       <li className="inline-flex items-center gap-2">
@@ -177,7 +177,7 @@ function CommunityPostPage() {
                     )}
                     {post.routeTitle && (
                       <li className="inline-flex items-center gap-2">
-                        <RouteIcon className="size-4 text-indigo-600 dark:text-indigo-400" />
+                        <RouteIcon className="size-4 text-primary" />
                         <Link
                           to="/itinerary/$id"
                           params={{ id: post.routeId! }}
@@ -195,20 +195,24 @@ function CommunityPostPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => void react("like")}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold transition ${
+                    aria-label={t("communityLike")}
+                    aria-pressed={post.myReaction === "like"}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-mono tabular-nums text-sm font-semibold transition-colors ${
                       post.myReaction === "like"
-                        ? "bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300"
-                        : "bg-muted text-foreground hover:bg-green-50 dark:hover:bg-green-900/60"
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border text-foreground hover:border-primary"
                     }`}
                   >
                     <ThumbsUp className="size-4" /> {post.likes}
                   </button>
                   <button
                     onClick={() => void react("dislike")}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold transition ${
+                    aria-label={t("communityDislike")}
+                    aria-pressed={post.myReaction === "dislike"}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-mono tabular-nums text-sm font-semibold transition-colors ${
                       post.myReaction === "dislike"
-                        ? "bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400"
-                        : "bg-muted text-foreground hover:bg-red-50 dark:hover:bg-red-900/60"
+                        ? "border-destructive text-destructive"
+                        : "border-border text-foreground hover:border-destructive"
                     }`}
                   >
                     <ThumbsDown className="size-4" /> {post.dislikes}

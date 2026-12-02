@@ -181,27 +181,30 @@ export function AdminBookingsModal({ onClose }: { onClose: () => void }) {
         ) : list.length === 0 ? (
           <p className="text-sm text-muted-foreground py-6 text-center">{t.empty}</p>
         ) : (
-          <ul className="divide-y">
+          <ul className="divide-y divide-border rounded-lg border border-border">
             {list.map((b) => {
               const open = b.status === "pending" || b.status === "confirmed";
               return (
-                <li key={b.id} className="py-3 flex flex-wrap items-start justify-between gap-3">
+                <li key={b.id} className="p-3 flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex items-center gap-2 flex-wrap">
                       <p className="font-medium break-words">{b.experienceTitle}</p>
                       <Badge
-                        variant={
-                          b.status === "cancelled" ||
-                          b.status === "rejected" ||
-                          b.status === "no_show"
-                            ? "secondary"
-                            : "default"
+                        variant="outline"
+                        className={
+                          b.status === "pending"
+                            ? "border-attention text-attention"
+                            : b.status === "confirmed"
+                              ? "border-transparent bg-primary text-primary-foreground"
+                              : b.status === "rejected"
+                                ? "border-destructive text-destructive"
+                                : "border-border text-muted-foreground"
                         }
                       >
                         {t.status[b.status]}
                       </Badge>
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-muted-foreground font-mono tabular-nums">
                       {b.code} · {b.businessName} · {b.date} {b.time} · {b.people} {t.people} ·{" "}
                       {b.customerName}
                     </p>

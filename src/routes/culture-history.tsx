@@ -368,12 +368,15 @@ function CultureHistoryPage() {
         </div>
       </header>
 
-      <section className="relative h-96 overflow-hidden bg-muted">
-        <div className="relative h-full flex flex-col items-center justify-center text-center text-foreground px-4">
+      <section className="texture-topo border-b border-border bg-background px-4 sm:px-6 py-10 sm:py-16">
+        <div className="max-w-3xl mx-auto rounded-lg border border-border bg-card px-6 py-8 sm:px-10 sm:py-10 flex flex-col items-center text-center text-foreground">
+          <p className="eyebrow text-primary mb-3">
+            {lang === "pt" ? "Cultura e história" : "Culture and history"}
+          </p>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl sm:text-5xl font-bold mb-3"
+            className="font-expanded uppercase text-3xl sm:text-5xl leading-[0.95] mb-3"
           >
             {copy.heroTitle[lang]}
           </motion.h2>
@@ -386,10 +389,16 @@ function CultureHistoryPage() {
             {copy.heroDescription[lang]}
           </motion.p>
           <div className="flex flex-wrap gap-3 justify-center">
-            <Badge className="bg-card text-foreground border-border px-3 py-1 text-xs">
+            <Badge
+              variant="outline"
+              className="bg-card text-foreground border-border px-3 py-1 font-mono text-xs uppercase"
+            >
               {copy.topicsCount[lang]}
             </Badge>
-            <Badge className="bg-card text-foreground border-border px-3 py-1 text-xs">
+            <Badge
+              variant="outline"
+              className="bg-card text-foreground border-border px-3 py-1 font-mono text-xs uppercase"
+            >
               {copy.culturalHeritage[lang]}
             </Badge>
           </div>
@@ -406,7 +415,7 @@ function CultureHistoryPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }}
-              className="text-left rounded-[10px] overflow-hidden bg-card border shadow-[var(--shadow-soft)] transition-all"
+              className="text-left rounded-lg overflow-hidden bg-card border border-border hover:border-primary transition-colors"
             >
               <div className="relative h-56 overflow-hidden bg-primary">
                 {topic.image && (
@@ -420,8 +429,8 @@ function CultureHistoryPage() {
                 )}
                 <PhotoCredit src={topic.image} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
-                <div className="absolute top-4 right-4 size-11 rounded-[10px] bg-card shadow-[var(--shadow-soft)] flex items-center justify-center">
-                  <topic.icon className="size-5 text-foreground" />
+                <div className="absolute top-4 right-4 size-11 rounded-md border border-border bg-card flex items-center justify-center">
+                  <topic.icon className="size-5 text-foreground" aria-hidden="true" />
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <h3 className="text-2xl font-bold leading-tight">{topic.title[lang]}</h3>
@@ -429,7 +438,7 @@ function CultureHistoryPage() {
                 </div>
               </div>
               <div className="p-5">
-                <p className="text-xs text-muted-foreground mb-2">{topic.date[lang]}</p>
+                <p className="eyebrow text-primary mb-2">{topic.date[lang]}</p>
                 <p className="text-sm text-foreground/80 mb-4 line-clamp-3">{topic.short[lang]}</p>
                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary group">
                   {copy.learnMore[lang]}
@@ -458,7 +467,7 @@ function CultureHistoryPage() {
               exit={{ opacity: 0, scale: 0.9, y: 30 }}
               transition={{ type: "spring", damping: 22 }}
               onClick={(event) => event.stopPropagation()}
-              className="bg-card rounded-[10px] sm:rounded-[10px] overflow-hidden w-full max-w-5xl shadow-[var(--shadow-soft)] flex flex-col max-h-[96svh] sm:max-h-[92vh]"
+              className="bg-card rounded-lg border border-border overflow-hidden w-full max-w-5xl shadow-[var(--shadow-overlay)] flex flex-col max-h-[96svh] sm:max-h-[92vh]"
               role="dialog"
               aria-modal="true"
               aria-labelledby={`topic-${selected.id}`}
@@ -477,14 +486,14 @@ function CultureHistoryPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
                 <motion.button
                   onClick={() => setSelected(null)}
-                  className="absolute top-4 right-4 size-10 rounded-full bg-background/90 text-foreground flex items-center justify-center shadow-[var(--shadow-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="absolute top-4 right-4 size-10 rounded-full border border-border bg-background/90 text-foreground flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-label={copy.close[lang]}
                 >
                   <X className="size-5" />
                 </motion.button>
                 <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-8 sm:right-8 text-white">
                   <div className="flex items-center gap-3 mb-1">
-                    <div className="size-12 rounded-[10px] bg-white/20 backdrop-blur flex items-center justify-center">
+                    <div className="size-12 rounded-md border border-white/40 bg-black/30 flex items-center justify-center">
                       <selected.icon className="size-6" />
                     </div>
                     <div>
@@ -494,7 +503,7 @@ function CultureHistoryPage() {
                       >
                         {selected.title[lang]}
                       </h2>
-                      <p className="text-sm text-white/90">{selected.date[lang]}</p>
+                      <p className="eyebrow text-white/90">{selected.date[lang]}</p>
                     </div>
                   </div>
                 </div>
@@ -507,7 +516,7 @@ function CultureHistoryPage() {
                 <div className="grid gap-6 md:grid-cols-2 md:gap-x-10 md:gap-y-8">
                   {selected.sections.map((section) => (
                     <div key={section.heading.pt} className="flex gap-4">
-                      <div className="w-1 rounded-full bg-primary shrink-0" />
+                      <div className="w-px bg-primary shrink-0" aria-hidden="true" />
                       <div>
                         <h4 className="font-bold mb-2">{section.heading[lang]}</h4>
                         <p className="text-base text-muted-foreground leading-7">
@@ -518,12 +527,12 @@ function CultureHistoryPage() {
                   ))}
                 </div>
 
-                <div className="mt-8 rounded-[10px] p-5 sm:p-6 bg-accent text-accent-foreground">
+                <div className="mt-8 rounded-lg border border-border p-5 sm:p-6 bg-muted text-foreground">
                   <div className="flex items-start gap-3">
-                    <Heart className="size-5 shrink-0 mt-0.5" />
+                    <Heart className="size-5 shrink-0 mt-0.5 text-primary" aria-hidden="true" />
                     <div>
-                      <p className="font-bold text-sm mb-1">{copy.didYouKnow[lang]}</p>
-                      <p className="text-base leading-relaxed text-white/95">
+                      <p className="eyebrow text-primary mb-1">{copy.didYouKnow[lang]}</p>
+                      <p className="text-base leading-relaxed text-foreground">
                         {selected.fact[lang]}
                       </p>
                     </div>
@@ -531,7 +540,7 @@ function CultureHistoryPage() {
                 </div>
               </div>
 
-              <div className="border-t p-4 sm:px-8 flex items-center justify-between gap-4 bg-muted/30 shrink-0">
+              <div className="border-t border-border p-4 sm:px-8 flex items-center justify-between gap-4 bg-muted/30 shrink-0">
                 <p className="text-xs text-muted-foreground">{copy.heritageFooter[lang]}</p>
                 <Button variant="outline" size="sm" onClick={() => setSelected(null)}>
                   {copy.close[lang]}

@@ -11,10 +11,10 @@ export function LanguageToggle({ className }: { className?: string }) {
       variant="ghost"
       size="sm"
       onClick={() => setLang(lang === "pt" ? "en" : "pt")}
-      className={cn("gap-1.5 font-semibold text-foreground", className)}
+      className={cn("eyebrow gap-1.5 text-foreground", className)}
       aria-label={lang === "pt" ? "Mudar idioma" : "Change language"}
     >
-      <Languages className="size-4" />
+      <Languages className="size-4" aria-hidden="true" />
       {lang.toUpperCase()}
     </Button>
   );

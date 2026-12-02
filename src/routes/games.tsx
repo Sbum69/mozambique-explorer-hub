@@ -381,15 +381,15 @@ const INITIAL_GAMES: GameBase[] = [
 const DIFF_BADGE: Record<Difficulty, { label: string; cls: string }> = {
   easy: {
     label: "Fácil",
-    cls: "bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800",
+    cls: "border-border text-muted-foreground",
   },
   medium: {
     label: "Médio",
-    cls: "bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800",
+    cls: "border-input text-foreground",
   },
   hard: {
     label: "Difícil",
-    cls: "bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400 border-red-200 dark:border-red-800",
+    cls: "border-attention text-attention",
   },
 };
 
@@ -507,7 +507,7 @@ function GamesPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {q.isError && (
-          <div className="mb-4 rounded-xl border p-4 flex items-center gap-3 text-sm">
+          <div className="mb-4 rounded-lg border border-border bg-card p-4 flex items-center gap-3 text-sm">
             <AlertCircle className="size-5 text-destructive" />
             <span className="flex-1">
               {pt
@@ -519,50 +519,54 @@ function GamesPage() {
             </Button>
           </div>
         )}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-[10px] border border-border bg-card p-6 pt-8 sm:p-8 sm:pt-10"
-        >
-          <div className="capulana-band absolute inset-x-0 top-0 h-1.5" aria-hidden="true" />
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[
-              {
-                label: pt ? "XP de jogos" : "Game XP",
-                value: q.isLoading ? "…" : xpEarned,
-                icon: Zap,
-              },
-              {
-                label: pt ? "Concluídos" : "Completed",
-                value: q.isLoading ? "…" : completed,
-                icon: CheckCircle2,
-              },
-              {
-                label: pt ? "Em progresso" : "In progress",
-                value: q.isLoading ? "…" : inProgress,
-                icon: Hourglass,
-              },
-              {
-                label: pt ? "Selos" : "Badges",
-                value: q.isLoading ? "…" : `${earnedSelos}/${BADGES.length}`,
-                icon: Medal,
-              },
-            ].map((s) => (
-              <div key={s.label} className="rounded-md border border-border p-4">
-                <s.icon className="size-5 text-primary" aria-hidden="true" />
-                <p className="font-display text-3xl font-bold mt-1 tabular-nums">{s.value}</p>
-                <p className="text-xs text-muted-foreground">{s.label}</p>
-              </div>
-            ))}
+        <section className="texture-topo bg-background rounded-lg border border-border p-4 sm:p-6">
+          <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
+            <p className="eyebrow text-primary mb-4">
+              {pt ? "A minha casa · Jogos" : "My home · Games"}
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {[
+                {
+                  label: pt ? "XP de jogos" : "Game XP",
+                  value: q.isLoading ? "…" : xpEarned,
+                  icon: Zap,
+                },
+                {
+                  label: pt ? "Concluídos" : "Completed",
+                  value: q.isLoading ? "…" : completed,
+                  icon: CheckCircle2,
+                },
+                {
+                  label: pt ? "Em progresso" : "In progress",
+                  value: q.isLoading ? "…" : inProgress,
+                  icon: Hourglass,
+                },
+                {
+                  label: pt ? "Selos" : "Badges",
+                  value: q.isLoading ? "…" : `${earnedSelos}/${BADGES.length}`,
+                  icon: Medal,
+                },
+              ].map((s) => (
+                <div key={s.label} className="rounded-md border border-border p-4">
+                  <p className="eyebrow text-muted-foreground flex items-center gap-1.5">
+                    <s.icon className="size-4 text-primary" aria-hidden="true" />
+                    {s.label}
+                  </p>
+                  <p className="font-mono text-3xl sm:text-4xl font-bold mt-2 tabular-nums">
+                    {s.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground mt-4">
+              {pt
+                ? "O progresso fica guardado na tua conta. O XP só é atribuído por jogos verificados (quiz corrigido no servidor ou foto de prova)."
+                : "Progress is saved to your account. XP is only awarded for verified games (server-scored quiz or proof photo)."}
+            </p>
           </div>
-          <p className="text-xs text-muted-foreground mt-4">
-            {pt
-              ? "O progresso fica guardado na tua conta. O XP só é atribuído por jogos verificados (quiz corrigido no servidor ou foto de prova)."
-              : "Progress is saved to your account. XP is only awarded for verified games (server-scored quiz or proof photo)."}
-          </p>
-        </motion.div>
+        </section>
 
-        <div className="mt-8 flex gap-2 border-b">
+        <div className="mt-8 flex gap-2 border-b border-border">
           {(["jogos", "selos"] as const).map((tab) => (
             <button
               key={tab}
@@ -593,11 +597,11 @@ function GamesPage() {
                     onClick={() => setActiveCategory(cat.id)}
                     className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-all ${
                       active
-                        ? "bg-primary text-primary-foreground border-primary shadow"
+                        ? "bg-primary text-primary-foreground border-primary"
                         : "bg-card hover:bg-muted border-border text-foreground"
                     }`}
                   >
-                    <cat.icon className="size-4" />
+                    <cat.icon className="size-4" aria-hidden="true" />
                     {GAMES_TXT[lang].category[
                       cat.id as keyof (typeof GAMES_TXT)["pt"]["category"]
                     ] ?? cat.label}
@@ -615,11 +619,10 @@ function GamesPage() {
             <h2 className="mt-8 font-bold text-lg">{BADGES_TXT[lang].nationwide}</h2>
             <p className="text-sm text-muted-foreground mt-1">{BADGES_TXT[lang].nationwideNote}</p>
             <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredGames.map((game, i) => (
+              {filteredGames.map((game) => (
                 <GameCard
                   key={game.id}
                   game={game}
-                  index={i}
                   onOpen={() => {
                     if (game.status === "locked" || game.status === "completed" || !q.data) return;
                     if (game.special === "quiz") setQuizGame(game);
@@ -633,7 +636,7 @@ function GamesPage() {
         )}
 
         {activeTab === "selos" && q.data && earnedSelos === 0 && (
-          <p className="mt-6 rounded-[10px] border border-border bg-card p-4 text-sm text-muted-foreground">
+          <p className="mt-6 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
             {BADGES_TXT[lang].noneOnGames}
           </p>
         )}
@@ -642,10 +645,10 @@ function GamesPage() {
             {badges.map(({ b, st }) => (
               <div
                 key={b.id}
-                className={`rounded-[10px] p-5 text-center border ${st.earned ? "bg-accent border-primary" : "bg-muted/30 border-dashed border-input"}`}
+                className={`rounded-lg bg-card p-5 text-center border ${st.earned ? "border-border" : "border-dashed border-input"}`}
               >
                 <div
-                  className={`mx-auto size-20 rounded-full flex items-center justify-center ${st.earned ? "bg-card text-primary" : "bg-muted"}`}
+                  className={`hex mx-auto size-20 flex items-center justify-center ${st.earned ? "bg-warning text-warning-foreground" : "bg-muted text-muted-foreground"}`}
                 >
                   {st.earned ? (
                     (() => {
@@ -653,12 +656,12 @@ function GamesPage() {
                       return <I className="size-9" aria-hidden="true" />;
                     })()
                   ) : (
-                    <Lock className="size-7 text-muted-foreground" />
+                    <Lock className="size-7" aria-hidden="true" />
                   )}
                 </div>
                 <h3 className="mt-3 font-bold text-sm">{b.name[lang]}</h3>
                 <p className="text-xs text-muted-foreground mt-1">{b.requirement[lang]}</p>
-                <Badge variant="outline" className="mt-2 text-[10px]">
+                <Badge variant="outline" className="mt-2 font-mono text-[10px] tabular-nums">
                   {progressText(st.have, st.need, lang)}
                 </Badge>
               </div>
@@ -718,7 +721,7 @@ function GamesPage() {
   );
 }
 
-function GameCard({ game, index, onOpen }: { game: Game; index: number; onOpen: () => void }) {
+function GameCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
   const { lang } = useLang();
   const locked = game.status === "locked";
   const completed = game.status === "completed";
@@ -726,26 +729,32 @@ function GameCard({ game, index, onOpen }: { game: Game; index: number; onOpen: 
   const diff = DIFF_BADGE[game.difficulty];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05 }}
-      className={`bg-card rounded-[10px] border overflow-hidden shadow-sm ${locked ? "border-dashed" : ""}`}
+    <div
+      className={`bg-card rounded-lg border flex flex-col ${locked ? "border-dashed border-input" : "border-border"}`}
     >
-      <div className="capulana-band h-1.5" aria-hidden="true" />
-      <div className="p-5">
-        <div className="flex items-start justify-between mb-3">
-          <div className="size-12 rounded-md bg-accent text-accent-foreground flex items-center justify-center">
-            <game.icon className="size-5" />
+      <div className="p-5 flex-1 flex flex-col">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div
+              className={`hex size-11 shrink-0 flex items-center justify-center ${locked ? "bg-muted text-muted-foreground" : "bg-warning text-warning-foreground"}`}
+              aria-hidden="true"
+            >
+              <game.icon className="size-5" />
+            </div>
+            <p className="eyebrow text-muted-foreground truncate">
+              {GAMES_TXT[lang].category[
+                game.category as keyof (typeof GAMES_TXT)["pt"]["category"]
+              ] ?? game.category}
+            </p>
           </div>
-          <div className="flex flex-col items-end gap-1">
+          <div className="flex flex-col items-end gap-1 shrink-0">
             <Badge variant="outline" className={`text-[10px] ${diff.cls}`}>
               {GAMES_TXT[lang].difficulty[
                 game.difficulty as keyof (typeof GAMES_TXT)["pt"]["difficulty"]
               ] ?? diff.label}
             </Badge>
-            <div className="flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-300">
-              <Zap className="size-3" /> {game.points}
+            <div className="flex items-center gap-1 rounded-sm bg-warning px-1.5 py-0.5 font-mono text-xs font-bold tabular-nums text-warning-foreground">
+              <Zap className="size-3" aria-hidden="true" /> {game.points} XP
             </div>
           </div>
         </div>
@@ -755,19 +764,26 @@ function GameCard({ game, index, onOpen }: { game: Game; index: number; onOpen: 
         </p>
 
         <div className="mt-4">
-          <div className="flex justify-between text-[11px] text-muted-foreground mb-1">
+          <div className="flex justify-between eyebrow text-[11px] text-muted-foreground mb-1 tabular-nums">
             <span>
               {game.progress}/{game.total}
             </span>
             <span>{Math.round(pct)}%</span>
           </div>
-          <div className="h-2 bg-muted rounded-full overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: `${pct}%` }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="h-full bg-primary"
-            />
+          <div
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={game.total}
+            aria-valuenow={game.progress}
+            aria-label={game.title}
+            className="flex gap-1"
+          >
+            {Array.from({ length: Math.max(1, game.total) }, (_, i) => (
+              <span
+                key={i}
+                className={`h-2 flex-1 rounded-sm ${i < game.progress ? "bg-warning" : "bg-muted"}`}
+              />
+            ))}
           </div>
         </div>
 
@@ -785,7 +801,7 @@ function GameCard({ game, index, onOpen }: { game: Game; index: number; onOpen: 
               ? "bg-success text-success-foreground hover:bg-success/90"
               : locked
                 ? "bg-muted text-muted-foreground"
-                : ""
+                : "bg-warning text-warning-foreground hover:bg-warning/90"
           }`}
         >
           {locked ? (
@@ -802,7 +818,7 @@ function GameCard({ game, index, onOpen }: { game: Game; index: number; onOpen: 
           )}
         </Button>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -901,7 +917,7 @@ function GameDetailModal({
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.9, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-card rounded-[10px] w-full max-w-lg shadow-[var(--shadow-overlay)] overflow-hidden"
+        className="bg-card rounded-lg border border-border w-full max-w-lg shadow-[var(--shadow-overlay)] overflow-hidden"
       >
         <div className="border-b border-border p-6 relative">
           <button
@@ -911,13 +927,16 @@ function GameDetailModal({
             <X className="size-4" />
           </button>
           <div className="flex items-center gap-3 mb-3">
-            <div className="size-12 rounded-md bg-accent text-accent-foreground flex items-center justify-center">
+            <div
+              className="hex size-12 bg-warning text-warning-foreground flex items-center justify-center"
+              aria-hidden="true"
+            >
               <game.icon className="size-6" />
             </div>
             <div>
               <h2 className="text-xl font-bold">{game.title}</h2>
-              <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                <Zap className="size-3" /> {game.points} pts
+              <div className="flex items-center gap-1 font-mono text-sm tabular-nums text-muted-foreground">
+                <Zap className="size-3" aria-hidden="true" /> {game.points} pts
               </div>
             </div>
           </div>
@@ -943,7 +962,7 @@ function GameDetailModal({
             </motion.div>
           ) : (
             <>
-              <div className="bg-muted/40 rounded-xl p-4">
+              <div className="bg-muted/40 rounded-md p-4">
                 <p className="text-xs font-bold uppercase mb-1 text-muted-foreground">
                   Como funciona
                 </p>
@@ -960,7 +979,7 @@ function GameDetailModal({
                 <Progress value={pct} className="h-2" />
               </div>
 
-              <div className="flex items-center gap-2 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl p-3">
+              <div className="flex items-center gap-2 border border-border rounded-md p-3">
                 <Award className="size-5 text-primary" />
                 <p className="text-sm">
                   <span className="text-muted-foreground">Selo:</span> <strong>{game.badge}</strong>
@@ -968,14 +987,14 @@ function GameDetailModal({
               </div>
 
               {game.points === 0 && (
-                <p className="text-xs rounded-xl border p-3 text-muted-foreground">
+                <p className="text-xs rounded-md border border-border p-3 text-muted-foreground">
                   {pt
                     ? "Este desafio não pode ser verificado pelo sistema: o progresso fica guardado, mas não dá XP."
                     : "This challenge can't be verified by the system: progress is saved but gives no XP."}
                 </p>
               )}
               {history.length > 0 && (
-                <div className="rounded-xl border p-3">
+                <div className="rounded-md border border-border p-3">
                   <p className="text-xs font-bold uppercase text-muted-foreground mb-1">
                     {GAMES_TXT[lang].previousRecords}
                   </p>
@@ -1213,7 +1232,7 @@ function QuizModal({
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-card rounded-[10px] w-full max-w-xl shadow-[var(--shadow-overlay)] overflow-hidden"
+        className="bg-card rounded-lg border border-border w-full max-w-xl shadow-[var(--shadow-overlay)] overflow-hidden"
         role="dialog"
         aria-label={game.title}
       >
@@ -1339,7 +1358,7 @@ function QuizModal({
                       key={idx}
                       onClick={() => choose(idx)}
                       disabled={selected !== null}
-                      className={`w-full text-left px-4 py-3 rounded-xl border-2 text-sm font-medium transition-colors ${cls}`}
+                      className={`w-full text-left px-4 py-3 rounded-md border-2 text-sm font-medium transition-colors ${cls}`}
                     >
                       <span className="font-bold mr-2">{String.fromCharCode(65 + idx)}.</span>
                       {opt}
@@ -1349,7 +1368,7 @@ function QuizModal({
               </div>
               {feedback && (
                 <div
-                  className={`mt-4 p-3 rounded-xl flex items-start gap-2 text-sm ${feedback.correct ? "bg-primary/10" : "bg-destructive/10"}`}
+                  className={`mt-4 p-3 rounded-md flex items-start gap-2 text-sm ${feedback.correct ? "bg-primary/10" : "bg-destructive/10"}`}
                 >
                   {feedback.correct ? (
                     <CheckCircle className="size-5 shrink-0 text-primary" />

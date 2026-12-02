@@ -94,7 +94,7 @@ function Copy({ copy }: { copy: EmailCopy }) {
 const font = "-apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
 const main = { backgroundColor: "#ffffff", fontFamily: font, padding: "24px 0" };
 const card = {
-  border: "1px solid #d3dcd9",
+  border: "1px solid #d6cab3",
   borderRadius: "10px",
   padding: "28px 28px 20px",
   maxWidth: "520px",
@@ -103,31 +103,31 @@ const logo = { display: "block", border: "0", margin: "0 0 20px" };
 const h1 = {
   fontSize: "20px",
   fontWeight: "bold" as const,
-  color: "#15211f",
+  color: "#0b1512",
   margin: "0 0 10px",
   lineHeight: "1.3",
 };
-const text = { fontSize: "16px", color: "#15211f", lineHeight: "1.55", margin: "0 0 16px" };
-const note = { fontSize: "14px", color: "#4e5d59", lineHeight: "1.5", margin: "12px 0 0" };
+const text = { fontSize: "16px", color: "#0b1512", lineHeight: "1.55", margin: "0 0 16px" };
+const note = { fontSize: "14px", color: "#4a5650", lineHeight: "1.5", margin: "12px 0 0" };
 const small = {
   fontSize: "12px",
-  color: "#4e5d59",
+  color: "#4a5650",
   lineHeight: "1.5",
   margin: "10px 0 0",
   wordBreak: "break-all" as const,
 };
 const lang = {
   fontSize: "12px",
-  color: "#4e5d59",
+  color: "#4a5650",
   textTransform: "uppercase" as const,
   letterSpacing: "0.08em",
   margin: "0 0 8px",
 };
-const link = { color: "#0a6670", textDecoration: "underline" };
-const hr = { borderColor: "#d3dcd9", margin: "24px 0 18px" };
+const link = { color: "#0e4b3b", textDecoration: "underline" };
+const hr = { borderColor: "#d6cab3", margin: "24px 0 18px" };
 const button = {
-  backgroundColor: "#0a6670",
-  color: "#ffffff",
+  backgroundColor: "#0e4b3b",
+  color: "#f4eee2",
   fontSize: "15px",
   fontWeight: "bold" as const,
   borderRadius: "6px",
@@ -139,6 +139,6 @@ const codeStyle = {
   fontSize: "28px",
   fontWeight: "bold" as const,
   letterSpacing: "0.2em",
-  color: "#15211f",
+  color: "#0b1512",
   margin: "8px 0 4px",
 };

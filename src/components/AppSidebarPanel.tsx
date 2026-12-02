@@ -150,48 +150,45 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
   return (
     <>
       {/* Header */}
-      <div className="relative bg-card text-card-foreground border-b border-border">
-        <div className="capulana-band h-1.5" aria-hidden="true" />
-        <div className="p-5">
-          <div className="flex items-start justify-between">
-            <div className="flex items-center gap-3">
-              <div className="size-10 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
-                {isAdmin ? <Shield className="size-5" /> : <Map className="size-5" />}
-              </div>
-              <div>
-                <BrandLogo className="h-4" />
-                <h2 className="font-bold leading-tight">
-                  {lang === "pt" ? "Moçambique" : "Mozambique"}
-                </h2>
-              </div>
+      <div className="relative bg-background text-foreground border-b border-border">
+        <div className="flex h-16 items-center justify-between gap-3 px-5">
+          <div className="flex items-center gap-3">
+            <div className="size-9 rounded-md border border-border bg-card text-primary flex items-center justify-center">
+              {isAdmin ? <Shield className="size-4" /> : <Map className="size-4" />}
             </div>
-            <button
-              onClick={close}
-              className="size-8 rounded-md hover:bg-accent flex items-center justify-center"
-              aria-label={lang === "pt" ? "Fechar menu" : "Close menu"}
-            >
-              <X className="size-4" />
-            </button>
+            <div>
+              <BrandLogo className="h-4" />
+              <p className="eyebrow mt-1 text-muted-foreground">
+                {lang === "pt" ? "Moçambique" : "Mozambique"}
+              </p>
+            </div>
           </div>
-
-          {user && isAuthenticated && (
-            <div className="mt-4 flex items-center gap-3 border-t border-border pt-4">
-              <div className="size-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                {user.displayName.charAt(0).toUpperCase()}
-              </div>
-              <div className="min-w-0">
-                <p className="font-semibold truncate">{user.displayName}</p>
-                <p className="text-xs text-muted-foreground">
-                  {isAdmin
-                    ? SETTINGS_TXT[lang].roleAdmin
-                    : user.role === "business-small" || user.role === "business-large"
-                      ? SETTINGS_TXT[lang].roleBusiness
-                      : SETTINGS_TXT[lang].roleTourist}
-                </p>
-              </div>
-            </div>
-          )}
+          <button
+            onClick={close}
+            className="size-8 rounded-sm hover:bg-accent flex items-center justify-center"
+            aria-label={lang === "pt" ? "Fechar menu" : "Close menu"}
+          >
+            <X className="size-4" />
+          </button>
         </div>
+
+        {user && isAuthenticated && (
+          <div className="flex items-center gap-3 border-t border-border px-5 py-4">
+            <div className="size-10 rounded-full border border-border bg-card text-primary flex items-center justify-center font-mono font-bold">
+              {user.displayName.charAt(0).toUpperCase()}
+            </div>
+            <div className="min-w-0">
+              <p className="font-semibold truncate">{user.displayName}</p>
+              <p className="eyebrow text-muted-foreground">
+                {isAdmin
+                  ? SETTINGS_TXT[lang].roleAdmin
+                  : user.role === "business-small" || user.role === "business-large"
+                    ? SETTINGS_TXT[lang].roleBusiness
+                    : SETTINGS_TXT[lang].roleTourist}
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
       {!isAuthenticated && (
@@ -207,7 +204,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
             {lang === "pt" ? "Entrar" : "Sign in"}
           </Button>
           <Button
-            variant="secondary"
+            variant="outline"
             className="gap-1.5"
             onClick={() => {
               close();
@@ -228,32 +225,30 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
             navigate({ to: "/experiences" });
             close();
           }}
-          className="w-full rounded-md bg-primary p-4 text-left text-primary-foreground hover:bg-primary-glow transition-colors"
+          className="texture-topo w-full rounded-lg border border-border bg-card p-4 text-left text-foreground hover:border-primary transition-colors"
         >
           <span className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-3">
-              <Compass className="size-5 shrink-0" aria-hidden="true" />
+              <Compass className="size-5 shrink-0 text-primary" aria-hidden="true" />
               <span>
                 <span className="block font-bold text-sm">
                   {lang === "pt" ? "Descobrir Aventuras" : "Discover Adventures"}
                 </span>
-                <span className="block text-xs opacity-90">
+                <span className="block text-xs text-muted-foreground">
                   {lang === "pt" ? "Explora experiências únicas" : "Explore unique experiences"}
                 </span>
               </span>
             </span>
-            <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+            <ArrowRight className="size-5 shrink-0 text-primary" aria-hidden="true" />
           </span>
         </button>
       </div>
 
       {/* Nav sections */}
-      <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+      <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-4 divide-y divide-border [&>*+*]:pt-4">
         {sections.map((section, sIdx) => (
           <div key={sIdx}>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground px-2 mb-2">
-              {section.title[lang]}
-            </p>
+            <p className="eyebrow text-muted-foreground px-3 mb-2">{section.title[lang]}</p>
             <div className="space-y-0.5">
               {section.items.map((item) => {
                 const active = currentPath === item.to;
@@ -262,14 +257,19 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
                     key={item.to}
                     to={item.to as never}
                     onClick={close}
-                    className={`group flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+                    aria-current={active ? "page" : undefined}
+                    className={`group flex items-center gap-3 px-3 py-2 rounded-sm text-sm transition-colors ${
                       active
-                        ? "bg-accent text-accent-foreground font-bold shadow-[inset_3px_0_0_var(--color-primary)]"
-                        : "text-foreground hover:bg-accent hover:text-accent-foreground"
+                        ? "text-foreground font-semibold bg-accent/60"
+                        : "text-muted-foreground font-medium hover:bg-accent hover:text-accent-foreground"
                     }`}
                   >
-                    <item.icon className="size-4 shrink-0" />
+                    <item.icon
+                      className={`size-4 shrink-0 ${active ? "text-primary" : ""}`}
+                      aria-hidden="true"
+                    />
                     <span className="flex-1">{item.label[lang]}</span>
+                    {active && <span className="size-1.5 shrink-0 bg-primary" aria-hidden="true" />}
                   </Link>
                 );
               })}
@@ -282,7 +282,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
 
         {/* Premium card */}
         {SHOW_PLANS && user && user.role !== "guest" && (
-          <div className="rounded-[10px] border border-border bg-card p-4">
+          <div className="rounded-lg border border-border bg-card p-4">
             <div className="flex items-center gap-2 mb-2">
               <Crown className="size-5" />
               <p className="font-bold text-sm">{lang === "pt" ? "Plano Básico" : "Free Plan"}</p>
@@ -301,7 +301,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
 
       {/* Footer actions (guests sign in at the top) */}
       {isAuthenticated && (
-        <div className="border-t p-4 space-y-2 bg-muted/30">
+        <div className="border-t border-border p-4 space-y-2">
           {isAdmin && (
             <Button
               variant="default"
@@ -330,7 +330,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
           )}
         </div>
       )}
-      <LegalFooterLinks className="border-t px-4 py-3" onNavigate={close} />
+      <LegalFooterLinks className="border-t border-border px-4 py-3" onNavigate={close} />
     </>
   );
 }

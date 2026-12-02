@@ -11,13 +11,13 @@ import { ROUTE_PDF_TXT } from "@/lib/texts/route-pdf";
 
 /** Light-theme tokens of src/styles.css (:root), so the PDF follows the app's look. */
 export const PDF_COLORS = {
-  foreground: "#15211f",
-  muted: "#4e5d59",
-  border: "#d3dcd9",
-  primary: "#0a6670",
-  primaryForeground: "#ffffff",
-  accent: "#e2eeee",
-  success: "#2c6a43",
+  foreground: "#0b1512",
+  muted: "#4a5650",
+  border: "#d6cab3",
+  primary: "#0e4b3b",
+  primaryForeground: "#f4eee2",
+  accent: "#eae1d0",
+  success: "#1d6b52",
 } as const;
 
 const PAGE_W = 210;

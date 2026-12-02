@@ -119,11 +119,11 @@ export function HomeCta({
 const CTA_CSS = `
 .home-cta{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgb(10 14 16);border-top:1px solid rgb(255 255 255/.18);transition:transform .2s ease-out,opacity .2s ease-out;animation:home-cta-in .4s ease-out .3s backwards}
 .home-cta[data-hidden]{transform:translate3d(0,110%,0);opacity:0;pointer-events:none}
-.home-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;border-radius:6px;font-weight:600;font-size:.9375rem;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;transition:transform .18s ease-out}
+.home-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;border-radius:4px;font-weight:600;font-size:.9375rem;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;transition:transform .18s ease-out}
 .home-cta-btn:active{transform:scale(.97)}
 .home-cta-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .home-cta-wrap{white-space:normal}
-.home-cta-secondary{color:#fff;border:1.5px solid rgb(255 255 255/.85)}
+.home-cta-secondary{color:#fff;border:1px solid rgb(255 255 255/.85)}
 .home-cta-secondary:hover{background:rgb(255 255 255/.12)}
 .home-cta-ic{flex:none;transition:transform .2s ease-out}
 .home-cta-btn:hover .home-cta-turn{transform:rotate(-30deg)}
@@ -132,15 +132,15 @@ const CTA_CSS = `
 .home-cta-text{display:grid}
 .home-cta-sub,.home-cta-wide{display:none}
 @media (min-width:768px){
-.home-cta{left:50%;right:auto;bottom:24px;display:flex;padding:8px;border:1px solid rgb(255 255 255/.18);border-radius:10px;translate:-50% 0}
+.home-cta{left:50%;right:auto;bottom:24px;display:flex;padding:8px;border:1px solid rgb(255 255 255/.18);border-radius:6px;translate:-50% 0}
 .home-cta-btn{justify-content:flex-start;gap:10px;min-width:250px;min-height:60px;padding:8px 16px 8px 10px;text-align:left}
 .home-cta-btn:hover{transform:translateY(-2px)}
 .home-cta-btn:active{transform:scale(.97)}
-.home-cta-tile{width:40px;height:40px;border-radius:6px;align-items:center;justify-content:center;background:rgb(255 255 255/.1)}
+.home-cta-tile{width:40px;height:40px;border-radius:4px;align-items:center;justify-content:center;background:rgb(255 255 255/.1)}
 .home-cta-tile-primary{background:rgb(0 0 0/.14)}
 .home-cta-text{gap:2px}
 .home-cta-label{font-size:1rem;font-weight:700}
-.home-cta-sub{display:block;font-weight:400;font-size:.8125rem;line-height:1.2}
+.home-cta-sub{display:block;font-weight:400;font-size:.8125rem;line-height:1.2;opacity:.9}
 .home-cta-wide{display:inline-flex}
 .home-cta-narrow{display:none}
 }

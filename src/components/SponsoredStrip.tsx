@@ -41,7 +41,7 @@ export function SponsoredStrip({
   return (
     <section aria-labelledby={`sponsored-${scope}`} className={`space-y-3 ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id={`sponsored-${scope}`} className="text-lg font-bold">
+        <h2 id={`sponsored-${scope}`} className="eyebrow text-muted-foreground">
           {t.stripTitle}
         </h2>
         <p className="text-xs text-muted-foreground">{t.stripNote}</p>
@@ -64,7 +64,7 @@ function SponsoredItem({ card: c }: { card: SponsoredCard }) {
   const body = lang === "pt" ? c.bodyPt : (c.bodyEn ?? c.bodyPt);
   const inner = (
     <>
-      <span className="inline-flex items-center gap-1 rounded-md border border-foreground/40 px-2 py-0.5 text-xs font-semibold">
+      <span className="eyebrow inline-flex items-center gap-1 rounded-sm border border-input px-2 py-0.5 text-muted-foreground">
         <Megaphone className="size-3.5" aria-hidden="true" />
         {t.label}
       </span>
@@ -76,7 +76,7 @@ function SponsoredItem({ card: c }: { card: SponsoredCard }) {
     </>
   );
   const cls =
-    "block h-full rounded-[10px] border border-border bg-card p-4 text-card-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+    "block h-full rounded-lg border border-border bg-card p-4 text-card-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   return c.experienceId ? (
     <Link to="/experience/$id" params={{ id: c.experienceId }} className={cls}>
       {inner}

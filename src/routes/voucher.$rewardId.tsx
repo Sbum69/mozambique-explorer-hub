@@ -83,68 +83,75 @@ function VoucherPage() {
         {q.isLoading ? (
           <Skeleton className="h-48 w-full" />
         ) : !q.data ? (
-          <Card className="p-6 text-sm">
+          <Card className="p-6 text-sm rounded-lg border-border shadow-none">
             {pt ? "Resgate não encontrado." : "Redemption not found."}
           </Card>
         ) : (
-          <Card className="p-6 border-0 shadow-[var(--shadow-soft)] space-y-3 text-center">
-            <RewardImage
-              url={rw?.image_url}
-              alt={(lang === "en" && rw?.title_en) || rw?.title_pt || ""}
-              className="mx-auto aspect-video w-full max-w-sm"
-            />
-            <h1 className="text-xl font-bold">{(lang === "en" && rw?.title_en) || rw?.title_pt}</h1>
-            {((lang === "en" && rw?.description_en) || rw?.description_pt) && (
-              <p className="text-sm text-muted-foreground">
-                {(lang === "en" && rw?.description_en) || rw?.description_pt}
-              </p>
-            )}
-            {rw?.businesses?.name && (
-              <p className="text-sm">
-                {pt ? "Válido em" : "Valid at"} <strong>{rw.businesses.name}</strong>
-              </p>
-            )}
-            <CopyCodeRow
-              label={ct.ekLabel}
-              code={q.data.code}
-              copyLabel={ct.copyEk}
-              copiedText={ct.copied}
-              failedText={ct.copyFailed}
-              large
-            />
-            {q.data.delivered_code && (
+          <Card className="rounded-lg border-border shadow-none text-center overflow-hidden">
+            <div className="p-6 space-y-3">
+              <p className="eyebrow text-muted-foreground">{pt ? "Recompensa" : "Reward"}</p>
+              <RewardImage
+                url={rw?.image_url}
+                alt={(lang === "en" && rw?.title_en) || rw?.title_pt || ""}
+                className="mx-auto aspect-video w-full max-w-sm"
+              />
+              <h1 className="text-xl font-bold">
+                {(lang === "en" && rw?.title_en) || rw?.title_pt}
+              </h1>
+              {((lang === "en" && rw?.description_en) || rw?.description_pt) && (
+                <p className="text-sm text-muted-foreground">
+                  {(lang === "en" && rw?.description_en) || rw?.description_pt}
+                </p>
+              )}
+              {rw?.businesses?.name && (
+                <p className="text-sm">
+                  {pt ? "Válido em" : "Valid at"} <strong>{rw.businesses.name}</strong>
+                </p>
+              )}
+            </div>
+            <div className="border-t-2 border-dashed border-border p-6 space-y-3">
               <CopyCodeRow
-                label={ct.deliveredLabel}
-                code={q.data.delivered_code}
-                copyLabel={ct.copyDelivered}
+                label={ct.ekLabel}
+                code={q.data.code}
+                copyLabel={ct.copyEk}
                 copiedText={ct.copied}
                 failedText={ct.copyFailed}
-                help={ct.deliveredHelp}
+                large
               />
-            )}
-            {rw?.valid_until && (
+              {q.data.delivered_code && (
+                <CopyCodeRow
+                  label={ct.deliveredLabel}
+                  code={q.data.delivered_code}
+                  copyLabel={ct.copyDelivered}
+                  copiedText={ct.copied}
+                  failedText={ct.copyFailed}
+                  help={ct.deliveredHelp}
+                />
+              )}
+              {rw?.valid_until && (
+                <p
+                  className={`text-sm ${!q.data.used_at && isPastDay(rw.valid_until) ? "text-destructive font-medium" : "text-muted-foreground"}`}
+                >
+                  {!q.data.used_at && isPastDay(rw.valid_until)
+                    ? `${REWARD_TERMS_TXT[lang].expired} · ${REWARD_TERMS_TXT[lang].expiredOn(formatDay(rw.valid_until, lang))}`
+                    : REWARD_TERMS_TXT[lang].validUntil(formatDay(rw.valid_until, lang))}
+                </p>
+              )}
               <p
-                className={`text-sm ${!q.data.used_at && isPastDay(rw.valid_until) ? "text-destructive font-medium" : "text-muted-foreground"}`}
+                className={`text-sm font-medium ${q.data.used_at ? "text-muted-foreground" : "text-primary"}`}
               >
-                {!q.data.used_at && isPastDay(rw.valid_until)
-                  ? `${REWARD_TERMS_TXT[lang].expired} · ${REWARD_TERMS_TXT[lang].expiredOn(formatDay(rw.valid_until, lang))}`
-                  : REWARD_TERMS_TXT[lang].validUntil(formatDay(rw.valid_until, lang))}
+                {q.data.used_at
+                  ? `${pt ? "Já usado em" : "Already used on"} ${new Date(q.data.used_at).toLocaleString(pt ? "pt-PT" : "en-GB")}`
+                  : pt
+                    ? "Por usar — mostra este código no negócio."
+                    : "Not used yet — show this code at the business."}
               </p>
-            )}
-            <p
-              className={`text-sm font-medium ${q.data.used_at ? "text-muted-foreground" : "text-primary"}`}
-            >
-              {q.data.used_at
-                ? `${pt ? "Já usado em" : "Already used on"} ${new Date(q.data.used_at).toLocaleString(pt ? "pt-PT" : "en-GB")}`
-                : pt
-                  ? "Por usar — mostra este código no negócio."
-                  : "Not used yet — show this code at the business."}
-            </p>
-            <p className="text-xs text-muted-foreground">{ct.singleUse}</p>
-            <p className="text-xs text-muted-foreground">
-              {new Date(q.data.created_at).toLocaleString(pt ? "pt-PT" : "en-GB")} · -
-              {q.data.cost_points} {pt ? "pontos" : "points"}
-            </p>
+              <p className="text-xs text-muted-foreground">{ct.singleUse}</p>
+              <p className="font-mono text-xs tabular-nums text-muted-foreground">
+                {new Date(q.data.created_at).toLocaleString(pt ? "pt-PT" : "en-GB")} · -
+                {q.data.cost_points} {pt ? "pontos" : "points"}
+              </p>
+            </div>
           </Card>
         )}
       </main>

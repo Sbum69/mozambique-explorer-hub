@@ -98,12 +98,15 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <Card id={id} className="scroll-mt-20 p-5 sm:p-6 space-y-4">
-      <h2 className="flex items-center gap-2 text-lg font-semibold">
-        <Icon className="size-5 text-primary" aria-hidden="true" />
+    <Card
+      id={id}
+      className="scroll-mt-24 gap-0 rounded-lg border border-border bg-card p-0 shadow-none"
+    >
+      <h2 className="eyebrow flex items-center gap-2 border-b border-border px-5 py-3 font-semibold leading-normal text-foreground sm:px-6">
+        <Icon className="size-4 text-primary" aria-hidden="true" />
         {title}
       </h2>
-      {children}
+      <div className="space-y-4 p-5 sm:p-6">{children}</div>
     </Card>
   );
 }
@@ -137,12 +140,14 @@ function SettingsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
-        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <header className="sticky top-0 z-30 border-b border-border bg-background">
+        <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <AppSidebar />
             <BackButton fallback="/dashboard" />
-            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">{t.title}</h1>
+            <h1 className="min-w-0 truncate font-expanded uppercase text-base sm:text-lg ml-1">
+              {t.title}
+            </h1>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <NotificationsBell />
@@ -154,7 +159,12 @@ function SettingsPage() {
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-6 space-y-5">
-        <p className="text-muted-foreground">{t.subtitle}</p>
+        <div className="space-y-1">
+          <p className="eyebrow text-primary">
+            EKAYA · {lang === "pt" ? "A minha conta" : "My account"}
+          </p>
+          <p className="text-muted-foreground">{t.subtitle}</p>
+        </div>
         <ProfileSection t={t} />
         {!isBusiness && !isAdmin && <EarnedBadges />}
         <AccountSection t={t} />
@@ -188,7 +198,7 @@ function SettingsPage() {
           </Section>
         )}
         <Section id="about" icon={Info} title={t.sectionAbout}>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:eyebrow [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
             <dt className="text-muted-foreground">{LEGAL_TXT[lang].provider}</dt>
             <dd className="min-w-0 break-words">
               {LEGAL_ENTITY.name}
@@ -198,7 +208,7 @@ function SettingsPage() {
               {LEGAL_ENTITY.nuit ? `NUIT ${LEGAL_ENTITY.nuit}` : LEGAL_TXT[lang].nuitPending}
             </dd>
             <dt className="text-muted-foreground">{t.version}</dt>
-            <dd>{APP_VERSION}</dd>
+            <dd className="font-mono tabular-nums">{APP_VERSION}</dd>
             <dt className="text-muted-foreground">{t.terms}</dt>
             <dd>
               <Link to="/terms" className="text-primary underline-offset-4 hover:underline">
@@ -439,13 +449,13 @@ function AccountSection({ t }: { t: Txt }) {
 
   return (
     <Section id="account" icon={KeyRound} title={t.sectionAccount}>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:eyebrow [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
         <dt className="text-muted-foreground">{t.email}</dt>
         <dd className="break-all">{authUser.email}</dd>
         <dt className="text-muted-foreground">{t.role}</dt>
         <dd>{roleLabel}</dd>
         <dt className="text-muted-foreground">{t.memberSince}</dt>
-        <dd>{joined}</dd>
+        <dd className="font-mono tabular-nums">{joined}</dd>
       </dl>
 
       <div className="space-y-1.5">
@@ -521,7 +531,7 @@ function PreferencesSection({ t }: { t: Txt }) {
 
   return (
     <Section id="preferences" icon={SlidersHorizontal} title={t.sectionPrefs}>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:eyebrow [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
         <dt className="text-muted-foreground">{t.prefsProvince}</dt>
         <dd>{provinceNames || t.prefsNone}</dd>
         <dt className="text-muted-foreground">{t.prefsDays}</dt>

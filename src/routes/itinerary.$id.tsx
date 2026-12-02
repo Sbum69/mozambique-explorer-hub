@@ -27,7 +27,6 @@ import { PhotoCredit } from "@/components/PhotoCredit";
 import { PHOTOS_TXT } from "@/lib/page-texts";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ClientOnly } from "@tanstack/react-router";
 const ItineraryMap = lazy(() =>
@@ -445,6 +444,9 @@ function ItineraryDetailPage() {
         </div>
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-white">
           <div className="container mx-auto">
+            <p className="eyebrow mb-2 text-white/85">
+              {lang === "pt" ? "Roteiro" : "Itinerary"} · {route.code}
+            </p>
             <div className="flex gap-2 mb-3 flex-wrap">
               {route.isCurated && (
                 <Badge className="bg-primary text-primary-foreground border-0 gap-1">
@@ -457,14 +459,16 @@ function ItineraryDetailPage() {
                   <Lock className="size-3" /> {lang === "pt" ? "Privado" : "Private"}
                 </Badge>
               )}
-              <Badge className="bg-white/20 text-white border-white/30 backdrop-blur">
+              <Badge className="bg-white/20 text-white border-white/30 backdrop-blur font-mono tabular-nums">
                 {stops.length} {lang === "pt" ? "paragens" : "stops"}
               </Badge>
               <Badge className="bg-white/20 text-white border-white/30 backdrop-blur font-mono">
                 {route.code}
               </Badge>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold mb-2">{routeTitle(route, lang)}</h1>
+            <h1 className="font-expanded uppercase text-3xl md:text-5xl leading-none mb-3">
+              {routeTitle(route, lang)}
+            </h1>
             {routeSubtitle(route, lang) && (
               <p className="text-xl text-white/90 mb-2">{routeSubtitle(route, lang)}</p>
             )}
@@ -481,7 +485,7 @@ function ItineraryDetailPage() {
                   : ""}
               </p>
             )}
-            <div className="flex gap-4 text-sm flex-wrap">
+            <div className="flex gap-4 font-mono text-xs uppercase tabular-nums flex-wrap">
               <span className="flex items-center gap-1">
                 <Clock className="h-4 w-4" /> {route.durationDays} {lang === "pt" ? "dias" : "days"}
               </span>
@@ -512,7 +516,7 @@ function ItineraryDetailPage() {
       <div className="container mx-auto px-4 py-8">
         {isMine && route.isPublic && route.reviewStatus !== "approved" && (
           <Card
-            className={`p-4 mb-6 text-sm ${route.reviewStatus === "pending" ? "bg-amber-50 border-amber-200 text-amber-900 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200" : "bg-destructive/10 border-destructive/30"}`}
+            className={`p-4 mb-6 text-sm rounded-lg bg-card shadow-none ${route.reviewStatus === "pending" ? "border-attention text-attention" : "border-destructive text-destructive"}`}
           >
             {route.reviewStatus === "pending"
               ? lang === "pt"
@@ -523,10 +527,13 @@ function ItineraryDetailPage() {
         )}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <Card className="overflow-hidden p-4">
+            <section className="overflow-hidden rounded-lg border border-border bg-card p-4">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h2 className="font-bold text-lg flex items-center gap-2">
+                  <p className="eyebrow text-primary">
+                    {lang === "pt" ? "Cartografia" : "Cartography"}
+                  </p>
+                  <h2 className="font-expanded uppercase text-lg flex items-center gap-2">
                     <MapPin className="h-5 w-5 text-primary" />
                     {lang === "pt" ? "Mapa do Roteiro" : "Itinerary Map"}
                   </h2>
@@ -538,12 +545,26 @@ function ItineraryDetailPage() {
                 </div>
                 <Compass className="h-5 w-5 text-muted-foreground" />
               </div>
-              <ClientOnly fallback={<div className="h-[480px] rounded-xl border bg-muted" />}>
-                <Suspense fallback={<div className="h-[480px] rounded-xl border bg-muted" />}>
+              <ClientOnly
+                fallback={
+                  <div className="hud-frame h-[480px] rounded-lg border border-border bg-muted" />
+                }
+              >
+                <Suspense
+                  fallback={
+                    <div className="hud-frame h-[480px] rounded-lg border border-border bg-muted" />
+                  }
+                >
                   <ItineraryMap stops={stops} lang={lang} />
                 </Suspense>
               </ClientOnly>
-            </Card>
+            </section>
+
+            {route.days.length > 0 && (
+              <p className="eyebrow text-muted-foreground border-b border-border pb-2">
+                {lang === "pt" ? "Registo da missão" : "Mission log"}
+              </p>
+            )}
 
             {/* Days */}
             {route.days.length === 0 && (
@@ -588,10 +609,14 @@ function ItineraryDetailPage() {
 
             {route.days.map((day) => {
               const active = progress?.status === "in_progress" && day.dayNumber === currentDay;
+              // "Current" stop: the first one not done yet on the active day (presentation only).
+              const currentStopId = active
+                ? day.stops.find((x) => x.kind !== "travel" && !completed.includes(x.id))?.id
+                : undefined;
               return (
-                <div key={day.id} className="space-y-3">
+                <section key={day.id} className="space-y-3">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-lg">
+                    <h3 className="font-expanded uppercase text-lg leading-tight">
                       {day.isUnassigned ? (
                         lang === "pt" ? (
                           "Paragens — distribuição por dias a validar"
@@ -600,7 +625,10 @@ function ItineraryDetailPage() {
                         )
                       ) : (
                         <>
-                          {lang === "pt" ? "Dia" : "Day"} {day.dayNumber}
+                          {lang === "pt" ? "Dia" : "Day"}{" "}
+                          <span className="font-mono tabular-nums">
+                            {String(day.dayNumber).padStart(2, "0")}
+                          </span>
                         </>
                       )}
                       {!day.isUnassigned && (lang === "en" && day.titleEn ? day.titleEn : day.title)
@@ -626,200 +654,224 @@ function ItineraryDetailPage() {
                       {lang === "pt" ? "Sem paragens neste dia." : "No stops on this day."}
                     </p>
                   )}
-                  {day.stops.map((stop) => {
-                    if (stop.kind === "travel")
-                      return <TravelLegCard key={stop.id} stop={stop} lang={lang} />;
-                    const number =
-                      day.stops
-                        .filter((x) => x.kind !== "travel")
-                        .findIndex((x) => x.id === stop.id) + 1;
-                    const done = completed.includes(stop.id);
-                    return (
-                      <Card
-                        key={stop.id}
-                        className={`p-5 transition-colors ${done ? "bg-success/10 border-success/30" : ""}`}
-                      >
-                        <div className="flex items-start gap-4">
+                  <ol className="ml-6 space-y-3 border-l-2 border-dashed border-border pl-8">
+                    {day.stops.map((stop) => {
+                      if (stop.kind === "travel")
+                        return (
+                          <li key={stop.id}>
+                            <TravelLegCard stop={stop} lang={lang} />
+                          </li>
+                        );
+                      const number =
+                        day.stops
+                          .filter((x) => x.kind !== "travel")
+                          .findIndex((x) => x.id === stop.id) + 1;
+                      const done = completed.includes(stop.id);
+                      const isCurrent = !done && stop.id === currentStopId;
+                      return (
+                        <li key={stop.id} className="relative">
+                          {/* Medallion on the dashed line: done = Caju, current = ring, to do = muted. */}
                           <div
-                            className={`w-12 h-12 rounded-full ${
-                              stop.kind === "experience"
-                                ? "bg-primary text-primary-foreground"
-                                : "bg-secondary text-secondary-foreground"
-                            } flex items-center justify-center shrink-0 font-bold`}
+                            className={`hex absolute -left-[3.3rem] top-4 flex size-10 items-center justify-center ${isCurrent ? "bg-primary p-[3px]" : ""}`}
+                            aria-hidden
                           >
-                            {number}
-                          </div>
-                          <div className="flex-1 min-w-0 break-words">
-                            <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1 uppercase">
-                              {stop.kind === "experience" ? (
-                                <>
-                                  <Store className="size-3" />{" "}
-                                  {lang === "pt" ? "Atividade" : "Activity"}
-                                </>
-                              ) : stop.kind === "community" ? (
-                                <>
-                                  <Users className="size-3" />{" "}
-                                  {lang === "pt"
-                                    ? "Experiência comunitária · grátis"
-                                    : "Community experience · free"}
-                                </>
-                              ) : stop.kind === "custom" ? (
-                                <>
-                                  <MapPin className="size-3" /> {lang === "pt" ? "Paragem" : "Stop"}
-                                </>
-                              ) : (
-                                <>
-                                  <MapPin className="size-3" />{" "}
-                                  {lang === "pt" ? "Destino" : "Destination"}
-                                </>
-                              )}
+                            <span
+                              className={`hex flex size-full items-center justify-center font-mono text-sm font-bold tabular-nums ${
+                                done
+                                  ? "bg-warning text-warning-foreground"
+                                  : isCurrent
+                                    ? "bg-card text-foreground"
+                                    : "bg-muted text-muted-foreground"
+                              }`}
+                            >
+                              {String(number).padStart(2, "0")}
                             </span>
-                            <h4 className="font-bold text-lg">{stopTitle(stop, lang)}</h4>
-                            {(stop.pendingValidation || stop.communityCandidate) && (
-                              <div className="flex flex-wrap gap-1 mt-1">
-                                {stop.pendingValidation && (
-                                  <Badge variant="outline" className="text-xs">
-                                    {lang === "pt"
-                                      ? "Por validar no terreno"
-                                      : "To be validated on site"}
-                                  </Badge>
+                          </div>
+                          <div
+                            className={`rounded-lg border bg-card p-5 transition-colors ${done ? "border-success" : isCurrent ? "border-primary" : "border-border"}`}
+                          >
+                            <div className="flex items-start gap-4">
+                              <div className="flex-1 min-w-0 break-words">
+                                <span className="sr-only">
+                                  {lang === "pt" ? "Paragem" : "Stop"} {number}
+                                </span>
+                                <span className="eyebrow text-muted-foreground flex items-center gap-1">
+                                  {stop.kind === "experience" ? (
+                                    <>
+                                      <Store className="size-3" />{" "}
+                                      {lang === "pt" ? "Atividade" : "Activity"}
+                                    </>
+                                  ) : stop.kind === "community" ? (
+                                    <>
+                                      <Users className="size-3" />{" "}
+                                      {lang === "pt"
+                                        ? "Experiência comunitária · grátis"
+                                        : "Community experience · free"}
+                                    </>
+                                  ) : stop.kind === "custom" ? (
+                                    <>
+                                      <MapPin className="size-3" />{" "}
+                                      {lang === "pt" ? "Paragem" : "Stop"}
+                                    </>
+                                  ) : (
+                                    <>
+                                      <MapPin className="size-3" />{" "}
+                                      {lang === "pt" ? "Destino" : "Destination"}
+                                    </>
+                                  )}
+                                </span>
+                                <h4 className="font-bold text-lg">{stopTitle(stop, lang)}</h4>
+                                {(stop.pendingValidation || stop.communityCandidate) && (
+                                  <div className="flex flex-wrap gap-1 mt-1">
+                                    {stop.pendingValidation && (
+                                      <Badge variant="outline" className="text-xs">
+                                        {lang === "pt"
+                                          ? "Por validar no terreno"
+                                          : "To be validated on site"}
+                                      </Badge>
+                                    )}
+                                    {stop.communityCandidate && (
+                                      <Badge variant="outline" className="text-xs">
+                                        {lang === "pt"
+                                          ? "Potencial comunitário (não confirmado)"
+                                          : "Community potential (not confirmed)"}
+                                      </Badge>
+                                    )}
+                                  </div>
                                 )}
-                                {stop.communityCandidate && (
-                                  <Badge variant="outline" className="text-xs">
-                                    {lang === "pt"
-                                      ? "Potencial comunitário (não confirmado)"
-                                      : "Community potential (not confirmed)"}
-                                  </Badge>
+                                {stop.destinationName && stop.kind === "experience" && (
+                                  <p className="text-sm text-muted-foreground">
+                                    {stop.destinationName}
+                                  </p>
                                 )}
-                              </div>
-                            )}
-                            {stop.destinationName && stop.kind === "experience" && (
-                              <p className="text-sm text-muted-foreground">
-                                {stop.destinationName}
-                              </p>
-                            )}
-                            {stop.location && (
-                              <p className="text-sm text-muted-foreground">{stop.location}</p>
-                            )}
-                            {(lang === "en"
-                              ? (stop.description.en ?? stop.description.pt)
-                              : stop.description.pt) && (
-                              <p className="text-sm mt-2">
-                                {lang === "en"
+                                {stop.location && (
+                                  <p className="text-sm text-muted-foreground">{stop.location}</p>
+                                )}
+                                {(lang === "en"
                                   ? (stop.description.en ?? stop.description.pt)
-                                  : stop.description.pt}
-                              </p>
-                            )}
-                            <div className="grid grid-cols-2 gap-3 mt-3 text-sm">
-                              {stop.durationHours ? (
-                                <div className="flex items-center gap-1">
-                                  <Clock className="h-4 w-4 text-muted-foreground" />
-                                  {stop.durationHours}h
+                                  : stop.description.pt) && (
+                                  <p className="text-sm mt-2">
+                                    {lang === "en"
+                                      ? (stop.description.en ?? stop.description.pt)
+                                      : stop.description.pt}
+                                  </p>
+                                )}
+                                <div className="grid grid-cols-2 gap-3 mt-3 font-mono text-xs tabular-nums">
+                                  {stop.durationHours ? (
+                                    <div className="flex items-center gap-1">
+                                      <Clock className="h-4 w-4 text-muted-foreground" />
+                                      {stop.durationHours}h
+                                    </div>
+                                  ) : stop.estimatedDurationMinutes ? (
+                                    <div className="flex items-center gap-1">
+                                      <Clock className="h-4 w-4 text-muted-foreground" />
+                                      {stop.estimatedDurationMinutes} min
+                                    </div>
+                                  ) : null}
+                                  {stop.priceMzn != null && stop.priceMzn > 0 && (
+                                    <div className="flex items-center gap-1">
+                                      <Coins className="h-4 w-4 text-muted-foreground" />
+                                      {stop.priceMzn.toLocaleString("pt-PT")} MZN
+                                    </div>
+                                  )}
                                 </div>
-                              ) : stop.estimatedDurationMinutes ? (
-                                <div className="flex items-center gap-1">
-                                  <Clock className="h-4 w-4 text-muted-foreground" />
-                                  {stop.estimatedDurationMinutes} min
+                                <StopSourceLink stop={stop} lang={lang} />
+                                {stop.notes && (
+                                  <p className="text-sm mt-3 text-muted-foreground">{stop.notes}</p>
+                                )}
+                                <div className="flex flex-wrap gap-2 mt-3">
+                                  {stop.kind === "experience" && (
+                                    <Button asChild variant="outline" size="sm">
+                                      <Link to="/experience/$id" params={{ id: stop.refId }}>
+                                        {lang === "pt" ? "Ver atividade" : "View activity"}
+                                      </Link>
+                                    </Button>
+                                  )}
+                                  {stop.kind === "community" && (
+                                    <Button asChild variant="outline" size="sm">
+                                      <Link
+                                        to="/community-experiences"
+                                        search={{ open: stop.refId }}
+                                      >
+                                        {lang === "pt" ? "Ver experiência" : "View experience"}
+                                      </Link>
+                                    </Button>
+                                  )}
+                                  {stop.kind === "destination" && stop.slug && (
+                                    <Button asChild variant="outline" size="sm">
+                                      <Link to="/map" search={{ destination: stop.slug }}>
+                                        {lang === "pt" ? "Ver destino" : "View destination"}
+                                      </Link>
+                                    </Button>
+                                  )}
+                                  <DirectionsButtons coords={stop.coords} />
+                                  {progress?.proofPaths[stop.id] && (
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => void openProof(progress.proofPaths[stop.id])}
+                                    >
+                                      <ImageIcon className="size-4 mr-1" />
+                                      {lang === "pt" ? "Ver prova" : "View proof"}
+                                    </Button>
+                                  )}
+                                  {progress?.proofStatus[stop.id] && (
+                                    <Badge
+                                      variant="outline"
+                                      className={`font-mono ${
+                                        progress.proofStatus[stop.id] === "rejected"
+                                          ? "border-destructive text-destructive"
+                                          : progress.proofStatus[stop.id] === "pending"
+                                            ? "border-attention text-attention"
+                                            : "border-transparent bg-warning text-warning-foreground"
+                                      }`}
+                                    >
+                                      {lang === "pt" ? "Prova: " : "Proof: "}
+                                      {PROOF_STATUS_LABEL[progress.proofStatus[stop.id]][lang]}
+                                    </Badge>
+                                  )}
                                 </div>
-                              ) : null}
-                              {stop.priceMzn != null && stop.priceMzn > 0 && (
-                                <div className="flex items-center gap-1">
-                                  <Coins className="h-4 w-4 text-muted-foreground" />
-                                  {stop.priceMzn.toLocaleString("pt-PT")} MZN
-                                </div>
-                              )}
-                            </div>
-                            <StopSourceLink stop={stop} lang={lang} />
-                            {stop.notes && (
-                              <p className="text-sm mt-3 text-muted-foreground">{stop.notes}</p>
-                            )}
-                            <div className="flex flex-wrap gap-2 mt-3">
-                              {stop.kind === "experience" && (
-                                <Button asChild variant="outline" size="sm">
-                                  <Link to="/experience/$id" params={{ id: stop.refId }}>
-                                    {lang === "pt" ? "Ver atividade" : "View activity"}
-                                  </Link>
-                                </Button>
-                              )}
-                              {stop.kind === "community" && (
-                                <Button asChild variant="outline" size="sm">
-                                  <Link to="/community-experiences" search={{ open: stop.refId }}>
-                                    {lang === "pt" ? "Ver experiência" : "View experience"}
-                                  </Link>
-                                </Button>
-                              )}
-                              {stop.kind === "destination" && stop.slug && (
-                                <Button asChild variant="outline" size="sm">
-                                  <Link to="/map" search={{ destination: stop.slug }}>
-                                    {lang === "pt" ? "Ver destino" : "View destination"}
-                                  </Link>
-                                </Button>
-                              )}
-                              <DirectionsButtons coords={stop.coords} />
-                              {progress?.proofPaths[stop.id] && (
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={() => void openProof(progress.proofPaths[stop.id])}
-                                >
-                                  <ImageIcon className="size-4 mr-1" />
-                                  {lang === "pt" ? "Ver prova" : "View proof"}
-                                </Button>
-                              )}
-                              {progress?.proofStatus[stop.id] && (
-                                <Badge
-                                  variant={
-                                    progress.proofStatus[stop.id] === "rejected"
-                                      ? "destructive"
-                                      : progress.proofStatus[stop.id] === "pending"
-                                        ? "secondary"
-                                        : "default"
-                                  }
-                                >
-                                  {lang === "pt" ? "Prova: " : "Proof: "}
-                                  {PROOF_STATUS_LABEL[progress.proofStatus[stop.id]][lang]}
-                                </Badge>
-                              )}
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                disabled={busy || proofSaving || progressLoading || progressError}
+                                onClick={() => void toggle(stop)}
+                                aria-label={
+                                  done
+                                    ? lang === "pt"
+                                      ? "Desmarcar paragem"
+                                      : "Unmark stop"
+                                    : lang === "pt"
+                                      ? "Concluir paragem com fotografia"
+                                      : "Complete stop with photo"
+                                }
+                                className="shrink-0"
+                                title={
+                                  done
+                                    ? lang === "pt"
+                                      ? "Concluído"
+                                      : "Done"
+                                    : lang === "pt"
+                                      ? "Marcar como concluído"
+                                      : "Mark as done"
+                                }
+                              >
+                                {done ? (
+                                  <CheckCircle2 className="h-7 w-7 text-success" />
+                                ) : progress ? (
+                                  <Camera className="h-7 w-7 text-muted-foreground hover:text-foreground" />
+                                ) : (
+                                  <Circle className="h-7 w-7 text-muted-foreground hover:text-foreground" />
+                                )}
+                              </Button>
                             </div>
                           </div>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            disabled={busy || proofSaving || progressLoading || progressError}
-                            onClick={() => void toggle(stop)}
-                            aria-label={
-                              done
-                                ? lang === "pt"
-                                  ? "Desmarcar paragem"
-                                  : "Unmark stop"
-                                : lang === "pt"
-                                  ? "Concluir paragem com fotografia"
-                                  : "Complete stop with photo"
-                            }
-                            className="shrink-0"
-                            title={
-                              done
-                                ? lang === "pt"
-                                  ? "Concluído"
-                                  : "Done"
-                                : lang === "pt"
-                                  ? "Marcar como concluído"
-                                  : "Mark as done"
-                            }
-                          >
-                            {done ? (
-                              <CheckCircle2 className="h-7 w-7 text-green-700 dark:text-green-300" />
-                            ) : progress ? (
-                              <Camera className="h-7 w-7 text-muted-foreground hover:text-foreground" />
-                            ) : (
-                              <Circle className="h-7 w-7 text-muted-foreground hover:text-foreground" />
-                            )}
-                          </Button>
-                        </div>
-                      </Card>
-                    );
-                  })}
-                </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </section>
               );
             })}
           </div>
@@ -827,13 +879,39 @@ function ItineraryDetailPage() {
           {/* Sidebar */}
           <div className="lg:col-span-1">
             <div className="sticky top-6 space-y-4">
-              <Card className="p-5">
-                <h3 className="font-bold mb-3">{lang === "pt" ? "Progresso" : "Progress"}</h3>
-                <p className="text-sm text-muted-foreground mb-2">
-                  {completed.length}/{stops.length}{" "}
+              <section className="rounded-lg border border-border bg-card p-5">
+                <h3 className="eyebrow text-muted-foreground mb-3">
+                  {lang === "pt" ? "Progresso" : "Progress"}
+                </h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  <span className="block font-mono text-3xl font-bold tabular-nums text-foreground">
+                    {completed.length}/{stops.length}
+                  </span>
                   {lang === "pt" ? "paragens concluídas" : "stops completed"}
                 </p>
-                <Progress value={progressValue} className="h-2 mb-4" />
+                {/* Segmented bar: one segment per stop (up to 12), otherwise 10 segments. */}
+                <div
+                  role="progressbar"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(progressValue)}
+                  aria-label={lang === "pt" ? "Progresso do roteiro" : "Itinerary progress"}
+                  className="mb-4 flex gap-1"
+                >
+                  {(() => {
+                    const total = stops.length > 0 && stops.length <= 12 ? stops.length : 10;
+                    const filled =
+                      total === stops.length
+                        ? completed.length
+                        : Math.round((progressValue / 100) * total);
+                    return Array.from({ length: total }, (_, i) => (
+                      <span
+                        key={i}
+                        className={`h-2 flex-1 rounded-[1px] ${i < filled ? "bg-warning" : "bg-muted"}`}
+                      />
+                    ));
+                  })()}
+                </div>
                 {progressLoading && (
                   <p className="text-sm text-muted-foreground mb-2">
                     {lang === "pt" ? "A carregar progresso..." : "Loading progress..."}
@@ -869,7 +947,8 @@ function ItineraryDetailPage() {
                 ) : (
                   <>
                     <p className="text-sm mb-2">
-                      {lang === "pt" ? "Dia atual" : "Current day"}: <strong>{currentDay}</strong>
+                      {lang === "pt" ? "Dia atual" : "Current day"}:{" "}
+                      <strong className="font-mono tabular-nums">{currentDay}</strong>
                     </p>
                     <div className="flex gap-2 mb-2">
                       <Button
@@ -951,12 +1030,12 @@ function ItineraryDetailPage() {
                   </Button>
                 )}
 
-                <p className="mt-4 pt-4 border-t text-xs text-muted-foreground">
+                <p className="mt-4 pt-4 border-t border-border text-xs text-muted-foreground">
                   {lang === "pt"
                     ? "O progresso fica guardado na tua conta e continua em qualquer dispositivo."
                     : "Progress is stored in your account and follows you across devices."}
                 </p>
-              </Card>
+              </section>
               <RoutePassportCard
                 route={route}
                 progress={progress}
