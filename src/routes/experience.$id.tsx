@@ -13,7 +13,6 @@ import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { fetchExperienceById, type Experience } from "@/lib/experiences";
 import { formatPrice } from "@/lib/price";
-import { POINT_VALUES } from "@/lib/points";
 import { BackButton } from "@/components/BackButton";
 
 export const Route = createFileRoute("/experience/$id")({
@@ -153,9 +152,6 @@ function ExperienceDetailPage() {
                 <p className="text-muted-foreground whitespace-pre-line">{exp.description[lang]}</p>
               )}
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
-                <span className="rounded-sm bg-warning px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-warning-foreground">
-                  +{POINT_VALUES.booking_completed} XP {pt ? "ao concluir" : "on completion"}
-                </span>
                 <div className="flex-1" />
                 {exp.destinationId && (
                   <Button

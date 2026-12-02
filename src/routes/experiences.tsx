@@ -56,7 +56,6 @@ import { usePrefilledFilters } from "@/hooks/usePrefilledFilters";
 import { useProvinces } from "@/hooks/useProvinces";
 import { firstOffered, inPreferredProvinces } from "@/lib/pref-filters";
 import { formatPrice } from "@/lib/price";
-import { POINT_VALUES } from "@/lib/points";
 import {
   createBooking,
   fetchAvailableWeekdays,
@@ -466,11 +465,6 @@ function ExperiencesPage() {
                         <Users className="size-3" aria-hidden="true" /> {exp.host}
                       </span>
                     </div>
-
-                    <p className="mt-3 self-start rounded-sm bg-warning px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-warning-foreground">
-                      +{POINT_VALUES.booking_completed} XP{" "}
-                      {lang === "pt" ? "ao concluir" : "on completion"}
-                    </p>
 
                     <div className="flex items-end justify-between mt-4 pt-4 border-t border-border">
                       <div>
