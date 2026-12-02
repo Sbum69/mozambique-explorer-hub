@@ -68,20 +68,20 @@ export function CommunityExperienceDialog({
                 </div>
               </DialogDescription>
             </DialogHeader>
-            <CommunityImage item={item} className="w-full h-44 rounded-xl" />
+            <CommunityImage item={item} className="w-full h-44 rounded-md border border-border" />
             <p className="text-sm whitespace-pre-line">{item.description[lang]}</p>
             <p className="text-sm flex items-center gap-2">
-              <MapPin className="size-4 text-primary" />
+              <MapPin className="size-4 text-primary" aria-hidden="true" />
               {communityLocation(item, lang)}
             </p>
             {valid && coords ? (
               <>
-                <div className="h-56 rounded-xl overflow-hidden border">
+                <div className="hud-frame h-56 rounded-md overflow-hidden border border-border p-1">
                   <Suspense fallback={<div className="size-full bg-muted animate-pulse" />}>
                     <CommunityMiniMap lat={coords[0]} lng={coords[1]} />
                   </Suspense>
                 </div>
-                <p className="text-xs text-muted-foreground">
+                <p className="eyebrow tabular-nums text-muted-foreground">
                   {pt ? "Coordenadas aproximadas" : "Approximate coordinates"}: {coords[0]},{" "}
                   {coords[1]}
                 </p>

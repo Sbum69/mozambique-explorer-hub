@@ -54,12 +54,17 @@ export function CurrencyConverter({ lang }: { lang: "pt" | "en" }) {
   const [to, setTo] = useState<Currency>("MZN");
 
   if (q.isPending)
-    return <div className="h-40 rounded-xl border bg-muted/40 animate-pulse" aria-busy="true" />;
+    return (
+      <div
+        className="h-40 rounded-lg border border-border bg-muted/40 animate-pulse"
+        aria-busy="true"
+      />
+    );
   if (q.isError || !q.data) {
     return (
       <p
         role="status"
-        className="flex items-start gap-2 rounded-xl border border-dashed p-4 text-sm text-muted-foreground"
+        className="flex items-start gap-2 rounded-lg border border-dashed border-border p-4 text-sm text-muted-foreground"
       >
         <Info className="size-4 shrink-0 mt-0.5" aria-hidden="true" />
         {t.unavailable}
@@ -85,9 +90,9 @@ export function CurrencyConverter({ lang }: { lang: "pt" | "en" }) {
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="rounded-xl border bg-card p-4 sm:p-5 space-y-4"
+      className="rounded-lg border border-border bg-card p-4 sm:p-5 space-y-4"
     >
-      <h4 id={`${id}-title`} className="font-semibold">
+      <h4 id={`${id}-title`} className="eyebrow text-primary">
         {t.title}
       </h4>
       <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-end">
@@ -155,18 +160,18 @@ export function CurrencyConverter({ lang }: { lang: "pt" | "en" }) {
         </div>
       </div>
 
-      <div aria-live="polite" className="rounded-lg bg-muted/60 p-3">
+      <div aria-live="polite" className="rounded-md border border-border bg-muted p-3">
         {result === null ? (
           <p id={`${id}-invalid`} className="text-sm text-destructive">
             {t.invalid}
           </p>
         ) : (
           <>
-            <p className="text-xs text-muted-foreground">{t.result}</p>
-            <p className="text-2xl font-bold break-words">
+            <p className="eyebrow text-muted-foreground">{t.result}</p>
+            <p className="font-mono tabular-nums text-2xl font-bold break-words">
               {fmt(value, from)} ≈ {fmt(result, to)}
             </p>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="font-mono tabular-nums text-xs text-muted-foreground mt-1">
               1 {from} ≈ {unit.toLocaleString(locale, { maximumFractionDigits: 4 })} {to}
             </p>
           </>

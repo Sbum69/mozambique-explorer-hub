@@ -157,9 +157,13 @@ export function CommunitySubmitDialog({
 
   const statusBadge = (s: string) =>
     s === "pending" ? (
-      <Badge variant="secondary">{pt ? "Pendente" : "Pending"}</Badge>
+      <Badge variant="outline" className="border-attention text-attention">
+        {pt ? "Pendente" : "Pending"}
+      </Badge>
     ) : s === "rejected" ? (
-      <Badge variant="destructive">{pt ? "Rejeitada" : "Rejected"}</Badge>
+      <Badge variant="outline" className="border-destructive text-destructive">
+        {pt ? "Rejeitada" : "Rejected"}
+      </Badge>
     ) : (
       <Badge>{pt ? "Aprovada" : "Approved"}</Badge>
     );
@@ -208,7 +212,7 @@ export function CommunitySubmitDialog({
           />
           <select
             aria-label={pt ? "Província" : "Province"}
-            className="h-9 rounded-md border bg-background px-3 text-sm"
+            className="h-9 rounded-md border border-input bg-background px-3 text-sm"
             value={form.provinceId}
             onChange={(e) => set("provinceId", e.target.value)}
           >
@@ -221,7 +225,7 @@ export function CommunitySubmitDialog({
           </select>
           <select
             aria-label={pt ? "Categoria" : "Category"}
-            className="h-9 rounded-md border bg-background px-3 text-sm"
+            className="h-9 rounded-md border border-input bg-background px-3 text-sm"
             value={form.category}
             onChange={(e) => set("category", e.target.value as CommunityCategory)}
           >
@@ -263,7 +267,7 @@ export function CommunitySubmitDialog({
             maxLength={1000}
             className="sm:col-span-2"
           />
-          <label className="sm:col-span-2 flex items-center gap-2 rounded-md border border-dashed px-3 py-3 text-sm cursor-pointer hover:bg-muted/50">
+          <label className="sm:col-span-2 flex items-center gap-2 rounded-md border border-dashed border-input px-3 py-3 text-sm cursor-pointer hover:bg-muted/50">
             {uploading ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
@@ -296,8 +300,10 @@ export function CommunitySubmitDialog({
           </Button>
         </div>
         {mine.length > 0 && (
-          <div className="border-t pt-3 space-y-2">
-            <p className="text-sm font-semibold">{pt ? "As minhas propostas" : "My proposals"}</p>
+          <div className="border-t border-border pt-3 space-y-2">
+            <p className="eyebrow text-muted-foreground">
+              {pt ? "As minhas propostas" : "My proposals"}
+            </p>
             {mine.map((m) => (
               <div key={m.id} className="flex items-start justify-between gap-2 text-sm">
                 <div className="min-w-0">

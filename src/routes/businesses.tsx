@@ -7,7 +7,6 @@ import { BusinessMark } from "@/components/BusinessMark";
 import { Card } from "@/components/ui/card";
 import { JoinEkayaCard } from "@/components/JoinEkayaCard";
 import { CONTENT_TXT } from "@/lib/page-texts";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -106,10 +105,10 @@ function BusinessesPage() {
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-2">
           <AppSidebar />
           <BackButton fallback="auto" showLabel />
-          <h1 className="font-bold text-lg flex items-center gap-2 flex-1">
-            <Store className="size-5 text-primary" />
-            {pt ? "Negócios Locais" : "Local Businesses"}
-          </h1>
+          <span className="eyebrow text-muted-foreground flex items-center gap-2 flex-1">
+            <Store className="size-4 text-primary" aria-hidden="true" />
+            {pt ? "Negócios locais" : "Local businesses"}
+          </span>
           <ThemeToggle />
           <LanguageToggle />
           <UserMenu />
@@ -117,11 +116,19 @@ function BusinessesPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
-        <p className="text-muted-foreground">
-          {pt
-            ? "Descobre os negócios comunitários registados no EKAYA e as experiências que oferecem."
-            : "Discover the community businesses registered on EKAYA and the experiences they offer."}
-        </p>
+        <div className="border-b border-border pb-6">
+          <p className="eyebrow text-primary">
+            {pt ? "Comunidade · Negócios locais" : "Community · Local businesses"}
+          </p>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">
+            {pt ? "Negócios Locais" : "Local Businesses"}
+          </h1>
+          <p className="mt-2 text-muted-foreground">
+            {pt
+              ? "Descobre os negócios comunitários registados no EKAYA e as experiências que oferecem."
+              : "Discover the community businesses registered on EKAYA and the experiences they offer."}
+          </p>
+        </div>
 
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="relative">
@@ -174,12 +181,12 @@ function BusinessesPage() {
         {loading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-56 rounded-xl bg-muted animate-pulse" />
+              <div key={i} className="h-56 rounded-lg bg-muted animate-pulse" />
             ))}
             <span className="sr-only">{pt ? "A carregar negócios…" : "Loading businesses…"}</span>
           </div>
         ) : error ? (
-          <Card className="p-6 text-center space-y-3">
+          <Card className="p-6 text-center space-y-3 border border-border shadow-none">
             <p className="text-destructive font-medium">
               {pt ? "Não foi possível carregar os negócios." : "Could not load businesses."}
             </p>
@@ -192,7 +199,7 @@ function BusinessesPage() {
           <JoinEkayaCard message={CONTENT_TXT[lang].emptyBusinesses} />
         ) : (
           <>
-            <p className="text-sm text-muted-foreground">
+            <p className="eyebrow text-muted-foreground tabular-nums">
               {items.length}{" "}
               {pt
                 ? items.length === 1
@@ -219,8 +226,8 @@ function BusinessCard({ b }: { b: PublicBusiness }) {
   const pt = lang === "pt";
   return (
     <Link to="/business/$id" params={{ id: b.id }} className="block h-full">
-      <Card className="overflow-hidden h-full flex flex-col border-0 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elegant)] transition-shadow">
-        <div className="h-32">
+      <Card className="overflow-hidden h-full flex flex-col border border-border shadow-none hover:border-primary transition-colors">
+        <div className="h-32 border-b border-border">
           {b.image ? (
             <img src={b.image} alt={b.name} className="w-full h-full object-cover" loading="lazy" />
           ) : (
@@ -233,7 +240,7 @@ function BusinessCard({ b }: { b: PublicBusiness }) {
         </div>
         <div className="p-4 flex-1 flex flex-col gap-2">
           <div className="flex items-start gap-2">
-            <h2 className="font-bold flex-1">{b.name}</h2>
+            <h2 className="text-lg font-bold flex-1">{b.name}</h2>
             {b.verified && (
               <BadgeCheck
                 className="size-4 text-primary shrink-0"
@@ -241,21 +248,18 @@ function BusinessCard({ b }: { b: PublicBusiness }) {
               />
             )}
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            {b.category && <Badge variant="secondary">{b.category[lang]}</Badge>}
-            {b.province && (
-              <Badge variant="outline" className="gap-1">
-                <MapPin className="size-3" />
-                {b.province[lang]}
-              </Badge>
-            )}
-          </div>
+          {(b.category || b.province) && (
+            <p className="eyebrow text-primary flex items-center gap-1.5 order-first">
+              {b.province && <MapPin className="size-3" aria-hidden="true" />}
+              {[b.province?.[lang], b.category?.[lang]].filter(Boolean).join(" · ")}
+            </p>
+          )}
           {b.description && (
             <p className="text-sm text-muted-foreground line-clamp-2">{b.description}</p>
           )}
-          <div className="mt-auto pt-2 flex items-center justify-between text-sm">
-            <span className="text-muted-foreground flex items-center gap-1">
-              <Compass className="size-4" />
+          <div className="mt-auto pt-3 border-t border-border flex items-center justify-between text-sm">
+            <span className="font-mono tabular-nums text-xs text-muted-foreground flex items-center gap-1">
+              <Compass className="size-4" aria-hidden="true" />
               {b.experienceCount} {pt ? "experiências" : "experiences"}
             </span>
             <span className="text-primary font-medium">

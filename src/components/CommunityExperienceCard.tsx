@@ -61,13 +61,13 @@ export function CommunityImage({
   }
   const cat = categoryMeta(item.category);
   return (
-    <div className={`bg-muted flex flex-col items-center justify-center gap-1 ${className}`}>
+    <div
+      className={`texture-topo bg-muted flex flex-col items-center justify-center gap-1 ${className}`}
+    >
       <span className="text-3xl" aria-hidden>
         <InterestIcon id={item.category} className="size-8 text-muted-foreground" />
       </span>
-      <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-        {item.provinceName[lang]}
-      </span>
+      <span className="eyebrow text-muted-foreground">{item.provinceName[lang]}</span>
     </div>
   );
 }
@@ -83,22 +83,22 @@ export function CommunityExperienceCard({
   const cat = categoryMeta(item.category);
   return (
     <button type="button" onClick={onOpen} className="text-left h-full">
-      <Card className="overflow-hidden h-full hover:shadow-[var(--shadow-elegant)] transition-shadow p-0 gap-0">
-        <div className="relative aspect-[16/10]">
+      <Card className="overflow-hidden h-full border border-border shadow-none hover:border-primary transition-colors p-0 gap-0">
+        <div className="relative aspect-[16/10] border-b border-border">
           <CommunityImage item={item} className="size-full" />
-          <Badge variant="secondary" className="absolute top-3 left-3">
-            <InterestIcon id={item.category} /> {cat.label[lang]}
-          </Badge>
-          <Badge className="absolute top-3 right-3 gap-1">
+          <Badge className="absolute top-3 right-3 gap-1 font-mono uppercase">
             <Gift className="size-3" />
             {lang === "pt" ? "Grátis" : "Free"}
           </Badge>
         </div>
         <div className="p-4 space-y-1">
+          <p className="eyebrow text-primary flex items-center gap-1.5">
+            <InterestIcon id={item.category} />
+            {item.provinceName[lang]} · {cat.label[lang]}
+          </p>
           <h3 className="font-semibold leading-tight">{item.title[lang]}</h3>
-          <p className="text-xs text-muted-foreground">{item.provinceName[lang]}</p>
-          <p className="text-xs text-muted-foreground flex items-center gap-1">
-            <MapPin className="size-3 shrink-0" />
+          <p className="text-xs text-muted-foreground flex items-center gap-1 pb-1 border-b border-border">
+            <MapPin className="size-3 shrink-0" aria-hidden="true" />
             {communityLocation(item, lang)}
           </p>
           <p className="text-sm text-muted-foreground line-clamp-2 pt-1">

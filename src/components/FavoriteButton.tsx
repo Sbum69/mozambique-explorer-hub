@@ -85,8 +85,8 @@ export function FavoriteButton({
       }
       className={cn(
         sizeClass[size],
-        "bg-background/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md hover:shadow-[var(--shadow-elegant)] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
-        favorited && "bg-rose-100 dark:bg-rose-950/40",
+        "bg-card/90 backdrop-blur-sm rounded-full border border-border flex items-center justify-center hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
+        favorited && "bg-primary border-primary",
         className,
       )}
     >
@@ -94,7 +94,7 @@ export function FavoriteButton({
         className={cn(
           iconSizeClass[size],
           "transition-colors",
-          favorited ? "text-rose-600 dark:text-rose-400 fill-rose-600" : "text-muted-foreground",
+          favorited ? "text-primary-foreground fill-current" : "text-muted-foreground",
         )}
       />
     </motion.button>

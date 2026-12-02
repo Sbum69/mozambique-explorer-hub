@@ -46,14 +46,17 @@ export function BusinessMark({
   const big = size === "lg";
   return (
     <div
-      className={cn("flex size-full items-center justify-center gap-3 bg-muted", className)}
+      className={cn(
+        "texture-topo flex size-full items-center justify-center gap-3 bg-muted",
+        className,
+      )}
       role="img"
       aria-label={categoryLabel ? `${name} · ${categoryLabel}` : name}
     >
       <span
         aria-hidden="true"
         className={cn(
-          "flex items-center justify-center rounded-full bg-primary font-bold text-primary-foreground",
+          "font-expanded flex items-center justify-center rounded-md bg-primary text-primary-foreground",
           big ? "size-16 text-3xl" : "size-12 text-xl",
         )}
       >

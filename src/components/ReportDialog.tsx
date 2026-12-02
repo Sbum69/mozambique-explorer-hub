@@ -77,16 +77,16 @@ export function ReportDialog({
         animate={{ scale: 1 }}
         exit={{ scale: 0.95 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-card rounded-[10px] shadow-[var(--shadow-soft)] w-full max-w-md overflow-hidden"
+        className="bg-card rounded-lg border border-border shadow-[var(--shadow-overlay)] w-full max-w-md overflow-hidden"
       >
-        <div className="bg-foreground text-background p-5 flex items-center justify-between">
+        <div className="border-b border-border p-5 flex items-center justify-between">
           <h3 className="font-bold inline-flex items-center gap-2">
-            <Flag className="size-4" /> {t("communityReport")}
+            <Flag className="size-4 text-attention" aria-hidden="true" /> {t("communityReport")}
           </h3>
           <button
             onClick={onClose}
             aria-label={lang === "pt" ? "Fechar" : "Close"}
-            className="size-8 rounded-full hover:bg-background/20 flex items-center justify-center"
+            className="size-8 rounded-md hover:bg-muted flex items-center justify-center"
           >
             <X className="size-4" />
           </button>
@@ -114,15 +114,11 @@ export function ReportDialog({
             />
           </Field>
         </div>
-        <div className="p-5 border-t flex justify-end gap-2">
+        <div className="p-5 border-t border-border flex justify-end gap-2">
           <Button variant="ghost" onClick={onClose}>
             {t("cancel")}
           </Button>
-          <Button
-            onClick={() => void submit()}
-            disabled={sending}
-            className="bg-foreground text-background hover:bg-foreground/90"
-          >
+          <Button onClick={() => void submit()} disabled={sending}>
             {sending ? (
               <Loader2 className="mr-2 size-4 animate-spin" />
             ) : (

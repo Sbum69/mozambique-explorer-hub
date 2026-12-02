@@ -106,7 +106,7 @@ export function ShareButton({
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-56 p-2" align="end">
-        <p className="px-2 py-1 text-xs font-semibold text-muted-foreground">
+        <p className="eyebrow px-2 py-1 text-muted-foreground">
           {pt ? "Partilhar em" : "Share on"}
         </p>
         {items.map((it) => (
@@ -117,7 +117,7 @@ export function ShareButton({
             className="w-full flex items-center gap-2 rounded-md px-2 py-2 text-sm hover:bg-muted"
           >
             <span
-              className={`size-6 rounded-full flex items-center justify-center text-[10px] font-bold ${it.cls}`}
+              className={`size-6 rounded-full flex items-center justify-center font-mono text-[10px] font-bold ${it.cls}`}
             >
               {it.label[0]}
             </span>

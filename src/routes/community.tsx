@@ -226,7 +226,7 @@ function CommunityPage() {
       <motion.header
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="sticky top-0 z-40 bg-background/85 backdrop-blur-md shadow-sm border-b"
+        className="sticky top-0 z-40 bg-background/85 backdrop-blur-md border-b border-border"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
@@ -257,21 +257,25 @@ function CommunityPage() {
         <motion.div
           initial={false}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-[10px] border border-border bg-card p-8 pt-10 sm:p-12 sm:pt-14"
+          className="texture-topo overflow-hidden rounded-lg border border-border bg-background p-4 sm:p-8"
         >
-          <div className="capulana-band absolute inset-x-0 top-0 h-1.5" aria-hidden="true" />
-          <MessageSquare className="size-10 mb-4 text-primary" aria-hidden="true" />
-          <h2 className="text-3xl sm:text-4xl font-bold">{t("yourVoiceMatters")}</h2>
-          <p className="mt-3 text-muted-foreground max-w-2xl">{t("yourVoiceSub")}</p>
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-            <Stat value={String(posts.length)} label={t("messagesShared")} />
-            <Stat value={String(totalLikes)} label={t("communityLike")} />
+          <div className="max-w-2xl rounded-lg border border-border bg-card p-6 sm:p-8">
+            <p className="eyebrow text-primary flex items-center gap-2">
+              <MessageSquare className="size-4" aria-hidden="true" />
+              {pt ? "Comunidade" : "Community"}
+            </p>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold">{t("yourVoiceMatters")}</h2>
+            <p className="mt-3 text-muted-foreground">{t("yourVoiceSub")}</p>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-4 text-sm">
+              <Stat value={String(posts.length)} label={t("messagesShared")} />
+              <Stat value={String(totalLikes)} label={t("communityLike")} />
+            </div>
           </div>
         </motion.div>
 
         {/* Privacy + CTA */}
         <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-          <div className="flex items-center gap-3 text-sm text-muted-foreground bg-card border border-border rounded-xl px-4 py-3 shadow-sm flex-1">
+          <div className="flex items-center gap-3 text-sm text-muted-foreground bg-card border border-border rounded-lg px-4 py-3 flex-1">
             <Shield className="size-4 text-primary shrink-0" />
             <span>{t("privacyNote")}</span>
           </div>
@@ -303,9 +307,10 @@ function CommunityPage() {
                 <button
                   key={c.id ?? "all"}
                   onClick={() => setCategoryId(c.id)}
-                  className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition ${
+                  aria-pressed={categoryId === c.id}
+                  className={`flex-shrink-0 px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
                     categoryId === c.id
-                      ? "bg-primary text-primary-foreground"
+                      ? "bg-primary text-primary-foreground border-primary"
                       : "bg-card border border-border text-foreground hover:bg-muted"
                   }`}
                 >
@@ -317,7 +322,8 @@ function CommunityPage() {
               <select
                 value={provinceId ?? ""}
                 onChange={(e) => setProvinceId(e.target.value || null)}
-                className="h-9 rounded-full border border-border bg-card px-3 text-sm"
+                className="h-9 rounded-full border border-input bg-card px-3 text-sm"
+                aria-label={t("communityAllProvinces")}
               >
                 <option value="">{t("communityAllProvinces")}</option>
                 {provinces.map((p) => (
@@ -336,6 +342,7 @@ function CommunityPage() {
                   <button
                     key={s.k}
                     onClick={() => setSort(s.k)}
+                    aria-pressed={sort === s.k}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${
                       sort === s.k
                         ? "bg-foreground text-background"
@@ -356,12 +363,12 @@ function CommunityPage() {
             <Loader2 className="size-5 animate-spin" /> {t("communityLoading")}
           </div>
         ) : error ? (
-          <Card className="p-8 text-center text-sm text-red-600 dark:text-red-400 rounded-[10px]">
+          <Card className="p-8 text-center text-sm text-destructive border border-destructive shadow-none">
             {t("communityLoadError")}
           </Card>
         ) : posts.length === 0 ? (
-          <Card className="p-10 text-center rounded-[10px] border-dashed">
-            <MessageSquare className="mx-auto size-10 text-muted-foreground" />
+          <Card className="texture-topo p-10 text-center border border-border shadow-none">
+            <MessageSquare className="mx-auto size-10 text-primary" aria-hidden="true" />
             <p className="mt-3 text-muted-foreground">{t("communityFeedEmpty")}</p>
           </Card>
         ) : (
@@ -377,25 +384,24 @@ function CommunityPage() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                   >
-                    <Card className="p-5 border border-border bg-card h-full flex flex-col">
+                    <Card className="p-5 border border-border bg-card shadow-none h-full flex flex-col">
                       <div className="flex items-start gap-3">
-                        <div className="size-12 rounded-full bg-accent text-accent-foreground flex items-center justify-center font-bold shrink-0">
+                        <div className="size-10 rounded-full border border-border bg-muted text-foreground flex items-center justify-center font-mono text-sm font-bold shrink-0">
                           {initials(p.authorName)}
                         </div>
                         <div className="flex-1 min-w-0">
                           <h3 className="font-semibold text-foreground truncate">{p.authorName}</h3>
                           <div className="mt-1 flex items-center gap-2 flex-wrap">
                             {p.categoryName && (
-                              <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-accent text-accent-foreground">
-                                {p.categoryName[lang]}
-                              </span>
+                              <span className="eyebrow text-primary">{p.categoryName[lang]}</span>
                             )}
                             {p.provinceName && (
-                              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                                <MapPin className="size-3" /> {p.provinceName[lang]}
+                              <span className="eyebrow inline-flex items-center gap-1 text-muted-foreground">
+                                <MapPin className="size-3" aria-hidden="true" />{" "}
+                                {p.provinceName[lang]}
                               </span>
                             )}
-                            <span className="text-xs text-muted-foreground">
+                            <span className="font-mono tabular-nums text-xs text-muted-foreground">
                               {fmtDate(p.createdAt)}
                             </span>
                           </div>
@@ -417,7 +423,7 @@ function CommunityPage() {
                           decoding="async"
                           src={p.imageUrl}
                           alt=""
-                          className="mt-3 rounded-xl max-h-52 w-full object-cover"
+                          className="mt-3 rounded-md border border-border max-h-52 w-full object-cover"
                         />
                       )}
                       <p className="mt-2 text-sm text-foreground leading-relaxed flex-1 line-clamp-4 whitespace-pre-line">
@@ -429,10 +435,11 @@ function CommunityPage() {
                           <button
                             onClick={() => void handleReaction(p, "like")}
                             aria-label={t("communityLike")}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                            aria-pressed={p.myReaction === "like"}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-mono tabular-nums text-xs font-semibold transition-colors ${
                               p.myReaction === "like"
-                                ? "bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-300"
-                                : "bg-muted text-foreground hover:bg-green-50 dark:hover:bg-green-900/60"
+                                ? "border-primary bg-primary text-primary-foreground"
+                                : "border-border text-foreground hover:border-primary"
                             }`}
                           >
                             <ThumbsUp className="size-4" /> {p.likes}
@@ -440,10 +447,11 @@ function CommunityPage() {
                           <button
                             onClick={() => void handleReaction(p, "dislike")}
                             aria-label={t("communityDislike")}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                            aria-pressed={p.myReaction === "dislike"}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-mono tabular-nums text-xs font-semibold transition-colors ${
                               p.myReaction === "dislike"
-                                ? "bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400"
-                                : "bg-muted text-foreground hover:bg-red-50 dark:hover:bg-red-900/60"
+                                ? "border-destructive text-destructive"
+                                : "border-border text-foreground hover:border-destructive"
                             }`}
                           >
                             <ThumbsDown className="size-4" /> {p.dislikes}
@@ -454,14 +462,14 @@ function CommunityPage() {
                             <>
                               <button
                                 onClick={() => openEdit(p)}
-                                className="size-8 rounded-lg bg-accent text-accent-foreground hover:bg-muted flex items-center justify-center"
+                                className="size-8 rounded-md border border-border text-foreground hover:border-primary flex items-center justify-center transition-colors"
                                 aria-label={t("communityEditPost")}
                               >
                                 <Pencil className="size-4" />
                               </button>
                               <button
                                 onClick={() => void handleDelete(p)}
-                                className="size-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/60 flex items-center justify-center"
+                                className="size-8 rounded-md border border-border text-destructive hover:border-destructive flex items-center justify-center transition-colors"
                                 aria-label={t("communityDelete")}
                               >
                                 <Trash2 className="size-4" />
@@ -471,7 +479,7 @@ function CommunityPage() {
                           {isAdmin && !mine && (
                             <button
                               onClick={() => void handleDelete(p)}
-                              className="size-8 rounded-lg bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/60 flex items-center justify-center"
+                              className="size-8 rounded-md border border-border text-destructive hover:border-destructive flex items-center justify-center transition-colors"
                               aria-label={t("communityDelete")}
                             >
                               <Trash2 className="size-4" />
@@ -480,7 +488,7 @@ function CommunityPage() {
                           {!mine && (
                             <button
                               onClick={() => openReport(p)}
-                              className="size-8 rounded-lg bg-muted text-muted-foreground hover:bg-muted flex items-center justify-center"
+                              className="size-8 rounded-md border border-border text-muted-foreground hover:border-attention hover:text-attention flex items-center justify-center transition-colors"
                               aria-label={t("communityReport")}
                             >
                               <Flag className="size-4" />
@@ -528,8 +536,8 @@ function CommunityPage() {
 function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div>
-      <p className="font-display text-2xl font-bold tabular-nums">{value}</p>
-      <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="font-mono text-3xl font-bold tabular-nums">{value}</p>
+      <p className="eyebrow text-muted-foreground">{label}</p>
     </div>
   );
 }

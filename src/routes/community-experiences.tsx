@@ -166,10 +166,10 @@ function CommunityExperiencesPage() {
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-2">
           <AppSidebar />
           <BackButton fallback="auto" showLabel />
-          <h1 className="font-bold text-lg flex items-center gap-2 flex-1 truncate">
-            <Users className="size-5 text-primary" />
-            {pt ? "Experiências Comunitárias" : "Community Experiences"}
-          </h1>
+          <span className="eyebrow text-muted-foreground flex items-center gap-2 flex-1 truncate">
+            <Users className="size-4 text-primary" aria-hidden="true" />
+            {pt ? "Comunidade" : "Community"}
+          </span>
           <ThemeToggle />
           <LanguageToggle />
           <UserMenu />
@@ -177,11 +177,19 @@ function CommunityExperiencesPage() {
       </header>
 
       <main className="max-w-6xl mx-auto px-4 py-6 space-y-5">
-        <p className="text-muted-foreground">
-          {pt
-            ? "Atividades de lazer gratuitas, sem reserva, organizadas por província."
-            : "Free leisure activities, no booking needed, organised by province."}
-        </p>
+        <div className="border-b border-border pb-6">
+          <p className="eyebrow text-primary">
+            {pt ? "Comunidade · Atividades gratuitas" : "Community · Free activities"}
+          </p>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">
+            {pt ? "Experiências Comunitárias" : "Community Experiences"}
+          </h1>
+          <p className="mt-2 text-muted-foreground">
+            {pt
+              ? "Atividades de lazer gratuitas, sem reserva, organizadas por província."
+              : "Free leisure activities, no booking needed, organised by province."}
+          </p>
+        </div>
         <div className="flex flex-wrap gap-2">
           <Button size="sm" onClick={propose}>
             <Plus className="size-4" />
@@ -250,11 +258,14 @@ function CommunityExperiencesPage() {
         {loading ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <Card key={i} className="h-72 animate-pulse bg-muted/40" />
+              <Card
+                key={i}
+                className="h-72 animate-pulse bg-muted/40 border border-border shadow-none"
+              />
             ))}
           </div>
         ) : error ? (
-          <Card className="p-6 text-center space-y-3">
+          <Card className="p-6 text-center space-y-3 border border-border shadow-none">
             <p className="text-muted-foreground">
               {pt ? "Não foi possível carregar as atividades." : "Couldn't load the activities."}
             </p>
@@ -264,7 +275,8 @@ function CommunityExperiencesPage() {
             </Button>
           </Card>
         ) : items.length === 0 ? (
-          <Card className="p-8 text-center text-muted-foreground">
+          <Card className="texture-topo p-8 text-center text-muted-foreground border border-border shadow-none">
+            <Users className="mx-auto mb-2 size-8 text-primary" aria-hidden="true" />
             {pt ? "Sem atividades encontradas." : "No activities found."}
           </Card>
         ) : (
@@ -276,11 +288,11 @@ function CommunityExperiencesPage() {
                   : `Community experiences near your destination — ${provinceNames}`}
               </h2>
             )}
-            <p className="text-sm text-muted-foreground">
+            <p className="eyebrow tabular-nums text-muted-foreground">
               {mainItems.length} {pt ? "atividades" : "activities"}
             </p>
             {mainItems.length === 0 ? (
-              <Card className="p-6 text-center text-muted-foreground">
+              <Card className="texture-topo p-6 text-center text-muted-foreground border border-border shadow-none">
                 {pt
                   ? "Ainda não existem experiências comunitárias para estas preferências na tua província."
                   : "There are no community experiences for these preferences in your province yet."}
@@ -293,7 +305,7 @@ function CommunityExperiencesPage() {
               </div>
             )}
             {otherItems.length > 0 && (
-              <section className="space-y-3 border-t pt-6">
+              <section className="space-y-3 border-t border-border pt-6">
                 <h2 className="text-xl font-bold">
                   {pt ? "Descobre outras regiões" : "Discover other regions"}
                 </h2>

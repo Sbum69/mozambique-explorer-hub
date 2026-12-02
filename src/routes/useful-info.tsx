@@ -591,29 +591,28 @@ function UsefulInfoPage() {
       </header>
 
       {/* Hero */}
-      <section className="bg-primary text-primary-foreground">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 text-center">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            className="inline-flex size-16 rounded-[10px] bg-white/15 backdrop-blur items-center justify-center mb-4"
-          >
-            <Info className="size-8" />
-          </motion.div>
-          <h2 className="text-3xl sm:text-4xl font-bold mb-3">
-            {pt ? "Guia Completo de Moçambique" : "Complete Guide to Mozambique"}
-          </h2>
-          <p className="text-primary-foreground max-w-2xl mx-auto">
-            {pt
-              ? "Tudo o que precisas saber antes e durante a tua viagem — moeda, segurança, cultura, saúde e mais."
-              : "Everything you need to know before and during your trip — currency, safety, culture, health and more."}
-          </p>
+      <section className="texture-topo border-b border-border bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14">
+          <div className="max-w-3xl rounded-lg border border-border bg-card p-6 sm:p-8">
+            <p className="eyebrow text-primary mb-3 flex items-center gap-2">
+              <Info className="size-4" aria-hidden="true" />
+              {pt ? "Informação útil" : "Useful info"}
+            </p>
+            <h2 className="font-expanded uppercase leading-[0.95] text-3xl sm:text-4xl mb-3">
+              {pt ? "Guia Completo de Moçambique" : "Complete Guide to Mozambique"}
+            </h2>
+            <p className="text-muted-foreground max-w-2xl">
+              {pt
+                ? "Tudo o que precisas saber antes e durante a tua viagem — moeda, segurança, cultura, saúde e mais."
+                : "Everything you need to know before and during your trip — currency, safety, culture, health and more."}
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Quick tips */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-6">
-        <div className="rounded-[10px] bg-accent text-accent-foreground p-6 shadow-[var(--shadow-soft)]">
+        <div className="rounded-lg border border-border bg-card text-foreground p-6">
           <h3 className="font-bold mb-4 text-lg flex items-center gap-2">
             <Zap className="size-5 text-primary" aria-hidden="true" />
             {pt ? "10 Dicas Rápidas" : "10 Quick Tips"}
@@ -627,7 +626,9 @@ function UsefulInfoPage() {
                 transition={{ delay: i * 0.04 }}
                 className="flex items-start gap-2 text-sm"
               >
-                <CheckCircle className="size-4 shrink-0 mt-0.5" />
+                <span className="eyebrow tabular-nums text-primary shrink-0 mt-0.5 w-6">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span>{tip[lang]}</span>
               </motion.div>
             ))}
@@ -646,19 +647,19 @@ function UsefulInfoPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.04 }}
-                className="rounded-[10px] border bg-card shadow-sm overflow-hidden"
+                className="rounded-lg border border-border bg-card overflow-hidden"
               >
                 <button
                   onClick={() => toggle(cat.id)}
                   aria-expanded={open}
                   className="w-full flex items-center gap-4 p-4 sm:p-5 text-left hover:bg-muted/40 transition-colors"
                 >
-                  <div className="size-14 rounded-md bg-accent text-accent-foreground flex items-center justify-center shrink-0">
-                    <cat.icon className="size-7" aria-hidden="true" />
+                  <div className="size-12 rounded-md border border-border bg-muted text-primary flex items-center justify-center shrink-0">
+                    <cat.icon className="size-6" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-base sm:text-lg">{cat.title[lang]}</h3>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="eyebrow text-muted-foreground">
                       {open
                         ? pt
                           ? "Toque para recolher"
@@ -687,10 +688,10 @@ function UsefulInfoPage() {
                           {cat.pills.map((p, idx) => (
                             <div
                               key={idx}
-                              className="rounded-md p-3 bg-accent text-accent-foreground"
+                              className="rounded-md border border-border p-3 bg-muted text-foreground"
                             >
-                              <p className="text-[10px] uppercase font-medium">{p.label[lang]}</p>
-                              <p className="font-bold mt-0.5">{p.value[lang]}</p>
+                              <p className="eyebrow text-muted-foreground">{p.label[lang]}</p>
+                              <p className="font-mono font-bold mt-0.5">{p.value[lang]}</p>
                             </div>
                           ))}
                         </div>
@@ -730,7 +731,7 @@ function UsefulInfoPage() {
         whileTap={{ scale: 0.95 }}
         onClick={() => navigate({ to: backTarget })}
         title={pt ? "Início" : "Home"}
-        className="fixed bottom-6 right-6 size-14 rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-soft)] flex items-center justify-center z-40"
+        className="fixed bottom-6 right-6 size-14 rounded-full border border-primary bg-primary text-primary-foreground flex items-center justify-center z-40"
         aria-label={pt ? "Ir para o início" : "Go to home"}
       >
         <Home className="size-6" />

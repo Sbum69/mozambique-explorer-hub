@@ -13,6 +13,7 @@ import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { fetchExperienceById, type Experience } from "@/lib/experiences";
 import { formatPrice } from "@/lib/price";
+import { POINT_VALUES } from "@/lib/points";
 import { BackButton } from "@/components/BackButton";
 
 export const Route = createFileRoute("/experience/$id")({
@@ -64,14 +65,14 @@ function ExperienceDetailPage() {
       </header>
       <main className="max-w-4xl mx-auto px-4 py-6">
         {loading ? (
-          <div className="h-72 rounded-xl bg-muted animate-pulse" aria-busy="true" />
+          <div className="h-72 rounded-lg bg-muted animate-pulse" aria-busy="true" />
         ) : error ? (
           <Card className="p-6 text-center text-destructive">
             {pt ? "Não foi possível carregar a experiência." : "Could not load the experience."}
           </Card>
         ) : !exp ? (
-          <Card className="p-8 text-center space-y-3">
-            <Compass className="size-10 mx-auto opacity-50" />
+          <Card className="texture-topo p-8 text-center space-y-3 border border-border shadow-none">
+            <Compass className="size-10 mx-auto text-primary" aria-hidden="true" />
             <p>
               {pt
                 ? "Experiência não encontrada ou indisponível."
@@ -82,8 +83,8 @@ function ExperienceDetailPage() {
             </Button>
           </Card>
         ) : (
-          <Card className="overflow-hidden border-0 shadow-[var(--shadow-soft)]">
-            <div className="relative h-56 sm:h-72 bg-muted">
+          <Card className="overflow-hidden border border-border shadow-none">
+            <div className="relative h-56 sm:h-72 bg-muted border-b border-border">
               {exp.image && (
                 <>
                   <img
@@ -95,30 +96,55 @@ function ExperienceDetailPage() {
                 </>
               )}
             </div>
-            <div className="p-5 space-y-4">
-              <h1 className="text-2xl font-bold">{exp.title[lang]}</h1>
-              <div className="flex flex-wrap gap-2 text-sm text-muted-foreground">
-                {exp.location && (
-                  <span className="flex items-center gap-1">
-                    <MapPin className="size-4" />
-                    {exp.location}
-                  </span>
-                )}
-                <span className="flex items-center gap-1">
-                  <Clock className="size-4" />
-                  {exp.durationHours}h
-                </span>
-                {exp.capacity != null && (
-                  <span className="flex items-center gap-1">
-                    <Users className="size-4" />
-                    {exp.capacity}
-                  </span>
-                )}
+            <div className="p-5 space-y-5">
+              <div>
+                <p className="eyebrow text-primary">
+                  {[exp.province, pt ? "Atividade local" : "Local activity"]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+                <h1 className="mt-2 text-2xl font-bold">{exp.title[lang]}</h1>
               </div>
+              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-border bg-border">
+                {exp.location && (
+                  <div className="bg-card p-3">
+                    <dt className="eyebrow text-muted-foreground flex items-center gap-1">
+                      <MapPin className="size-3" aria-hidden="true" />
+                      {pt ? "Local" : "Location"}
+                    </dt>
+                    <dd className="mt-1 font-mono text-sm">{exp.location}</dd>
+                  </div>
+                )}
+                <div className="bg-card p-3">
+                  <dt className="eyebrow text-muted-foreground flex items-center gap-1">
+                    <Clock className="size-3" aria-hidden="true" />
+                    {pt ? "Duração" : "Duration"}
+                  </dt>
+                  <dd className="mt-1 font-mono tabular-nums text-sm">{exp.durationHours}h</dd>
+                </div>
+                {exp.capacity != null && (
+                  <div className="bg-card p-3">
+                    <dt className="eyebrow text-muted-foreground flex items-center gap-1">
+                      <Users className="size-3" aria-hidden="true" />
+                      {pt ? "Capacidade" : "Capacity"}
+                    </dt>
+                    <dd className="mt-1 font-mono tabular-nums text-sm">{exp.capacity}</dd>
+                  </div>
+                )}
+                <div className="bg-card p-3">
+                  <dt className="eyebrow text-muted-foreground">{pt ? "Preço" : "Price"}</dt>
+                  <dd className="mt-1 font-mono tabular-nums text-sm font-semibold text-primary">
+                    {formatPrice(exp.priceMzn, lang)}{" "}
+                    <span className="font-normal text-muted-foreground">
+                      {pt ? "por pessoa" : "per person"}
+                    </span>
+                  </dd>
+                </div>
+              </dl>
               {exp.host && (
                 <Link to="/business/$id" params={{ id: exp.businessId }}>
-                  <Badge variant="secondary" className="gap-1 cursor-pointer">
-                    <Store className="size-3" />
+                  <Badge variant="outline" className="gap-1 cursor-pointer font-mono">
+                    <Store className="size-3" aria-hidden="true" />
                     {exp.host}
                   </Badge>
                 </Link>
@@ -126,12 +152,9 @@ function ExperienceDetailPage() {
               {exp.description[lang] && (
                 <p className="text-muted-foreground whitespace-pre-line">{exp.description[lang]}</p>
               )}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <span className="text-2xl font-bold text-primary">
-                  {formatPrice(exp.priceMzn, lang)}
-                </span>
-                <span className="text-sm text-muted-foreground">
-                  {pt ? "por pessoa" : "per person"}
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border">
+                <span className="rounded-sm bg-warning px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wide text-warning-foreground">
+                  +{POINT_VALUES.booking_completed} XP {pt ? "ao concluir" : "on completion"}
                 </span>
                 <div className="flex-1" />
                 {exp.destinationId && (
