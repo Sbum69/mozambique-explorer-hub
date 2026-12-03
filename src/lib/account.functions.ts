@@ -84,6 +84,14 @@ export const exportMyData = createServerFn({ method: "GET" })
           .order("created_at")
           .range(o, o + PAGE),
       ),
+      readAll((o) =>
+        sb
+          .from("platform_feedback")
+          .select("*")
+          .eq("user_id", uid)
+          .order("created_at")
+          .range(o, o + PAGE),
+      ),
     ]);
     const names = [
       "bookings",
@@ -93,6 +101,7 @@ export const exportMyData = createServerFn({ method: "GET" })
       "community_reactions",
       "itineraries",
       "reward_redemptions",
+      "platform_feedback",
     ] as const;
 
     return {
