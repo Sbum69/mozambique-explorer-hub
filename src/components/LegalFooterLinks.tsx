@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
+import { FeedbackButton } from "@/components/FeedbackDialog";
 import { useLang } from "@/contexts/LanguageContext";
 import { APP_VERSION, LEGAL_ENTITY, SUPPORT_EMAIL } from "@/lib/app-info";
 import { FOR_BUSINESS_TXT, LEGAL_TXT } from "@/lib/page-texts";
@@ -43,6 +44,9 @@ export function LegalFooterLinks({
           <Link to="/creditos" className={link} onClick={onNavigate}>
             {t.credits}
           </Link>
+        </li>
+        <li>
+          <FeedbackButton className={link} />
         </li>
         <li className="font-mono tabular-nums">v{APP_VERSION}</li>
       </ul>

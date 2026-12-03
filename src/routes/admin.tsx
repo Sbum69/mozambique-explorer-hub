@@ -57,6 +57,7 @@ import {
   Loader2,
   Flag,
   Megaphone,
+  Star,
 } from "lucide-react";
 
 import { useAuth } from "@/contexts/AuthContext";
@@ -147,6 +148,10 @@ const AdminAssistant = lazy(() =>
   import("@/components/AdminAssistant").then((m) => ({ default: m.AdminAssistant })),
 );
 
+const AdminFeedback = lazy(() =>
+  import("@/components/AdminFeedback").then((m) => ({ default: m.AdminFeedback })),
+);
+
 const AdminLeads = lazy(() =>
   import("@/components/AdminLeads").then((m) => ({ default: m.AdminLeads })),
 );
@@ -162,6 +167,7 @@ type ModalKey =
   | "sponsored"
   | "leads"
   | "assistant"
+  | "feedback"
   | "launch"
   | "users"
   | "routes"
@@ -248,6 +254,7 @@ function AdminPage() {
     { key: "sponsored" as const, label: "Destaques", icon: FileText },
     { key: "leads" as const, label: "Pedidos Para negócios", icon: Store },
     { key: "assistant" as const, label: "Assistente", icon: FileText },
+    { key: "feedback" as const, label: "Feedback da plataforma", icon: Star },
     { key: "users" as const, label: "Gerir Utilizadores", icon: Users },
     { key: "businesses" as const, label: "Aprovação de Negócios", icon: Store },
     { key: "bookings" as const, label: "Reservas", icon: Clock },
@@ -432,6 +439,7 @@ function AdminPage() {
                         sponsored: "Highlights",
                         leads: "For businesses requests",
                         assistant: "Assistant",
+                        feedback: "Platform feedback",
                         users: "Manage users",
                         businesses: "Business approvals",
                         routes: "Manage routes",
@@ -494,6 +502,17 @@ function AdminPage() {
         >
           <Suspense fallback={<p aria-busy="true">{pt ? "A carregar…" : "Loading…"}</p>}>
             <AdminAssistant />
+          </Suspense>
+        </ModalShell>
+      )}
+      {activeModal === "feedback" && (
+        <ModalShell
+          title={pt ? "Feedback da plataforma" : "Platform feedback"}
+          onClose={() => setActiveModal(null)}
+          maxWidth="max-w-4xl"
+        >
+          <Suspense fallback={<p aria-busy="true">{pt ? "A carregar…" : "Loading…"}</p>}>
+            <AdminFeedback />
           </Suspense>
         </ModalShell>
       )}

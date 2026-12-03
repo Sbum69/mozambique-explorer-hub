@@ -26,28 +26,29 @@ Ficheiros em `supabase/tests/`, um por área. Cada um:
 Como correr: colar o ficheiro no SQL da Lovable Cloud (conector Lovable, `query_database`).
 Depois, confirmar por leitura que não ficaram dados de teste (consulta no topo de cada ficheiro).
 
-| Ficheiro                              | Área                                                                                                             |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `seg-1b_one_business_per_owner.sql`   | um negócio por conta                                                                                             |
-| `seg-2_bookings_integrity.sql`        | integridade das reservas                                                                                         |
-| `8e5_commercial_flow.sql`             | expiração, não comparência, capacidade                                                                           |
-| `10b_rewards_and_proofs.sql`          | recompensas e provas localizadas                                                                                 |
-| `adm-1_admin_management.sql`          | gestão de utilizadores e negócios                                                                                |
-| `adm-2c_admin_broadcasts.sql`         | avisos do admin                                                                                                  |
-| `dados-1_exchange_rates.sql`          | câmbio                                                                                                           |
-| `fav-1_favorites_and_preferences.sql` | favoritos e preferências                                                                                         |
-| `community.sql`                       | comunidade, denúncias, experiências comunitárias, fotos                                                          |
-| `notifications.sql`                   | notificações (RLS, conteúdo imutável, triggers)                                                                  |
-| `security.sql`                        | grants do visitante, funções, fotos, links, buckets                                                              |
-| `ux-1_settings.sql`                   | notificações silenciadas, avatares, apagar conta                                                                 |
-| `dados-2_internal_accounts.sql`       | contas internas fora das métricas                                                                                |
-| `m1_commission.sql`                   | comissão: arredondamento, versões, Fundador, snapshot, adulteração                                               |
-| `m6_sponsored.sql`                    | destaques: preço da configuração, sem escrita pelo browser, só o admin ativa, limites, expiração, Fundador       |
-| `m9_business_leads.sql`               | pedidos Para negócios: só pela RPC, honeypot, limite por IP, só o admin lê e muda                                |
-| `ai-1_assistant.sql`                  | assistente: FAQ pública, edição só pelo admin com versões, perguntas sem resposta anónimas e mascaradas, 30 dias |
-| `content-1_readiness_import.sql`      | pronto para publicar, importação como rascunho e convites                                                        |
-| `content-2_photos_policies.sql`       | fotos de conteúdo: dono só na pasta do seu negócio, turista recusado, admin (aal2) aceite                        |
-| `legal-1_acceptances.sql`             | aceitação dos Termos e da Privacidade (registo e pedido)                                                         |
+| Ficheiro                              | Área                                                                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `seg-1b_one_business_per_owner.sql`   | um negócio por conta                                                                                                     |
+| `seg-2_bookings_integrity.sql`        | integridade das reservas                                                                                                 |
+| `8e5_commercial_flow.sql`             | expiração, não comparência, capacidade                                                                                   |
+| `10b_rewards_and_proofs.sql`          | recompensas e provas localizadas                                                                                         |
+| `adm-1_admin_management.sql`          | gestão de utilizadores e negócios                                                                                        |
+| `adm-2c_admin_broadcasts.sql`         | avisos do admin                                                                                                          |
+| `dados-1_exchange_rates.sql`          | câmbio                                                                                                                   |
+| `fav-1_favorites_and_preferences.sql` | favoritos e preferências                                                                                                 |
+| `community.sql`                       | comunidade, denúncias, experiências comunitárias, fotos                                                                  |
+| `notifications.sql`                   | notificações (RLS, conteúdo imutável, triggers)                                                                          |
+| `security.sql`                        | grants do visitante, funções, fotos, links, buckets                                                                      |
+| `ux-1_settings.sql`                   | notificações silenciadas, avatares, apagar conta                                                                         |
+| `dados-2_internal_accounts.sql`       | contas internas fora das métricas                                                                                        |
+| `m1_commission.sql`                   | comissão: arredondamento, versões, Fundador, snapshot, adulteração                                                       |
+| `m6_sponsored.sql`                    | destaques: preço da configuração, sem escrita pelo browser, só o admin ativa, limites, expiração, Fundador               |
+| `m9_business_leads.sql`               | pedidos Para negócios: só pela RPC, honeypot, limite por IP, só o admin lê e muda                                        |
+| `ai-1_assistant.sql`                  | assistente: FAQ pública, edição só pelo admin com versões, perguntas sem resposta anónimas e mascaradas, 30 dias         |
+| `feedback.sql`                        | feedback da plataforma (0089): só com conta e pela função, cada um lê o seu, limite de 3 por 24 h, admin com 2FA lê tudo |
+| `content-1_readiness_import.sql`      | pronto para publicar, importação como rascunho e convites                                                                |
+| `content-2_photos_policies.sql`       | fotos de conteúdo: dono só na pasta do seu negócio, turista recusado, admin (aal2) aceite                                |
+| `legal-1_acceptances.sql`             | aceitação dos Termos e da Privacidade (registo e pedido)                                                                 |
 
 Alguns casos dependem de dados (por exemplo, um negócio aprovado sem dono ou uma reserva futura):
 quando não existem, o ficheiro escreve `SKIP` em vez de falhar. Um `SKIP` não é um `PASS` — dizer

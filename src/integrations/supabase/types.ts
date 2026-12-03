@@ -1954,6 +1954,36 @@ export type Database = {
           },
         ]
       }
+      platform_feedback: {
+        Row: {
+          comment: string
+          created_at: string
+          id: string
+          lang: string
+          page: string | null
+          rating: number
+          user_id: string
+        }
+        Insert: {
+          comment: string
+          created_at?: string
+          id?: string
+          lang: string
+          page?: string | null
+          rating: number
+          user_id: string
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          id?: string
+          lang?: string
+          page?: string | null
+          rating?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       points_ledger: {
         Row: {
           created_at: string
@@ -3389,6 +3419,10 @@ export type Database = {
           _step_ref: string
         }
         Returns: Json
+      }
+      submit_platform_feedback: {
+        Args: { _comment: string; _lang: string; _page: string; _rating: number }
+        Returns: string
       }
       submit_stop_proof: {
         Args: {
