@@ -212,7 +212,11 @@ describe("migrations 0084, 0086 and 0087 are registered byte for byte", () => {
     const journal = JSON.parse(
       readFileSync(join(root, "drizzle/migrations/meta/_journal.json"), "utf8"),
     ) as { entries: { idx: number; when: number; tag: string }[] };
-    const tail = journal.entries.slice(-4).map(({ idx, when, tag }) => [idx, when, tag]);
+    // From 0083 on (later migrations may follow; they don't change these entries).
+    const from = journal.entries.findIndex((e) => e.tag === "0083_rewards_limits");
+    const tail = journal.entries
+      .slice(from, from + 4)
+      .map(({ idx, when, tag }) => [idx, when, tag]);
     expect(tail).toEqual([
       [79, 1796900000000, "0083_rewards_limits"],
       [80, 1797000000000, "0084_business_proof"],
