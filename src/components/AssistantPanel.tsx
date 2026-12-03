@@ -22,6 +22,8 @@ import { formatPrice } from "@/lib/price";
 
 type Turn = { id: number; question: string; reply: AssistantReply; rated?: boolean };
 
+const STARTER_SLUGS = ["planear-viagem", "roteiros-curados", "niveis", "reservas-estados"];
+
 /** Help panel: question → FAQ answer (or live price/schedule), with links, suggestions and rating. */
 export function AssistantPanel({ onClose }: { onClose: () => void }) {
   // The panels (traveller, business) have a first-entry guide that can be shown again from here.
@@ -76,7 +78,11 @@ export function AssistantPanel({ onClose }: { onClose: () => void }) {
     void rateAnswer(turn.reply.entry.slug, helpful, turn.reply.lang).catch(() => undefined);
   };
 
-  const starters = entries.filter((e) => e.kind === "faq").slice(0, 4);
+  // Opening suggestions: the questions travellers ask most, then any other FAQ entry to fill 4.
+  const starters = [
+    ...STARTER_SLUGS.flatMap((slug) => entries.filter((e) => e.slug === slug && e.kind === "faq")),
+    ...entries.filter((e) => e.kind === "faq" && !STARTER_SLUGS.includes(e.slug)),
+  ].slice(0, 4);
   const mail = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(t.talkSubject)}`;
 
   return (
