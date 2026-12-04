@@ -33,6 +33,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
+import { useAuthGate } from "@/contexts/AuthGateContext";
 import { useLang } from "@/contexts/LanguageContext";
 import { SETTINGS_TXT } from "@/lib/page-texts";
 
@@ -139,6 +140,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
   const { user, logout, isAuthenticated } = useAuth();
   const { lang } = useLang();
   const navigate = useNavigate();
+  const { requireAccount } = useAuthGate();
   const currentPath = useRouterState({ select: (s) => s.location.pathname });
 
   const isAdmin = user?.role === "admin";
@@ -222,8 +224,10 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
         <button
           type="button"
           onClick={() => {
-            navigate({ to: "/experiences" });
             close();
+            // Guests get the "create an account" prompt; with an account it opens the experiences.
+            if (requireAccount(lang === "pt" ? "descobrir aventuras" : "discover adventures"))
+              navigate({ to: "/experiences" });
           }}
           className="texture-topo w-full rounded-lg border border-border bg-card p-4 text-left text-foreground hover:border-primary transition-colors"
         >
