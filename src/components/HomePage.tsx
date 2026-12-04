@@ -483,6 +483,7 @@ export function HomePage() {
                 </div>
                 <Link
                   to="/map"
+                  search={{ destination: spotlight.slug }}
                   aria-label={
                     pt ? `Ver ${spotlight.name} no mapa` : `See ${spotlight.name} on the map`
                   }
@@ -506,6 +507,7 @@ export function HomePage() {
           destinations={destinations}
           routes={publicRoutes}
           loading={loadingDestinations}
+          selectedSlug={destId === "any" ? undefined : destId}
         />
         <div id={HOME_CTA_END_ID} aria-hidden="true" />
 

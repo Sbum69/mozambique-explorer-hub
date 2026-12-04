@@ -13,17 +13,28 @@ import type { Destination } from "@/lib/destinations";
  */
 export function DestinationsRail({
   lang,
-  destinations,
+  destinations: all,
   routes,
   loading,
+  selectedSlug,
 }: {
   lang: Lang;
   destinations: Destination[];
   routes: { province: { code: string } | null }[];
   loading: boolean;
+  /** Destination chosen in the hero console: shown first, then the others of its province. */
+  selectedSlug?: string;
 }) {
   const pt = lang === "pt";
   const count = (code: string) => routes.filter((r) => r.province?.code === code).length;
+  const chosen = selectedSlug ? all.find((d) => d.slug === selectedSlug) : undefined;
+  const destinations = chosen
+    ? [
+        chosen,
+        ...all.filter((d) => d.id !== chosen.id && d.province === chosen.province),
+        ...all.filter((d) => d.id !== chosen.id && d.province !== chosen.province),
+      ]
+    : all;
 
   return (
     <section
@@ -32,13 +43,17 @@ export function DestinationsRail({
     >
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-col gap-3">
-          <p className="eyebrow text-primary">{pt ? "01 / Destinos" : "01 / Destinations"}</p>
+          <p className="eyebrow text-primary">
+            {pt ? "01 / Destinos" : "01 / Destinations"}
+            {chosen ? ` · ${pt ? "Escolhido" : "Chosen"}: ${chosen.name}` : ""}
+          </p>
           <h2 id="home-destinations" className="text-4xl sm:text-5xl lg:text-6xl">
             {pt ? "Destinos" : "Destinations"}
           </h2>
         </div>
         <Link
           to="/map"
+          search={chosen ? { destination: chosen.slug } : {}}
           className="inline-flex min-h-11 items-center gap-2 font-medium text-primary underline-offset-4 hover:underline"
         >
           {pt ? "Ver no mapa" : "See on the map"}
@@ -67,6 +82,7 @@ export function DestinationsRail({
                 <li key={d.id} className={big ? "sm:row-span-2" : undefined}>
                   <Link
                     to="/map"
+                    search={{ destination: d.slug }}
                     className="group relative block size-full overflow-hidden rounded-lg border border-border text-white transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     <img
