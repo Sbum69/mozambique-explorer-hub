@@ -350,6 +350,12 @@
   }
 
   /* OSM tiles toned to the palette (sand by day, night ocean in the dark theme). */
+  /* Leaflet's own layers use z-index up to 1000: keep them inside the map so dialogs, sheets and
+     toasts (z-50) always open above it. */
+  .leaflet-container {
+    isolation: isolate;
+    z-index: 0;
+  }
   .leaflet-tile-pane {
     filter: sepia(0.25) saturate(0.85);
   }
