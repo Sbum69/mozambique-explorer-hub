@@ -1,4 +1,13 @@
-# Quotas nos endpoints anónimos (proposta)
+# Quotas nos endpoints anónimos
+
+> **Estado a 05/12/2026: a 0079 está aplicada em produção** e registada no repositório
+> (`drizzle/migrations/0079_anon_quotas_per_ip.sql`, cópia byte a byte do ficheiro aplicado, sha256
+> `23ae098e…dba84ef7`; journal idx 85, `when` 1797500000000, snapshot encadeado na 0089). Limites por
+> IP (hash diário): `log_app_error` 50/dia, `assistant_log_unanswered` 20/dia,
+> `assistant_rate_answer` 50/dia e 1 por resposta. **Sem IP visível não limita:** se `request_ip()`
+> devolve vazio ou `unknown`, `anon_quota_take` deixa passar (só fica o teto "no total"), para que
+> todos os visitantes sem cabeçalho não partilhem um contador. O texto abaixo é a proposta original,
+> mantida como histórico.
 
 > Proposta de texto, sem código nem SQL. Estado a 23/11/2026. Base: o inventário em
 > `docs/security/QUALIDADE-V1.md`, os limites atuais em `docs/security/RATE-LIMITS.md` e as
@@ -41,7 +50,7 @@
    tabela de destino, como na 0055 **[DECIDIR]**. É uma migração nova e precisa de aprovação.
 3. Os mesmos testes auto-revertíveis de `supabase/tests/` para cada limite novo.
 
-## 0079 — O que confirmar sobre o cabeçalho de IP (antes de aprovar)
+## 0079 — O que confirmar sobre o cabeçalho de IP (histórico, antes de aprovar)
 
 A 0079 (`drizzle/migrations/0079_anon_quotas_per_ip.sql`) conta pedidos por `request_ip()` (0055). Essa
 função lê, por esta ordem, o cabeçalho `cf-connecting-ip` e o primeiro valor de `x-forwarded-for`.

@@ -196,7 +196,8 @@ Aplicação:
   - falta confirmar as páginas com sessão e o site publicado;
   - depois passa a obrigatória (`docs/security/CSP-INLINE.md`).
 - Quotas por IP nos endpoints anónimos com limite "no total": proposta **0079**
-  (`drizzle/migrations/0079_anon_quotas_per_ip.sql`, por aprovar e aplicar;
+  (aplicada em produção a 05/12/2026 e registada: `drizzle/migrations/0079_anon_quotas_per_ip.sql`,
+  journal idx 85; sem IP visível não limita;
   `docs/security/QUOTAS-ANONIMOS.md`).
 - Contacto `apoio@exploreekaya.com` ligado (`DOMAIN_EMAIL_LIVE = true`, versões legais 2026-11-23).
   A proposta **0077** (`current_legal_versions`) está por aplicar. Tem de ser aplicada **junto com
@@ -206,7 +207,9 @@ Aplicação:
   0087 (fotos das recompensas no bucket público `reward-images`, `reward_codes` com RLS só do dono, código entregue
   no resgate, `validate_voucher` com o estado `expired`) aplicadas e registadas a 28/11/2026 (journal idx 80–82).
   O `anon` não tem grants em `reward_codes`; só o dono do negócio escreve no `reward-images`.
-  `VITE_BUSINESS_PROOF` continua desligado por omissão.
+  `VITE_BUSINESS_PROOF` ligado por omissão (só `=off` desliga); basta uma prova de qualquer tipo, reenvio
+  no painel do negócio, admin sem "Aprovar" para negócios sem prova. Proposta 0090 (aprovação exige
+  prova na BD) em `docs/security/propostas/`, não aplicada.
 - Mudanças de papel no `admin_audit`: já feito na 0060 (`supabase/tests/adm-3_role_audit.sql`).
   Não há proposta 0078.
 - Propostas por aplicar do `feat/suporte-recompensas`, cada uma com o guião em `docs/security/testes/`:

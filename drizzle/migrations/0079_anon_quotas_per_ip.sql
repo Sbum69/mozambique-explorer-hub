@@ -57,6 +57,9 @@ AS $function$
 DECLARE h text := encode(digest(public.request_ip() || '|' || current_date::text || '|ekaya-quota', 'sha256'), 'hex');
   used int;
 BEGIN
+  -- Without a visible IP (no cf-connecting-ip / x-forwarded-for) everyone would share one counter and
+  -- one visitor could silence the logs for all: in that case do not limit per IP.
+  IF coalesce(public.request_ip(), '') IN ('', 'unknown') THEN RETURN true; END IF;
   INSERT INTO public.anon_quota AS q (key, ip_day_hash, day, n) VALUES (left(_key, 100), h, current_date, 1)
   ON CONFLICT (key, ip_day_hash, day) DO UPDATE SET n = q.n + 1
   RETURNING n INTO used;
