@@ -1,18 +1,11 @@
-/** Proof that a business is real (migration 0084): registration form and admin panel. */
+/** Proof that a business is real (migration 0084): registration, business panel and admin. */
 export const BUSINESS_PROOF_TXT = {
   pt: {
-    title: "Prova de que és um negócio",
-    intro: "Para aprovarmos o negócio, envia pelo menos um documento.",
-    trackFormal: "Negócio registado",
-    trackCommunity: "Negócio comunitário informal",
-    formalHint: "Alvará ou licença, certidão de registo comercial ou NUIT.",
-    communityHint:
-      "Carta da associação ou do líder comunitário, mais pelo menos uma fotografia do local.",
-    docKind: "Tipo de documento",
-    file: "Ficheiro (imagem ou PDF, até 5 MB)",
-    photos: "Fotografias do local (imagens, até 5 MB cada)",
-    privacy:
-      "Privacidade: estes documentos só são vistos pela administração do EKAYA e servem apenas para verificar o negócio. Não aparecem no perfil público.",
+    title: "Prova de que o negócio existe",
+    intro:
+      "Envia um documento ou uma fotografia que mostre que o negócio existe. Só a administração vê.",
+    docKind: "Tipo de prova",
+    file: "Ficheiro (imagem ou PDF, até 5 MB; a fotografia tem de ser imagem)",
     kinds: {
       license: "Alvará / licença de atividade",
       commercial_registry: "Certidão de registo comercial",
@@ -22,20 +15,29 @@ export const BUSINESS_PROOF_TXT = {
       site_photo: "Fotografia do local",
     },
     errors: {
-      PROOF_REQUIRED: "Envia pelo menos um documento: alvará/licença, registo comercial ou NUIT.",
-      LETTER_REQUIRED: "Envia a carta da associação ou do líder comunitário.",
-      PHOTO_REQUIRED: "Envia pelo menos uma fotografia do local.",
-      FILE_TOO_BIG: "Cada ficheiro pode ter até 5 MB.",
-      FILE_TYPE: "Só imagens (JPEG, PNG, WebP, HEIC) ou PDF; as fotografias têm de ser imagens.",
+      PROOF_REQUIRED: "Escolhe um documento ou uma fotografia do negócio.",
+      FILE_TOO_BIG: "O ficheiro pode ter até 5 MB.",
+      FILE_TYPE: "Só imagens (JPEG, PNG, WebP, HEIC) ou PDF; a fotografia tem de ser imagem.",
     },
     sent: (n: number) =>
-      n === 1
-        ? "1 documento enviado para verificação."
-        : `${n} documentos enviados para verificação.`,
+      n === 1 ? "1 prova enviada para verificação." : `${n} provas enviadas para verificação.`,
     unavailable:
-      "Provas indisponíveis: o envio de documentos ainda não está ativo. O negócio ficou registado e pendente; a equipa vai contactar-te para a verificação.",
+      "Provas indisponíveis: o envio ainda não está ativo. O negócio ficou registado e pendente; a equipa vai contactar-te para a verificação.",
     failed:
-      "O negócio ficou registado, mas não foi possível enviar os documentos. Contacta o suporte (menu, Suporte) para os enviares.",
+      "O negócio ficou registado, mas não foi possível enviar a prova. Podes enviá-la no painel do negócio.",
+    // Business panel
+    ownerTitle: "Provas do negócio",
+    ownerNone: "Ainda não enviaste nenhuma prova. Sem prova, o negócio não pode ser aprovado.",
+    ownerAllRejected:
+      "Todas as provas enviadas foram rejeitadas. Envia outra para o negócio poder ser aprovado.",
+    ownerLoading: "A carregar as provas…",
+    ownerSend: "Enviar prova",
+    ownerAnother: "Enviar outra prova",
+    ownerSending: "A enviar…",
+    ownerSent: "Prova enviada. A administração vai verificá-la.",
+    ownerFailed: "Não foi possível enviar a prova. Tenta novamente.",
+    ownerSentOn: "Enviada a",
+    reasonLabel: "Motivo",
     // Admin
     adminTitle: "Provas do negócio",
     adminShow: "Ver provas",
@@ -50,21 +52,17 @@ export const BUSINESS_PROOF_TXT = {
     adminConfirmApprove: "Aprovar esta prova?",
     adminDone: "Decisão registada.",
     adminError: "Não foi possível registar a decisão.",
+    adminProofRequired: "Este negócio ainda não enviou nenhuma prova",
+    adminApproveBlocked:
+      "Não se pode aprovar sem prova. Pede ao dono que envie um documento ou uma fotografia no painel do negócio.",
     status: { pending: "Pendente", approved: "Aprovada", rejected: "Rejeitada" },
   },
   en: {
-    title: "Proof that you are a business",
-    intro: "To approve the business, send at least one document.",
-    trackFormal: "Registered business",
-    trackCommunity: "Informal community business",
-    formalHint: "Operating licence, commercial registry certificate or NUIT (tax number).",
-    communityHint:
-      "Letter from the association or the community leader, plus at least one photo of the place.",
-    docKind: "Document type",
-    file: "File (image or PDF, up to 5 MB)",
-    photos: "Photos of the place (images, up to 5 MB each)",
-    privacy:
-      "Privacy: only the EKAYA administration sees these documents, and they are used only to verify the business. They never appear on the public profile.",
+    title: "Proof that the business exists",
+    intro:
+      "Send a document or a photo that shows the business exists. Only the administration sees it.",
+    docKind: "Type of proof",
+    file: "File (image or PDF, up to 5 MB; the photo must be an image)",
     kinds: {
       license: "Operating licence",
       commercial_registry: "Commercial registry certificate",
@@ -74,18 +72,28 @@ export const BUSINESS_PROOF_TXT = {
       site_photo: "Photo of the place",
     },
     errors: {
-      PROOF_REQUIRED: "Send at least one document: licence, commercial registry or NUIT.",
-      LETTER_REQUIRED: "Send the letter from the association or the community leader.",
-      PHOTO_REQUIRED: "Send at least one photo of the place.",
-      FILE_TOO_BIG: "Each file can be up to 5 MB.",
-      FILE_TYPE: "Only images (JPEG, PNG, WebP, HEIC) or PDF; photos must be images.",
+      PROOF_REQUIRED: "Choose a document or a photo of the business.",
+      FILE_TOO_BIG: "The file can be up to 5 MB.",
+      FILE_TYPE: "Only images (JPEG, PNG, WebP, HEIC) or PDF; the photo must be an image.",
     },
     sent: (n: number) =>
-      n === 1 ? "1 document sent for verification." : `${n} documents sent for verification.`,
+      n === 1 ? "1 proof sent for verification." : `${n} proofs sent for verification.`,
     unavailable:
-      "Proofs unavailable: document upload is not active yet. The business is registered and pending; the team will contact you to verify it.",
+      "Proofs unavailable: sending is not active yet. The business is registered and pending; the team will contact you to verify it.",
     failed:
-      "The business is registered, but the documents could not be sent. Contact support (menu, Support) to send them.",
+      "The business is registered, but the proof could not be sent. You can send it from the business panel.",
+    ownerTitle: "Business proofs",
+    ownerNone: "You haven't sent any proof yet. Without one, the business can't be approved.",
+    ownerAllRejected:
+      "Every proof you sent was rejected. Send another one so the business can be approved.",
+    ownerLoading: "Loading proofs…",
+    ownerSend: "Send proof",
+    ownerAnother: "Send another proof",
+    ownerSending: "Sending…",
+    ownerSent: "Proof sent. The administration will check it.",
+    ownerFailed: "Couldn't send the proof. Please try again.",
+    ownerSentOn: "Sent on",
+    reasonLabel: "Reason",
     adminTitle: "Business proofs",
     adminShow: "Show proofs",
     adminHide: "Hide proofs",
@@ -99,6 +107,9 @@ export const BUSINESS_PROOF_TXT = {
     adminConfirmApprove: "Approve this proof?",
     adminDone: "Decision saved.",
     adminError: "Couldn't save the decision.",
+    adminProofRequired: "This business hasn't sent any proof yet",
+    adminApproveBlocked:
+      "It can't be approved without proof. Ask the owner to send a document or a photo from the business panel.",
     status: { pending: "Pending", approved: "Approved", rejected: "Rejected" },
   },
 } as const;

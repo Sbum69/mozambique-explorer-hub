@@ -185,7 +185,7 @@ function BusinessRegisterPage() {
   const { categories, loading: loadingCategories } = useBusinessCategories();
   const [description, setDescription] = useState("");
   const [contact, setContact] = useState("");
-  // Proof of business (migration 0084): only with the flag on.
+  // Proof of business (migration 0084): one document or photo; on unless VITE_BUSINESS_PROOF=off.
   const [proof, setProof] = useState<ProofState>(INITIAL_PROOF);
   const [proofOutcome, setProofOutcome] = useState<UploadOutcome | null>(null);
   const proofTxt = BUSINESS_PROOF_TXT[lang];
@@ -209,7 +209,7 @@ function BusinessRegisterPage() {
     }
     const files = BUSINESS_PROOF_ENABLED ? proofFiles(proof) : [];
     if (BUSINESS_PROOF_ENABLED) {
-      const proofError = validateProofs(proof.track, files);
+      const proofError = validateProofs(files);
       if (proofError) {
         toast.error(proofTxt.errors[proofError]);
         return;

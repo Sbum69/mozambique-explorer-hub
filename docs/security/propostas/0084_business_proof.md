@@ -5,45 +5,45 @@ Estado: **aplicada em 28/11/2026** (`drizzle/migrations/0084_business_proof.sql`
 SQL ainda diz "proposta, não aplicada" porque o ficheiro não pode mudar (o hash tem de bater). Guião de teste em
 `docs/security/testes/0084_business_proof.sql` (corre numa transação e termina em `ROLLBACK`).
 
-## O que já está no código (desligado)
+## O que está no código (ligado)
 
-- Interruptor: `VITE_BUSINESS_PROOF=on` (`src/lib/business-proof.ts`). **Desligado por omissão.**
-- Registo do negócio (`/business-register`, passo 2): com o interruptor ligado, obriga a escolher um
-  caminho e a enviar pelo menos uma prova:
-  - negócio registado: alvará/licença, certidão de registo comercial ou NUIT;
-  - negócio comunitário informal: carta da associação ou do líder comunitário **e** pelo menos uma
-    fotografia do local.
-  - Imagens (JPEG, PNG, WebP, HEIC/HEIF) ou PDF, até 5 MB cada; as fotografias têm de ser imagens.
-  - Texto de privacidade: só a administração vê; serve apenas para verificar o negócio.
-- O negócio é criado primeiro (pendente, como hoje) e só depois se enviam as provas. Se a tabela ou o
-  bucket não existirem, o registo continua e aparece "Provas indisponíveis". Se o envio falhar, o
-  registo também continua e a pessoa é mandada contactar o suporte.
-- Painel do admin (Negócios): "Ver provas" em cada negócio com dono. Abre cada ficheiro por URL
-  assinada de 60 s, aprova ou rejeita com motivo (mín. 3 caracteres). Se a tabela ou o bucket
-  faltarem (outra base de dados), mostra "Provas indisponíveis".
-- A regra atual não muda: o negócio fica pendente até o admin o aprovar (`admin_decide_business`), e
-  só negócios aprovados publicam atividades.
+- Interruptor: `VITE_BUSINESS_PROOF` (`src/lib/business-proof.ts`). **Ligado por omissão**; só
+  `VITE_BUSINESS_PROOF=off` o desliga.
+- Regra simples: **basta uma prova, de qualquer tipo** — alvará/licença, certidão de registo
+  comercial, NUIT, carta da associação, carta do líder comunitário ou fotografia do local. Já não se
+  pede "carta **e** fotografia" no caminho informal: a carta ou a fotografia chega.
+  - Imagens (JPEG, PNG, WebP, HEIC/HEIF) ou PDF, até 5 MB; a fotografia tem de ser imagem.
+  - Texto: "Envia um documento ou uma fotografia que mostre que o negócio existe. Só a administração vê."
+- Registo do negócio (`/business-register`, passo 2): obriga a escolher um ficheiro. O negócio é
+  criado primeiro (pendente) e só depois se envia a prova. Se a tabela ou o bucket não existirem, o
+  registo continua e aparece "Provas indisponíveis"; se o envio falhar, o registo continua e a
+  pessoa é mandada enviar a prova pelo painel do negócio.
+- Painel do negócio (`BusinessManagement` → `BusinessOwnerProofs`): lista as provas com o estado
+  (pendente, aprovada, rejeitada com o motivo) e permite enviar outra (o mesmo `BusinessProofFields`
+  e o mesmo caminho `<uid>/<negócio>/…` que as políticas da 0084 exigem). Sem nenhuma prova, avisa
+  que o negócio não pode ser aprovado.
+- Painel do admin (Negócios): "Ver provas" em cada negócio com dono; abre cada ficheiro por URL
+  assinada de 60 s, aprova ou rejeita com motivo (mín. 3 caracteres). Um negócio sem nenhuma prova
+  que conte (nenhuma enviada, ou todas rejeitadas: a regra da 0090) tem o botão "Aprovar" desativado,
+  com a explicação "Este negócio ainda não enviou nenhuma prova". Se a BD recusar a aprovação com
+  `PROOF_REQUIRED` (proposta 0090), aparece a mesma mensagem em PT/EN. No painel do negócio, quando
+  todas as provas foram rejeitadas, aparece o aviso para enviar outra.
 
-## Para ligar
+## Por fazer
 
-1. ~~Aprovar o SQL e correr o guião de teste.~~ Feito.
-2. ~~Aplicar como migração `drizzle/migrations/0084_business_proof.sql` (+ journal, snapshot, hash).~~
-   Aplicada em 28/11/2026.
-3. Por fazer: atualizar `src/integrations/supabase/types.ts` com a tabela e a função (e tirar o cliente
+1. Atualizar `src/integrations/supabase/types.ts` com a tabela e a função (e tirar o cliente
    "solto" de `business-proof.ts`).
-4. Por fazer: pôr `VITE_BUSINESS_PROOF=on` no build. **Continua desligado por omissão** até as
-   decisões abaixo estarem tomadas.
+2. Proposta **0090** (`docs/security/propostas/0090_business_approval_needs_proof.sql`, sha256
+   `d269558c…26b763`, testada, **não aplicada**, fora do journal): `admin_decide_business` passa a
+   recusar a aprovação sem pelo menos uma prova não rejeitada (`PROOF_REQUIRED`) e, ao aprovar, marca
+   as provas pendentes como aprovadas (com `admin_audit`). Ordem: só aplicar **depois** de publicada
+   uma versão com a prova ligada (esta já a liga por omissão). Até lá, o bloqueio é só no botão do
+   admin.
 
 ## Decisões pendentes
 
-- **[DECIDIR PELO ADVOGADO]** Lista de documentos aceites. Proposta atual: alvará/licença de
-  atividade, certidão de registo comercial, NUIT; para negócios comunitários informais, carta da
-  associação ou do líder comunitário mais fotografias do local. Falta confirmar se chegam, e se o
-  NUIT sozinho prova a atividade.
+- **[DECIDIR PELO ADVOGADO]** Lista de documentos aceites (a proposta atual é a lista acima) e se o
+  NUIT ou uma fotografia sozinhos provam a atividade.
 - **[DECIDIR PELO ADVOGADO]** Prazo de conservação dos documentos (aprovados e rejeitados) e o que
   acontece quando o negócio é apagado (hoje: `ON DELETE CASCADE` apaga as linhas; os ficheiros no
   bucket só o admin apaga). Falta também a base legal e o texto na Política de Privacidade.
-- **[DECIDIR]** Se a aprovação do negócio deve passar a exigir pelo menos uma prova aprovada (hoje
-  não exige: seria uma mudança em `admin_decide_business`).
-- **[DECIDIR]** Como reenviar provas depois de uma rejeição (hoje só no registo; não há envio a
-  partir do painel do negócio).

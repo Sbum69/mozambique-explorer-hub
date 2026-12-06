@@ -2,10 +2,15 @@ import { supabase } from "@/integrations/supabase/client";
 
 /**
  * Proof that a business is real (migration 0084, applied on 28/11/2026: drizzle/migrations/).
- * Still off by default: VITE_BUSINESS_PROOF=on turns it on (decision pending, see the 0084 note).
+ * On by default: only VITE_BUSINESS_PROOF=off turns it off.
  * Without the table or the bucket every call answers "unavailable" and registration still works.
  */
-export const BUSINESS_PROOF_ENABLED = import.meta.env.VITE_BUSINESS_PROOF === "on";
+export const BUSINESS_PROOF_ENABLED = proofEnabled(import.meta.env.VITE_BUSINESS_PROOF);
+
+/** The switch: everything except "off" (any case, spaces ignored) leaves the proof on. */
+export function proofEnabled(flag: string | undefined): boolean {
+  return (flag ?? "").trim().toLowerCase() !== "off";
+}
 
 export const BUSINESS_PROOFS_BUCKET = "business-proofs";
 export const PROOF_MAX_BYTES = 5 * 1024 * 1024;
@@ -18,39 +23,40 @@ export const PROOF_MIME = [
   "application/pdf",
 ] as const;
 
-/** Formal businesses: one of these. [DECIDIR PELO ADVOGADO] the accepted list. */
-export const FORMAL_KINDS = ["license", "commercial_registry", "nuit"] as const;
-/** Informal community businesses: one letter plus at least one photo of the place. */
-export const LETTER_KINDS = ["association_letter", "community_leader_letter"] as const;
-export type ProofKind =
-  | (typeof FORMAL_KINDS)[number]
-  | (typeof LETTER_KINDS)[number]
-  | "site_photo";
-export type ProofTrack = "formal" | "community";
+/**
+ * One proof of any of these kinds is enough (a document or a photo of the place).
+ * [DECIDIR PELO ADVOGADO] the accepted list.
+ */
+export const PROOF_KINDS = [
+  "license",
+  "commercial_registry",
+  "nuit",
+  "association_letter",
+  "community_leader_letter",
+  "site_photo",
+] as const;
+export type ProofKind = (typeof PROOF_KINDS)[number];
 
 export interface ProofFile {
   kind: ProofKind;
   file: { name: string; size: number; type: string };
 }
 
-export type ProofError =
-  | "PROOF_REQUIRED"
-  | "LETTER_REQUIRED"
-  | "PHOTO_REQUIRED"
-  | "FILE_TOO_BIG"
-  | "FILE_TYPE";
+export type ProofError = "PROOF_REQUIRED" | "FILE_TOO_BIG" | "FILE_TYPE";
 
-/** What the form must have before registering (null = ok). */
-export function validateProofs(track: ProofTrack, files: ProofFile[]): ProofError | null {
+/** What the form must have before sending (null = ok): at least one valid file, of any kind. */
+export function validateProofs(files: ProofFile[]): ProofError | null {
   for (const { file, kind } of files) {
     if (!(PROOF_MIME as readonly string[]).includes(file.type)) return "FILE_TYPE";
     if (kind === "site_photo" && file.type === "application/pdf") return "FILE_TYPE";
     if (file.size > PROOF_MAX_BYTES) return "FILE_TOO_BIG";
   }
-  const has = (k: readonly string[]) => files.some((f) => k.includes(f.kind));
-  if (track === "formal") return has(FORMAL_KINDS) ? null : "PROOF_REQUIRED";
-  if (!has(LETTER_KINDS)) return "LETTER_REQUIRED";
-  return has(["site_photo"]) ? null : "PHOTO_REQUIRED";
+  return files.length ? null : "PROOF_REQUIRED";
+}
+
+/** The database refused to approve a business without proof (proposal 0090). */
+export function isProofRequiredError(message: string | null | undefined): boolean {
+  return /\bPROOF_REQUIRED\b/.test(message ?? "");
 }
 
 /** <uid>/<business id>/<kind>-<n>.<ext>: the path the 0084 policies expect. */
@@ -174,30 +180,42 @@ export async function decideBusinessDocument(
   if (error) throw new Error(error.message);
 }
 
-/** Form state of the proof section (BusinessProofFields). */
-export interface ProofState {
-  track: ProofTrack;
-  formalKind: (typeof FORMAL_KINDS)[number];
-  formalFile: File | null;
-  letterKind: (typeof LETTER_KINDS)[number];
-  letterFile: File | null;
-  photos: File[];
+type ProofCountRow = { business_id: string; status: DocumentRow["status"] };
+
+/**
+ * Proofs per business id that still count for approval (not rejected), for the admin list.
+ * Same rule as proposal 0090 in admin_decide_business. null = the table is not available.
+ */
+export async function fetchProofCounts(): Promise<Map<string, number> | null> {
+  const client = supabase as unknown as {
+    from: (t: string) => {
+      select: (c: string) => Promise<{ data: ProofCountRow[] | null; error: DbError | null }>;
+    };
+  };
+  const { data, error } = await client.from("business_documents").select("business_id, status");
+  if (error) {
+    if (isUnavailable(error)) return null;
+    throw new Error(error.message);
+  }
+  return countProofs(data ?? []);
 }
 
-export const INITIAL_PROOF: ProofState = {
-  track: "formal",
-  formalKind: "license",
-  formalFile: null,
-  letterKind: "association_letter",
-  letterFile: null,
-  photos: [],
-};
+export function countProofs(rows: ProofCountRow[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const { business_id, status } of rows)
+    if (status !== "rejected") counts.set(business_id, (counts.get(business_id) ?? 0) + 1);
+  return counts;
+}
 
-/** The files of the chosen path, as validateProofs/uploadBusinessProofs expect them. */
+/** Form state of the proof section (BusinessProofFields): one kind, one file. */
+export interface ProofState {
+  kind: ProofKind;
+  file: File | null;
+}
+
+export const INITIAL_PROOF: ProofState = { kind: "license", file: null };
+
+/** The chosen file, as validateProofs/uploadBusinessProofs expect it. */
 export function proofFiles(s: ProofState): (ProofFile & { file: File })[] {
-  if (s.track === "formal") return s.formalFile ? [{ kind: s.formalKind, file: s.formalFile }] : [];
-  return [
-    ...(s.letterFile ? [{ kind: s.letterKind as ProofKind, file: s.letterFile }] : []),
-    ...s.photos.map((file) => ({ kind: "site_photo" as const, file })),
-  ];
+  return s.file ? [{ kind: s.kind, file: s.file }] : [];
 }

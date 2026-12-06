@@ -7,6 +7,8 @@ import { useQuery } from "@tanstack/react-query";
 import { ContentChecklist } from "@/components/ContentChecklist";
 import { CommissionCard } from "@/components/CommissionCard";
 import { ContentPhotos } from "@/components/ContentPhotos";
+import { BusinessOwnerProofs } from "@/components/BusinessOwnerProofs";
+import { BUSINESS_PROOF_ENABLED } from "@/lib/business-proof";
 
 const SponsoredSection = lazy(() =>
   import("@/components/SponsoredSection").then((m) => ({ default: m.SponsoredSection })),
@@ -217,6 +219,7 @@ export function BusinessManagement() {
           <span>{obj(business.contact, "email")}</span>
         </div>
       </section>
+      {BUSINESS_PROOF_ENABLED && <BusinessOwnerProofs key={business.id} businessId={business.id} />}
       <section
         className="space-y-4"
         aria-label={pt ? "Resumo de atividades e horários" : "Activities and schedules summary"}

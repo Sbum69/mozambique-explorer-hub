@@ -35,7 +35,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { BusinessProofsPanel } from "@/components/BusinessProofsPanel";
-import { BUSINESS_PROOF_ENABLED } from "@/lib/business-proof";
+import {
+  BUSINESS_PROOF_ENABLED,
+  fetchProofCounts,
+  isProofRequiredError,
+} from "@/lib/business-proof";
+import { BUSINESS_PROOF_TXT } from "@/lib/page-texts";
 
 type Status = "pending" | "approved" | "rejected" | "suspended";
 interface Row {
@@ -237,13 +242,23 @@ export function AdminBusinessesModal({ onClose }: { onClose: () => void }) {
       .catch(() => undefined);
   };
 
+  // Proofs per business that are not rejected (0084), the rule of proposal 0090. null = table
+  // unavailable or not loaded: the button stays on and the database has the last word.
+  const [proofCounts, setProofCounts] = useState<Map<string, number> | null>(null);
   const refresh = () => {
     setErr(false);
     setRows(null);
     load()
       .then(setRows)
       .catch(() => setErr(true));
+    if (BUSINESS_PROOF_ENABLED)
+      fetchProofCounts()
+        .then(setProofCounts)
+        .catch(() => setProofCounts(null));
   };
+  /** No proof that still counts (none sent, or all rejected): approving is blocked. */
+  const missingProof = (r: Row) =>
+    BUSINESS_PROOF_ENABLED && !!proofCounts && !proofCounts.get(r.id);
   useEffect(refresh, []);
 
   const provinces = useMemo(
@@ -276,7 +291,9 @@ export function AdminBusinessesModal({ onClose }: { onClose: () => void }) {
           ? t.stale
           : error.message.includes("REASON_REQUIRED")
             ? t.reasonShort
-            : t.fail,
+            : isProofRequiredError(error.message)
+              ? BUSINESS_PROOF_TXT[lang].adminProofRequired
+              : t.fail,
       );
       refresh();
       return false;
@@ -401,33 +418,53 @@ export function AdminBusinessesModal({ onClose }: { onClose: () => void }) {
                     )}
                   </div>
                   {r.status === "pending" && (
-                    <div className="flex gap-2 shrink-0">
-                      <Button
-                        size="sm"
-                        disabled={busy === r.id}
-                        onClick={async () => {
-                          if (await confirm({ title: t.confirmApprove, confirmLabel: t.approve }))
-                            await decide(r, "approved");
-                        }}
-                      >
-                        {busy === r.id ? (
-                          <Loader2 className="size-4 animate-spin" />
-                        ) : (
-                          <CheckCircle2 className="size-4" />
-                        )}{" "}
-                        {t.approve}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="destructive"
-                        disabled={busy === r.id}
-                        onClick={() => {
-                          setReason("");
-                          setRejecting(r);
-                        }}
-                      >
-                        <XCircle className="size-4" /> {t.reject}
-                      </Button>
+                    <div className="flex flex-col gap-2 shrink-0 sm:max-w-56">
+                      <div className="flex gap-2">
+                        <Button
+                          size="sm"
+                          disabled={busy === r.id || missingProof(r)}
+                          aria-describedby={missingProof(r) ? `no-proof-${r.id}` : undefined}
+                          onClick={async () => {
+                            if (await confirm({ title: t.confirmApprove, confirmLabel: t.approve }))
+                              await decide(r, "approved");
+                          }}
+                        >
+                          {busy === r.id ? (
+                            <Loader2 className="size-4 animate-spin" />
+                          ) : (
+                            <CheckCircle2 className="size-4" />
+                          )}{" "}
+                          {t.approve}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          disabled={busy === r.id}
+                          onClick={() => {
+                            setReason("");
+                            setRejecting(r);
+                          }}
+                        >
+                          <XCircle className="size-4" /> {t.reject}
+                        </Button>
+                      </div>
+                      {missingProof(r) && (
+                        <p
+                          id={`no-proof-${r.id}`}
+                          className="flex items-start gap-1.5 text-xs text-muted-foreground"
+                        >
+                          <AlertTriangle
+                            className="size-3.5 mt-0.5 shrink-0 text-attention"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            <span className="font-medium text-foreground">
+                              {BUSINESS_PROOF_TXT[lang].adminProofRequired}.
+                            </span>{" "}
+                            {BUSINESS_PROOF_TXT[lang].adminApproveBlocked}
+                          </span>
+                        </p>
+                      )}
                     </div>
                   )}
                   {r.status === "approved" && (
