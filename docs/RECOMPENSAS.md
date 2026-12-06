@@ -66,6 +66,13 @@ Registadas em `drizzle/migrations/` (journal idx 81 e 82), cópias byte a byte d
 | Resgate                                | `redeem_reward` devolve também `delivered_code` (o código do pool; `null` sem pool). Quando os códigos acabam, devolve `out_of_stock` ("Recompensa esgotada"). O turista vê o voucher EK-… (para o balcão) e o código do negócio, cada um com botão copiar, logo após o resgate, no histórico e no ecrã do voucher. Um pedido repetido (`duplicate=true`) mostra os mesmos códigos                  | `games.ts` (`parseRedemption`), `voucher.$rewardId.tsx` |
 | Validação                              | `validate_voucher` aceita o EK-… **ou** o código do pool e responde `validated`, `already_used` (com a data) ou `expired` ("Esta recompensa expirou em <data>"; o voucher **não** fica usado)                                                                                                                                                                                                       | `rewards.ts` (`voucherResultText`)                      |
 
-Fica por decidir: o crédito das fotografias das recompensas. São do próprio negócio (como a foto de
-perfil), por isso não entram em `photo-credits.ts`; o formulário pede que só use fotos suas ou com
-autorização.
+Crédito das fotografias das recompensas: são enviadas pelo próprio negócio (como a foto de perfil),
+por isso não entram em `photo-credits.ts`.
+
+- Com fotografia, o formulário só guarda depois de marcar "Confirmo que a foto é minha ou que tenho
+  autorização para a usar" (de novo a cada edição e a cada foto nova).
+- O crédito "Foto: <nome do negócio>" aparece na fotografia (mesmo aspeto do `PhotoCredit`) na lista
+  do turista e no ecrã do voucher, e por baixo do título no cartão do negócio (`RewardImage.tsx`,
+  `RewardPhotoCredit`). O nome vem do `businesses(name)` que as consultas já pediam.
+- `/creditos` tem a secção "Fotografias de negócios e recompensas": são enviadas pelos próprios
+  negócios, que garantem ter direito a usá-las; pedidos de remoção para `apoio@exploreekaya.com`.

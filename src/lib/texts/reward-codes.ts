@@ -159,6 +159,10 @@ export const REWARD_MEDIA_TXT = {
     tooBig: "A fotografia tem mais de 3 MB.",
     uploadError: "Não foi possível enviar a fotografia. A recompensa não foi guardada.",
     uploading: "A enviar fotografia…",
+    rightsConfirm: "Confirmo que a foto é minha ou que tenho autorização para a usar",
+    rightsRequired:
+      "Para guardar com fotografia, confirma que a foto é tua ou que tens autorização para a usar.",
+    creditPrefix: "Foto",
     kind: "Tipo",
     kindNone: "Sem tipo",
     kinds: { product: "Produto", discount: "Desconto", voucher: "Voucher", service: "Serviço" },
@@ -175,6 +179,10 @@ export const REWARD_MEDIA_TXT = {
     tooBig: "The photo is larger than 3 MB.",
     uploadError: "Couldn't upload the photo. The reward was not saved.",
     uploading: "Uploading photo…",
+    rightsConfirm: "I confirm the photo is mine or that I have permission to use it",
+    rightsRequired:
+      "To save with a photo, confirm that the photo is yours or that you have permission to use it.",
+    creditPrefix: "Photo",
     kind: "Type",
     kindNone: "No type",
     kinds: { product: "Product", discount: "Discount", voucher: "Voucher", service: "Service" },

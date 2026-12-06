@@ -18,7 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { RewardCodesPanel } from "@/components/RewardCodesPanel";
-import { RewardImage } from "@/components/RewardImage";
+import { RewardImage, RewardPhotoCredit } from "@/components/RewardImage";
 import {
   REWARD_KINDS,
   asRewardKind,
@@ -149,7 +149,12 @@ interface FormState {
   previewUrl: string | null;
   /** The saved photo is to be removed on save. */
   removeImage: boolean;
+  /** "The photo is mine or I may use it": required to save with a photo. */
+  photoRights: boolean;
 }
+
+/** The form will save a photo (a new one, or the saved one kept). */
+const hasPhoto = (f: FormState) => !!f.previewUrl || (!!f.imageUrl && !f.removeImage);
 
 const emptyForm = (businessId: string): FormState => ({
   businessId,
@@ -166,6 +171,7 @@ const emptyForm = (businessId: string): FormState => ({
   file: null,
   previewUrl: null,
   removeImage: false,
+  photoRights: false,
 });
 
 export function BusinessRewards({
@@ -235,11 +241,17 @@ export function BusinessRewards({
       file: null,
       previewUrl: null,
       removeImage: false,
+      photoRights: false,
     });
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (!form) return;
+    if (hasPhoto(form) && !form.photoRights) {
+      toast.error(media.rightsRequired);
+      document.getElementById("rw-photo-rights")?.focus();
+      return;
+    }
     const parsed = rewardSchema.safeParse({
       businessId: form.businessId,
       titlePt: form.titlePt,
@@ -294,7 +306,13 @@ export function BusinessRewards({
     }
     setPhotoError(null);
     if (form.previewUrl) URL.revokeObjectURL(form.previewUrl);
-    setForm({ ...form, file, previewUrl: URL.createObjectURL(file), removeImage: false });
+    setForm({
+      ...form,
+      file,
+      previewUrl: URL.createObjectURL(file),
+      removeImage: false,
+      photoRights: false,
+    });
   };
 
   const dropPhoto = () => {
@@ -406,6 +424,9 @@ export function BusinessRewards({
                           </Badge>
                         )}
                       </p>
+                      {r.imageUrl && r.businessName && (
+                        <RewardPhotoCredit business={r.businessName} inline />
+                      )}
                       <p className="text-xs text-muted-foreground">
                         <span className="font-mono tabular-nums">{r.costPoints}</span> {t.points} ·{" "}
                         {t.stock}: {r.stock ?? t.unlimited}
@@ -638,6 +659,19 @@ export function BusinessRewards({
                   <p role="alert" className="text-sm text-destructive">
                     {photoError}
                   </p>
+                )}
+                {hasPhoto(form) && (
+                  <label className="flex items-start gap-2 text-sm">
+                    <input
+                      id="rw-photo-rights"
+                      type="checkbox"
+                      className="mt-0.5"
+                      required
+                      checked={form.photoRights}
+                      onChange={(e) => setForm({ ...form, photoRights: e.target.checked })}
+                    />
+                    <span>{media.rightsConfirm} *</span>
+                  </label>
                 )}
               </fieldset>
               <div className="grid sm:grid-cols-2 gap-3">

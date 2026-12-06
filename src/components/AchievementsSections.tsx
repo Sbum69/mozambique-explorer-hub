@@ -329,7 +329,12 @@ export function RewardsSection() {
                     className="rounded-lg border border-border flex flex-col sm:flex-row overflow-hidden"
                   >
                     <div className="flex-1 min-w-0 p-4 flex flex-col gap-2">
-                      <RewardImage url={r.image_url} alt={title} className="aspect-video w-full" />
+                      <RewardImage
+                        url={r.image_url}
+                        alt={title}
+                        credit={(r.businesses as { name: string } | null)?.name}
+                        className="aspect-video w-full"
+                      />
                       <p className="font-semibold">
                         {title}
                         {kind && (

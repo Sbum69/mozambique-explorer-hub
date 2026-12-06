@@ -8,6 +8,7 @@ import { UserMenu } from "@/components/UserMenu";
 import { useLang } from "@/contexts/LanguageContext";
 import { PHOTOS_TXT } from "@/lib/page-texts";
 import { ALL_PHOTOS, licenseLabel } from "@/lib/photo-credits";
+import { SUPPORT_EMAIL } from "@/lib/app-info";
 import { BackButton } from "@/components/BackButton";
 
 // Attributions and the licence list load after the photos, in their own chunk.
@@ -103,6 +104,17 @@ function CreditsPage() {
           ))}
         </ul>
         <p className="max-w-prose text-sm text-muted-foreground">{t.noPhoto}</p>
+        <section
+          aria-labelledby="business-photos-title"
+          className="space-y-1 border-t border-border pt-6"
+        >
+          <h2 id="business-photos-title" className="font-expanded uppercase text-base">
+            {t.businessPhotosTitle}
+          </h2>
+          <p className="max-w-prose text-sm text-muted-foreground">
+            {t.businessPhotosBody(SUPPORT_EMAIL)}
+          </p>
+        </section>
         <Suspense fallback={null}>
           <OpenSourceCredits />
         </Suspense>

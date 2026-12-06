@@ -93,6 +93,7 @@ function VoucherPage() {
               <RewardImage
                 url={rw?.image_url}
                 alt={(lang === "en" && rw?.title_en) || rw?.title_pt || ""}
+                credit={rw?.businesses?.name}
                 className="mx-auto aspect-video w-full max-w-sm"
               />
               <h1 className="text-xl font-bold">
