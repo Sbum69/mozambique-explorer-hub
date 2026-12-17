@@ -1,5 +1,5 @@
 import type { Lang } from "@/contexts/LanguageContext";
-import { SUPPORT_EMAIL } from "@/lib/app-info";
+import { LEGAL_ENTITY, LEGAL_SUPPORT_EMAIL } from "@/lib/app-info";
 import { entityLines, type LegalDoc } from "@/lib/legal/doc";
 
 /** Terms of Use — draft, subject to legal review. Describes only what the app does today. */
@@ -15,17 +15,17 @@ function termsPt(): LegalDoc {
         id: "quem-somos",
         heading: "1. Quem somos e aceitação",
         blocks: [
-          "O EKAYA Explore é uma plataforma de turismo comunitário em Moçambique que liga turistas, negócios locais e comunidades.",
+          `O ${LEGAL_ENTITY.product} é uma plataforma de turismo comunitário em Moçambique que liga turistas, negócios locais e comunidades.`,
           entityLines("pt"),
           "Ao criar uma conta, aceitas estes Termos e a Política de Privacidade. Podes ver a aplicação sem conta, mas reservar, guardar favoritos, publicar ou participar em jogos exige uma conta.",
         ],
       },
       {
         id: "servico",
-        heading: "2. O que o EKAYA faz — e o que não faz",
+        heading: `2. O que o ${LEGAL_ENTITY.name} faz — e o que não faz`,
         blocks: [
-          "O EKAYA mostra destinos, roteiros, experiências de negócios locais, conteúdos da comunidade, jogos e pontos.",
-          "As atividades e os serviços turísticos são prestados pelos negócios, não pelo EKAYA. O EKAYA é o espaço onde o turista e o negócio se encontram.",
+          `O ${LEGAL_ENTITY.name} mostra destinos, roteiros, experiências de negócios locais, conteúdos da comunidade, jogos e pontos.`,
+          `As atividades e os serviços turísticos são prestados pelos negócios, não pelo ${LEGAL_ENTITY.name}. O ${LEGAL_ENTITY.name} é o espaço onde o turista e o negócio se encontram.`,
         ],
       },
       {
@@ -37,7 +37,7 @@ function termsPt(): LegalDoc {
             "Negócio: o dono regista o negócio, que só aparece ao público depois de aprovado pela administração. Cada negócio tem um único dono.",
             "Administração: aprova negócios e conteúdos, gere reservas em caso de problema e modera a comunidade.",
           ],
-          "Tens de ter pelo menos 18 anos, ou usar o EKAYA com a autorização de quem tem a tua responsabilidade legal.",
+          `Tens de ter pelo menos 18 anos, ou usar o ${LEGAL_ENTITY.name} com a autorização de quem tem a tua responsabilidade legal.`,
           "Os dados da tua conta têm de ser verdadeiros. És responsável por manter a tua palavra-passe segura e por tudo o que é feito com a tua conta.",
         ],
       },
@@ -60,10 +60,10 @@ function termsPt(): LegalDoc {
         id: "taxas",
         heading: "5. Taxas e comissões da plataforma",
         blocks: [
-          "Hoje, usar o EKAYA é gratuito para turistas e o perfil básico é gratuito para negócios. Nenhum negócio é obrigado a aceitar reservas nem a pagar.",
-          "O EKAYA poderá cobrar aos negócios uma comissão sobre reservas pagas na aplicação, destaques patrocinados e um plano opcional. Os valores em vigor, a forma de pagamento (M-Pesa, fora da aplicação) e as regras de cancelamento e reembolso dos destaques estão na página Preços e reembolsos (/precos-e-reembolsos), que faz parte destes Termos. Nenhum valor é cobrado sem estar publicado nessa página. Um destaque pode ser cancelado com reembolso total antes de ficar ativo; depois de ativo, não há reembolso.",
+          `Hoje, usar o ${LEGAL_ENTITY.name} é gratuito para turistas e o perfil básico é gratuito para negócios. Nenhum negócio é obrigado a aceitar reservas nem a pagar.`,
+          `O ${LEGAL_ENTITY.name} poderá cobrar aos negócios uma comissão sobre reservas pagas na aplicação, destaques patrocinados e um plano opcional. Os valores em vigor, a forma de pagamento (M-Pesa, fora da aplicação) e as regras de cancelamento e reembolso dos destaques estão na página Preços e reembolsos (/precos-e-reembolsos), que faz parte destes Termos. Nenhum valor é cobrado sem estar publicado nessa página. Um destaque pode ser cancelado com reembolso total antes de ficar ativo; depois de ativo, não há reembolso.`,
           "Nada é cobrado sem aviso prévio e sem o negócio aceitar. Antes de aderir, o negócio vê sempre o total descontado: comissão e taxa do fornecedor de pagamento.",
-          "Ao turista não serão acrescentadas taxas do EKAYA ao preço do negócio.",
+          `Ao turista não serão acrescentadas taxas do ${LEGAL_ENTITY.name} ao preço do negócio.`,
         ],
       },
       {
@@ -84,14 +84,14 @@ function termsPt(): LegalDoc {
             "Ter as licenças exigidas pela lei e cumprir as regras de segurança, de consumo e fiscais da sua atividade.",
             "Tratar os dados dos clientes que recebem com uma reserva só para essa reserva.",
           ],
-          "O EKAYA pode recusar, suspender ou retirar um negócio que não cumpra estas regras.",
+          `O ${LEGAL_ENTITY.name} pode recusar, suspender ou retirar um negócio que não cumpra estas regras.`,
         ],
       },
       {
         id: "conteudo",
         heading: "8. Conteúdo dos utilizadores e moderação",
         blocks: [
-          "Continuas dono do que publicas (textos, fotos, roteiros, provas). Dás ao EKAYA autorização para o mostrar na aplicação enquanto estiver publicado.",
+          `Continuas dono do que publicas (textos, fotos, roteiros, provas). Dás ao ${LEGAL_ENTITY.name} autorização para o mostrar na aplicação enquanto estiver publicado.`,
           [
             "É proibido publicar conteúdo ilegal, ofensivo, discriminatório, enganoso ou publicidade não identificada.",
             "É proibido publicar dados pessoais ou fotos de outras pessoas sem autorização.",
@@ -119,7 +119,7 @@ function termsPt(): LegalDoc {
         id: "responsabilidade",
         heading: "11. Limitação de responsabilidade",
         blocks: [
-          "Dentro do que a lei permite, o EKAYA não responde pelos serviços prestados pelos negócios nem por informação publicada por terceiros. Nada nestes Termos limita os direitos que a lei garante aos consumidores.",
+          `Dentro do que a lei permite, o ${LEGAL_ENTITY.name} não responde pelos serviços prestados pelos negócios nem por informação publicada por terceiros. Nada nestes Termos limita os direitos que a lei garante aos consumidores.`,
         ],
       },
       {
@@ -146,7 +146,7 @@ function termsPt(): LegalDoc {
       {
         id: "contacto",
         heading: "15. Contacto",
-        blocks: [`Para qualquer questão sobre estes Termos: ${SUPPORT_EMAIL}.`],
+        blocks: [`Para qualquer questão sobre estes Termos: ${LEGAL_SUPPORT_EMAIL}.`],
       },
     ],
   };
@@ -160,17 +160,17 @@ function termsEn(): LegalDoc {
         id: "quem-somos",
         heading: "1. Who we are and acceptance",
         blocks: [
-          "EKAYA Explore is a community tourism platform in Mozambique that connects tourists, local businesses and communities.",
+          `${LEGAL_ENTITY.product} is a community tourism platform in Mozambique that connects tourists, local businesses and communities.`,
           entityLines("en"),
           "By creating an account, you accept these Terms and the Privacy Policy. You can browse the app without an account, but booking, saving favourites, posting or taking part in games requires one.",
         ],
       },
       {
         id: "servico",
-        heading: "2. What EKAYA does — and does not do",
+        heading: `2. What ${LEGAL_ENTITY.name} does — and does not do`,
         blocks: [
-          "EKAYA shows destinations, itineraries, experiences from local businesses, community content, games and points.",
-          "Activities and tourism services are provided by the businesses, not by EKAYA. EKAYA is the place where tourists and businesses meet.",
+          `${LEGAL_ENTITY.name} shows destinations, itineraries, experiences from local businesses, community content, games and points.`,
+          `Activities and tourism services are provided by the businesses, not by ${LEGAL_ENTITY.name}. ${LEGAL_ENTITY.name} is the place where tourists and businesses meet.`,
         ],
       },
       {
@@ -182,7 +182,7 @@ function termsEn(): LegalDoc {
             "Business: the owner registers the business, which only becomes public after the administration approves it. Each business has a single owner.",
             "Administration: approves businesses and content, handles bookings when there is a problem and moderates the community.",
           ],
-          "You must be at least 18 years old, or use EKAYA with the permission of the person legally responsible for you.",
+          `You must be at least 18 years old, or use ${LEGAL_ENTITY.name} with the permission of the person legally responsible for you.`,
           "Your account details must be true. You are responsible for keeping your password safe and for everything done with your account.",
         ],
       },
@@ -205,10 +205,10 @@ function termsEn(): LegalDoc {
         id: "taxas",
         heading: "5. Platform fees and commissions",
         blocks: [
-          "Today, EKAYA is free for tourists and the basic profile is free for businesses. No business is required to accept bookings or to pay.",
-          "EKAYA may charge businesses a commission on bookings paid in the app, sponsored highlights and an optional plan. The prices in force, how to pay (M-Pesa, outside the app) and the cancellation and refund rules for highlights are on the Prices and refunds page (/precos-e-reembolsos), which is part of these Terms. Nothing is charged unless it is published on that page. A highlight can be cancelled with a full refund before it goes live; once it is live, there is no refund.",
+          `Today, ${LEGAL_ENTITY.name} is free for tourists and the basic profile is free for businesses. No business is required to accept bookings or to pay.`,
+          `${LEGAL_ENTITY.name} may charge businesses a commission on bookings paid in the app, sponsored highlights and an optional plan. The prices in force, how to pay (M-Pesa, outside the app) and the cancellation and refund rules for highlights are on the Prices and refunds page (/precos-e-reembolsos), which is part of these Terms. Nothing is charged unless it is published on that page. A highlight can be cancelled with a full refund before it goes live; once it is live, there is no refund.`,
           "Nothing is charged without prior notice and without the business accepting. Before joining, the business always sees the total deducted: commission and payment provider fee.",
-          "EKAYA will not add its own fees to the business's price for tourists.",
+          `${LEGAL_ENTITY.name} will not add its own fees to the business's price for tourists.`,
         ],
       },
       {
@@ -229,14 +229,14 @@ function termsEn(): LegalDoc {
             "Hold the licences required by law and follow the safety, consumer and tax rules of their activity.",
             "Use the customer data they receive with a booking only for that booking.",
           ],
-          "EKAYA may refuse, suspend or remove a business that does not follow these rules.",
+          `${LEGAL_ENTITY.name} may refuse, suspend or remove a business that does not follow these rules.`,
         ],
       },
       {
         id: "conteudo",
         heading: "8. User content and moderation",
         blocks: [
-          "You keep ownership of what you post (texts, photos, itineraries, proofs). You allow EKAYA to show it in the app while it is published.",
+          `You keep ownership of what you post (texts, photos, itineraries, proofs). You allow ${LEGAL_ENTITY.name} to show it in the app while it is published.`,
           [
             "Posting illegal, offensive, discriminatory or misleading content, or unidentified advertising, is not allowed.",
             "Posting other people's personal data or photos without their permission is not allowed.",
@@ -264,7 +264,7 @@ function termsEn(): LegalDoc {
         id: "responsabilidade",
         heading: "11. Limitation of liability",
         blocks: [
-          "To the extent the law allows, EKAYA is not liable for services provided by businesses or for information published by third parties. Nothing in these Terms limits the rights the law gives consumers.",
+          `To the extent the law allows, ${LEGAL_ENTITY.name} is not liable for services provided by businesses or for information published by third parties. Nothing in these Terms limits the rights the law gives consumers.`,
         ],
       },
       {
@@ -291,7 +291,7 @@ function termsEn(): LegalDoc {
       {
         id: "contacto",
         heading: "15. Contact",
-        blocks: [`For any question about these Terms: ${SUPPORT_EMAIL}.`],
+        blocks: [`For any question about these Terms: ${LEGAL_SUPPORT_EMAIL}.`],
       },
     ],
   };

@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { EMAIL_COPY } from "./copy";
-import { EkayaEmail } from "./layout";
+import { BrandEmail } from "./layout";
 
 interface RecoveryEmailProps {
   siteName?: string;
@@ -11,7 +11,7 @@ interface RecoveryEmailProps {
 const c = EMAIL_COPY.recovery;
 
 export const RecoveryEmail = ({ confirmationUrl }: RecoveryEmailProps) => (
-  <EkayaEmail
+  <BrandEmail
     preview={c.preview}
     pt={c.pt}
     en={c.en}

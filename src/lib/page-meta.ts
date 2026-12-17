@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND_NAME, CANONICAL_ORIGIN } from "@/lib/brand-domain";
 
 /**
  * Title and description of public detail pages, read on the server (route loaders with
@@ -13,7 +14,7 @@ export interface PageMeta {
   jsonLd?: string;
 }
 
-const ORIGIN = "https://exploreekaya.com";
+const ORIGIN = CANONICAL_ORIGIN;
 
 interface TripStopRow {
   stop_order: number;
@@ -57,7 +58,7 @@ export function routeJsonLd(
     ...(row.description ? { description: clip(row.description, 300) } : {}),
     url: `${ORIGIN}/itinerary/${id}`,
     inLanguage: ["pt", "en"],
-    provider: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: "EKAYA" },
+    provider: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: BRAND_NAME },
     ...(places.length
       ? {
           itinerary: {
@@ -152,7 +153,7 @@ export function detailHead(
   generic: { title: string; description: string },
   type: "website" | "article" = "website",
 ) {
-  const title = meta ? `${meta.title} — EKAYA` : generic.title;
+  const title = meta ? `${meta.title} — Rovuma GO` : generic.title;
   const description = meta?.description ?? generic.description;
   return {
     ...(meta?.jsonLd ? { scripts: [{ type: "application/ld+json", children: meta.jsonLd }] } : {}),

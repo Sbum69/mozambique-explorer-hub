@@ -18,7 +18,7 @@ export const WEATHER_CACHE_MS = 60 * 60 * 1000;
 const PARALLEL = 3;
 /** Africa/Maputo is UTC+2 all year (no daylight saving). */
 const MAPUTO_OFFSET_MS = 2 * 60 * 60 * 1000;
-export const MET_USER_AGENT = `EkayaExplore/${APP_VERSION} ${CANONICAL_ORIGIN}`;
+export const MET_USER_AGENT = `RovumaGO/${APP_VERSION} ${CANONICAL_ORIGIN}`;
 
 export type WeatherKind = "clear" | "cloud" | "fog" | "rain" | "storm";
 
