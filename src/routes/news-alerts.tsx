@@ -62,12 +62,12 @@ import { BackButton } from "@/components/BackButton";
 export const Route = createFileRoute("/news-alerts")({
   head: () => ({
     meta: [
-      { title: "Notícias & Avisos — EKAYA" },
+      { title: "Notícias & Avisos — Rovuma GO" },
       {
         name: "description",
         content: "Notícias, meteorologia e dicas para viajar em Moçambique.",
       },
-      { property: "og:title", content: "Notícias & Avisos — EKAYA" },
+      { property: "og:title", content: "Notícias & Avisos — Rovuma GO" },
       {
         property: "og:description",
         content: "Notícias, meteorologia e dicas para viajar em Moçambique.",

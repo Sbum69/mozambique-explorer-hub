@@ -53,12 +53,12 @@ import { BackButton } from "@/components/BackButton";
 export const Route = createFileRoute("/bookings")({
   head: () => ({
     meta: [
-      { title: "As Minhas Reservas — EKAYA" },
+      { title: "As Minhas Reservas — Rovuma GO" },
       {
         name: "description",
         content: "Acompanha as tuas reservas de experiências comunitárias em Moçambique.",
       },
-      { property: "og:title", content: "As Minhas Reservas — EKAYA" },
+      { property: "og:title", content: "As Minhas Reservas — Rovuma GO" },
       {
         property: "og:description",
         content: "Acompanha as tuas reservas de experiências comunitárias em Moçambique.",

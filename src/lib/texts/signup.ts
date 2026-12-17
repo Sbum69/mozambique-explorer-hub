@@ -4,7 +4,7 @@ export const SIGNUP_TXT = {
   pt: {
     back: "Voltar",
     title: "Criar Conta Gratuita",
-    subtitle: "Junta-te à comunidade EKAYA",
+    subtitle: "Junta-te à comunidade Rovuma GO",
     name: "Nome completo",
     namePh: "ex.: Ana Silva",
     username: "Nome de utilizador",
@@ -42,7 +42,7 @@ export const SIGNUP_TXT = {
   en: {
     back: "Back",
     title: "Create a Free Account",
-    subtitle: "Join the EKAYA community",
+    subtitle: "Join the Rovuma GO community",
     name: "Full name",
     namePh: "e.g. Ana Silva",
     username: "Username",

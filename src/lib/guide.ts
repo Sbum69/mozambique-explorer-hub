@@ -21,8 +21,8 @@ export const GUIDE_STEPS: Record<GuideRole, GuideStep[]> = {
       target: "prefs",
       title: { pt: "Escolhe as tuas preferências", en: "Choose your preferences" },
       body: {
-        pt: "Destino, dias e interesses: é com isto que o EKAYA te recomenda roteiros.",
-        en: "Destination, days and interests: this is what EKAYA uses to recommend itineraries.",
+        pt: "Destino, dias e interesses: é com isto que o Rovuma GO te recomenda roteiros.",
+        en: "Destination, days and interests: this is what Rovuma GO uses to recommend itineraries.",
       },
     },
     {

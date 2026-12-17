@@ -177,7 +177,7 @@ const dict = {
     pt: "Escreve a tua nota para um lugar visitado.",
     en: "Write your note for a place you visited.",
   },
-  gameTitle_g21: { pt: "Embaixador EKAYA", en: "EKAYA Ambassador" },
+  gameTitle_g21: { pt: "Embaixador Rovuma GO", en: "Rovuma GO Ambassador" },
   gameDesc_g21: { pt: "Partilha 2 conquistas.", en: "Share 2 achievements." },
   gameBadge_g21: { pt: "Embaixador", en: "Ambassador" },
   gameDetail_g21: {
@@ -185,7 +185,7 @@ const dict = {
     en: "Share achievements and help other travellers.",
   },
   // generic
-  appName: { pt: "EKAYA", en: "EKAYA" },
+  appName: { pt: "Rovuma GO", en: "Rovuma GO" },
   tagline: {
     pt: "Turismo comunitário inteligente em Moçambique",
     en: "Smart community tourism in Mozambique",
@@ -363,7 +363,7 @@ const dict = {
     en: "You will receive details via email (simulated).",
   },
   // community
-  communityTitle: { pt: "Comunidade EKAYA", en: "EKAYA Community" },
+  communityTitle: { pt: "Comunidade Rovuma GO", en: "Rovuma GO Community" },
   communitySubtitle: { pt: "Partilha a tua experiência", en: "Share your experience" },
   yourVoiceMatters: { pt: "A Sua Voz Importa", en: "Your Voice Matters" },
   yourVoiceSub: {

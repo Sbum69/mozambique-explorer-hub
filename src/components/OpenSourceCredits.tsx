@@ -25,7 +25,7 @@ export const OPEN_SOURCE_TXT = {
     linkMeteo: "MET Norway",
     softwareTitle: "Software de código aberto",
     softwareIntro:
-      "O EKAYA é feito com estas bibliotecas de código aberto. A lista mostra o nome, a versão e a licença de cada uma, como estão na versão publicada da aplicação.",
+      "O Rovuma GO é feito com estas bibliotecas de código aberto. A lista mostra o nome, a versão e a licença de cada uma, como estão na versão publicada da aplicação.",
     show: "Mostrar licenças",
     loading: "A carregar…",
     errLoad: "Não foi possível carregar a lista de licenças.",
@@ -47,7 +47,7 @@ export const OPEN_SOURCE_TXT = {
     linkMeteo: "MET Norway",
     softwareTitle: "Open-source software",
     softwareIntro:
-      "EKAYA is built with these open-source libraries. The list shows the name, version and licence of each one, as in the published version of the app.",
+      "Rovuma GO is built with these open-source libraries. The list shows the name, version and licence of each one, as in the published version of the app.",
     show: "Show licences",
     loading: "Loading…",
     errLoad: "Could not load the licence list.",

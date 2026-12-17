@@ -12,7 +12,7 @@ export const BUSINESS_PROOF_TXT = {
     file: "Ficheiro (imagem ou PDF, até 5 MB)",
     photos: "Fotografias do local (imagens, até 5 MB cada)",
     privacy:
-      "Privacidade: estes documentos só são vistos pela administração do EKAYA e servem apenas para verificar o negócio. Não aparecem no perfil público.",
+      "Privacidade: estes documentos só são vistos pela administração do Rovuma GO e servem apenas para verificar o negócio. Não aparecem no perfil público.",
     kinds: {
       license: "Alvará / licença de atividade",
       commercial_registry: "Certidão de registo comercial",
@@ -64,7 +64,7 @@ export const BUSINESS_PROOF_TXT = {
     file: "File (image or PDF, up to 5 MB)",
     photos: "Photos of the place (images, up to 5 MB each)",
     privacy:
-      "Privacy: only the EKAYA administration sees these documents, and they are used only to verify the business. They never appear on the public profile.",
+      "Privacy: only the Rovuma GO administration sees these documents, and they are used only to verify the business. They never appear on the public profile.",
     kinds: {
       license: "Operating licence",
       commercial_registry: "Commercial registry certificate",

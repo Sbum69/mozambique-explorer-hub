@@ -8,7 +8,7 @@ import { useLang } from "@/contexts/LanguageContext";
 export const STORAGE_NOTICE_KEY = "ekaya.storage-notice";
 
 /**
- * First-visit notice about what the app keeps on the device. Informative only: EKAYA keeps only
+ * First-visit notice about what the app keeps on the device. Informative only: Rovuma GO keeps only
  * what it needs to work (session, language, theme, guest mode) and uses no advertising or
  * third-party analytics cookies, so there is nothing to consent to. Texts live here so the notice
  * stays out of the first-load bundle (loaded on demand by StorageNoticeGate).
@@ -16,13 +16,13 @@ export const STORAGE_NOTICE_KEY = "ekaya.storage-notice";
 export const STORAGE_NOTICE_TXT = {
   pt: {
     label: "Aviso sobre armazenamento",
-    body: "O EKAYA guarda no teu dispositivo só o essencial para funcionar: a sessão, o idioma, o tema e o modo convidado. Não usamos cookies de publicidade nem análise de terceiros.",
+    body: "O Rovuma GO guarda no teu dispositivo só o essencial para funcionar: a sessão, o idioma, o tema e o modo convidado. Não usamos cookies de publicidade nem análise de terceiros.",
     more: "Saber mais",
     ok: "OK",
   },
   en: {
     label: "Storage notice",
-    body: "EKAYA keeps on your device only what it needs to work: your session, language, theme and guest mode. We use no advertising or third-party analytics cookies.",
+    body: "Rovuma GO keeps on your device only what it needs to work: your session, language, theme and guest mode. We use no advertising or third-party analytics cookies.",
     more: "Learn more",
     ok: "OK",
   },
@@ -42,7 +42,7 @@ export function StorageNotice({ onClose }: { onClose: () => void }) {
   return (
     <aside
       aria-label={t.label}
-      className="ekaya-float fixed inset-x-2 bottom-[4.5rem] z-40 mx-auto flex max-w-xl flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-3 text-sm text-card-foreground print:hidden"
+      className="brand-float fixed inset-x-2 bottom-[4.5rem] z-40 mx-auto flex max-w-xl flex-wrap items-center gap-3 rounded-lg border border-border bg-card p-3 text-sm text-card-foreground print:hidden"
     >
       <Info className="size-4 shrink-0 text-primary" aria-hidden="true" />
       <p className="min-w-0 flex-1">

@@ -14,7 +14,7 @@ export function canSpend(usedToday: number, estimate: number, cap = NEURON_DAILY
 // Letters on both sides are checked with Unicode classes (\b does not see "ê" as a letter).
 const word = (w: string) => new RegExp(`(?<!\\p{L})(?:${w})(?!\\p{L})`, "iu");
 
-/** Brazilian Portuguese words that must not appear in EKAYA texts (PT-PT/PT-MZ). */
+/** Brazilian Portuguese words that must not appear in Rovuma GO texts (PT-PT/PT-MZ). */
 export const PT_BR_PATTERNS: { re: RegExp; hint: string }[] = [
   { re: word("você|vocês"), hint: "tu / vocês" },
   { re: word("contato|contatos"), hint: "contacto" },

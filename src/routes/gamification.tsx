@@ -20,12 +20,12 @@ import { BackButton } from "@/components/BackButton";
 export const Route = createFileRoute("/gamification")({
   head: () => ({
     meta: [
-      { title: "Pontos e níveis — EKAYA" },
+      { title: "Pontos e níveis — Rovuma GO" },
       {
         name: "description",
         content: "Ganha pontos por atividades concluídas e roteiros comprovados em Moçambique.",
       },
-      { property: "og:title", content: "Pontos e níveis — EKAYA" },
+      { property: "og:title", content: "Pontos e níveis — Rovuma GO" },
       {
         property: "og:description",
         content: "Ganha pontos por atividades concluídas e roteiros comprovados em Moçambique.",

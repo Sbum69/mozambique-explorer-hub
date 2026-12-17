@@ -17,7 +17,7 @@ import { BackButton } from "@/components/BackButton";
 
 // The head stays in the first-load bundle, so it uses literals instead of PRICING_TXT (which then
 // only loads with the page). Same texts as PRICING_TXT.pt.metaTitle / metaDescription.
-const META_TITLE = "Preços e reembolsos — EKAYA";
+const META_TITLE = "Preços e reembolsos — Rovuma GO";
 const META_DESCRIPTION =
   "Comissão, destaques, Parceiro Fundador, pagamento por M-Pesa, cancelamento e reembolso.";
 

@@ -4,9 +4,9 @@ export const COMMISSION_TXT = {
   pt: {
     cardTitle: "Comissão e taxas",
     cardIntro:
-      "O perfil é grátis. Hoje não há pagamento na aplicação, por isso nada é cobrado. Quando houver, só as reservas pagas no EKAYA pagam comissão.",
+      "O perfil é grátis. Hoje não há pagamento na aplicação, por isso nada é cobrado. Quando houver, só as reservas pagas no Rovuma GO pagam comissão.",
     example: (price: string) => `Exemplo: uma reserva de ${price}`,
-    commission: (rate: string) => `Comissão do EKAYA (${rate})`,
+    commission: (rate: string) => `Comissão do Rovuma GO (${rate})`,
     providerFee: (rate: string) => `Taxa do fornecedor de pagamento (${rate})`,
     providerNone: "Taxa do fornecedor de pagamento (sem pagamento online, por agora)",
     totalDeducted: "Total descontado",
@@ -59,9 +59,9 @@ export const COMMISSION_TXT = {
   en: {
     cardTitle: "Commission and fees",
     cardIntro:
-      "The profile is free. There is no in-app payment today, so nothing is charged. When there is, only bookings paid on EKAYA pay commission.",
+      "The profile is free. There is no in-app payment today, so nothing is charged. When there is, only bookings paid on Rovuma GO pay commission.",
     example: (price: string) => `Example: a booking of ${price}`,
-    commission: (rate: string) => `EKAYA commission (${rate})`,
+    commission: (rate: string) => `Rovuma GO commission (${rate})`,
     providerFee: (rate: string) => `Payment provider fee (${rate})`,
     providerNone: "Payment provider fee (no online payment for now)",
     totalDeducted: "Total deducted",

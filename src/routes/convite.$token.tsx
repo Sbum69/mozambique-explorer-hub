@@ -16,7 +16,7 @@ import { CONTENT_TXT, LEGAL_TXT, SIGNUP_TXT } from "@/lib/page-texts";
 export const Route = createFileRoute("/convite/$token")({
   ssr: false,
   head: () => ({
-    meta: [{ title: "Convite — EKAYA" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Convite — Rovuma GO" }, { name: "robots", content: "noindex" }],
   }),
   component: InvitePage,
 });
@@ -135,7 +135,7 @@ function InvitePage() {
               <Store className="size-5" aria-hidden="true" />
             </span>
             <p className="eyebrow text-muted-foreground">
-              EKAYA · {lang === "pt" ? "Convite" : "Invitation"}
+              Rovuma GO · {lang === "pt" ? "Convite" : "Invitation"}
             </p>
           </div>
           {body}

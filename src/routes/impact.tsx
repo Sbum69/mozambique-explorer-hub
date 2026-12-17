@@ -31,13 +31,13 @@ import { BackButton } from "@/components/BackButton";
 export const Route = createFileRoute("/impact")({
   head: () => ({
     meta: [
-      { title: "Impacto Social — EKAYA" },
+      { title: "Impacto Social — Rovuma GO" },
       {
         name: "description",
         content:
           "Métricas reais da plataforma e impacto verificado do turismo comunitário em Moçambique.",
       },
-      { property: "og:title", content: "Impacto Social — EKAYA" },
+      { property: "og:title", content: "Impacto Social — Rovuma GO" },
       {
         property: "og:description",
         content:
@@ -232,8 +232,8 @@ function Stats() {
     <p className="eyebrow tabular-nums text-muted-foreground flex items-center gap-1.5 mt-2">
       <Database className="size-3.5" aria-hidden="true" />
       {lang === "pt"
-        ? `Dados de ${when} · Base de dados EKAYA, contagem em tempo real`
-        : `Data as of ${when} · EKAYA database, live count`}
+        ? `Dados de ${when} · Base de dados Rovuma GO, contagem em tempo real`
+        : `Data as of ${when} · Rovuma GO database, live count`}
     </p>
   );
 

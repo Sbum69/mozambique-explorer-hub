@@ -21,7 +21,7 @@ export const Route = createFileRoute("/experience/$id")({
   loader: ({ params }) => experienceMeta(params.id),
   head: ({ loaderData }) =>
     detailHead(loaderData, {
-      title: "Experiência — EKAYA",
+      title: "Experiência — Rovuma GO",
       description: "Detalhes de uma atividade comercial em Moçambique e reserva.",
     }),
   component: ExperienceDetailPage,

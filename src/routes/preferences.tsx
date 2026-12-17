@@ -11,13 +11,13 @@ export const Route = createFileRoute("/preferences")({
   },
   head: () => ({
     meta: [
-      { title: "Editar preferências — EKAYA" },
+      { title: "Editar preferências — Rovuma GO" },
       {
         name: "description",
         content:
           "Actualiza a província, os dias de viagem e os teus interesses para receber recomendações à tua medida.",
       },
-      { property: "og:title", content: "Editar preferências — EKAYA" },
+      { property: "og:title", content: "Editar preferências — Rovuma GO" },
       {
         property: "og:description",
         content:

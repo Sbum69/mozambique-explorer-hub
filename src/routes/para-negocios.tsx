@@ -76,7 +76,7 @@ function ForBusinessPage() {
         <section className="texture-topo bg-background border border-border rounded-lg p-4 sm:p-8">
           <div className="space-y-4 max-w-3xl bg-card border border-border rounded-lg p-6">
             <p className="eyebrow text-muted-foreground">
-              {lang === "pt" ? "EKAYA · para negócios" : "EKAYA · for businesses"}
+              {lang === "pt" ? "Rovuma GO · para negócios" : "Rovuma GO · for businesses"}
             </p>
             <h1 className="text-3xl sm:text-4xl">{t.heroTitle}</h1>
             <p className="text-lg text-muted-foreground">{t.heroBody}</p>

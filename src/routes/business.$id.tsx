@@ -35,8 +35,8 @@ export const Route = createFileRoute("/business/$id")({
   loader: ({ params }) => businessMeta(params.id),
   head: ({ loaderData }) =>
     detailHead(loaderData, {
-      title: "Negócio local — EKAYA",
-      description: "Detalhes de um negócio local no EKAYA e as experiências que oferece.",
+      title: "Negócio local — Rovuma GO",
+      description: "Detalhes de um negócio local no Rovuma GO e as experiências que oferece.",
     }),
   component: BusinessDetailPage,
 });

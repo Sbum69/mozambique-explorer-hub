@@ -66,7 +66,7 @@ export const Route = createFileRoute("/settings")({
     return user;
   },
   head: () => ({
-    meta: [{ title: "Definições — EKAYA" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Definições — Rovuma GO" }, { name: "robots", content: "noindex" }],
   }),
   component: SettingsPage,
 });
@@ -161,7 +161,7 @@ function SettingsPage() {
       <main className="max-w-3xl mx-auto px-4 py-6 space-y-5">
         <div className="space-y-1">
           <p className="eyebrow text-primary">
-            EKAYA · {lang === "pt" ? "A minha conta" : "My account"}
+            Rovuma GO · {lang === "pt" ? "A minha conta" : "My account"}
           </p>
           <p className="text-muted-foreground">{t.subtitle}</p>
         </div>
@@ -719,7 +719,7 @@ function PrivacySection({ t }: { t: Txt }) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `ekaya-dados-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `rovumago-dados-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     } catch {

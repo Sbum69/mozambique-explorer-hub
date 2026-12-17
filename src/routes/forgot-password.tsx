@@ -18,7 +18,7 @@ export const Route = createFileRoute("/forgot-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Esqueci-me da palavra-passe — EKAYA" },
+      { title: "Esqueci-me da palavra-passe — Rovuma GO" },
       { name: "description", content: "Pede uma ligação para definir uma nova palavra-passe." },
       { name: "robots", content: "noindex" },
     ],
@@ -79,7 +79,7 @@ function ForgotPasswordPage() {
                 <KeyRound className="size-5" aria-hidden="true" />
               </div>
               <p className="eyebrow pt-2 text-primary">
-                EKAYA · {lang === "pt" ? "Recuperar acesso" : "Recover access"}
+                Rovuma GO · {lang === "pt" ? "Recuperar acesso" : "Recover access"}
               </p>
               <h1 className="font-expanded uppercase text-2xl leading-[0.95]">{t.title}</h1>
               <p className="text-sm text-muted-foreground">{t.subtitle}</p>

@@ -3,8 +3,8 @@
 export const FEEDBACK_TXT = {
   pt: {
     open: "Dar feedback",
-    title: "O que achas do EKAYA?",
-    intro: "A tua opinião ajuda-nos a melhorar a plataforma. Só a equipa do EKAYA a lê.",
+    title: "O que achas do Rovuma GO?",
+    intro: "A tua opinião ajuda-nos a melhorar a plataforma. Só a equipa do Rovuma GO a lê.",
     ratingLabel: "Avaliação de 0 a 5 estrelas",
     stars: (n: number) => (n === 1 ? "1 estrela" : `${n} estrelas`),
     selected: (n: number) => `${n} de 5`,
@@ -40,8 +40,8 @@ export const FEEDBACK_TXT = {
   },
   en: {
     open: "Give feedback",
-    title: "What do you think of EKAYA?",
-    intro: "Your opinion helps us improve the platform. Only the EKAYA team reads it.",
+    title: "What do you think of Rovuma GO?",
+    intro: "Your opinion helps us improve the platform. Only the Rovuma GO team reads it.",
     ratingLabel: "Rating from 0 to 5 stars",
     stars: (n: number) => (n === 1 ? "1 star" : `${n} stars`),
     selected: (n: number) => `${n} out of 5`,

@@ -202,8 +202,8 @@ export function noAnswer(lang: Lang, suggestions: FaqEntry[], o: AnswerOptions):
     entry: null,
     text:
       lang === "pt"
-        ? `Não tenho essa informação no EKAYA. Vê as sugestões abaixo ou escreve à equipa: ${o.supportEmail}.`
-        : `I do not have that information in EKAYA. See the suggestions below or write to the team: ${o.supportEmail}.`,
+        ? `Não tenho essa informação no Rovuma GO. Vê as sugestões abaixo ou escreve à equipa: ${o.supportEmail}.`
+        : `I do not have that information in Rovuma GO. See the suggestions below or write to the team: ${o.supportEmail}.`,
     links: [],
     suggestions,
   };
@@ -279,8 +279,8 @@ export async function answer(
       ...noAnswer(lang, base.suggestions, deps),
       text:
         lang === "pt"
-          ? "Não encontrei essa experiência publicada no EKAYA, por isso não tenho o preço nem os horários. Procura-a em Experiências e confirma com o negócio; cada página mostra os dados em vigor."
-          : "I could not find that experience published on EKAYA, so I do not have its price or schedule. Look for it in Experiences and check with the business; each page shows the current data.",
+          ? "Não encontrei essa experiência publicada no Rovuma GO, por isso não tenho o preço nem os horários. Procura-a em Experiências e confirma com o negócio; cada página mostra os dados em vigor."
+          : "I could not find that experience published on Rovuma GO, so I do not have its price or schedule. Look for it in Experiences and check with the business; each page shows the current data.",
       links: [expLink],
       entry: liveEntry ?? null,
       kind: "none",

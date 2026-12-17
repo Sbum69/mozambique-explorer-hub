@@ -5,7 +5,7 @@ import { Store, Search, MapPin, Compass, BadgeCheck, RefreshCw } from "lucide-re
 import { Button } from "@/components/ui/button";
 import { BusinessMark } from "@/components/BusinessMark";
 import { Card } from "@/components/ui/card";
-import { JoinEkayaCard } from "@/components/JoinEkayaCard";
+import { JoinRovumaCard } from "@/components/JoinRovumaCard";
 import { CONTENT_TXT } from "@/lib/page-texts";
 import { Input } from "@/components/ui/input";
 import {
@@ -35,16 +35,16 @@ const SponsoredStrip = lazy(() =>
 export const Route = createFileRoute("/businesses")({
   head: () => ({
     meta: [
-      { title: "Negócios Locais — EKAYA" },
+      { title: "Negócios Locais — Rovuma GO" },
       {
         name: "description",
         content:
-          "Descobre negócios locais registados no EKAYA em todas as províncias de Moçambique.",
+          "Descobre negócios locais registados no Rovuma GO em todas as províncias de Moçambique.",
       },
-      { property: "og:title", content: "Negócios Locais — EKAYA" },
+      { property: "og:title", content: "Negócios Locais — Rovuma GO" },
       {
         property: "og:description",
-        content: "Descobre negócios locais registados no EKAYA em Moçambique.",
+        content: "Descobre negócios locais registados no Rovuma GO em Moçambique.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -125,8 +125,8 @@ function BusinessesPage() {
           </h1>
           <p className="mt-2 text-muted-foreground">
             {pt
-              ? "Descobre os negócios comunitários registados no EKAYA e as experiências que oferecem."
-              : "Discover the community businesses registered on EKAYA and the experiences they offer."}
+              ? "Descobre os negócios comunitários registados no Rovuma GO e as experiências que oferecem."
+              : "Discover the community businesses registered on Rovuma GO and the experiences they offer."}
           </p>
         </div>
 
@@ -196,7 +196,7 @@ function BusinessesPage() {
             </Button>
           </Card>
         ) : items.length === 0 ? (
-          <JoinEkayaCard message={CONTENT_TXT[lang].emptyBusinesses} />
+          <JoinRovumaCard message={CONTENT_TXT[lang].emptyBusinesses} />
         ) : (
           <>
             <p className="eyebrow text-muted-foreground tabular-nums">

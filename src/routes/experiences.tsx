@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import { InterestIcon } from "@/components/InterestIcon";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { Card } from "@/components/ui/card";
-import { JoinEkayaCard } from "@/components/JoinEkayaCard";
+import { JoinRovumaCard } from "@/components/JoinRovumaCard";
 import { CONTENT_TXT } from "@/lib/page-texts";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -81,12 +81,12 @@ const WEEKDAY_LABEL: { pt: string; en: string }[] = [
 export const Route = createFileRoute("/experiences")({
   head: () => ({
     meta: [
-      { title: "Experiências — EKAYA" },
+      { title: "Experiências — Rovuma GO" },
       {
         name: "description",
         content: "Reserva experiências comunitárias autênticas em Moçambique.",
       },
-      { property: "og:title", content: "Experiências — EKAYA" },
+      { property: "og:title", content: "Experiências — Rovuma GO" },
       {
         property: "og:description",
         content: "Reserva experiências comunitárias autênticas em Moçambique.",
@@ -399,7 +399,7 @@ function ExperiencesPage() {
           </Card>
         )}
 
-        {isEmpty && <JoinEkayaCard message={CONTENT_TXT[lang].emptyExperiences} />}
+        {isEmpty && <JoinRovumaCard message={CONTENT_TXT[lang].emptyExperiences} />}
 
         {!loading && !error && !isEmpty && filtered.length === 0 && (
           <Card className="texture-topo border border-border bg-card shadow-none p-8 text-center text-sm text-muted-foreground">

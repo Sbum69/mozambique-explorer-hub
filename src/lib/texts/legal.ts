@@ -18,7 +18,7 @@ export const LEGAL_TXT = {
     incorporating: "em constituição",
     promptTitle: "Atualizámos os nossos documentos",
     promptBody:
-      "Para continuares a usar o EKAYA, lê e aceita os Termos de Utilização e a Política de Privacidade.",
+      "Para continuares a usar o Rovuma GO, lê e aceita os Termos de Utilização e a Política de Privacidade.",
     readTerms: "Ler os Termos de Utilização",
     readPrivacy: "Ler a Política de Privacidade",
     accept: "Aceito",
@@ -46,7 +46,7 @@ export const LEGAL_TXT = {
     incorporating: "being incorporated",
     promptTitle: "We have updated our documents",
     promptBody:
-      "To keep using EKAYA, please read and accept the Terms of Use and the Privacy Policy.",
+      "To keep using Rovuma GO, please read and accept the Terms of Use and the Privacy Policy.",
     readTerms: "Read the Terms of Use",
     readPrivacy: "Read the Privacy Policy",
     accept: "I accept",
