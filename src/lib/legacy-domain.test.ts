@@ -32,5 +32,8 @@ describe("REBRAND: exploreekaya.com → rovumago.com", () => {
       legacyRedirectTarget("https://exploreekaya.com/lovable/email/auth/webhook", true),
     ).toBeNull();
     expect(legacyRedirectTarget("https://exploreekaya.com/api/stripe/webhook", true)).toBeNull();
+    expect(
+      legacyRedirectTarget("https://exploreekaya.com/.well-known/apple-app-site-association", true),
+    ).toBeNull();
   });
 });

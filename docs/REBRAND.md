@@ -142,11 +142,11 @@ Lovable → **Cloud → Users → Auth settings → URL configuration**:
 5. **301 do domínio antigo** — duas camadas:
    - **App** (já no código): pedidos que cheguem à app em `exploreekaya.com`, `www.exploreekaya.com`
      ou `www.rovumago.com` recebem 301 para `https://rovumago.com` + caminho + parâmetros
-     (`src/lib/legacy-domain.ts`; exceto `/lovable/` e `/api/`, webhooks).
+     (`src/lib/legacy-domain.ts`; exceto `/lovable/` e `/api/`, webhooks, e `/.well-known/`, ficheiros da app, que a Apple lê sem seguir redirects).
    - **Cloudflare** (recomendado, garante 301 mesmo que a Lovable responda antes da app):
      `exploreekaya.com` → **Rules → Redirect Rules → Create rule**:
      - Nome: `exploreekaya para rovumago (301)`
-     - Expressão: `(http.host in {"exploreekaya.com" "www.exploreekaya.com"}) and not starts_with(http.request.uri.path, "/lovable/") and not starts_with(http.request.uri.path, "/api/")`
+     - Expressão: `(http.host in {"exploreekaya.com" "www.exploreekaya.com"}) and not starts_with(http.request.uri.path, "/lovable/") and not starts_with(http.request.uri.path, "/api/") and not starts_with(http.request.uri.path, "/.well-known/")`
      - Then: **Dynamic** · `concat("https://rovumago.com", http.request.uri.path)` · **301** ·
        **Preserve query string** ligado → Deploy.
      - DNS de `exploreekaya.com`: registos `A @` e `A www` em **Proxied** (nuvem laranja), para a

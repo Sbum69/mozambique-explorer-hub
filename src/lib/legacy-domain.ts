@@ -7,9 +7,10 @@ const REDIRECT_HOSTS = new Set([LEGACY_HOST, `www.${LEGACY_HOST}`, `www.${BRAND_
 
 /**
  * Machine endpoints keep answering on the old host: a 301 on a POST webhook would drop the call.
- * /lovable/ = auth email hook; /api/ = server webhooks (payments).
+ * /lovable/ = auth email hook; /api/ = server webhooks (payments); /.well-known/ = app link files
+ * (Apple does not follow redirects for apple-app-site-association, docs/LOJAS.md).
  */
-const KEEP_PATHS = /^\/(lovable|api)\//;
+const KEEP_PATHS = /^\/(lovable|api|\.well-known)\//;
 
 /**
  * Where a request must go after the switch, or null to serve it here. Keeps the path and the query
