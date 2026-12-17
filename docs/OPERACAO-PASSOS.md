@@ -109,7 +109,7 @@ A checklist geral do lançamento continua em `docs/OPERACAO.md`. Este ficheiro d
   2. Um pedido de destaque de teste (conta QA de negócio) mostra a referência `EKD-…` e as
      instruções.
   3. O recibo (`/recibo/$id`) só aparece depois de o admin confirmar o pagamento.
-- **[DECIDIR]** Se o EKAYA passar a receber as reservas por M-Pesa, mudam os Termos e a página
+- **[DECIDIR]** Se o Rovuma GO passar a receber as reservas por M-Pesa, mudam os Termos e a página
   Preços: é preciso uma nova versão legal, uma migração de `current_legal_versions()` e o
   Publish ao mesmo tempo.
 

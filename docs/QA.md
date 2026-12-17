@@ -1,4 +1,4 @@
-# QA do EKAYA Explore
+# QA do Rovuma GO
 
 Como verificar a aplicação antes de um merge ou de um lançamento, por esta ordem.
 

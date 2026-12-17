@@ -1,0 +1,39 @@
+/*
+ * Rovuma GO — palette PROPOSAL (not applied). Colours taken from the logo (src/lib/brand.ts).
+ * Used only by scripts/qa/palette-preview.ts to take the "after" screenshots: injected on top of
+ * src/styles.css. Applying it = copying these values into :root / .dark in src/styles.css, after approval.
+ */
+:root {
+  /* Rio profundo (river, dark tone): the one action colour in the light theme. Was Mangal #0E4B3B. */
+  --primary: #046365;
+  --primary-glow: #03504f;
+  --ring: #046365;
+  --sidebar-primary: #046365;
+  --sidebar-ring: #046365;
+  /* Mapa (map of Mozambique): second colour, routes on the map. Was #0E6E63. */
+  --secondary: #03413e;
+  /* Duna (sand dunes): gamification only. Was Caju #F2B544. */
+  --warning: #f9a302;
+  /* Sol (sun and ring): errors, cancel, delete. Was #B3261E. */
+  --destructive: #c6062b;
+  --chart-1: #046365;
+  --chart-2: #f9a302;
+  --chart-3: #03413e;
+  --chart-4: #c6062b;
+}
+
+.dark {
+  /* Rio claro (river, light tone, one step lighter than #1CA5AA for 4.5:1 on --muted). Was Lagoa #3FC1B0. */
+  --primary: #2db8b5;
+  --primary-glow: #5fcac7;
+  --ring: #2db8b5;
+  --sidebar-primary: #2db8b5;
+  --sidebar-ring: #2db8b5;
+  /* Duna clara. Was Caju #F2B544. */
+  --warning: #fbcc5c;
+  /* Sol, lightened for the night background. Was #FF7A6B. */
+  --destructive: #ff6f7d;
+  --chart-1: #2db8b5;
+  --chart-2: #fbcc5c;
+  --chart-4: #ff6f7d;
+}

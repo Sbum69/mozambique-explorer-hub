@@ -1,4 +1,4 @@
-# Lançamento do EKAYA — guia passo a passo
+# Lançamento do Rovuma GO — guia passo a passo
 
 Para quem faz o lançamento (dono do projeto). Cada passo diz **onde** se faz e **como confirmar**.
 A ordem do dia D, com o responsável de cada passo, está em `docs/OPERACAO.md` (checklist única);
@@ -20,7 +20,7 @@ Admin → **Estado do lançamento** mostra tudo isto ao vivo (contas internas n�
 
 Precisa de um plano pago da Lovable (domínios próprios não estão no plano grátis).
 
-1. Lovable → projeto EKAYA → **Project → Settings → Domains → Connect domain**.
+1. Lovable → projeto Rovuma GO → **Project → Settings → Domains → Connect domain**.
 2. Escrever `exploreekaya.com` → **Continue** → **Root domain**. Deixar ligado
    **Redirect www.exploreekaya.com → exploreekaya.com** (vem ligado por omissão). Não ligar
    "Uses Cloudflare or similar proxy".
@@ -92,10 +92,10 @@ chave SMTP. Está incluída no plano pago:
 
 Fonte: <https://docs.lovable.dev/features/custom-emails>.
 
-1. Lovable → projeto EKAYA → **More → Emails → Get started**.
+1. Lovable → projeto Rovuma GO → **More → Emails → Get started**.
 2. **Email domain:** `exploreekaya.com` → **Continue**.
 3. Mudar o prefixo do remetente para `nao-responder` e ligar **Show as sent from
-   @exploreekaya.com**. O remetente fica `nao-responder@exploreekaya.com`. Nome a mostrar: `EKAYA`.
+   @exploreekaya.com**. O remetente fica `nao-responder@exploreekaya.com`. Nome a mostrar: `Rovuma GO`.
    **[CONFIRMAR]** onde fica o campo do nome. → **Set up domain**.
 4. **Go to our manual setup** e copiar para o DNS os registos que a janela mostrar:
 
