@@ -1,5 +1,6 @@
 -- =====================================================================
--- Rovuma GO — 0091 — Rebranding: textos visíveis gravados na BD (PROPOSTA, não aplicada)
+-- Rovuma GO — 0091 — Rebranding: textos visíveis gravados na BD
+-- Aprovada e aplicada em produção a 2026-12-17 (validada antes em ROLLBACK).
 --
 -- PORQUÊ
 --   O nome da app passa de EKAYA a Rovuma GO (docs/REBRAND.md). Quatro sítios da BD escrevem o nome
@@ -21,7 +22,7 @@
 -- FAQ: como faz admin_save_faq_entry, a versão atual de cada entrada alterada vai primeiro para
 --   assistant_faq_versions (append-only) e version sobe 1.
 --
--- ORDEM: independente da versão legal (0092). Aplicar depois do merge do PR do rebranding.
+-- ORDEM: independente da versão legal (0092). Aplicada depois do merge do PR do rebranding (#94).
 -- REVERTER: as respostas antigas ficam em assistant_faq_versions (reason '0091: rebranding');
 --   as funções voltam com as definições de 0039/0051/0022 (ou de produção antes desta proposta).
 -- Teste: docs/security/testes/0091_rebrand_db_texts.sql

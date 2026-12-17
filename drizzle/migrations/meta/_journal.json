@@ -596,6 +596,13 @@
       "when": 1797400000000,
       "tag": "0089_platform_feedback",
       "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1797600000000,
+      "tag": "0091_rebrand_db_texts",
+      "breakpoints": true
     }
   ]
 }

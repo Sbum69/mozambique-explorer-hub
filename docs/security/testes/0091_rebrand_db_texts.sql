@@ -6,7 +6,7 @@
 --    WHERE concat_ws(' ', question_pt, question_en, answer_pt, answer_en) ~* 'ekaya';   -- 18 em 17/12/2026
 --   SELECT count(*) FROM public.assistant_faq_versions WHERE reason LIKE '0091:%';     -- 0
 --
--- Como correr: BEGIN; colar docs/security/propostas/0091_rebrand_db_texts.sql; colar o bloco DO;
+-- Como correr: BEGIN; colar drizzle/migrations/0091_rebrand_db_texts.sql; colar o bloco DO;
 -- ROLLBACK;   Termina SEMPRE com TEST_0091_ROLLBACK.
 --
 -- Casos:
