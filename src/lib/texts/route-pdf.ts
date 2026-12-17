@@ -44,7 +44,7 @@ export const ROUTE_PDF_TXT = {
     season: "Época recomendada",
     toConfirm: "a confirmar",
     catalogNotes: "Notas do roteiro",
-    support: (email: string) => `Apoio EKAYA: ${email}`,
+    support: (email: string) => `Apoio Rovuma GO: ${email}`,
     routePage: "Página do roteiro",
     exportedAt: (date: string) => `Exportado a ${date}.`,
     warning:
@@ -100,7 +100,7 @@ export const ROUTE_PDF_TXT = {
     season: "Recommended season",
     toConfirm: "to be confirmed",
     catalogNotes: "Itinerary notes",
-    support: (email: string) => `EKAYA support: ${email}`,
+    support: (email: string) => `Rovuma GO support: ${email}`,
     routePage: "Itinerary page",
     exportedAt: (date: string) => `Exported on ${date}.`,
     warning:

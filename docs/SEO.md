@@ -2,9 +2,9 @@
 
 O que o código já faz:
 
-- Nome único **EKAYA** no `<title>`, Open Graph, manifest, emails e rodapé.
-- Dados estruturados `Organization` e `WebSite` na home, com os nomes alternativos `Explore EKAYA`,
-  `exploreekaya` e `Ekaya Moçambique`.
+- Nome único **Rovuma GO** no `<title>`, Open Graph, manifest, emails e rodapé.
+- Dados estruturados `Organization` e `WebSite` na home, com os nomes alternativos `EKAYA`,
+  `Explore EKAYA` e `exploreekaya` (transição do nome antigo).
 - Título e descrição com o nome real em cada roteiro, negócio e experiência pública, já no HTML
   do servidor.
 - `sitemap.xml` com as páginas públicas, os roteiros aprovados, os negócios aprovados e as suas
@@ -13,15 +13,16 @@ O que o código já faz:
 
 O resto não é código. Está aqui por ordem de impacto e só tu o podes fazer.
 
-## Porque se escolheu "EKAYA"
+## Nome: Rovuma GO (antes EKAYA)
 
-- É o nome do logótipo, do ícone, do manifest e da imagem de partilha.
-- É curto, igual em PT e EN, e não depende de "Explore", que é uma palavra comum.
-
-O domínio `exploreekaya.com` leva a pesquisa "explore ekaya" para o mesmo sítio, e os nomes
-alternativos nos dados estruturados ajudam o Google a ligar as duas formas. Nas redes, no perfil de
-empresa e em qualquer menção, usar sempre **EKAYA**. Quando for preciso desambiguar, usar "EKAYA
-Moçambique".
+- Rebranding de 12/2026: o nome passa a **Rovuma GO**, com o subtítulo "Explore Mozambique", em todo
+  o lado (título, Open Graph, manifest, emails, rodapé). Passos e domínio novo em `docs/REBRAND.md`.
+- Durante a transição, os dados estruturados mantêm `EKAYA`, `Explore EKAYA` e `exploreekaya`
+  em `alternateName` (`src/lib/home-head.ts`), para o Google ligar o nome antigo ao novo.
+- Até `BRAND_DOMAIN_LIVE` ser ligada, o domínio canónico continua `exploreekaya.com`; depois passa
+  a `rovumago.com`, com 301 do domínio antigo e "Mudança de endereço" no Search Console.
+- Nas redes, no perfil de empresa e em qualquer menção, usar sempre **Rovuma GO** (G e O em
+  maiúsculas). Para desambiguar: "Rovuma GO Moçambique".
 
 ## 1. Google Search Console (impacto alto, 10 minutos)
 
@@ -42,7 +43,7 @@ O domínio já tem registos `google-site-verification` no DNS. Para usar o Searc
 É o perfil que faz aparecer o painel à direita e as sugestões com o nome.
 
 1. Abrir <https://business.google.com> com a conta da empresa, e não com uma pessoal.
-2. Nome: **EKAYA**. Categoria: "Agência de viagens" ou "Serviço de turismo". Site:
+2. Nome: **Rovuma GO**. Categoria: "Agência de viagens" ou "Serviço de turismo". Site:
    `https://exploreekaya.com`.
 3. Se não houver morada aberta ao público, escolher "Presto serviços na morada dos clientes" e a
    área "Moçambique".
@@ -59,7 +60,7 @@ O domínio já tem registos `google-site-verification` no DNS. Para usar o Searc
 ## 4. Links de parceiros (impacto médio, ao longo do tempo)
 
 Pedir aos negócios registados, cooperativas, guias e associações de turismo que ponham um link para
-a sua página no EKAYA (`/business/<id>`) ou para a home. Um link de um site de turismo moçambicano
+a sua página no Rovuma GO (`/business/<id>`) ou para a home. Um link de um site de turismo moçambicano
 vale mais do que muitos de diretórios genéricos. Não comprar links.
 
 ## 5. Conteúdo próprio (impacto médio, mais tarde)

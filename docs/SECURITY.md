@@ -1,4 +1,4 @@
-# Segurança do EKAYA Explore
+# Segurança do Rovuma GO
 
 Estado da auditoria SEG-FINAL (antes do lançamento). Base de dados: projeto Lovable Cloud
 `0109a201-22dc-464d-bb9c-58c103bd551a`. Testes de acesso: `supabase/tests/security.sql` (e os
@@ -135,14 +135,14 @@ Texto para enviar a cada administrador. A administração só abre com o código
    - Google Authenticator;
    - Microsoft Authenticator;
    - Aegis, em Android.
-2. **Entra no EKAYA** com o teu email e palavra-passe, no computador ou no telemóvel.
+2. **Entra no Rovuma GO** com o teu email e palavra-passe, no computador ou no telemóvel.
 3. **Abre as Definições** (menu da conta, no canto superior direito) e vai à secção **Segurança**.
 4. **Carrega em "Ativar verificação em dois passos".** Aparece um código QR.
 5. **Na aplicação autenticadora, escolhe "Adicionar conta" e lê o código QR.**
    - Se não conseguires lê-lo, escreve a chave que aparece por baixo do QR.
-   - A aplicação passa a mostrar "EKAYA", com um código de 6 dígitos que muda a cada 30 segundos.
-6. **Escreve o código de 6 dígitos no EKAYA e carrega em "Confirmar".** Aparece "Verificação em dois passos ativa".
-7. A partir daí, depois da palavra-passe, o EKAYA pede sempre o código da aplicação.
+   - A aplicação passa a mostrar "Rovuma GO", com um código de 6 dígitos que muda a cada 30 segundos.
+6. **Escreve o código de 6 dígitos no Rovuma GO e carrega em "Confirmar".** Aparece "Verificação em dois passos ativa".
+7. A partir daí, depois da palavra-passe, o Rovuma GO pede sempre o código da aplicação.
 
 **Se mudares de telemóvel**, ativa a aplicação no telemóvel novo antes de apagares a antiga.
 
@@ -151,7 +151,7 @@ Texto para enviar a cada administrador. A administração só abre com o código
 - Hoje isso faz-se no painel da Supabase/Lovable (Authentication → Users → o utilizador → remover o fator).
 - Até haver um botão na administração, este pedido é feito ao responsável técnico.
 
-**Nunca envies o código nem a chave a ninguém.** A equipa do EKAYA nunca os pede.
+**Nunca envies o código nem a chave a ninguém.** A equipa do Rovuma GO nunca os pede.
 
 ## 7. Corrigido no SEG-FINAL
 

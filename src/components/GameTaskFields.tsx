@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { useExperiences } from "@/hooks/useExperiences";
 import { SAMPLE_ITINERARIES, type Itinerary } from "@/data/itineraries";
 import { useLang } from "@/contexts/LanguageContext";
+import { CANONICAL_ORIGIN } from "@/lib/brand-domain";
 import { GAME_TASK_TXT } from "@/lib/page-texts";
 import { shareLink } from "@/lib/native";
 
@@ -287,7 +288,7 @@ export function ShareTask({
   done: boolean;
   onDone: () => void;
 }) {
-  const url = typeof window !== "undefined" ? window.location.origin : "https://ekaya.app";
+  const url = typeof window !== "undefined" ? window.location.origin : CANONICAL_ORIGIN;
   const t = useT();
 
   const share = async () => {

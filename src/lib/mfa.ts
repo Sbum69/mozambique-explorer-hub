@@ -20,7 +20,7 @@ export interface TotpEnrollment {
   secret: string;
 }
 
-const FRIENDLY_NAME = "EKAYA";
+const FRIENDLY_NAME = "Rovuma GO";
 
 /** Codes are six digits; spaces from copy/paste are ignored. */
 export function normaliseCode(input: string): string | null {

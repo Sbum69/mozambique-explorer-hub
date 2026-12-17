@@ -55,7 +55,7 @@ export function NotificationsBell({ variant = "default" }: Props) {
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md overflow-y-auto">
         <SheetHeader className="border-b border-border pb-4">
-          <p className="eyebrow text-muted-foreground">EKAYA · {pt ? "Avisos" : "Alerts"}</p>
+          <p className="eyebrow text-muted-foreground">Rovuma GO · {pt ? "Avisos" : "Alerts"}</p>
           <SheetTitle className="flex items-center gap-2 font-expanded uppercase">
             <Bell className="size-5 text-primary" aria-hidden="true" />
             {pt ? "Notificações" : "Notifications"}

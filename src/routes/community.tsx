@@ -60,15 +60,15 @@ const ReportDialog = lazy(() =>
 export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
-      { title: "Comunidade — EKAYA" },
+      { title: "Comunidade — Rovuma GO" },
       {
         name: "description",
-        content: "Partilha a tua experiência em Moçambique com a comunidade EKAYA.",
+        content: "Partilha a tua experiência em Moçambique com a comunidade Rovuma GO.",
       },
-      { property: "og:title", content: "Comunidade — EKAYA" },
+      { property: "og:title", content: "Comunidade — Rovuma GO" },
       {
         property: "og:description",
-        content: "Partilha a tua experiência em Moçambique com a comunidade EKAYA.",
+        content: "Partilha a tua experiência em Moçambique com a comunidade Rovuma GO.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

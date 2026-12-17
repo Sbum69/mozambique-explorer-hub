@@ -2,13 +2,13 @@
 
 export const FOR_BUSINESS_TXT = {
   pt: {
-    metaTitle: "Para negócios — EKAYA",
+    metaTitle: "Para negócios — Rovuma GO",
     metaDescription:
       "Mostra o teu negócio a quem visita Moçambique. Perfil grátis, comissão só sobre reservas pagas e destaques opcionais.",
     nav: "Para negócios",
     heroTitle: "O teu negócio, visível para quem visita Moçambique",
     heroBody:
-      "O EKAYA liga turistas a negócios locais e comunitários: alojamento, restaurantes, lojas, guias e atividades.",
+      "O Rovuma GO liga turistas a negócios locais e comunitários: alojamento, restaurantes, lojas, guias e atividades.",
     freeTitle: "Grátis para começar",
     freeBody:
       "Criar o perfil e publicar atividades não custa nada. Recebes pedidos de reserva no painel e decides se confirmas ou recusas.",
@@ -29,8 +29,8 @@ export const FOR_BUSINESS_TXT = {
     faqTitle: "Perguntas frequentes",
     faq: [
       {
-        q: "Quanto custa estar no EKAYA?",
-        a: "O perfil e as atividades são grátis. A comissão só se aplica a reservas pagas no EKAYA; hoje ainda não há pagamento na aplicação, por isso nada é cobrado sobre reservas.",
+        q: "Quanto custa estar no Rovuma GO?",
+        a: "O perfil e as atividades são grátis. A comissão só se aplica a reservas pagas no Rovuma GO; hoje ainda não há pagamento na aplicação, por isso nada é cobrado sobre reservas.",
       },
       {
         q: "Como recebo as reservas?",
@@ -42,7 +42,7 @@ export const FOR_BUSINESS_TXT = {
       },
       {
         q: "O que é um destaque?",
-        a: "Um cartão com a etiqueta Patrocinado, por uma semana ou um mês. Não muda a ordem dos outros resultados. O EKAYA confirma o pedido e o pagamento antes de o ativar.",
+        a: "Um cartão com a etiqueta Patrocinado, por uma semana ou um mês. Não muda a ordem dos outros resultados. O Rovuma GO confirma o pedido e o pagamento antes de o ativar.",
       },
       {
         q: "Em que línguas aparece o meu negócio?",
@@ -54,7 +54,8 @@ export const FOR_BUSINESS_TXT = {
       },
     ],
     formTitle: "Pedido de adesão",
-    formIntro: "Deixa os teus dados e a equipa do EKAYA contacta-te. Não é preciso criar conta.",
+    formIntro:
+      "Deixa os teus dados e a equipa do Rovuma GO contacta-te. Não é preciso criar conta.",
     businessName: "Nome do negócio",
     province: "Província",
     category: "Categoria",
@@ -110,13 +111,13 @@ export const FOR_BUSINESS_TXT = {
     retry: "Tentar novamente",
   },
   en: {
-    metaTitle: "For businesses — EKAYA",
+    metaTitle: "For businesses — Rovuma GO",
     metaDescription:
       "Show your business to people visiting Mozambique. Free profile, commission only on paid bookings and optional highlights.",
     nav: "For businesses",
     heroTitle: "Your business, seen by people visiting Mozambique",
     heroBody:
-      "EKAYA connects visitors with local and community businesses: lodging, restaurants, shops, guides and activities.",
+      "Rovuma GO connects visitors with local and community businesses: lodging, restaurants, shops, guides and activities.",
     freeTitle: "Free to start",
     freeBody:
       "Creating the profile and publishing activities costs nothing. You get booking requests in the dashboard and decide to confirm or decline them.",
@@ -137,8 +138,8 @@ export const FOR_BUSINESS_TXT = {
     faqTitle: "Frequently asked questions",
     faq: [
       {
-        q: "How much does it cost to be on EKAYA?",
-        a: "The profile and activities are free. Commission only applies to bookings paid on EKAYA; there is no payment in the app yet, so nothing is charged on bookings.",
+        q: "How much does it cost to be on Rovuma GO?",
+        a: "The profile and activities are free. Commission only applies to bookings paid on Rovuma GO; there is no payment in the app yet, so nothing is charged on bookings.",
       },
       {
         q: "How do I get bookings?",
@@ -150,7 +151,7 @@ export const FOR_BUSINESS_TXT = {
       },
       {
         q: "What is a highlight?",
-        a: "A card with the Sponsored label for one week or one month. It does not change the order of other results. EKAYA confirms the request and the payment before it goes live.",
+        a: "A card with the Sponsored label for one week or one month. It does not change the order of other results. Rovuma GO confirms the request and the payment before it goes live.",
       },
       {
         q: "In which languages does my business appear?",
@@ -162,7 +163,7 @@ export const FOR_BUSINESS_TXT = {
       },
     ],
     formTitle: "Request to join",
-    formIntro: "Leave your details and the EKAYA team will contact you. No account needed.",
+    formIntro: "Leave your details and the Rovuma GO team will contact you. No account needed.",
     businessName: "Business name",
     province: "Province",
     category: "Category",

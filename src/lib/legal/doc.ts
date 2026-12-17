@@ -1,4 +1,4 @@
-import { LEGAL_ENTITY, SUPPORT_EMAIL } from "@/lib/app-info";
+import { LEGAL_ENTITY, LEGAL_SUPPORT_EMAIL } from "@/lib/app-info";
 import type { Lang } from "@/contexts/LanguageContext";
 
 /** A two-column table (first row is the header). */
@@ -44,7 +44,9 @@ export function entityLines(lang: Lang): string[] {
         : `Responsible person: ${LEGAL_ENTITY.responsible}`,
     );
   lines.push(`NUIT: ${LEGAL_ENTITY.nuit ?? (pt ? "em processo" : "being registered")}`);
-  lines.push(pt ? `Email de contacto: ${SUPPORT_EMAIL}` : `Contact email: ${SUPPORT_EMAIL}`);
+  lines.push(
+    pt ? `Email de contacto: ${LEGAL_SUPPORT_EMAIL}` : `Contact email: ${LEGAL_SUPPORT_EMAIL}`,
+  );
   if (LEGAL_ENTITY.phone)
     lines.push(pt ? `Telefone: ${LEGAL_ENTITY.phone}` : `Phone: ${LEGAL_ENTITY.phone}`);
   return lines;

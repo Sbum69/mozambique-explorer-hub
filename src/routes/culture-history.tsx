@@ -26,9 +26,9 @@ import { BackButton } from "@/components/BackButton";
 export const Route = createFileRoute("/culture-history")({
   head: () => ({
     meta: [
-      { title: "Cultura e História — EKAYA" },
+      { title: "Cultura e História — Rovuma GO" },
       { name: "description", content: "Descubra a rica história e cultura de Moçambique." },
-      { property: "og:title", content: "Cultura e História — EKAYA" },
+      { property: "og:title", content: "Cultura e História — Rovuma GO" },
       { property: "og:description", content: "Descubra a rica história e cultura de Moçambique." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

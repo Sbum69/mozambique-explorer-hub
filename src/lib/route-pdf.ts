@@ -62,7 +62,7 @@ export async function renderRoutePdf(d: RoutePdfData): Promise<Blob> {
   const qrcode = qrMod.default;
   const t = ROUTE_PDF_TXT[d.lang];
   const doc = new jsPDF({ unit: "mm", format: "a4", compress: true });
-  doc.setProperties({ title: `EKAYA · ${d.cover.title}`, creator: "EKAYA" });
+  doc.setProperties({ title: `Rovuma GO · ${d.cover.title}`, creator: "Rovuma GO" });
   doc.setLanguage(d.lang === "pt" ? "pt" : "en-GB");
 
   const color = (hex: string) => doc.setTextColor(hex);
@@ -126,7 +126,7 @@ export async function renderRoutePdf(d: RoutePdfData): Promise<Blob> {
   } else {
     font(16, "bold");
     color(PDF_COLORS.primary);
-    doc.text("EKAYA", M, y + 7);
+    doc.text("Rovuma GO", M, y + 7);
   }
   y += 18;
   font(24, "bold");
@@ -279,7 +279,7 @@ export async function renderRoutePdf(d: RoutePdfData): Promise<Blob> {
     doc.setPage(i);
     font(8);
     color(PDF_COLORS.muted);
-    doc.text(`EKAYA · ${d.cover.title}`, M, PAGE_H - 8);
+    doc.text(`Rovuma GO · ${d.cover.title}`, M, PAGE_H - 8);
     doc.text(t.page(i, total), PAGE_W - M, PAGE_H - 8, { align: "right" });
   }
   return doc.output("blob");

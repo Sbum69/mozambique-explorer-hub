@@ -20,12 +20,12 @@ export const Route = createFileRoute("/voucher/$rewardId")({
   beforeLoad: requireAuthenticatedUser,
   head: () => ({
     meta: [
-      { title: "Resgate — EKAYA" },
-      { name: "description", content: "Detalhe de uma recompensa resgatada com pontos EKAYA." },
-      { property: "og:title", content: "Resgate — EKAYA" },
+      { title: "Resgate — Rovuma GO" },
+      { name: "description", content: "Detalhe de uma recompensa resgatada com pontos Rovuma GO." },
+      { property: "og:title", content: "Resgate — Rovuma GO" },
       {
         property: "og:description",
-        content: "Detalhe de uma recompensa resgatada com pontos EKAYA.",
+        content: "Detalhe de uma recompensa resgatada com pontos Rovuma GO.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

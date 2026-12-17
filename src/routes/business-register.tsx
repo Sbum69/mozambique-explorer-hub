@@ -47,13 +47,13 @@ import { NEW_REWARD_SEARCH } from "@/lib/reward-offer";
 export const Route = createFileRoute("/business-register")({
   head: () => ({
     meta: [
-      { title: "Registar negócio — EKAYA" },
+      { title: "Registar negócio — Rovuma GO" },
       {
         name: "description",
         content:
           "Registra a tua banca, lodge ou serviço turístico e chega a viajantes em Moçambique.",
       },
-      { property: "og:title", content: "Registar negócio — EKAYA" },
+      { property: "og:title", content: "Registar negócio — Rovuma GO" },
       {
         property: "og:description",
         content:

@@ -21,7 +21,7 @@ Requisitos da Lovable: plano pago, domínio próprio com acesso ao DNS (registos
 
 ## Remetente e resposta
 
-- Remetente: **`EKAYA <nao-responder@exploreekaya.com>`**. Na configuração do domínio de email
+- Remetente: **`Rovuma GO <nao-responder@exploreekaya.com>`**. Na configuração do domínio de email
   (More → Emails), mudar o prefixo para `nao-responder` e ligar **"Show as sent from
   @exploreekaya.com"**. Isto pede também o registo `_dmarc` (ver `docs/LAUNCH.md` §2). Sem essa
   opção, o remetente fica `nao-responder@notify.exploreekaya.com`, que também funciona.
@@ -38,10 +38,10 @@ sans-serif`), 16 px.
   mesma ligação em texto, para quem não vê botões.
 - No topo, o logótipo "Coração do Índico" em PNG (os clientes de email não mostram SVG), servido
   pelo próprio domínio, com texto alternativo para quem bloqueia imagens:
-  `<img src="https://exploreekaya.com/email-logo.png" width="160" height="39" alt="EKAYA" style="display:block;border:0">`.
+  `<img src="https://exploreekaya.com/email-logo.png" width="160" height="39" alt="Rovuma GO" style="display:block;border:0">`.
   O ficheiro (`public/email-logo.png`, 2,5 KB) é a versão clara: o fundo do email é sempre branco.
 - Sem emojis, sem gradientes.
-- Rodapé: `EKAYA · Moçambique · apoio@exploreekaya.com` e, em EN, `EKAYA · Mozambique ·
+- Rodapé: `Rovuma GO · Moçambique · apoio@exploreekaya.com` e, em EN, `Rovuma GO · Mozambique ·
 apoio@exploreekaya.com`.
 
 Quando o domínio de email estiver ativo e os modelos gerados (passo 1), os ficheiros dos modelos

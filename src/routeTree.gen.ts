@@ -53,6 +53,7 @@ import { Route as ExperienceIdRouteImport } from './routes/experience.$id'
 import { Route as ItineraryIdRouteImport } from './routes/itinerary.$id'
 import { Route as ReciboIdRouteImport } from './routes/recibo.$id'
 import { Route as VoucherRewardIdRouteImport } from './routes/voucher.$rewardId'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 
@@ -278,6 +279,11 @@ const VoucherRewardIdRoute = VoucherRewardIdRouteImport.update({
   path: '/voucher/$rewardId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe/webhook',
+  path: '/api/stripe/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -334,6 +340,7 @@ export interface FileRoutesByFullPath {
   '/itinerary/$id': typeof ItineraryIdRoute
   '/recibo/$id': typeof ReciboIdRoute
   '/voucher/$rewardId': typeof VoucherRewardIdRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -382,6 +389,7 @@ export interface FileRoutesByTo {
   '/itinerary/$id': typeof ItineraryIdRoute
   '/recibo/$id': typeof ReciboIdRoute
   '/voucher/$rewardId': typeof VoucherRewardIdRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -431,6 +439,7 @@ export interface FileRoutesById {
   '/itinerary/$id': typeof ItineraryIdRoute
   '/recibo/$id': typeof ReciboIdRoute
   '/voucher/$rewardId': typeof VoucherRewardIdRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
@@ -481,6 +490,7 @@ export interface FileRouteTypes {
     | '/itinerary/$id'
     | '/recibo/$id'
     | '/voucher/$rewardId'
+    | '/api/stripe/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -529,6 +539,7 @@ export interface FileRouteTypes {
     | '/itinerary/$id'
     | '/recibo/$id'
     | '/voucher/$rewardId'
+    | '/api/stripe/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   id:
@@ -577,6 +588,7 @@ export interface FileRouteTypes {
     | '/itinerary/$id'
     | '/recibo/$id'
     | '/voucher/$rewardId'
+    | '/api/stripe/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
   fileRoutesById: FileRoutesById
@@ -625,6 +637,7 @@ export interface RootRouteChildren {
   ItineraryIdRoute: typeof ItineraryIdRoute
   ReciboIdRoute: typeof ReciboIdRoute
   VoucherRewardIdRoute: typeof VoucherRewardIdRoute
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
 }
@@ -939,6 +952,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VoucherRewardIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/stripe/webhook': {
+      id: '/api/stripe/webhook'
+      path: '/api/stripe/webhook'
+      fullPath: '/api/stripe/webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -1013,6 +1033,7 @@ const rootRouteChildren: RootRouteChildren = {
   ItineraryIdRoute: ItineraryIdRoute,
   ReciboIdRoute: ReciboIdRoute,
   VoucherRewardIdRoute: VoucherRewardIdRoute,
+  ApiStripeWebhookRoute: ApiStripeWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
 }

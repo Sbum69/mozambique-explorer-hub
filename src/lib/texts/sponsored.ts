@@ -9,7 +9,7 @@ export const SPONSORED_TXT = {
     viewBusiness: "Ver negócio",
     sectionTitle: "Destaques e campanhas",
     sectionIntro:
-      "Pede um destaque para aparecer com a etiqueta Patrocinado na página inicial, numa província ou numa categoria. O EKAYA confirma o pedido e o pagamento antes de o destaque ficar ativo.",
+      "Pede um destaque para aparecer com a etiqueta Patrocinado na página inicial, numa província ou numa categoria. O Rovuma GO confirma o pedido e o pagamento antes de o destaque ficar ativo.",
     notApproved: "Os destaques ficam disponíveis depois de o negócio ser aprovado.",
     newRequest: "Pedir destaque",
     kind: "Tipo",
@@ -62,7 +62,7 @@ export const SPONSORED_TXT = {
     payNumber: (n: string, name: string) => `M-Pesa: ${n} (${name})`,
     payRef: (ref: string) => `Indica a referência ${ref} na mensagem do pagamento.`,
     payMissing:
-      "As instruções de pagamento ainda não estão disponíveis. A equipa do EKAYA vai contactar-te.",
+      "As instruções de pagamento ainda não estão disponíveis. A equipa do Rovuma GO vai contactar-te.",
     receipt: "Recibo",
     cancelRequest: "Cancelar pedido",
     cancelTitle: "Cancelar este pedido?",
@@ -118,7 +118,7 @@ export const SPONSORED_TXT = {
     receiptTitle: "Recibo de destaque",
     notFiscal: "Documento não fiscal",
     notFiscalNote:
-      "Comprovativo interno de pagamento de um destaque no EKAYA. Não substitui fatura nem recibo fiscal.",
+      "Comprovativo interno de pagamento de um destaque no Rovuma GO. Não substitui fatura nem recibo fiscal.",
     issuedBy: "Emitido por",
     paidOn: "Pagamento confirmado em",
     item: "Serviço",
@@ -135,7 +135,7 @@ export const SPONSORED_TXT = {
     viewBusiness: "View business",
     sectionTitle: "Highlights and campaigns",
     sectionIntro:
-      "Request a highlight to appear with the Sponsored label on the home page, in a province or in a category. EKAYA confirms the request and the payment before the highlight goes live.",
+      "Request a highlight to appear with the Sponsored label on the home page, in a province or in a category. Rovuma GO confirms the request and the payment before the highlight goes live.",
     notApproved: "Highlights become available once the business is approved.",
     newRequest: "Request a highlight",
     kind: "Type",
@@ -186,7 +186,7 @@ export const SPONSORED_TXT = {
     payAmount: (v: string) => `Amount: ${v}`,
     payNumber: (n: string, name: string) => `M-Pesa: ${n} (${name})`,
     payRef: (ref: string) => `Include the reference ${ref} in the payment message.`,
-    payMissing: "Payment instructions are not available yet. The EKAYA team will contact you.",
+    payMissing: "Payment instructions are not available yet. The Rovuma GO team will contact you.",
     receipt: "Receipt",
     cancelRequest: "Cancel request",
     cancelTitle: "Cancel this request?",
@@ -242,7 +242,7 @@ export const SPONSORED_TXT = {
     receiptTitle: "Highlight receipt",
     notFiscal: "Not a tax document",
     notFiscalNote:
-      "Internal proof of payment for a highlight on EKAYA. It does not replace an invoice or a tax receipt.",
+      "Internal proof of payment for a highlight on Rovuma GO. It does not replace an invoice or a tax receipt.",
     issuedBy: "Issued by",
     paidOn: "Payment confirmed on",
     item: "Service",

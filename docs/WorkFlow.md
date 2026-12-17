@@ -1,9 +1,9 @@
-# EKAYA Explore — diagnóstico e plano de trabalho da equipa
+# Rovuma GO — diagnóstico e plano de trabalho da equipa
 
 **Equipa:** Kelvin Loforte, Tiago Antunes e Sheldon Jasse  
 **Levantamento do repositório:** 9 de novembro de 2026  
 **Objetivo:** organizar o desenvolvimento conjunto, explicitar o que já existe, apontar o que falta e
-definir uma ordem segura para preparar, lançar e fazer crescer o EKAYA.
+definir uma ordem segura para preparar, lançar e fazer crescer o Rovuma GO.
 
 > Este documento é uma análise estática do repositório e da documentação versionada. Não confirma
 > o estado atual do projeto Supabase/Lovable, das contas, dos fornecedores, das redes sociais, das
@@ -12,7 +12,7 @@ definir uma ordem segura para preparar, lançar e fazer crescer o EKAYA.
 
 ## 1. Resumo executivo
 
-O EKAYA já é uma aplicação com várias áreas funcionais e uma base de engenharia considerável: React 19 e TanStack Start, Supabase, regras de acesso por papel, migrações de base de dados, testes unitários e de base de dados, CI no GitHub, Dependabot, documentação de segurança, QA de browser, materiais comerciais e estudos de monetização.
+O Rovuma GO já é uma aplicação com várias áreas funcionais e uma base de engenharia considerável: React 19 e TanStack Start, Supabase, regras de acesso por papel, migrações de base de dados, testes unitários e de base de dados, CI no GitHub, Dependabot, documentação de segurança, QA de browser, materiais comerciais e estudos de monetização.
 
 O problema principal não parece ser falta de código ou de ideias. É a necessidade de **alinhar o estado real do produto, da base de dados e do lançamento**, reduzir divergências entre documentos,acordar a forma de trabalho dos três membros e executar um piloto com oferta, apoio e medição suficientes. A documentação não deve ser interpretada como prova de que uma tarefa foi aplicada no ambiente real.
 
@@ -123,7 +123,7 @@ continua igual ao descrito pelos documentos.
 
 ### P1 — Qualidade de engenharia e manutenção
 
-1. **Documentação divergente.** O [roadmap](../roadmap.md), [docs/SECURITY.md](./SECURITY.md),[docs/security/REVISAO.md](./security/REVISAO.md) e [docs/LAUNCH.md](./LAUNCH.md) não têm todos a mesma data  ou estado. Por exemplo, alguns trechos de segurança ainda descrevem Zod 3 ou 2FA como pendente, enquanto `package.json` e documentos mais recentes descrevem Zod 4 e 2FA implementado. Manter um estado canónico e atualizar os documentos antigos.
+1. **Documentação divergente.** O [roadmap](../roadmap.md), [docs/SECURITY.md](./SECURITY.md),[docs/security/REVISAO.md](./security/REVISAO.md) e [docs/LAUNCH.md](./LAUNCH.md) não têm todos a mesma data ou estado. Por exemplo, alguns trechos de segurança ainda descrevem Zod 3 ou 2FA como pendente, enquanto `package.json` e documentos mais recentes descrevem Zod 4 e 2FA implementado. Manter um estado canónico e atualizar os documentos antigos.
 2. **Ambiente versionado.** `.env` consta entre os ficheiros rastreados pelo Git e contém nomes de variáveis Supabase. Os nomes encontrados são de URL/identificadores/chaves publicáveis, mas um `.env` rastreado cria risco de futuras adições de segredos. Confirmar os valores sem os copiar para issues, relatórios ou mensagens; migrar para `.env.example` com placeholders e retirar o `.env` do controlo de versões através de PR. Se alguma chave secreta tiver sido publicada, rodá-la.
 3. **Configuração GitHub.** O repositório tem CI e Dependabot, mas os ficheiros rastreados não incluem `CODEOWNERS`, templates de issue/PR ou `CONTRIBUTING.md`. A proteção de branch é uma configuração externa e não pode ser verificada pelo checkout local. Confirmar e exigir checks, revisão e bloqueio de force-push na `main`.
 4. **Ramos remotos acumulados.** Rever cada branch remoto com o respetivo autor/PR antes de o integrar ou apagar. Não usar apenas “parece antigo” como critério de eliminação.
@@ -197,6 +197,7 @@ Uma tarefa está concluída quando:
 - Não partilhar um branch de trabalho entre pessoas nem fazer force-push num branch que outra pessoa esteja a usar.
 - Criar `dev` uma vez, apontando para o commit atual de `main`, e publicar o branch no remoto. Nas definições do GitHub, proteger ambos os branches: exigir PR, pelo menos uma aprovação de alguém que não seja o autor, checks de CI obrigatórios e conversas resolvidas; bloquear force-push e eliminação. Confirmar estas regras nas definições do repositório, pois não são verificáveis apenas pelos ficheiros locais.
 - Se `dev` ainda não existir, criá-lo a partir da `main` atualizada e publicá-lo:
+
   ```sh
   git switch main
   git pull --ff-only origin main
@@ -240,7 +241,7 @@ git push -u origin feat/142-business-onboarding
 5. Após aprovação, um maintainer integra em `dev` pelo método acordado (squash merge é adequado para PRs de trabalho). Não fazer deploy ou alterações remotas por causa de um PR sem a autorização requerida.
 6. Apagar o branch de trabalho depois da integração, verificar o resultado em `dev` e fechar a Issue quando os critérios de conclusão estiverem satisfeitos.
 
-O [guia de revisão existente](./security/REVISAO.md) diz que Sheldon faz a revisão final antes do merge e que agentes não fazem merge. Se Sheldon continuar como maintainer, deve fazer a revisão final conforme esse guia; a aprovação obrigatória continua a ser de alguém que não seja o autor. 
+O [guia de revisão existente](./security/REVISAO.md) diz que Sheldon faz a revisão final antes do merge e que agentes não fazem merge. Se Sheldon continuar como maintainer, deve fazer a revisão final conforme esse guia; a aprovação obrigatória continua a ser de alguém que não seja o autor.
 A decisão humana de merge e a restrição de um agente não devem ser confundidas.
 
 ### Release semanal: `dev` para `main`
@@ -263,7 +264,7 @@ Não criar um branch de release permanente nem integrar PRs de funcionalidades d
 
 ## 8. Revisão técnica e padrões de desenvolvimento (PDS)
 
-O EKAYA já tem uma base de PDS implementada: branches/PRs, CI, lint, TypeScript estrito, Vitest, tests SQL, QA browser, Dependabot, checklist de segurança, processo de revisão e guias de domínio.
+O Rovuma GO já tem uma base de PDS implementada: branches/PRs, CI, lint, TypeScript estrito, Vitest, tests SQL, QA browser, Dependabot, checklist de segurança, processo de revisão e guias de domínio.
 Isto é mais sólido do que iniciar um fluxo informal; o passo seguinte é tornar os requisitos obrigatórios e conhecidos pelos três membros.
 
 ### Checklist normal de PR

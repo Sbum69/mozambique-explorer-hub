@@ -58,7 +58,7 @@ export const LEVELS: LevelDef[] = [
     level: 5,
     minPoints: 1500,
 
-    name: { pt: "Embaixador EKAYA", en: "EKAYA Ambassador" },
+    name: { pt: "Embaixador Rovuma GO", en: "Rovuma GO Ambassador" },
   },
 ];
 

@@ -34,15 +34,15 @@ export const Route = createFileRoute("/signup")({
   },
   head: () => ({
     meta: [
-      { title: "Criar Conta — EKAYA" },
+      { title: "Criar Conta — Rovuma GO" },
       {
         name: "description",
-        content: "Cria a tua conta EKAYA e começa a descobrir Moçambique.",
+        content: "Cria a tua conta Rovuma GO e começa a descobrir Moçambique.",
       },
-      { property: "og:title", content: "Criar Conta — EKAYA" },
+      { property: "og:title", content: "Criar Conta — Rovuma GO" },
       {
         property: "og:description",
-        content: "Cria a tua conta EKAYA e começa a descobrir Moçambique.",
+        content: "Cria a tua conta Rovuma GO e começa a descobrir Moçambique.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -174,10 +174,10 @@ function SignupPage() {
               <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                 <div className="mb-6">
                   <div className="flex h-12 items-center">
-                    <BrandLogo className="h-8" />
+                    <BrandLogo tagline className="h-10" />
                   </div>
                   <p className="eyebrow mt-6 text-primary">
-                    EKAYA · {lang === "pt" ? "Criar conta" : "Create account"}
+                    Rovuma GO · {lang === "pt" ? "Criar conta" : "Create account"}
                   </p>
                   <h1 className="mt-2 font-expanded uppercase text-3xl leading-[0.95]">
                     {t.title}

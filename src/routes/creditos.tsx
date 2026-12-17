@@ -18,10 +18,10 @@ const OpenSourceCredits = lazy(() =>
 export const Route = createFileRoute("/creditos")({
   head: () => ({
     meta: [
-      { title: "Créditos das fotografias — EKAYA" },
+      { title: "Créditos das fotografias — Rovuma GO" },
       {
         name: "description",
-        content: "Autor, licença e origem de todas as fotografias usadas no EKAYA.",
+        content: "Autor, licença e origem de todas as fotografias usadas no Rovuma GO.",
       },
     ],
   }),
@@ -52,7 +52,7 @@ function CreditsPage() {
       <main className="max-w-4xl mx-auto px-4 py-8 space-y-6">
         <div className="space-y-1">
           <p className="eyebrow text-primary">
-            EKAYA · {lang === "pt" ? "Fotografias" : "Photographs"}
+            Rovuma GO · {lang === "pt" ? "Fotografias" : "Photographs"}
           </p>
           <p className="max-w-prose text-muted-foreground">{t.creditsIntro}</p>
         </div>

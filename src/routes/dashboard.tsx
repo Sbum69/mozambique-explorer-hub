@@ -53,12 +53,12 @@ const OnboardingGuide = lazy(() => import("@/components/OnboardingGuide"));
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Painel — EKAYA" },
+      { title: "Painel — Rovuma GO" },
       {
         name: "description",
         content: "Hub central com mapa, roteiros, experiências, gamificação e impacto.",
       },
-      { property: "og:title", content: "Painel — EKAYA" },
+      { property: "og:title", content: "Painel — Rovuma GO" },
       {
         property: "og:description",
         content: "Hub central com mapa, roteiros, experiências, gamificação e impacto.",
@@ -197,7 +197,7 @@ function DashboardPage() {
               <AppSidebar />
               <Link to="/home" className="flex min-w-0 items-center ml-1 h-8">
                 <BrandLogo mark className="h-8 min-[375px]:hidden" />
-                <BrandLogo className="hidden h-5 min-[375px]:block" />
+                <BrandLogo className="hidden h-7 min-[375px]:block" />
               </Link>
             </div>
             <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -245,7 +245,7 @@ function DashboardPage() {
             <AppSidebar />
             <Link to="/home" className="flex min-w-0 items-center ml-1 h-8">
               <BrandLogo mark className="h-8 min-[375px]:hidden" />
-              <BrandLogo className="hidden h-5 min-[375px]:block" />
+              <BrandLogo className="hidden h-7 min-[375px]:block" />
             </Link>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">

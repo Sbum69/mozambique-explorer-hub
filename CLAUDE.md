@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Orientação para agentes de IA que trabalham no repositório **EKAYA Explore** — plataforma de turismo
+Orientação para agentes de IA que trabalham no repositório **Rovuma GO** — plataforma de turismo
 comunitário em Moçambique (turistas, negócios locais, comunidade e administração).
 
 As regras de domínio detalhadas (pontos, roteiros, negócios, reservas, comunidade) estão em
@@ -183,6 +183,12 @@ Se um pedido disser "só AUDIT", não alterar código.
   escuros sobre fotos), sem animações decorativas. Utilitários do sistema: `texture-topo`, `eyebrow`,
   `font-expanded`, `accent-word`, `hex`, `hud-frame`. As fontes (`public/fonts`, OFL) carregam
   depois da primeira pintura (`src/lib/brand-fonts.ts`): não as pôr no CSS crítico.
+- **Marca Rovuma GO** (antes EKAYA, `docs/REBRAND.md`): nome, subtítulo e domínio vêm de
+  `src/lib/brand-domain.ts` (`BRAND_NAME`, `BRAND_TAGLINE`, `CANONICAL_ORIGIN`), nunca literais.
+  `BRAND_DOMAIN_LIVE` (rovumago.com, 301 do domínio antigo) **só a liga o utilizador**. Os textos
+  legais usam `LEGAL_ENTITY` e `LEGAL_SUPPORT_EMAIL` e só mudam com nova versão legal. League
+  Spartan e Montserrat são só do logótipo (`BrandLogo`); ícones gerados de `brand/source/` por
+  `scripts/brand/generate-icons.ts` (não há vetor). Chaves `ekaya.*` e nomes da BD não mudam.
 - **Fotografias**: só com licença livre e do sítio certo (sem foto fiel, fica sem foto ou com a da
   província, identificada como tal). Cada foto tem entrada em `src/lib/photo-credits.ts` (autor,
   licença, origem) e aparece em `/creditos`; o crédito "© autor · licença" fica visível
@@ -198,7 +204,7 @@ Se um pedido disser "só AUDIT", não alterar código.
 
 ## 3. Base de dados, migrações e escritas
 
-- Base de dados do EKAYA: projeto Lovable `0109a201-22dc-464d-bb9c-58c103bd551a` (conector Lovable,
+- Base de dados do Rovuma GO: projeto Lovable `0109a201-22dc-464d-bb9c-58c103bd551a` (conector Lovable,
   `query_database`). O conector Supabase não tem acesso a este projeto.
 - **Leituras** são livres. **Qualquer escrita** (migração, dados, contas) exige mostrar o SQL e
   esperar aprovação explícita; aprovar um bloco não aprova o seguinte.

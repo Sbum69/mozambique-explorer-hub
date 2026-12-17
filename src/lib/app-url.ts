@@ -1,7 +1,7 @@
 /**
  * Single source for the public base URL used in auth emails (confirmation, resend).
  * Configure VITE_PUBLIC_APP_URL (browser) and SITE_URL (server) with the definitive
- * public address once EKAYA is published. Private Lovable preview hosts are never
+ * public address once Rovuma GO is published. Private Lovable preview hosts are never
  * used as email destinations: without a configured URL we omit the redirect and the
  * backend falls back to its configured Site URL.
  */

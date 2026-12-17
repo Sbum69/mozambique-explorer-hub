@@ -50,12 +50,12 @@ const InteractiveMap = lazy(() =>
 export const Route = createFileRoute("/map")({
   head: () => ({
     meta: [
-      { title: "Mapa Interativo — EKAYA" },
+      { title: "Mapa Interativo — Rovuma GO" },
       {
         name: "description",
         content: "Mapa interativo de Moçambique com destinos comunitários autênticos.",
       },
-      { property: "og:title", content: "Mapa Interativo — EKAYA" },
+      { property: "og:title", content: "Mapa Interativo — Rovuma GO" },
       {
         property: "og:description",
         content: "Mapa interativo de Moçambique com destinos comunitários autênticos.",

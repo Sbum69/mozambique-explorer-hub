@@ -22,7 +22,7 @@ import {
 export const Route = createFileRoute("/reset-password")({
   ssr: false,
   head: () => ({
-    meta: [{ title: "Nova palavra-passe — EKAYA" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Nova palavra-passe — Rovuma GO" }, { name: "robots", content: "noindex" }],
   }),
   component: ResetPasswordPage,
 });
@@ -113,7 +113,7 @@ function ResetPasswordPage() {
                 <KeyRound className="size-5" aria-hidden="true" />
               </div>
               <p className="eyebrow pt-2 text-primary">
-                EKAYA · {lang === "pt" ? "Nova palavra-passe" : "New password"}
+                Rovuma GO · {lang === "pt" ? "Nova palavra-passe" : "New password"}
               </p>
               <h1 className="font-expanded uppercase text-2xl leading-[0.95]">{t.title}</h1>
               <p className="text-sm text-muted-foreground">{t.subtitle}</p>

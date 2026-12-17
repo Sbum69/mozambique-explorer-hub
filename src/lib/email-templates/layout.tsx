@@ -17,7 +17,7 @@ import {
 import { CANONICAL_ORIGIN, SUPPORT_EMAIL } from "@/lib/app-info";
 
 /**
- * Shared layout of the EKAYA auth emails (docs/email-templates.md): logo, Portuguese first and
+ * Shared layout of the Rovuma GO auth emails (docs/email-templates.md): logo, Portuguese first and
  * English below, one action, the same link as text, support line. White outer background (Lovable
  * requirement), 1 px border instead of shadows, the app's action colour.
  */
@@ -37,7 +37,7 @@ type Props = {
   code?: string;
 };
 
-export function EkayaEmail({ preview, pt, en, action, code }: Props) {
+export function BrandEmail({ preview, pt, en, action, code }: Props) {
   return (
     <Html lang="pt" dir="ltr">
       <Head />
@@ -46,9 +46,9 @@ export function EkayaEmail({ preview, pt, en, action, code }: Props) {
         <Container style={card}>
           <Img
             src={`${CANONICAL_ORIGIN}/email-logo.png`}
-            width="160"
-            height="39"
-            alt="EKAYA"
+            width="200"
+            height="64"
+            alt="Rovuma GO — Explore Mozambique"
             style={logo}
           />
           <Copy copy={pt} />
@@ -75,7 +75,7 @@ export function EkayaEmail({ preview, pt, en, action, code }: Props) {
           <Text style={small}>
             Dúvidas? Escreve para {SUPPORT_EMAIL}. · Questions? Write to {SUPPORT_EMAIL}.
           </Text>
-          <Text style={small}>EKAYA · Moçambique · Mozambique</Text>
+          <Text style={small}>Rovuma GO · Explore Mozambique</Text>
         </Container>
       </Body>
     </Html>

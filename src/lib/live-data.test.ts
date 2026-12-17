@@ -81,7 +81,7 @@ describe("weather (MET Norway)", () => {
     expect(metUrl({ ...places[1], lat: -12.97456789, lng: 40.51789 })).toContain(
       "lat=-12.9745&lon=40.5178",
     );
-    expect(MET_USER_AGENT).toMatch(/^EkayaExplore\/[\d.]+ https:\/\/exploreekaya\.com$/);
+    expect(MET_USER_AGENT).toMatch(/^RovumaGO\/[\d.]+ https:\/\/(exploreekaya|rovumago)\.com$/);
   });
 
   it("parses current conditions (wind in km/h) and local days with max/min", () => {
