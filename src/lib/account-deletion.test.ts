@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 import {
   COMMUNITY_PHOTOS,
   PERSONAL_BUCKETS,
+  listLeftoverFiles,
   listUserFiles,
+  listUserFolders,
   removeUserFiles,
   type StorageLike,
 } from "./account-deletion";
@@ -30,8 +32,8 @@ function fakeStorage(
           if (failing[bucket] === "list") return { data: null, error: { message: "boom" } };
           const names = new Map<string, string | null>();
           for (const p of [...paths].sort()) {
-            if (!p.startsWith(`${prefix}/`)) continue;
-            const rest = p.slice(prefix.length + 1);
+            if (prefix && !p.startsWith(`${prefix}/`)) continue;
+            const rest = prefix ? p.slice(prefix.length + 1) : p;
             const [head, ...tail] = rest.split("/");
             names.set(head, tail.length ? null : `id-${p}`);
           }
@@ -128,5 +130,38 @@ describe("files removed with the account", () => {
       handler.indexOf('rpc("delete_my_account"'),
     );
     expect(handler.indexOf("if (error)")).toBeLessThan(handler.indexOf("removeUserFiles("));
+  });
+
+  it("finds the folders of deleted accounts and only their files", async () => {
+    const GONE = "11111111-2222-4333-8444-555555555555";
+    const { storage } = fakeStorage({
+      avatars: [`${ME}/a.jpg`, `${GONE}/b.jpg`, "not-a-user/c.jpg", "loose-file.jpg"],
+      "community-photos": [`${OTHER}/c.jpg`],
+      "route-proofs": [`${OTHER}/r.jpg`, `${OTHER}/old/x.jpg`],
+      "game-proofs": [],
+    });
+    expect(await listUserFolders(storage, "avatars")).toEqual([GONE, ME]);
+    const asked: string[][] = [];
+    const files = await listLeftoverFiles(storage, async (ids) => {
+      asked.push(ids);
+      return new Set(ids.filter((id) => id !== ME));
+    });
+    expect(files).toEqual([
+      { bucket: "avatars", path: `${GONE}/b.jpg` },
+      { bucket: "community-photos", path: `${OTHER}/c.jpg` },
+      { bucket: "route-proofs", path: `${OTHER}/old/x.jpg` },
+      { bucket: "route-proofs", path: `${OTHER}/r.jpg` },
+    ]);
+    // Business buckets are never looked at; empty buckets ask nothing.
+    expect(asked).toHaveLength(3);
+  });
+
+  it("removes only files still listed as leftovers, and only for an admin", () => {
+    const src = readFileSync("src/lib/account.functions.ts", "utf8");
+    const fn = src.slice(src.indexOf("export const removeDeletedAccountFiles"));
+    expect(fn.indexOf("requireAdminCaller(context)")).toBeGreaterThan(0);
+    expect(fn).toContain("if (!current.has(");
+    const list = src.slice(src.indexOf("export const listDeletedAccountFiles"));
+    expect(list.indexOf("requireAdminCaller(context)")).toBeGreaterThan(0);
   });
 });

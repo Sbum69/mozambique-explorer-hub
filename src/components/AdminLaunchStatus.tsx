@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, CircleAlert, RefreshCw } from "lucide-react";
 
+import { AdminDeletedFiles } from "@/components/AdminDeletedFiles";
 import { ContentChecklist } from "@/components/ContentChecklist";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -119,6 +120,7 @@ export function AdminLaunchStatus() {
           </ul>
         )}
       </section>
+      <AdminDeletedFiles />
     </div>
   );
 }

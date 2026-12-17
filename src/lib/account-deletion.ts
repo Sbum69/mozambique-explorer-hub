@@ -101,3 +101,39 @@ export async function removeUserFiles(
   }
   return report;
 }
+
+/**
+ * User folders in a bucket whose account is gone (no profile) or deleted (profiles.deleted_at):
+ * files left by deletions before deleteMyAccount removed them, or by one where Storage failed.
+ */
+export async function listUserFolders(storage: StorageLike, bucket: string): Promise<string[]> {
+  const folders: string[] = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const { data, error } = await storage
+      .from(bucket)
+      .list("", { limit: PAGE, offset, sortBy: { column: "name", order: "asc" } });
+    if (error) throw new Error(`LIST_FAILED:${bucket}`);
+    const page = data ?? [];
+    for (const entry of page)
+      if (entry.id === null && UUID.test(entry.name)) folders.push(entry.name);
+    if (page.length < PAGE) return folders;
+  }
+}
+
+export type LeftoverFile = { bucket: string; path: string };
+
+/** Every file of deleted accounts in the personal buckets. `isGone(id)` says if the account is gone. */
+export async function listLeftoverFiles(
+  storage: StorageLike,
+  isGone: (userIds: string[]) => Promise<Set<string>>,
+): Promise<LeftoverFile[]> {
+  const files: LeftoverFile[] = [];
+  for (const bucket of PERSONAL_BUCKETS) {
+    const folders = await listUserFolders(storage, bucket);
+    const gone = folders.length ? await isGone(folders) : new Set<string>();
+    for (const userId of folders.filter((f) => gone.has(f))) {
+      for (const path of await listUserFiles(storage, bucket, userId)) files.push({ bucket, path });
+    }
+  }
+  return files;
+}

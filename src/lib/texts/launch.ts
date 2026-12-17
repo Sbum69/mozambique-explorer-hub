@@ -24,6 +24,18 @@ export const LAUNCH_TXT = {
     errorsIntro:
       "Sem dados pessoais (emails, números e identificadores mascarados). Guardados 30 dias.",
     noErrors: "Não há erros registados.",
+    leftoverTitle: "Ficheiros de contas apagadas",
+    leftoverIntro:
+      "Fotos e provas que ficaram no armazenamento de contas apagadas antes de o apagar da conta as remover. Revê a lista antes de apagar.",
+    leftoverNone: "Não há ficheiros de contas apagadas.",
+    leftoverLoading: "A procurar ficheiros…",
+    leftoverErr: "Não foi possível ler o armazenamento.",
+    leftoverRemove: "Apagar estes ficheiros",
+    leftoverConfirmTitle: "Apagar ficheiros de contas apagadas?",
+    leftoverConfirmBody: (n: number) =>
+      `Vão ser apagados ${n} ficheiro(s) da lista. Não pode ser desfeito.`,
+    leftoverDone: (n: number) => `${n} ficheiro(s) apagado(s).`,
+    leftoverFailed: (n: number) => `${n} ficheiro(s) não foram apagados. Tenta outra vez.`,
     loading: "A carregar…",
     errLoad: "Não foi possível carregar o estado do lançamento.",
     retry: "Tentar novamente",
@@ -50,6 +62,18 @@ export const LAUNCH_TXT = {
     errorsTitle: (n: number) => `Errors logged in the last 7 days: ${n}`,
     errorsIntro: "No personal data (emails, numbers and identifiers masked). Kept 30 days.",
     noErrors: "There are no logged errors.",
+    leftoverTitle: "Files of deleted accounts",
+    leftoverIntro:
+      "Photos and proofs left in storage by accounts deleted before account deletion removed them. Check the list before deleting.",
+    leftoverNone: "There are no files of deleted accounts.",
+    leftoverLoading: "Looking for files…",
+    leftoverErr: "Could not read storage.",
+    leftoverRemove: "Delete these files",
+    leftoverConfirmTitle: "Delete files of deleted accounts?",
+    leftoverConfirmBody: (n: number) =>
+      `${n} file(s) in the list will be deleted. This cannot be undone.`,
+    leftoverDone: (n: number) => `${n} file(s) deleted.`,
+    leftoverFailed: (n: number) => `${n} file(s) were not deleted. Try again.`,
     loading: "Loading…",
     errLoad: "Could not load the launch status.",
     retry: "Try again",
