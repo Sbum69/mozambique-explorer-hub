@@ -204,7 +204,7 @@ Alguns subcontratantes tratam dados fora de Moçambique e da União Europeia. Ne
 | Dados | Prazo |
 | Conta, preferências, favoritos e atividade | Enquanto a conta existir. |
 | Reservas | Enquanto a conta existir. Se apagares a conta, as reservas passadas ficam com o negócio, sem o teu nome nem contactos. |
-| Fotos e provas (comunidade, roteiros e jogos) | Enquanto a conta existir. As de contas apagadas deixam de estar acessíveis e serão eliminadas por uma limpeza periódica (em preparação). |
+| Fotos e provas (comunidade, roteiros e jogos) | Enquanto a conta existir. São apagadas do armazenamento no momento em que a conta é apagada. |
 | Perguntas sem resposta e avaliações do assistente | 30 dias, apagadas automaticamente. |
 | Registo de erros técnicos | 30 dias, apagado automaticamente. |
 | Registo de auditoria das ações de administração | Enquanto for preciso para a segurança e para provar as decisões tomadas; revisto uma vez por ano. |
@@ -418,7 +418,7 @@ Some processors handle data outside Mozambique and the European Union. In those 
 | Data | Period |
 | Account, preferences, favourites and activity | While the account exists. |
 | Bookings | While the account exists. If you delete your account, past bookings stay with the business without your name or contacts. |
-| Photos and proofs (community, itineraries and games) | While the account exists. Those of deleted accounts are no longer accessible and will be removed by a periodic clean-up (being prepared). |
+| Photos and proofs (community, itineraries and games) | While the account exists. They are deleted from storage when the account is deleted. |
 | Unanswered questions and ratings of the assistant | 30 days, deleted automatically. |
 | Technical error log | 30 days, deleted automatically. |
 | Audit log of administration actions | While needed for security and to prove the decisions taken; reviewed once a year. |

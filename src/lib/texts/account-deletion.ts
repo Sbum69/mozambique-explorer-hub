@@ -1,7 +1,7 @@
 /**
  * ACCOUNT_DELETION_TXT (see src/lib/page-texts.ts): the public page /apagar-conta, the web link that
  * Google Play asks for and that App Store review checks. It describes what public.delete_my_account
- * does; change both together. Both languages must have the same keys.
+ * and deleteMyAccount (src/lib/account.functions.ts, account-deletion.ts) do; change them together. Both languages must have the same keys.
  */
 
 export const ACCOUNT_DELETION_TXT = {
@@ -28,11 +28,13 @@ export const ACCOUNT_DELETION_TXT = {
       "Sem reservas nem negócio registado: a conta e os dados ligados a ela são apagados de imediato.",
     anonymised:
       "Com reservas ou um negócio: a conta é anonimizada de imediato. O nome, a foto, o telefone, o email, a palavra-passe e as preferências são apagados e o login deixa de funcionar. São apagados os favoritos, as notificações, as publicações e reações na comunidade, as visitas e o progresso dos roteiros. As reservas passadas ficam com o negócio, sem o teu nome nem contactos, e o teu negócio fica suspenso.",
+    files:
+      "Nos dois casos, os ficheiros que enviaste são apagados do armazenamento no mesmo momento: a foto de perfil, as fotos da comunidade e as fotos de prova dos roteiros e dos jogos. Se uma experiência que sugeriste continuar publicada, fica sem a tua foto.",
     keptTitle: "O que fica",
     kept: [
       "Os roteiros que criaste e que foram aprovados como públicos continuam disponíveis para outros viajantes; os restantes são apagados.",
       "Os comprovativos de pagamento de destaques, pelo prazo exigido pela lei para documentos contabilísticos.",
-      "As fotos que enviaste deixam de aparecer na aplicação; os ficheiros são retirados do armazenamento numa limpeza periódica, ainda em preparação.",
+      "Os documentos e as fotografias do teu negócio (comprovativos de atividade, fotos do perfil e das atividades, imagens de recompensas), que ficam com o negócio suspenso.",
     ],
     privacy: "Política de Privacidade",
   },
@@ -59,11 +61,13 @@ export const ACCOUNT_DELETION_TXT = {
       "No bookings and no registered business: the account and the data linked to it are deleted immediately.",
     anonymised:
       "With bookings or a business: the account is anonymised immediately. Your name, photo, phone, email, password and preferences are erased and sign-in stops working. Favourites, notifications, community posts and reactions, visits and itinerary progress are deleted. Past bookings stay with the business without your name or contacts, and your business is suspended.",
+    files:
+      "In both cases, the files you uploaded are deleted from storage at the same time: your profile photo, community photos and proof photos from itineraries and games. If an experience you suggested stays published, it no longer shows your photo.",
     keptTitle: "What stays",
     kept: [
       "Itineraries you created that were approved as public remain available to other travellers; the others are deleted.",
       "Payment receipts for featured listings, for the period the law requires for accounting records.",
-      "Photos you uploaded no longer appear in the app; the files are removed from storage in a periodic clean-up that is still being prepared.",
+      "Your business's documents and photos (proof of activity, profile and activity photos, reward images), which stay with the suspended business.",
     ],
     privacy: "Privacy Policy",
   },

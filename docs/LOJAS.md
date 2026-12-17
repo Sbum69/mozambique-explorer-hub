@@ -45,8 +45,10 @@ Eliminação de conta: dentro da app em Definições → Privacidade → Apagar 
 já existente), e página pública [`/apagar-conta`](../src/routes/apagar-conta.tsx), que é o link web
 exigido pela Google ([política](https://support.google.com/googleplay/android-developer/answer/13327111))
 e o que a Apple verifica ([5.1.1(v)](https://developer.apple.com/support/offering-account-deletion-in-your-app)).
-**Falha conhecida:** as fotos de contas apagadas ficam no Storage até existir a limpeza periódica,
-e a Política de Privacidade e a página dizem-no.
+Ao apagar a conta, os ficheiros da pessoa (`avatars`, `community-photos`, `route-proofs`,
+`game-proofs`) são apagados do Storage no mesmo pedido (`deleteMyAccount`,
+`src/lib/account-deletion.ts`). A Política de Privacidade em vigor ainda fala numa limpeza periódica;
+o texto novo vai na próxima versão legal (`docs/legal/REBRAND-legal.md`).
 
 Política de privacidade pública: `/privacy` (sem login).
 

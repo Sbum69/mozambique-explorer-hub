@@ -38,7 +38,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { useProvinces } from "@/hooks/useProvinces";
 import { INTERESTS } from "@/data/destinations";
 import { supabase } from "@/integrations/supabase/client";
-import { exportMyData } from "@/lib/account.functions";
+import { deleteMyAccount, exportMyData } from "@/lib/account.functions";
 import { APP_VERSION, LEGAL_ENTITY, SUPPORT_EMAIL } from "@/lib/app-info";
 import { getAuthCallbackUrl } from "@/lib/app-url";
 import { requireAuthenticatedUser } from "@/lib/auth";
@@ -745,18 +745,18 @@ function PrivacySection({ t }: { t: Txt }) {
     if (answer.reason.trim().toUpperCase() !== t.deleteWord) return toast.error(t.errConfirm);
     setDeleting(true);
     try {
-      // The photo is the user's own file: removed first (the account cannot do it afterwards).
-      const photo = avatarPath(user?.avatarUrl);
-      if (photo) await supabase.storage.from(AVATAR_BUCKET).remove([photo]);
-      const { error } = await supabase.rpc("delete_my_account", { _confirm: t.deleteWord });
-      if (error) {
-        const known: Record<string, string> = {
+      // On the server: the account rules run first, then the person's files leave Storage.
+      const result = await deleteMyAccount({ data: { confirm: t.deleteWord } }).catch(
+        () => ({ ok: false, error: "FAILED" }) as const,
+      );
+      if (!result.ok) {
+        const known: Partial<Record<string, string>> = {
           LAST_ADMIN: t.errLastAdmin,
           BUSINESS_HAS_FUTURE_BOOKINGS: t.errBusinessFuture,
           HAS_FUTURE_BOOKINGS: t.errFutureBookings,
           CONFIRMATION_REQUIRED: t.errConfirm,
         };
-        return toast.error(known[error.message] ?? t.errDelete);
+        return toast.error(known[result.error] ?? t.errDelete);
       }
       toast.success(t.deleteDone);
       await logout().catch(() => undefined);
