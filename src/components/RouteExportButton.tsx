@@ -7,6 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useLang } from "@/contexts/LanguageContext";
 import { SUPPORT_EMAIL } from "@/lib/app-info";
 import { getAppBaseUrl } from "@/lib/app-url";
+import { saveFileInApp } from "@/lib/native";
 import { fetchMyBookings } from "@/lib/bookings";
 import { ROUTE_PDF_TXT } from "@/lib/page-texts";
 import { buildRoutePdfData } from "@/lib/route-pdf-data";
@@ -49,6 +50,8 @@ export function RouteExportButton({ route }: { route: ItineraryRoute }) {
       });
       const { renderRoutePdf } = await import("@/lib/route-pdf");
       const blob = await renderRoutePdf(data);
+      // In the app both buttons hand the PDF to the share sheet, to keep it on the phone (offline).
+      if (await saveFileInApp(blob, data.fileName, data.cover.title)) return;
       if (action === "share") {
         const file = new File([blob], data.fileName, { type: "application/pdf" });
         if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {

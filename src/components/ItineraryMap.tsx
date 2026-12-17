@@ -18,6 +18,7 @@ import "leaflet/dist/leaflet.css";
 import { Navigation, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { RouteStop } from "@/lib/routes";
+import { locateDevice, locateErrorText } from "@/lib/native";
 
 /** Center fallback (approx. Mozambique center) when no stop has coordinates yet. */
 const DEFAULT_MZ_CENTER: [number, number] = [-18.5, 35.5];
@@ -78,32 +79,10 @@ export function ItineraryMap({ stops, lang = "pt" }: Props) {
   const points = useMemo(() => stopsWithCoords.map((s) => s.coord), [stopsWithCoords]);
   const [userLoc, setUserLoc] = useState<[number, number] | null>(null);
 
-  function locateMe() {
-    const pt = lang === "pt";
-    if (typeof navigator === "undefined" || !navigator.geolocation) {
-      toast.error(
-        pt ? "Este dispositivo não suporta localização." : "This device doesn't support location.",
-      );
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => setUserLoc([pos.coords.latitude, pos.coords.longitude]),
-      (err) =>
-        toast.error(
-          err.code === err.PERMISSION_DENIED
-            ? pt
-              ? "Permissão recusada. Permite a localização nas definições do browser."
-              : "Permission denied. Allow location in your browser settings."
-            : err.code === err.TIMEOUT
-              ? pt
-                ? "A localização demorou demasiado. Tenta novamente."
-                : "Location timed out. Try again."
-              : pt
-                ? "Localização indisponível."
-                : "Location unavailable.",
-        ),
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
-    );
+  async function locateMe() {
+    const r = await locateDevice();
+    if (r.ok) setUserLoc([r.lat, r.lng]);
+    else toast.error(locateErrorText(r.reason, lang));
   }
 
   const center = points[0] ?? DEFAULT_MZ_CENTER;
@@ -115,7 +94,12 @@ export function ItineraryMap({ stops, lang = "pt" }: Props) {
     <div className="relative w-full">
       {/* Controls */}
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <Button variant="outline" size="sm" onClick={locateMe} className="gap-1 min-h-11">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => void locateMe()}
+          className="gap-1 min-h-11"
+        >
           <Navigation className="h-3.5 w-3.5" />{" "}
           {lang === "pt" ? "Minha localização" : "My location"}
         </Button>

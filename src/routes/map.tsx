@@ -41,6 +41,7 @@ import {
 import { addVisit, directionsUrls, fetchMyVisits, hasValidCoords, removeVisit } from "@/lib/visits";
 import { BackButton } from "@/components/BackButton";
 import { formatCoords } from "@/lib/atlas";
+import { locateDevice, locateErrorText } from "@/lib/native";
 
 const InteractiveMap = lazy(() =>
   import("@/components/InteractiveMap").then((m) => ({ default: m.InteractiveMap })),
@@ -201,43 +202,17 @@ function MapPage() {
 
   const isVisited = (id: string) => visited.has(id);
 
-  const locateMe = () => {
-    if (typeof navigator === "undefined" || !navigator.geolocation) {
-      toast.error(
-        pt ? "Este dispositivo não suporta localização." : "This device doesn't support location.",
-      );
+  const locateMe = async () => {
+    setLocating(true);
+    const r = await locateDevice();
+    setLocating(false);
+    if (!r.ok) {
+      toast.error(locateErrorText(r.reason, lang));
       return;
     }
-    setLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const c: [number, number] = [pos.coords.latitude, pos.coords.longitude];
-        setOrigin(c);
-        setFocus(c);
-        setLocating(false);
-      },
-      (err) => {
-        setLocating(false);
-        const msg =
-          err.code === err.PERMISSION_DENIED
-            ? pt
-              ? "Permissão recusada. Permite a localização nas definições do browser."
-              : "Permission denied. Allow location in your browser settings."
-            : err.code === err.POSITION_UNAVAILABLE
-              ? pt
-                ? "Localização indisponível."
-                : "Location unavailable."
-              : err.code === err.TIMEOUT
-                ? pt
-                  ? "A localização demorou demasiado. Tenta novamente."
-                  : "Location timed out. Try again."
-                : pt
-                  ? "Erro de localização."
-                  : "Location error.";
-        toast.error(msg);
-      },
-      { timeout: 10000, enableHighAccuracy: true, maximumAge: 0 },
-    );
+    const c: [number, number] = [r.lat, r.lng];
+    setOrigin(c);
+    setFocus(c);
   };
 
   const showDetails = (d: Destination) => {
@@ -559,7 +534,7 @@ function MapPage() {
               </p>
               <Button
                 variant="outline"
-                onClick={locateMe}
+                onClick={() => void locateMe()}
                 disabled={locating}
                 className="absolute bottom-4 left-4 z-[500] min-h-11 bg-card"
               >

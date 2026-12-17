@@ -48,6 +48,7 @@ import { MfaSettings } from "@/components/MfaSettings";
 import type { ThemePreference } from "@/lib/theme";
 import { MIN_PASSWORD_LENGTH } from "@/lib/password-reset";
 import { BackButton } from "@/components/BackButton";
+import { saveFileInApp } from "@/lib/native";
 
 export const Route = createFileRoute("/settings")({
   ssr: false,
@@ -716,10 +717,12 @@ function PrivacySection({ t }: { t: Txt }) {
     try {
       const data = await exportMyData();
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const fileName = `ekaya-dados-${new Date().toISOString().slice(0, 10)}.json`;
+      if (await saveFileInApp(blob, fileName)) return;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `ekaya-dados-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = fileName;
       a.click();
       URL.revokeObjectURL(url);
     } catch {
