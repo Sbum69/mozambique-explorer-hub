@@ -97,6 +97,7 @@ function AccountDeletionPage() {
           </h2>
           <p>{t.deleted}</p>
           <p>{t.anonymised}</p>
+          <p>{t.files}</p>
         </section>
 
         <section aria-labelledby="del-kept" className="space-y-2">

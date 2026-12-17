@@ -118,3 +118,68 @@ export const exportMyData = createServerFn({ method: "GET" })
       ),
     };
   });
+
+const DELETE_ERRORS = [
+  "NOT_AUTHENTICATED",
+  "CONFIRMATION_REQUIRED",
+  "LAST_ADMIN",
+  "BUSINESS_HAS_FUTURE_BOOKINGS",
+  "HAS_FUTURE_BOOKINGS",
+] as const;
+export type DeleteAccountError = (typeof DELETE_ERRORS)[number] | "FAILED";
+
+export type DeleteAccountResult =
+  | {
+      ok: true;
+      outcome: "deleted" | "anonymised";
+      filesRemoved: number;
+      storageIncomplete: boolean;
+    }
+  | { ok: false; error: DeleteAccountError };
+
+/**
+ * "Delete my account" (Settings → Privacy, /apagar-conta). First public.delete_my_account runs with
+ * the person's own session: it checks the rules (future bookings, last admin) and deletes or
+ * anonymises the account. Only when it succeeds, the person's files in the personal buckets are
+ * removed with the service role (src/lib/account-deletion.ts). If it refuses, nothing is removed.
+ */
+export const deleteMyAccount = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => {
+    const confirm = (input as { confirm?: unknown } | null)?.confirm;
+    if (typeof confirm !== "string" || confirm.length > 20) throw new Error("INVALID_INPUT");
+    return { confirm };
+  })
+  .handler(async ({ context, data }): Promise<DeleteAccountResult> => {
+    const uid = context.userId;
+    const { data: outcome, error } = await context.supabase.rpc("delete_my_account", {
+      _confirm: data.confirm,
+    });
+    if (error) {
+      const known = DELETE_ERRORS.find((code) => error.message.includes(code));
+      return { ok: false, error: known ?? "FAILED" };
+    }
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { COMMUNITY_PHOTOS, removeUserFiles } = await import("./account-deletion");
+    const report = await removeUserFiles(supabaseAdmin.storage, uid);
+    // A community experience outlives its author (submitted_by is set to null): drop the link to a
+    // photo that no longer exists, so the card shows no photo instead of a broken one.
+    const gone = report.removed[COMMUNITY_PHOTOS] ?? [];
+    if (gone.length) {
+      const { error: unlinkError } = await supabaseAdmin
+        .from("community_experiences")
+        .update({ image_path: null })
+        .in("image_path", gone);
+      if (unlinkError) console.error("delete_account_unlink_failed", unlinkError.message);
+    }
+    if (report.failed.length) console.error("delete_account_storage_failed", report.failed);
+
+    const filesRemoved = Object.values(report.removed).reduce((n, paths) => n + paths.length, 0);
+    return {
+      ok: true,
+      outcome: outcome === "anonymised" ? "anonymised" : "deleted",
+      filesRemoved,
+      storageIncomplete: report.failed.length > 0,
+    };
+  });
