@@ -182,7 +182,9 @@ Se um pedido disser "só AUDIT", não alterar código.
   emojis (ícones Lucide; interesses e categorias com `InterestIcon`), sem gradientes de cor (só véus
   escuros sobre fotos), sem animações decorativas. Utilitários do sistema: `texture-topo`, `eyebrow`,
   `font-expanded`, `accent-word`, `hex`, `hud-frame`. As fontes (`public/fonts`, OFL) carregam
-  depois da primeira pintura (`src/lib/brand-fonts.ts`): não as pôr no CSS crítico.
+  depois da primeira pintura (`src/lib/brand-fonts.ts`): não as pôr no CSS crítico. A skill
+  `.claude/skills/rovuma-design-system` (versionada) resume estas regras para agentes; em conflito,
+  ganham `docs/DESIGN.md` e os tokens de `src/styles.css`.
 - **Marca Rovuma GO** (antes EKAYA, `docs/REBRAND.md`): nome, subtítulo e domínio vêm de
   `src/lib/brand-domain.ts` (`BRAND_NAME`, `BRAND_TAGLINE`, `CANONICAL_ORIGIN`), nunca literais.
   `BRAND_DOMAIN_LIVE` (rovumago.com, 301 do domínio antigo) **só a liga o utilizador**. Os textos
