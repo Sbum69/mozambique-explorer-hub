@@ -105,6 +105,19 @@ Política de privacidade pública: `/privacy` (sem login).
 As descrições, as capturas e as respostas aos questionários escrevem-se com os dados reais, quando
 a conta da loja existir. Este PR não as inventa.
 
+**Pagamentos dentro da app.** Os destaques pagos e os planos de negócio são serviços digitais usados
+dentro da app. Na app só se poderiam vender pela compra integrada da Apple e da Google (App Store
+3.1.1, política de Pagamentos da Google Play), e o pagamento por M-Pesa fora da app não é aceite.
+Por isso a app nativa esconde-os com `useIsNativeApp()` (`src/lib/native.ts`):
+
+- o pedido de destaque no painel do negócio (`SponsoredSection`);
+- o cartão de planos da barra lateral;
+- o cartão de destaques e a pergunta frequente sobre eles em `/para-negocios`;
+- em `/precos-e-reembolsos`, as secções de destaques, plano, pagamento e reembolso dos destaques.
+
+O site mantém tudo isto. A comissão sobre reservas de atividades (serviços físicos, App Store
+3.1.3(e)) continua visível na app.
+
 ## 6. Ordem
 
 1. Teste interno: Android pelo APK de debug ou pela faixa de teste interno da Play; iOS pelo TestFlight

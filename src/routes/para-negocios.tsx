@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useLang } from "@/contexts/LanguageContext";
 import { useBusinessCategories, useProvinces } from "@/hooks/useProvinces";
+import { useIsNativeApp } from "@/lib/native";
 import { SUPPORT_EMAIL } from "@/lib/app-info";
 import { fetchCurrentConfig, formatBp, formatCents } from "@/lib/commission";
 import { fetchFounderPlacesLeft, leadProblems, submitLead, type LeadProblem } from "@/lib/leads";
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/para-negocios")({
 
 function ForBusinessPage() {
   const { lang } = useLang();
+  const nativeApp = useIsNativeApp();
   const t = FOR_BUSINESS_TXT[lang];
   // The head is in Portuguese (default language); the tab title follows the chosen language.
   useEffect(() => {
@@ -94,7 +96,10 @@ function ForBusinessPage() {
           </div>
         </section>
 
-        <section className="grid gap-4 md:grid-cols-2" aria-label={t.freeTitle}>
+        <section
+          className={nativeApp ? "grid gap-4" : "grid gap-4 md:grid-cols-2"}
+          aria-label={t.freeTitle}
+        >
           <Card className="p-5 space-y-2 rounded-lg border-border shadow-none">
             <p className="eyebrow text-muted-foreground" aria-hidden="true">
               01
@@ -105,32 +110,34 @@ function ForBusinessPage() {
             </h2>
             <p className="text-sm">{t.freeBody}</p>
           </Card>
-          <Card className="p-5 space-y-2 rounded-lg border-border shadow-none">
-            <p className="eyebrow text-muted-foreground" aria-hidden="true">
-              02
-            </p>
-            <h2 className="flex items-center gap-2 text-lg">
-              <Megaphone className="size-5 text-primary" aria-hidden="true" />
-              {t.highlightsTitle}
-            </h2>
-            {cfg.data ? (
-              <p className="text-sm">
-                {t.highlightsBody(
-                  formatCents(cfg.data.highlightWeekCents, lang),
-                  formatCents(cfg.data.highlightMonthCents, lang),
-                )}
+          {!nativeApp && (
+            <Card className="p-5 space-y-2 rounded-lg border-border shadow-none">
+              <p className="eyebrow text-muted-foreground" aria-hidden="true">
+                02
               </p>
-            ) : (
-              <p className="text-sm text-muted-foreground" aria-busy={cfg.isLoading}>
-                …
-              </p>
-            )}
-          </Card>
+              <h2 className="flex items-center gap-2 text-lg">
+                <Megaphone className="size-5 text-primary" aria-hidden="true" />
+                {t.highlightsTitle}
+              </h2>
+              {cfg.data ? (
+                <p className="text-sm">
+                  {t.highlightsBody(
+                    formatCents(cfg.data.highlightWeekCents, lang),
+                    formatCents(cfg.data.highlightMonthCents, lang),
+                  )}
+                </p>
+              ) : (
+                <p className="text-sm text-muted-foreground" aria-busy={cfg.isLoading}>
+                  …
+                </p>
+              )}
+            </Card>
+          )}
         </section>
 
         <section className="space-y-3">
           <p className="eyebrow text-muted-foreground">
-            {lang === "pt" ? "03 / Comissão" : "03 / Commission"}
+            {`${nativeApp ? "02" : "03"} / ${lang === "pt" ? "Comissão" : "Commission"}`}
           </p>
           <h2 className="text-2xl">{t.commissionTitle}</h2>
           <p className="text-muted-foreground">{t.commissionBody}</p>
@@ -171,7 +178,7 @@ function ForBusinessPage() {
             {t.faqTitle}
           </h2>
           <div className="divide-y divide-border rounded-lg border border-border bg-card">
-            {t.faq.map((f) => (
+            {(nativeApp ? t.faq.filter((f) => !("paid" in f)) : t.faq).map((f) => (
               <details key={f.q} className="group p-4">
                 <summary className="cursor-pointer font-semibold">{f.q}</summary>
                 <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>

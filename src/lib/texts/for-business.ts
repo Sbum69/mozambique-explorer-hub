@@ -41,6 +41,7 @@ export const FOR_BUSINESS_TXT = {
         a: "Preço (pode ser grátis), capacidade, pelo menos um horário, local, uma fotografia, título em inglês, descrição em português e em inglês, e um contacto do negócio. O painel mostra o que falta.",
       },
       {
+        paid: true,
         q: "O que é um destaque?",
         a: "Um cartão com a etiqueta Patrocinado, por uma semana ou um mês. Não muda a ordem dos outros resultados. O Rovuma GO confirma o pedido e o pagamento antes de o ativar.",
       },
@@ -150,6 +151,7 @@ export const FOR_BUSINESS_TXT = {
         a: "Price (it can be free), capacity, at least one schedule, location, a photo, an English title, a description in Portuguese and in English, and a business contact. The dashboard shows what is missing.",
       },
       {
+        paid: true,
         q: "What is a highlight?",
         a: "A card with the Sponsored label for one week or one month. It does not change the order of other results. Rovuma GO confirms the request and the payment before it goes live.",
       },

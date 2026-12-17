@@ -8,6 +8,8 @@
  * proof check; photos: the file picker, which the app turns into the native camera or gallery).
  */
 
+import { useSyncExternalStore } from "react";
+
 type CapacitorGlobal = { isNativePlatform?: () => boolean; getPlatform?: () => string };
 
 /** True inside the iOS/Android app, false in any browser (and on the server). */
@@ -15,6 +17,18 @@ export function isNativeApp(): boolean {
   if (typeof window === "undefined") return false;
   const cap = (window as unknown as { Capacitor?: CapacitorGlobal }).Capacitor;
   return cap?.isNativePlatform?.() === true;
+}
+
+const noSubscribe = () => () => {};
+
+/**
+ * isNativeApp() for rendering: false on the server and during hydration (so the HTML matches), then
+ * the real value. Used to hide what the stores do not allow in the app: paying for highlights or
+ * plans outside Apple/Google billing (App Store 3.1.1, Google Play Payments policy). The website
+ * keeps them.
+ */
+export function useIsNativeApp(): boolean {
+  return useSyncExternalStore(noSubscribe, isNativeApp, () => false);
 }
 
 export function nativePlatform(): "ios" | "android" | "web" {

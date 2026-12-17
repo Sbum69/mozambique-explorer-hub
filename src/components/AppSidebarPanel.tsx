@@ -35,6 +35,7 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAuthGate } from "@/contexts/AuthGateContext";
 import { useLang } from "@/contexts/LanguageContext";
+import { useIsNativeApp } from "@/lib/native";
 import { SETTINGS_TXT } from "@/lib/page-texts";
 
 interface NavItem {
@@ -139,6 +140,7 @@ const SECTIONS: { title: { pt: string; en: string }; items: NavItem[] }[] = [
 export function AppSidebarPanel({ close }: { close: () => void }) {
   const { user, logout, isAuthenticated } = useAuth();
   const { lang } = useLang();
+  const nativeApp = useIsNativeApp();
   const navigate = useNavigate();
   const { requireAccount } = useAuthGate();
   const currentPath = useRouterState({ select: (s) => s.location.pathname });
@@ -285,7 +287,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
         <SupportSection lang={lang} onNavigate={close} />
 
         {/* Premium card */}
-        {SHOW_PLANS && user && user.role !== "guest" && (
+        {SHOW_PLANS && !nativeApp && user && user.role !== "guest" && (
           <div className="rounded-lg border border-border bg-card p-4">
             <div className="flex items-center gap-2 mb-2">
               <Crown className="size-5" />
