@@ -2,6 +2,8 @@ Fonts in this folder:
 - Archivo: Copyright 2019 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 - Instrument Serif: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
 - JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+- League Spartan: Copyright 2020 The League Spartan Project Authors (https://github.com/theleagueof/league-spartan)
+- Montserrat: Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
 
 All are licensed under the SIL Open Font License, Version 1.1 (text below).
 

@@ -205,7 +205,20 @@
   text-transform: uppercase;
 }
 
-/* Expanded display face (echoes the EKAYA wordmark). */
+/* Rovuma GO lockup only (BrandLogo): League Spartan for the name, Montserrat for the subtitle.
+   Both load after the first paint (public/fonts/fonts.css); BrandLogo fixes the text width, so the
+   fallback never shifts the layout. Not for running text or page titles. */
+@utility font-brand {
+  font-family: "League Spartan", "Archivo", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+@utility font-brand-sub {
+  font-family: "Montserrat", "Archivo", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.18em;
+}
+
+/* Expanded display face (the app's titles). */
 @utility font-expanded {
   font-family: var(--font-display);
   font-weight: 800;
@@ -365,11 +378,11 @@
 }
 
 /* Home action bar (HomeCta): the floating helpers (assistant, storage notice) move above it. */
-html[data-home-cta="on"] .ekaya-float {
+html[data-home-cta="on"] .brand-float {
   translate: 0 calc(-1 * (72px + env(safe-area-inset-bottom)));
 }
 @media (min-width: 768px) {
-  html[data-home-cta="on"] .ekaya-float {
+  html[data-home-cta="on"] .brand-float {
     translate: 0 -96px;
   }
 }
