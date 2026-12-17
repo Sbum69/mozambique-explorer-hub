@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 
 import config, { APP_URL } from "../../capacitor.config";
@@ -16,6 +18,7 @@ import {
   locateErrorText,
   locateFailure,
   nativePlatform,
+  useIsNativeApp,
 } from "./native";
 
 const g = globalThis as unknown as { window?: unknown };
@@ -159,5 +162,27 @@ describe("well-known app link files", () => {
       { "/": "/lovable/*", exclude: true },
       { "/": "*" },
     ]);
+  });
+});
+
+describe("paid business features in the app (App Store 3.1.1, Google Play Payments)", () => {
+  it("renders the website version on the server, even if the page later runs in the app", () => {
+    g.window = { Capacitor: { isNativePlatform: () => true } };
+    function Probe() {
+      return createElement("span", null, useIsNativeApp() ? "app" : "web");
+    }
+    expect(renderToString(createElement(Probe))).toBe("<span>web</span>");
+  });
+
+  it("hides the highlight request, plans and highlight payments behind the hook", () => {
+    const uses = (file: string) => readFileSync(file, "utf8").includes("useIsNativeApp()");
+    for (const file of [
+      "src/components/BusinessManagement.tsx",
+      "src/components/AppSidebarPanel.tsx",
+      "src/routes/para-negocios.tsx",
+      "src/routes/precos-e-reembolsos.tsx",
+    ]) {
+      expect(uses(file), file).toBe(true);
+    }
   });
 });

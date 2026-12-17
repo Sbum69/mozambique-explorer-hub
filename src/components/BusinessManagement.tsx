@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useIsNativeApp } from "@/lib/native";
 import { activityMetrics } from "@/lib/business-dashboard";
 import { useServerFn } from "@tanstack/react-start";
 import { Calendar, Edit, Plus, Save, RefreshCw, Trash2, Image as ImageIcon } from "lucide-react";
@@ -101,6 +102,7 @@ const statusText = (status: string, pt: boolean) =>
 
 export function BusinessManagement() {
   const { lang } = useLang();
+  const nativeApp = useIsNativeApp();
   const pt = lang === "pt";
   const fetchData = useServerFn(getBusinessManagement);
   const [data, setData] = useState<Management | null>(null);
@@ -280,16 +282,18 @@ export function BusinessManagement() {
         businessId={business.id}
         examplePriceMzn={Number(activities.find((a) => Number(a.price_mzn) > 0)?.price_mzn ?? 1000)}
       />
-      <Suspense fallback={null}>
-        <SponsoredSection
-          businessId={business.id}
-          approved={business.status === "approved"}
-          activities={activities.map((a) => ({
-            id: a.id,
-            title: pt ? a.title_pt : (a.title_en ?? a.title_pt),
-          }))}
-        />
-      </Suspense>
+      {!nativeApp && (
+        <Suspense fallback={null}>
+          <SponsoredSection
+            businessId={business.id}
+            approved={business.status === "approved"}
+            activities={activities.map((a) => ({
+              id: a.id,
+              title: pt ? a.title_pt : (a.title_en ?? a.title_pt),
+            }))}
+          />
+        </Suspense>
+      )}
       <section id="business-ready" className="space-y-3 scroll-mt-24">
         <div className="flex justify-between gap-3 flex-wrap items-center">
           <div>

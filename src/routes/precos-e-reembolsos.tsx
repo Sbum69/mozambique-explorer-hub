@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useLang } from "@/contexts/LanguageContext";
+import { useIsNativeApp } from "@/lib/native";
 import { SUPPORT_EMAIL } from "@/lib/app-info";
 import { fetchCurrentConfig, formatBp, formatCents } from "@/lib/commission";
 import { PRICING_TXT } from "@/lib/pricing-texts";
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/precos-e-reembolsos")({
 /** Prices, payment, cancellation and refunds for businesses. Figures come from the commercial settings. */
 function PricingPage() {
   const { lang } = useLang();
+  const nativeApp = useIsNativeApp();
   const t = PRICING_TXT[lang];
   useEffect(() => {
     document.title = t.metaTitle;
@@ -107,20 +109,22 @@ function PricingPage() {
               <p>{t.commissionBody}</p>
               <CommissionCard />
             </section>
-            <section
-              className="space-y-2 border-t border-border pt-6"
-              aria-labelledby="pr-highlights"
-            >
-              <h2 id="pr-highlights" className="text-xl">
-                {t.highlightsTitle}
-              </h2>
-              <p>
-                {t.highlightsBody(
-                  formatCents(c.highlightWeekCents, lang),
-                  formatCents(c.highlightMonthCents, lang),
-                )}
-              </p>
-            </section>
+            {!nativeApp && (
+              <section
+                className="space-y-2 border-t border-border pt-6"
+                aria-labelledby="pr-highlights"
+              >
+                <h2 id="pr-highlights" className="text-xl">
+                  {t.highlightsTitle}
+                </h2>
+                <p>
+                  {t.highlightsBody(
+                    formatCents(c.highlightWeekCents, lang),
+                    formatCents(c.highlightMonthCents, lang),
+                  )}
+                </p>
+              </section>
+            )}
             {c.founderCap > 0 && (
               <section
                 className="space-y-2 border-t border-border pt-6"
@@ -139,34 +143,40 @@ function PricingPage() {
                 </p>
               </section>
             )}
-            <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-plan">
-              <h2 id="pr-plan" className="text-xl">
-                {t.planTitle}
-              </h2>
-              <p>{t.planBody(formatCents(c.planMonthCents, lang))}</p>
-            </section>
+            {!nativeApp && (
+              <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-plan">
+                <h2 id="pr-plan" className="text-xl">
+                  {t.planTitle}
+                </h2>
+                <p>{t.planBody(formatCents(c.planMonthCents, lang))}</p>
+              </section>
+            )}
           </>
         )}
 
-        <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-pay">
-          <h2 id="pr-pay" className="text-xl">
-            {t.payTitle}
-          </h2>
-          <ul className="list-disc pl-5 space-y-1">
-            {t.payBody.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </section>
+        {!nativeApp && (
+          <>
+            <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-pay">
+              <h2 id="pr-pay" className="text-xl">
+                {t.payTitle}
+              </h2>
+              <ul className="list-disc pl-5 space-y-1">
+                {t.payBody.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </section>
 
-        <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-refund">
-          <h2 id="pr-refund" className="text-xl">
-            {t.refundTitle}
-          </h2>
-          <p>{t.refundBefore}</p>
-          <p>{t.refundAfter}</p>
-          <p>{t.refundAdmin}</p>
-        </section>
+            <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-refund">
+              <h2 id="pr-refund" className="text-xl">
+                {t.refundTitle}
+              </h2>
+              <p>{t.refundBefore}</p>
+              <p>{t.refundAfter}</p>
+              <p>{t.refundAdmin}</p>
+            </section>
+          </>
+        )}
 
         <section className="space-y-2 border-t border-border pt-6" aria-labelledby="pr-deadline">
           <h2 id="pr-deadline" className="text-xl">
