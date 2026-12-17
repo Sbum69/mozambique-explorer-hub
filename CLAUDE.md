@@ -15,7 +15,7 @@ As regras de domínio detalhadas (pontos, roteiros, negócios, reservas, comunid
 | Camada        | Tecnologia                                                                                    |
 | ------------- | --------------------------------------------------------------------------------------------- |
 | Framework     | TanStack Start (SSR) + TanStack Router (rotas por ficheiro) + React 19                        |
-| Build / dev   | Vite 7 via `@lovable.dev/vite-tanstack-config` (já inclui plugins — ver `vite.config.ts`)     |
+| Build / dev   | Vite 7, config explícita em `vite.config.ts` (o pacote da Lovable só dentro da Lovable, A1)   |
 | Deploy target | Cloudflare Workers (`wrangler.jsonc`, `nodejs_compat`)                                        |
 | Dados         | Supabase (Postgres + Auth + Storage + RPCs), `@supabase/supabase-js` v2                       |
 | Estado remoto | TanStack Query (um `QueryClient` por router, criado em `src/router.tsx`)                      |

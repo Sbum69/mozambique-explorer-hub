@@ -32,17 +32,17 @@ or an offline cache; do not rely on the app being available offline.
 
 ## Technology
 
-| Area                  | Technology                                     |
-| --------------------- | ---------------------------------------------- |
-| Framework             | React 19, TanStack Start, TanStack Router      |
-| Build and development | Vite 7, `@lovable.dev/vite-tanstack-config`    |
-| Language              | TypeScript, strict mode                        |
-| Styling and UI        | Tailwind CSS 4, Radix UI, shadcn/ui components |
-| Remote data           | Supabase (Postgres, Auth, Storage, and RPCs)   |
-| Server state          | TanStack Query                                 |
-| Maps                  | Leaflet and React Leaflet                      |
-| Forms                 | React Hook Form and Zod                        |
-| Tests and quality     | Vitest, ESLint 9, Prettier                     |
+| Area                  | Technology                                        |
+| --------------------- | ------------------------------------------------- |
+| Framework             | React 19, TanStack Start, TanStack Router         |
+| Build and development | Vite 7 with an explicit config (`vite.config.ts`) |
+| Language              | TypeScript, strict mode                           |
+| Styling and UI        | Tailwind CSS 4, Radix UI, shadcn/ui components    |
+| Remote data           | Supabase (Postgres, Auth, Storage, and RPCs)      |
+| Server state          | TanStack Query                                    |
+| Maps                  | Leaflet and React Leaflet                         |
+| Forms                 | React Hook Form and Zod                           |
+| Tests and quality     | Vitest, ESLint 9, Prettier                        |
 
 The project is moving off Lovable in phases (code, hosting and email, database): see
 [docs/LEAVE-LOVABLE.md](docs/LEAVE-LOVABLE.md).
