@@ -22,14 +22,62 @@ Lovable pode deixar de funcionar (já não se edita por lá).
 | A5    | `drizzle.config.ts` lê `DATABASE_URL` (o nome antigo `LOVABLE_DB_MIGRATION_URL` continua a funcionar)                                                                                                                     | `leave-lovable/fase-a`          |
 | A7    | Os endereços da Lovable ficam numa só lista: `CSP_SOURCES.lovable` (`src/lib/security-headers.ts`). `isPrivateHost` (`src/lib/app-url.ts`) continua a recusar hosts de pré-visualização como destino de emails            | `leave-lovable/fase-a`          |
 | A8    | Este documento, `CLAUDE.md` e `README.md`                                                                                                                                                                                 | `leave-lovable/fase-a`          |
-| A1    | Config de build explícita em vez de `@lovable.dev/vite-tanstack-config`. PR à parte e o último, com a prova de que o build e a publicação pela Lovable continuam iguais e os passos para reverter                         | `leave-lovable/a1-build-config` |
+| A1    | Config de build explícita fora da Lovable; dentro do build da Lovable continua o pacote dela. PR à parte e o último, com a prova e os passos para reverter (abaixo)                                                       | `leave-lovable/a1-build-config` |
 
 Ficam de propósito para a fase B:
 
 - o nome do Worker em `wrangler.jsonc` (`tanstack-start-app`), porque a publicação pela Lovable pode
   depender dele;
 - a rota `/lovable/email/auth/webhook` e o `@lovable.dev/email-js`, enquanto o hook de email do
-  Supabase apontar para ela.
+  Supabase apontar para ela;
+- o `@lovable.dev/vite-tanstack-config`, que o build dentro da Lovable continua a usar (ver A1).
+
+### A1. Config de build
+
+`vite.config.ts` tem dois caminhos:
+
+- **Dentro do build da Lovable** (`LOVABLE_SANDBOX=1` ou `DEV_SERVER__PROJECT_PATH`, variáveis que só os
+  ambientes da Lovable definem): usa o `@lovable.dev/vite-tanstack-config` com as mesmas opções de
+  antes. Nesse ambiente o pacote faz coisas próprias da publicação da Lovable (saída em `dist/`, preset
+  do Worker, ajuste do `wrangler.json`, pré-render), e copiá-las seria frágil. O que a Lovable publica
+  não muda.
+- **Em todos os outros sítios** (local, CI e o nosso deploy na fase B): uma config explícita, sem a
+  Lovable, com o que o pacote fazia fora da Lovable. Ficam de fora as ferramentas de desenvolvimento
+  do editor da Lovable (injeção de fontes, overlays de erro, proxy de assets, HMR gate).
+
+Prova (2026-12-17, antes do PR):
+
+| Verificação                                                                           | Resultado                                                                                                                                  |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ruído: dois builds com a config antiga                                                | 595 de 597 ficheiros iguais byte a byte; diferem `nitro.json` e `server/index.mjs` (datas de build)                                        |
+| Build normal (`.output/`): config antiga contra a nova                                | 595 iguais; os mesmos 2 ficheiros. Sem as datas e sem a ordem do manifesto de assets (249 entradas), iguais                                |
+| Build da Lovable simulado (`LOVABLE_SANDBOX=1`, `dist/`): config antiga contra a nova | 595 iguais; os mesmos 2 ficheiros                                                                                                          |
+| `routeTree.gen.ts`                                                                    | Igual                                                                                                                                      |
+| Worker do build novo (`wrangler dev`)                                                 | Páginas públicas 200 com título e `h1` do servidor; 404 em rota inexistente; CSP aplicada; webhook Stripe 404 com os pagamentos desligados |
+| `bun run dev`                                                                         | Arranca na porta 8080 e responde com SSR                                                                                                   |
+
+A simulação local não reproduz tudo o que a Lovable faz ao publicar (por exemplo, se usa o preset
+`lovable-fetch-bundle`). Mas, nesse ambiente, a config nova chama o mesmo pacote com as mesmas opções,
+por isso o resultado é o mesmo que hoje.
+
+#### Reverter, se a publicação pela Lovable falhar
+
+1. Na Lovable, voltar à versão publicada anterior (histórico de versões do projeto), para o site
+   voltar ao ar de imediato.
+2. No GitHub, reverter o merge do PR `leave-lovable/a1-build-config` (botão **Revert** no PR, ou
+   `git revert -m 1 <merge>` num branch novo e PR). Repõe o `vite.config.ts` anterior e tira o
+   `lightningcss` das devDependencies. Não há mais nada a desfazer: o A1 não mexe na BD, nas rotas
+   nem nos secrets.
+3. Depois de o revert entrar na `main`, publicar outra vez pela Lovable.
+4. Guardar o log do build que falhou (a Lovable mostra-o na publicação) para perceber a causa antes de
+   tentar outra vez.
+
+### A9 (proposta, não feita): pacotes vindos do mirror da Lovable
+
+O `bun.lock` vai buscar 220 pacotes ao mirror npm da Lovable
+(`europe-west4-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache`). Hoje está aberto, mas se fechar a
+instalação falha. A correção é regenerar o lockfile a partir do registo npm público, com as mesmas
+versões e os mesmos hashes de integridade, num PR só para isso. Fica à espera de aprovação.
 
 ## Fase B: alojamento e emails (só com aprovação, depois da fase A estável em produção)
 
