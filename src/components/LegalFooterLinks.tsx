@@ -3,10 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { FeedbackButton } from "@/components/FeedbackDialog";
 import { useLang } from "@/contexts/LanguageContext";
 import { APP_VERSION, LEGAL_ENTITY, SUPPORT_EMAIL } from "@/lib/app-info";
-import { FOR_BUSINESS_TXT, LEGAL_TXT } from "@/lib/page-texts";
+import { ACCOUNT_DELETION_TXT, FOR_BUSINESS_TXT, LEGAL_TXT } from "@/lib/page-texts";
 import { cn } from "@/lib/utils";
 
-/** Footer: For businesses, prices, Terms, Privacy, Credits, version and who provides the service. */
+/** Footer: For businesses, prices, Terms, Privacy, account deletion, Credits, version and who provides the service. */
 export function LegalFooterLinks({
   className,
   onNavigate,
@@ -38,6 +38,11 @@ export function LegalFooterLinks({
         <li>
           <Link to="/privacy" className={link} onClick={onNavigate}>
             {t.privacy}
+          </Link>
+        </li>
+        <li>
+          <Link to="/apagar-conta" className={link} onClick={onNavigate}>
+            {ACCOUNT_DELETION_TXT[lang].title}
           </Link>
         </li>
         <li>
