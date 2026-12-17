@@ -70,7 +70,7 @@ EKAYA_FIXES.md, roadmap.md  # Histórico de correções e estado dos blocos
 - **Browser / SSR (anon + sessão do utilizador, sujeito a RLS):**
   `import { supabase } from "@/integrations/supabase/client"` — proxy lazy tipado com `Database`.
   Lê `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` (fallback `SUPABASE_URL` /
-  `SUPABASE_PUBLISHABLE_KEY` no servidor). Sessão em `localStorage` (ou broker de preview do Lovable).
+  `SUPABASE_PUBLISHABLE_KEY` no servidor). Sessão em `localStorage`.
 - **Server functions autenticadas:** `createServerFn(...).middleware([requireSupabaseAuth])`
   (`auth-middleware.ts`) dá `context.supabase` com o token do utilizador (RLS ativo) e `context.userId`.
   O token é anexado pelo `attachSupabaseAuth` registado em `src/start.ts`.
@@ -78,8 +78,9 @@ EKAYA_FIXES.md, roadmap.md  # Histórico de correções e estado dos blocos
   `dashboard.functions.ts`, `platform-users.functions.ts`.
 - **Admin (service role, ignora RLS):** `supabaseAdmin` em `client.server.ts` — só em código de
   servidor, importado dinamicamente dentro do handler. Nunca no bundle do cliente.
-- Ficheiros em `src/integrations/supabase/` são gerados (`client*.ts`, `types.ts`, `auth-*.ts`) —
-  não editar nem regenerar sem pedido.
+- `src/integrations/supabase/types.ts` é gerado: não editar nem regenerar sem pedido (ver §3). Os
+  clientes (`client*.ts`, `auth-*.ts`) foram gerados pela Lovable e são mantidos no repositório desde a
+  saída da Lovable (`docs/LEAVE-LOVABLE.md`): só se mudam com pedido.
 
 ### Tabelas, vistas, RPCs e buckets usados
 
@@ -208,6 +209,9 @@ Se um pedido disser "só AUDIT", não alterar código.
 
 - Base de dados do Rovuma GO: projeto Lovable `0109a201-22dc-464d-bb9c-58c103bd551a` (conector Lovable,
   `query_database`). O conector Supabase não tem acesso a este projeto.
+- Saída da Lovable por fases (código, alojamento e emails, BD): `docs/LEAVE-LOVABLE.md`. Os modelos de
+  email do Supabase (`supabase/auth-templates/`) são gerados por
+  `scripts/email/export-supabase-templates.ts`: mudar o modelo React e voltar a gerar.
 - **Leituras** são livres. **Qualquer escrita** (migração, dados, contas) exige mostrar o SQL e
   esperar aprovação explícita; aprovar um bloco não aprova o seguinte.
 - Migrações novas: `drizzle/migrations/NNNN_nome.sql` + entrada em `meta/_journal.json` +

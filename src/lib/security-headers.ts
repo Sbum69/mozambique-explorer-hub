@@ -14,7 +14,10 @@ export const CSP_SOURCES = {
   ],
   /** APIs called from the browser. Weather (MET Norway) is fetched by the server; no routing API. */
   apis: [] as string[],
-  /** The Lovable editor shows the app inside its own page (preview) and brokers the session. */
+  /**
+   * The Lovable editor shows the app inside its own page (preview). The only Lovable hosts in the
+   * code: they leave in phase C of docs/LEAVE-LOVABLE.md.
+   */
   lovable: ["https://lovable.dev", "https://*.lovable.dev", "https://*.lovable.app"],
 };
 
