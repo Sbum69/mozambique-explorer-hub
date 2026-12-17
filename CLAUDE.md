@@ -209,6 +209,9 @@ Se um pedido disser "só AUDIT", não alterar código.
 
 - Base de dados do Rovuma GO: projeto Lovable `0109a201-22dc-464d-bb9c-58c103bd551a` (conector Lovable,
   `query_database`). O conector Supabase não tem acesso a este projeto.
+- Saída da Lovable por fases (código, alojamento e emails, BD): `docs/LEAVE-LOVABLE.md`. Os modelos de
+  email do Supabase (`supabase/auth-templates/`) são gerados por
+  `scripts/email/export-supabase-templates.ts`: mudar o modelo React e voltar a gerar.
 - **Leituras** são livres. **Qualquer escrita** (migração, dados, contas) exige mostrar o SQL e
   esperar aprovação explícita; aprovar um bloco não aprova o seguinte.
 - Migrações novas: `drizzle/migrations/NNNN_nome.sql` + entrada em `meta/_journal.json` +
