@@ -123,7 +123,7 @@ continua igual ao descrito pelos documentos.
 
 ### P1 — Qualidade de engenharia e manutenção
 
-1. **Documentação divergente.** O [roadmap](../roadmap.md), [docs/SECURITY.md](./SECURITY.md),[docs/security/REVISAO.md](./security/REVISAO.md) e [docs/LAUNCH.md](./LAUNCH.md) não têm todos a mesma data  ou estado. Por exemplo, alguns trechos de segurança ainda descrevem Zod 3 ou 2FA como pendente, enquanto `package.json` e documentos mais recentes descrevem Zod 4 e 2FA implementado. Manter um estado canónico e atualizar os documentos antigos.
+1. **Documentação divergente.** O [roadmap](../roadmap.md), [docs/SECURITY.md](./SECURITY.md),[docs/security/REVISAO.md](./security/REVISAO.md) e [docs/LAUNCH.md](./LAUNCH.md) não têm todos a mesma data ou estado. Por exemplo, alguns trechos de segurança ainda descrevem Zod 3 ou 2FA como pendente, enquanto `package.json` e documentos mais recentes descrevem Zod 4 e 2FA implementado. Manter um estado canónico e atualizar os documentos antigos.
 2. **Ambiente versionado.** `.env` consta entre os ficheiros rastreados pelo Git e contém nomes de variáveis Supabase. Os nomes encontrados são de URL/identificadores/chaves publicáveis, mas um `.env` rastreado cria risco de futuras adições de segredos. Confirmar os valores sem os copiar para issues, relatórios ou mensagens; migrar para `.env.example` com placeholders e retirar o `.env` do controlo de versões através de PR. Se alguma chave secreta tiver sido publicada, rodá-la.
 3. **Configuração GitHub.** O repositório tem CI e Dependabot, mas os ficheiros rastreados não incluem `CODEOWNERS`, templates de issue/PR ou `CONTRIBUTING.md`. A proteção de branch é uma configuração externa e não pode ser verificada pelo checkout local. Confirmar e exigir checks, revisão e bloqueio de force-push na `main`.
 4. **Ramos remotos acumulados.** Rever cada branch remoto com o respetivo autor/PR antes de o integrar ou apagar. Não usar apenas “parece antigo” como critério de eliminação.
@@ -197,6 +197,7 @@ Uma tarefa está concluída quando:
 - Não partilhar um branch de trabalho entre pessoas nem fazer force-push num branch que outra pessoa esteja a usar.
 - Criar `dev` uma vez, apontando para o commit atual de `main`, e publicar o branch no remoto. Nas definições do GitHub, proteger ambos os branches: exigir PR, pelo menos uma aprovação de alguém que não seja o autor, checks de CI obrigatórios e conversas resolvidas; bloquear force-push e eliminação. Confirmar estas regras nas definições do repositório, pois não são verificáveis apenas pelos ficheiros locais.
 - Se `dev` ainda não existir, criá-lo a partir da `main` atualizada e publicá-lo:
+
   ```sh
   git switch main
   git pull --ff-only origin main
@@ -240,7 +241,7 @@ git push -u origin feat/142-business-onboarding
 5. Após aprovação, um maintainer integra em `dev` pelo método acordado (squash merge é adequado para PRs de trabalho). Não fazer deploy ou alterações remotas por causa de um PR sem a autorização requerida.
 6. Apagar o branch de trabalho depois da integração, verificar o resultado em `dev` e fechar a Issue quando os critérios de conclusão estiverem satisfeitos.
 
-O [guia de revisão existente](./security/REVISAO.md) diz que Sheldon faz a revisão final antes do merge e que agentes não fazem merge. Se Sheldon continuar como maintainer, deve fazer a revisão final conforme esse guia; a aprovação obrigatória continua a ser de alguém que não seja o autor. 
+O [guia de revisão existente](./security/REVISAO.md) diz que Sheldon faz a revisão final antes do merge e que agentes não fazem merge. Se Sheldon continuar como maintainer, deve fazer a revisão final conforme esse guia; a aprovação obrigatória continua a ser de alguém que não seja o autor.
 A decisão humana de merge e a restrição de um agente não devem ser confundidas.
 
 ### Release semanal: `dev` para `main`
