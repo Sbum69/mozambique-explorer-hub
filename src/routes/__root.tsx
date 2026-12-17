@@ -64,34 +64,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "EKAYA — Turismo comunitário em Moçambique" },
+        { title: "Rovuma GO — Turismo comunitário em Moçambique" },
         {
           name: "description",
           content:
             "Descobre Moçambique de forma autêntica. Conecta-te a comunidades locais, cria roteiros personalizados e gera impacto positivo em cada viagem.",
         },
-        { property: "og:title", content: "EKAYA" },
+        { property: "og:title", content: "Rovuma GO" },
         {
           property: "og:description",
           content: "Hub de turismo comunitário inteligente para Moçambique.",
         },
         { property: "og:type", content: "website" },
-        { property: "og:site_name", content: "EKAYA" },
+        { property: "og:site_name", content: "Rovuma GO" },
         { property: "og:image", content: OG_IMAGE },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: "EKAYA — Descobre Moçambique" },
+        { property: "og:image:alt", content: "Rovuma GO — Explore Mozambique" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:image", content: OG_IMAGE },
-        // Deep green of the logo (BRAND_COLORS.deep), literal so brand.ts stays out of the main chunk.
+        // App action colour (--primary, light theme); changes with the palette, not with the logo.
         { name: "theme-color", content: "#0E4B3B" },
         ...(canonical ? [{ property: "og:url", content: canonical }] : []),
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        // Icons from the "Coração do Índico" logo (public/); none of them blocks the first paint.
-        { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
-        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        // Rovuma GO icons (public/, built by scripts/brand/generate-icons.ts); none blocks the first paint.
+        { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+        { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "manifest", href: "/site.webmanifest" },
         ...(canonical ? [{ rel: "canonical", href: canonical }] : []),

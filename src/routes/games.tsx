@@ -76,12 +76,12 @@ const PhotoChallengeCapture = lazy(() =>
 export const Route = createFileRoute("/games")({
   head: () => ({
     meta: [
-      { title: "Jogos & Desafios — EKAYA" },
+      { title: "Jogos & Desafios — Rovuma GO" },
       {
         name: "description",
         content: "Joga, ganha pontos e desbloqueia selos pela tua viagem em Moçambique.",
       },
-      { property: "og:title", content: "Jogos & Desafios — EKAYA" },
+      { property: "og:title", content: "Jogos & Desafios — Rovuma GO" },
       {
         property: "og:description",
         content: "Joga, ganha pontos e desbloqueia selos pela tua viagem em Moçambique.",
@@ -1062,7 +1062,7 @@ function GameDetailModal({
               {task.share && (
                 <ShareTask
                   title={game.title}
-                  text={`Estou a fazer o desafio "${game.title}" na EKAYA!`}
+                  text={`Estou a fazer o desafio "${game.title}" na Rovuma GO!`}
                   done={shared}
                   onDone={() => setShared(true)}
                 />

@@ -2,8 +2,8 @@
 
 ## Reportar uma vulnerabilidade
 
-Se encontraste uma falha de segurança no EKAYA Explore, **não abras uma issue pública**. Escreve para
-**sheldonesmad@gmail.com** com o assunto `EKAYA — segurança` e inclui:
+Se encontraste uma falha de segurança no Rovuma GO, **não abras uma issue pública**. Escreve para
+**sheldonesmad@gmail.com** com o assunto `Rovuma GO — segurança` e inclui:
 
 - o que encontraste e onde (página, pedido, função);
 - os passos para reproduzir;
@@ -21,7 +21,7 @@ O que fazemos:
 ## Reporting a vulnerability
 
 Please **do not open a public issue**. Email **sheldonesmad@gmail.com** with the subject
-`EKAYA — security`, describing:
+`Rovuma GO — security`, describing:
 
 - the issue;
 - the steps to reproduce;

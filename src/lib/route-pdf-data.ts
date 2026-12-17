@@ -202,7 +202,7 @@ export function buildRoutePdfData(route: ItineraryRoute, o: RoutePdfOptions): Ro
 
   return {
     lang,
-    fileName: `ekaya-${slug(title)}-${route.code.toLowerCase()}.pdf`,
+    fileName: `rovumago-${slug(title)}-${route.code.toLowerCase()}.pdf`,
     cover: {
       title,
       subtitle: routeSubtitle(route, lang),

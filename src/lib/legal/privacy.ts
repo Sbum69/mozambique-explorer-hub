@@ -1,5 +1,5 @@
 import type { Lang } from "@/contexts/LanguageContext";
-import { SUPPORT_EMAIL } from "@/lib/app-info";
+import { LEGAL_ENTITY, LEGAL_SUPPORT_EMAIL } from "@/lib/app-info";
 import { entityLines, type LegalDoc } from "@/lib/legal/doc";
 
 /** Privacy Policy — draft, subject to legal review. Lists only the processing the app does today. */
@@ -16,7 +16,7 @@ function privacyPt(): LegalDoc {
         heading: "1. Responsável pelo tratamento",
         blocks: [
           entityLines("pt"),
-          "Esta política aplica-se à aplicação EKAYA Explore. Segue a lei de Moçambique e, para quem está na União Europeia, o Regulamento Geral sobre a Proteção de Dados (RGPD).",
+          `Esta política aplica-se à aplicação ${LEGAL_ENTITY.product}. Segue a lei de Moçambique e, para quem está na União Europeia, o Regulamento Geral sobre a Proteção de Dados (RGPD).`,
         ],
       },
       {
@@ -24,7 +24,7 @@ function privacyPt(): LegalDoc {
         heading: "2. Que dados recolhemos",
         blocks: [
           [
-            "Conta: email, nome de utilizador, nome a mostrar e, se quiseres, foto de perfil e telefone. A palavra-passe é guardada cifrada pelo serviço de autenticação; o EKAYA nunca a vê.",
+            `Conta: email, nome de utilizador, nome a mostrar e, se quiseres, foto de perfil e telefone. A palavra-passe é guardada cifrada pelo serviço de autenticação; o ${LEGAL_ENTITY.name} nunca a vê.`,
             "Preferências: províncias, interesses e outras escolhas de viagem, e as notificações que silenciaste.",
             "Reservas: nome, telefone, email, notas, data, horário e número de pessoas.",
             "Atividade: favoritos, roteiros e o seu progresso, respostas e provas dos jogos, pontos e recompensas, publicações e fotos da comunidade, reações e denúncias.",
@@ -33,7 +33,7 @@ function privacyPt(): LegalDoc {
             "Aceitação destes documentos: versão e data em que aceitaste os Termos e esta Política.",
             "Dados técnicos: o alojamento regista dados de acesso (endereço IP, browser, páginas vistas) para segurança e estatísticas agregadas de visitas.",
             "Pedido de adesão (Para negócios): nome do negócio, província, categoria, o teu nome e contacto, se aceitas reservas e a mensagem que escreveres. Para limitar envios abusivos guardamos um código diário calculado a partir do endereço IP, que não permite recuperá-lo.",
-            "Destaques pagos por negócios: referência, datas, valor e o comprovativo de pagamento M-Pesa indicado ao EKAYA.",
+            `Destaques pagos por negócios: referência, datas, valor e o comprovativo de pagamento M-Pesa indicado ao ${LEGAL_ENTITY.name}.`,
             "Assistente de ajuda: as perguntas a que não soube responder são guardadas sem conta nem endereço IP, com emails e números escondidos; as avaliações (ajudou ou não) são anónimas.",
             "Erros técnicos da aplicação: página, mensagem de erro e versão da app, sem dados pessoais.",
           ],
@@ -64,10 +64,10 @@ function privacyPt(): LegalDoc {
             "Negócio da reserva: recebe o nome, o contacto, as notas e os detalhes da reserva que fizeste.",
             "Público: o que publicas na comunidade e nos roteiros públicos, com o teu nome a mostrar e a tua foto de perfil.",
             "Subcontratantes que tratam dados por nossa conta: Lovable (alojamento da aplicação e da base de dados), Supabase (base de dados, autenticação e ficheiros) e Cloudflare (rede e execução da aplicação, através do alojamento). Recebem os dados da conta e da atividade guardados na aplicação e os dados técnicos de acesso.",
-            "Serviços chamados pelo teu browser quando usas o mapa: OpenStreetMap ou, quando ativo, Esri/ArcGIS (mosaicos do mapa e imagens de satélite). Recebem o teu endereço IP e a área do mapa vista, não a tua conta. A previsão do tempo vem da MET Norway (Instituto Meteorológico da Noruega), pedida pelo servidor do EKAYA só com as coordenadas dos destinos: não recebe dados teus. As direções de um roteiro abrem no Google Maps ou no OpenStreetMap só quando carregas no botão; a partir daí aplicam-se as regras de privacidade desse serviço.",
+            `Serviços chamados pelo teu browser quando usas o mapa: OpenStreetMap ou, quando ativo, Esri/ArcGIS (mosaicos do mapa e imagens de satélite). Recebem o teu endereço IP e a área do mapa vista, não a tua conta. A previsão do tempo vem da MET Norway (Instituto Meteorológico da Noruega), pedida pelo servidor do ${LEGAL_ENTITY.name} só com as coordenadas dos destinos: não recebe dados teus. As direções de um roteiro abrem no Google Maps ou no OpenStreetMap só quando carregas no botão; a partir daí aplicam-se as regras de privacidade desse serviço.`,
           ],
-          "As fontes de letra e as imagens da aplicação são servidas pelo próprio EKAYA: não usamos Google Fonts nem bancos de imagens externos. Hoje não há fornecedor de pagamentos na aplicação: os destaques dos negócios pagam-se por M-Pesa, fora da aplicação.",
-          "Assistente de ajuda: responde de forma automática a partir das perguntas frequentes do EKAYA, sem inteligência artificial generativa. Se um dia passar a usar um fornecedor de inteligência artificial, este será indicado aqui antes de ser usado, com os dados que recebe (a pergunta, sem conta nem endereço IP), e o assistente passará a avisar que as respostas são geradas por IA e podem ter erros.",
+          `As fontes de letra e as imagens da aplicação são servidas pelo próprio ${LEGAL_ENTITY.name}: não usamos Google Fonts nem bancos de imagens externos. Hoje não há fornecedor de pagamentos na aplicação: os destaques dos negócios pagam-se por M-Pesa, fora da aplicação.`,
+          `Assistente de ajuda: responde de forma automática a partir das perguntas frequentes do ${LEGAL_ENTITY.name}, sem inteligência artificial generativa. Se um dia passar a usar um fornecedor de inteligência artificial, este será indicado aqui antes de ser usado, com os dados que recebe (a pergunta, sem conta nem endereço IP), e o assistente passará a avisar que as respostas são geradas por IA e podem ter erros.`,
         ],
       },
       {
@@ -127,7 +127,7 @@ function privacyPt(): LegalDoc {
             "Apagamento: Definições → Privacidade → Apagar conta.",
             "Oposição, limitação e retirada do consentimento: pelo email de contacto, ou no browser, no caso da localização.",
           ],
-          `Contacto para questões de privacidade: ${SUPPORT_EMAIL}. Respondemos no prazo de 30 dias a contar do pedido; se o pedido for complexo, avisamos-te dentro desse prazo e o prazo pode ser prolongado, no máximo, por mais 60 dias. Podemos pedir-te que confirmes a identidade antes de responder. Podes também apresentar queixa à autoridade de proteção de dados competente.`,
+          `Contacto para questões de privacidade: ${LEGAL_SUPPORT_EMAIL}. Respondemos no prazo de 30 dias a contar do pedido; se o pedido for complexo, avisamos-te dentro desse prazo e o prazo pode ser prolongado, no máximo, por mais 60 dias. Podemos pedir-te que confirmes a identidade antes de responder. Podes também apresentar queixa à autoridade de proteção de dados competente.`,
         ],
       },
       {
@@ -141,7 +141,7 @@ function privacyPt(): LegalDoc {
         id: "menores",
         heading: "9. Menores",
         blocks: [
-          "O EKAYA destina-se a maiores de 18 anos. Quem tiver menos de 18 anos só o pode usar com a autorização de quem tem a sua responsabilidade legal.",
+          `O ${LEGAL_ENTITY.name} destina-se a maiores de 18 anos. Quem tiver menos de 18 anos só o pode usar com a autorização de quem tem a sua responsabilidade legal.`,
         ],
       },
       {
@@ -201,7 +201,7 @@ function privacyEn(): LegalDoc {
         heading: "1. Data controller",
         blocks: [
           entityLines("en"),
-          "This policy applies to the EKAYA Explore app. It follows the law of Mozambique and, for people in the European Union, the General Data Protection Regulation (GDPR).",
+          `This policy applies to the ${LEGAL_ENTITY.product} app. It follows the law of Mozambique and, for people in the European Union, the General Data Protection Regulation (GDPR).`,
         ],
       },
       {
@@ -209,7 +209,7 @@ function privacyEn(): LegalDoc {
         heading: "2. What data we collect",
         blocks: [
           [
-            "Account: email, username, display name and, if you choose, a profile photo and phone number. Your password is stored encrypted by the authentication service; EKAYA never sees it.",
+            `Account: email, username, display name and, if you choose, a profile photo and phone number. Your password is stored encrypted by the authentication service; ${LEGAL_ENTITY.name} never sees it.`,
             "Preferences: provinces, interests and other travel choices, and the notifications you muted.",
             "Bookings: name, phone, email, notes, date, time and number of people.",
             "Activity: favourites, itineraries and their progress, game answers and proofs, points and rewards, community posts and photos, reactions and reports.",
@@ -218,7 +218,7 @@ function privacyEn(): LegalDoc {
             "Acceptance of these documents: the version and date on which you accepted the Terms and this Policy.",
             "Technical data: the hosting service logs access data (IP address, browser, pages viewed) for security and aggregated visit statistics.",
             "Request to join (For businesses): business name, province, category, your name and contact, whether you take bookings and the message you write. To limit abusive sending we keep a daily code computed from the IP address, which does not allow it to be recovered.",
-            "Highlights paid by businesses: reference, dates, amount and the M-Pesa payment proof given to EKAYA.",
+            `Highlights paid by businesses: reference, dates, amount and the M-Pesa payment proof given to ${LEGAL_ENTITY.name}.`,
             "Help assistant: questions it could not answer are kept without account or IP address, with emails and numbers hidden; ratings (helped or not) are anonymous.",
             "Technical errors in the app: page, error message and app version, without personal data.",
           ],
@@ -249,10 +249,10 @@ function privacyEn(): LegalDoc {
             "The business you book with: receives your name, contact, notes and the booking details.",
             "The public: what you post in the community and in public itineraries, with your display name and profile photo.",
             "Processors that handle data on our behalf: Lovable (app and database hosting), Supabase (database, authentication and files) and Cloudflare (network and running the app, through the hosting). They receive the account and activity data stored in the app and the technical access data.",
-            "Services your browser calls when you use the map: OpenStreetMap or, when enabled, Esri/ArcGIS (map tiles and satellite imagery). They receive your IP address and the map area viewed, not your account. The weather forecast comes from MET Norway (Norwegian Meteorological Institute), requested by the EKAYA server with the destination coordinates only: it receives no data about you. Itinerary directions open in Google Maps or OpenStreetMap only when you press the button; from then on, that service's privacy rules apply.",
+            `Services your browser calls when you use the map: OpenStreetMap or, when enabled, Esri/ArcGIS (map tiles and satellite imagery). They receive your IP address and the map area viewed, not your account. The weather forecast comes from MET Norway (Norwegian Meteorological Institute), requested by the ${LEGAL_ENTITY.name} server with the destination coordinates only: it receives no data about you. Itinerary directions open in Google Maps or OpenStreetMap only when you press the button; from then on, that service's privacy rules apply.`,
           ],
-          "The app's fonts and images are served by EKAYA itself: we do not use Google Fonts or external image banks. Today there is no payment provider in the app: business highlights are paid by M-Pesa, outside the app.",
-          "Help assistant: it answers automatically from the EKAYA frequently asked questions, without generative artificial intelligence. If it ever uses an artificial intelligence provider, that provider will be listed here before it is used, with the data it receives (the question, without account or IP address), and the assistant will warn that its answers are AI-generated and may contain mistakes.",
+          `The app's fonts and images are served by ${LEGAL_ENTITY.name} itself: we do not use Google Fonts or external image banks. Today there is no payment provider in the app: business highlights are paid by M-Pesa, outside the app.`,
+          `Help assistant: it answers automatically from the ${LEGAL_ENTITY.name} frequently asked questions, without generative artificial intelligence. If it ever uses an artificial intelligence provider, that provider will be listed here before it is used, with the data it receives (the question, without account or IP address), and the assistant will warn that its answers are AI-generated and may contain mistakes.`,
         ],
       },
       {
@@ -312,7 +312,7 @@ function privacyEn(): LegalDoc {
             "Erasure: Settings → Privacy → Delete account.",
             "Objection, restriction and withdrawal of consent: through the contact email, or in your browser for location.",
           ],
-          `Contact for privacy questions: ${SUPPORT_EMAIL}. We reply within 30 days of the request; if the request is complex, we tell you within that period and it may be extended by up to 60 more days. We may ask you to confirm your identity before replying. You can also complain to the competent data protection authority.`,
+          `Contact for privacy questions: ${LEGAL_SUPPORT_EMAIL}. We reply within 30 days of the request; if the request is complex, we tell you within that period and it may be extended by up to 60 more days. We may ask you to confirm your identity before replying. You can also complain to the competent data protection authority.`,
         ],
       },
       {
@@ -326,7 +326,7 @@ function privacyEn(): LegalDoc {
         id: "menores",
         heading: "9. Minors",
         blocks: [
-          "EKAYA is intended for people aged 18 or over. People under 18 may only use it with the permission of the person legally responsible for them.",
+          `${LEGAL_ENTITY.name} is intended for people aged 18 or over. People under 18 may only use it with the permission of the person legally responsible for them.`,
         ],
       },
       {

@@ -159,7 +159,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
               {isAdmin ? <Shield className="size-4" /> : <Map className="size-4" />}
             </div>
             <div>
-              <BrandLogo className="h-4" />
+              <BrandLogo className="h-7" />
               <p className="eyebrow mt-1 text-muted-foreground">
                 {lang === "pt" ? "Moçambique" : "Mozambique"}
               </p>

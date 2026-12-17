@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { EMAIL_COPY } from "./copy";
-import { EkayaEmail } from "./layout";
+import { BrandEmail } from "./layout";
 
 interface InviteEmailProps {
   siteName?: string;
@@ -12,7 +12,7 @@ interface InviteEmailProps {
 const c = EMAIL_COPY.invite;
 
 export const InviteEmail = ({ confirmationUrl }: InviteEmailProps) => (
-  <EkayaEmail
+  <BrandEmail
     preview={c.preview}
     pt={c.pt}
     en={c.en}

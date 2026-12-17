@@ -32,7 +32,7 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
           <div className="flex min-w-0 items-center gap-1">
             <BackButton fallback="auto" />
             <div className="ml-1 min-w-0">
-              <p className="eyebrow text-muted-foreground">EKAYA · LEGAL</p>
+              <p className="eyebrow text-muted-foreground">Rovuma GO · LEGAL</p>
               <h1 className="truncate font-expanded uppercase text-base sm:text-lg leading-tight">
                 {doc.title}
               </h1>

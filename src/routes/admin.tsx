@@ -114,15 +114,15 @@ export const Route = createFileRoute("/admin")({
   beforeLoad: () => requireAdmin(),
   head: () => ({
     meta: [
-      { title: "Painel de Administração — EKAYA" },
+      { title: "Painel de Administração — Rovuma GO" },
       {
         name: "description",
-        content: "Gestão de utilizadores, negócios e métricas globais da plataforma EKAYA.",
+        content: "Gestão de utilizadores, negócios e métricas globais da plataforma Rovuma GO.",
       },
-      { property: "og:title", content: "Painel de Administração — EKAYA" },
+      { property: "og:title", content: "Painel de Administração — Rovuma GO" },
       {
         property: "og:description",
-        content: "Gestão de utilizadores, negócios e métricas globais da plataforma EKAYA.",
+        content: "Gestão de utilizadores, negócios e métricas globais da plataforma Rovuma GO.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -281,7 +281,7 @@ function AdminPage() {
             </div>
             <div className="min-w-0">
               <p className="eyebrow text-muted-foreground truncate">
-                EKAYA · {pt ? "Sala de controlo" : "Control room"}
+                Rovuma GO · {pt ? "Sala de controlo" : "Control room"}
               </p>
               <h1 className="truncate text-base sm:text-lg font-expanded uppercase leading-tight">
                 {pt ? "Painel de Administração" : "Administration"}

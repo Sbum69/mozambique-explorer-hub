@@ -7,7 +7,7 @@ import { useLang } from "@/contexts/LanguageContext";
 import { CONTENT_TXT } from "@/lib/page-texts";
 
 /** Empty list with the invitation for local businesses to join. */
-export function JoinEkayaCard({ message }: { message: string }) {
+export function JoinRovumaCard({ message }: { message: string }) {
   const { lang } = useLang();
   const t = CONTENT_TXT[lang];
   return (

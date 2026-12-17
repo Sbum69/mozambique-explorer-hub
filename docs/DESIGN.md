@@ -1,4 +1,4 @@
-# Identidade visual do EKAYA Explore — "Expedição"
+# Identidade visual do Rovuma GO — "Expedição"
 
 Escolhida em 2/12/2026 (Modelo 1 do canvas de redesign: versão escura e versão clara). Substitui a
 DESIGN-1 "Capulana e Índico". Ideia: cartografia moderna de Moçambique + interface de dados precisa +
@@ -63,12 +63,20 @@ servidas pelo próprio site (`public/fonts`, OFL, só latin), carregadas depois 
   rejeitada em `destructive`, cancelada e não compareceu neutras — sempre com texto.
 - Títulos de secção: rótulo `eyebrow` por cima ("01 / DESTINOS") + título display.
 - Fotografias com crédito visível (`PhotoCredit`); sem foto real, estado vazio com textura.
-- Logótipo "Coração do Índico" (`BrandLogo`, desenho em `src/lib/brand.ts`, ficheiros em `public/`):
-  EKAYA em formas, o último A sem barra com um coração verde `#009739`, amarelo `#FCD116` e vermelho
-  `#D21034`. Letras verde profundo `#0E4B3B` em fundo claro e areia `#F4EEE2` em fundo escuro, com
-  contorno branco fino no coração. Estas cores são só do logótipo e dos ícones; a paleta da app não
-  muda. Sem bandeira nem emblema. Em espaços estreitos, só o A com o coração (`mark`). Para mudar o
-  desenho: editar `brand.ts` e voltar a gerar os ficheiros (o `brand.test.ts` confirma que coincidem).
+- Logótipo **Rovuma GO** (12/2026, substitui o "Coração do Índico" do EKAYA): ícone redondo (sol
+  vermelho, rio turquesa, dunas laranja, mapa de Moçambique em verde-escuro, aro vermelho) + nome
+  "ROVUMA GO" em League Spartan Bold (GO em âmbar `#E0A030`) + subtítulo "EXPLORE MOZAMBIQUE" em
+  Montserrat. Componente `BrandLogo`: o ícone é um WebP (`public/brand/mark-192.webp`), o nome é
+  texto SVG com largura fixa (`textLength`), na cor do texto do tema (preto no claro, branco no
+  escuro), como os dois ficheiros do designer. `mark` = só o ícone (menos de 375/390 px); `onDark` =
+  sobre fotografia; `tagline` = com o subtítulo (rodapé, entrar, registo).
+- As fontes League Spartan e Montserrat são **só do logótipo** (`font-brand`, `font-brand-sub`),
+  nunca de títulos ou texto corrido; carregam depois da primeira pintura como as outras.
+- Ficheiros de origem em `brand/source/` (PNG do designer; **ainda não há vetor**, ver
+  `docs/REBRAND.md`). Ícones, Open Graph e logótipo do email gerados por
+  `bun scripts/brand/generate-icons.ts` (o `brand.test.ts` confirma tamanhos e manifest).
+- As cores do logótipo estão em `src/lib/brand.ts` e são só da marca. A paleta da app só muda com a
+  proposta da secção 6, depois de aprovada.
 
 ## 5. Ordem de aplicação
 
@@ -79,3 +87,45 @@ servidas pelo próprio site (`public/fonts`, OFL, só latin), carregadas depois 
 5. Painel do negócio → admin → login, registo, definições.
 
 Em cada passo: axe com 0 violações nos dois temas, PT/EN, larguras 320–1440 px sem cortes.
+
+## 6. Proposta de paleta Rovuma GO (12/2026) — NÃO APLICADA
+
+Cores extraídas do logótipo (agrupamento de píxeis do ícone 1024 px):
+
+| Cor do logótipo        | Hex       | Onde aparece             |
+| ---------------------- | --------- | ------------------------ |
+| Sol (vermelho)         | `#C6062B` | sol e aro                |
+| Rio (turquesa)         | `#048B8D` | rio, tom médio           |
+| Rio profundo           | `#046365` | rio, sombra              |
+| Rio claro              | `#1CA5AA` | rio, reflexos            |
+| Mapa (verde-escuro)    | `#03413E` | mapa de Moçambique       |
+| Duna (amarelo-laranja) | `#F9A302` | dunas                    |
+| Duna clara             | `#FBCC5C` | reflexos das dunas       |
+| Areia                  | `#F4EEE2` | fundo do ícone           |
+| Âmbar (GO e estrela)   | `#E0A030` | logótipo completo        |
+| Noite                  | `#0B1512` | fundo do logótipo escuro |
+
+A areia e a noite **já são** os fundos atuais da app (`--background` claro e escuro): a base fica.
+Proposta (ficheiro `docs/brand/palette-proposal.css`; capturas com `bun scripts/qa/shots.ts
+--css=docs/brand/palette-proposal.css`):
+
+| Token           | Claro atual → proposto                    | Escuro atual → proposto               | Contraste (proposto)                              |
+| --------------- | ----------------------------------------- | ------------------------------------- | ------------------------------------------------- |
+| `--primary`     | `#0E4B3B` Mangal → `#046365` Rio profundo | `#3FC1B0` Lagoa → `#2DB8B5` Rio claro | claro 6,1 (fundo) · 5,4 (muted); escuro 6,6 · 5,6 |
+| `--secondary`   | `#0E6E63` → `#03413E` Mapa                | `#7FB89A` (igual)                     | claro 9,9; escuro 8,2                             |
+| `--warning`     | `#F2B544` Caju → `#F9A302` Duna           | `#F2B544` → `#FBCC5C` Duna clara      | texto tinta por cima: 9,1 · 12,3                  |
+| `--destructive` | `#B3261E` → `#C6062B` Sol                 | `#FF7A6B` → `#FF6F7D`                 | claro 5,3 (fundo) · 5,7 (cartão); escuro 6,9      |
+| `--attention`   | `#B8441F` Brasa (igual)                   | `#F0643C` (igual)                     | 4,7 · 5,8                                         |
+| restantes       | iguais                                    | iguais                                | —                                                 |
+
+Notas da proposta:
+
+- **Uma cor de ação** continua: o rio do logótipo (profundo no claro, claro no escuro). O verde do
+  mapa passa a segunda cor (rotas), longe do verde de "confirmado" (`--success` não muda).
+- **Brasa fica** para pendentes: o vermelho do sol vai para erro/apagar, para "pendente" não parecer
+  erro. Os dois vermelhos distinguem-se também pelo texto e pelo ícone (estados nunca só por cor).
+- A Duna, como preenchimento, tem 1,8:1 contra a areia, igual ao Caju atual: só se usa com texto
+  tinta por cima e contorno de 1 px; nunca como único indicador.
+- `theme-color` (head e manifest) passa a `#046365` com a aprovação.
+- Para aplicar: copiar os valores para `:root` e `.dark` em `src/styles.css`, atualizar a tabela da
+  secção 1 e correr `scripts/qa/contrast.ts` (0 violações nos dois temas).

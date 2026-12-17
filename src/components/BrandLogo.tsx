@@ -1,53 +1,83 @@
-import {
-  BRAND_COLORS,
-  LOGO_HEART,
-  LOGO_LAST_A,
-  LOGO_LETTERS,
-  LOGO_LOBES,
-  LOGO_VIEWBOX,
-  MARK_VIEWBOX,
-} from "@/lib/brand";
+import { BRAND_COLORS, BRAND_MARK_SRC } from "@/lib/brand";
+import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand-domain";
 import { cn } from "@/lib/utils";
 
 type Props = {
   className?: string;
-  /** Only the last A with the heart (narrow spaces). */
+  /** Only the round icon (narrow spaces). */
   mark?: boolean;
   /** Always the dark-background version (over photos), whatever the theme. */
   onDark?: boolean;
+  /** Adds the subtitle "Explore Mozambique" under the name (footer, sign-in). */
+  tagline?: boolean;
 };
 
 /**
- * "Coração do Índico" logo, inline (no extra request). Letters in deep green on light backgrounds
- * and sand on dark ones; on dark the heart gains a thin white outline. Size it with a height class.
+ * Rovuma GO logo: the round icon (raster, public/brand/mark-192.webp, from the designer's PNG) and the
+ * name in League Spartan Bold, drawn in SVG so it scales with the height class. "ROVUMA" takes the
+ * theme's text colour (black on sand, white on the night background, like the two logo files);
+ * "GO" keeps the logo's amber in both themes. textLength fixes the width, so the fallback font shown
+ * before League Spartan loads never changes the layout.
  */
-export function BrandLogo({ className, mark = false, onDark = false }: Props) {
-  const letters = onDark ? "fill-[#F4EEE2]" : "fill-[#0E4B3B] dark:fill-[#F4EEE2]";
+export function BrandLogo({ className, mark = false, onDark = false, tagline = false }: Props) {
+  const name = onDark ? "fill-white" : "fill-foreground";
+  if (mark)
+    return (
+      <img
+        src={BRAND_MARK_SRC}
+        alt={BRAND_NAME}
+        width={192}
+        height={192}
+        decoding="async"
+        className={cn("block aspect-square w-auto shrink-0", className)}
+      />
+    );
   return (
     <svg
-      viewBox={mark ? MARK_VIEWBOX : LOGO_VIEWBOX}
+      viewBox={tagline ? "0 0 450 100" : "0 0 446 100"}
       role="img"
-      aria-label="EKAYA"
-      className={cn("block shrink-0", mark ? "aspect-square" : "aspect-[413/100]", className)}
+      aria-label={tagline ? `${BRAND_NAME} — ${BRAND_TAGLINE}` : BRAND_NAME}
+      className={cn("block shrink-0", tagline ? "aspect-[450/100]" : "aspect-[446/100]", className)}
     >
-      {!mark && <path d={LOGO_LETTERS} fillRule="evenodd" className={letters} />}
-      <path d={LOGO_LAST_A} className={letters} />
-      <path
-        d={LOGO_HEART}
-        fill="none"
-        stroke="#fff"
-        strokeWidth={2.4}
-        strokeLinejoin="round"
-        className={onDark ? undefined : "hidden dark:inline"}
-      />
-      <path d={LOGO_HEART} fill={BRAND_COLORS.red} />
-      <circle cx={LOGO_LOBES.left} cy={LOGO_LOBES.cy} r={LOGO_LOBES.r} fill={BRAND_COLORS.green} />
-      <circle
-        cx={LOGO_LOBES.right}
-        cy={LOGO_LOBES.cy}
-        r={LOGO_LOBES.r}
-        fill={BRAND_COLORS.yellow}
-      />
+      <image href={BRAND_MARK_SRC} x="0" y="0" width="100" height="100" />
+      {tagline ? (
+        <>
+          <text
+            x="118"
+            y="52"
+            textLength="314"
+            lengthAdjust="spacingAndGlyphs"
+            className={cn("font-brand", name)}
+            fontSize="46"
+            fontWeight="700"
+          >
+            ROVUMA <tspan fill={BRAND_COLORS.amber}>GO</tspan>
+          </text>
+          <rect x="118" y="63" width="332" height="1" fill={BRAND_COLORS.rule} />
+          <text
+            x="118"
+            y="87"
+            textLength="290"
+            lengthAdjust="spacingAndGlyphs"
+            className={cn("font-brand-sub", name)}
+            fontSize="17"
+          >
+            EXPLORE MOZAMBIQUE
+          </text>
+        </>
+      ) : (
+        <text
+          x="116"
+          y="69"
+          textLength="330"
+          lengthAdjust="spacingAndGlyphs"
+          className={cn("font-brand", name)}
+          fontSize="54"
+          fontWeight="700"
+        >
+          ROVUMA <tspan fill={BRAND_COLORS.amber}>GO</tspan>
+        </text>
+      )}
     </svg>
   );
 }

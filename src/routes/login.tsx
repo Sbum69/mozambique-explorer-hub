@@ -28,12 +28,12 @@ export const Route = createFileRoute("/login")({
   },
   head: () => ({
     meta: [
-      { title: "Entrar — EKAYA" },
-      { name: "description", content: "Acede à tua conta EKAYA e descobre Moçambique." },
-      { property: "og:title", content: "Entrar — EKAYA" },
+      { title: "Entrar — Rovuma GO" },
+      { name: "description", content: "Acede à tua conta Rovuma GO e descobre Moçambique." },
+      { property: "og:title", content: "Entrar — Rovuma GO" },
       {
         property: "og:description",
-        content: "Acede à tua conta EKAYA e descobre Moçambique.",
+        content: "Acede à tua conta Rovuma GO e descobre Moçambique.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -88,7 +88,7 @@ function LoginPage() {
         <PhotoCredit photo={HERO_PHOTO} />
         <div className="relative h-full flex flex-col justify-between p-12 text-white">
           <div className="flex h-9 items-center">
-            <BrandLogo onDark className="h-8" />
+            <BrandLogo onDark tagline className="h-10" />
           </div>
           <div>
             <h1 className="font-expanded uppercase text-5xl leading-[0.95] max-w-md">
@@ -116,10 +116,10 @@ function LoginPage() {
         >
           <div className="mb-8">
             <div className="flex h-12 items-center">
-              <BrandLogo className="h-8" />
+              <BrandLogo tagline className="h-10" />
             </div>
             <p className="eyebrow mt-6 text-primary">
-              EKAYA · {lang === "pt" ? "Entrar" : "Sign in"}
+              Rovuma GO · {lang === "pt" ? "Entrar" : "Sign in"}
             </p>
             <h2 className="mt-2 font-expanded uppercase text-3xl leading-[0.95]">
               {t("welcomeBack")}

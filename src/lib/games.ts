@@ -289,7 +289,7 @@ export const BADGES: BadgeDef[] = [
   },
   {
     id: "s4",
-    name: { pt: "EKAYA Master", en: "EKAYA Master" },
+    name: { pt: "Rovuma GO Master", en: "Rovuma GO Master" },
     requirement: {
       pt: "1 roteiro concluído com todas as provas",
       en: "1 route completed with every proof",

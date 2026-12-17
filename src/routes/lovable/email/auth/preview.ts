@@ -7,10 +7,12 @@ import { MagicLinkEmail } from "@/lib/email-templates/magic-link";
 import { RecoveryEmail } from "@/lib/email-templates/recovery";
 import { EmailChangeEmail } from "@/lib/email-templates/email-change";
 import { ReauthenticationEmail } from "@/lib/email-templates/reauthentication";
+import { BRAND_NAME, CANONICAL_HOST } from "@/lib/brand-domain";
 
 // Configuration
-const SITE_NAME = "EKAYA";
-const ROOT_DOMAIN = "exploreekaya.com";
+const SITE_NAME = BRAND_NAME;
+// Follows BRAND_DOMAIN_LIVE (exploreekaya.com now, rovumago.com after the switch).
+const ROOT_DOMAIN = CANONICAL_HOST;
 
 // Sample data for preview mode ONLY (not used in actual email sending).
 // URLs are baked in at scaffold time from the project's real data.

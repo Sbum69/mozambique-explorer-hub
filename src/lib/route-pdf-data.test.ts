@@ -165,7 +165,7 @@ describe("itinerary PDF data (only real data)", () => {
   it("never invents: unknown season says 'to be confirmed', no photo without a credit", () => {
     const d = buildRoutePdfData(route(), { lang: "en", now, supportEmail: "apoio@example.org" });
     expect(d.info[0]).toBe("Recommended season: to be confirmed");
-    expect(d.info).toContain("EKAYA support: apoio@example.org");
+    expect(d.info).toContain("Rovuma GO support: apoio@example.org");
     expect(d.cover.image).toBeNull();
     expect(d.cover.credit).toBeNull();
     expect(d.cover.title).toBe("Cultural Maputo");
@@ -188,7 +188,7 @@ describe("itinerary PDF data (only real data)", () => {
 
   it("file name is safe and carries the code", () => {
     expect(buildRoutePdfData(route(), { lang: "pt", now }).fileName).toBe(
-      "ekaya-maputo-cultural-ek-map002.pdf",
+      "rovumago-maputo-cultural-ek-map002.pdf",
     );
   });
 

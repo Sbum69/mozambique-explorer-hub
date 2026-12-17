@@ -18,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { interestIcon } from "@/lib/interest-icons";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CANONICAL_HOST } from "@/lib/brand-domain";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { LegalFooterLinks } from "@/components/LegalFooterLinks";
 import { CONTENT_TXT, PHOTOS_TXT } from "@/lib/page-texts";
@@ -271,7 +272,7 @@ export function HomePage() {
             <div className="flex min-w-0 items-center ml-1 h-9">
               {/* Below 390px only the A with the heart, as before (the name used to hide there). */}
               <BrandLogo onDark mark className="h-8 min-[390px]:hidden" />
-              <BrandLogo onDark className="hidden h-6 min-[390px]:block" />
+              <BrandLogo onDark className="hidden h-7 min-[390px]:block" />
             </div>
           </div>
           {/* Phones: tighter spacing, logo without the wordmark below 390px; the second action stays in the side menu. */}
@@ -525,7 +526,7 @@ export function HomePage() {
           <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-20 sm:px-10 lg:flex-row lg:items-center lg:gap-16 lg:py-24">
             <div className="flex flex-col gap-6 lg:w-[38%] lg:shrink-0">
               <p className="eyebrow text-primary">
-                {pt ? "02 / Passaporte EKAYA" : "02 / EKAYA passport"}
+                {pt ? "02 / Passaporte Rovuma GO" : "02 / Rovuma GO passport"}
               </p>
               <h2 id="home-passport" className="text-4xl sm:text-5xl lg:text-6xl">
                 {pt ? "Como funciona" : "How it works"}
@@ -857,7 +858,7 @@ export function HomePage() {
           </section>
         </div>
 
-        {/* ============ 05 / FOR BUSINESSES (contrast band; same texts as JoinEkayaCard) ============ */}
+        {/* ============ 05 / FOR BUSINESSES (contrast band; same texts as JoinRovumaCard) ============ */}
         <section className="bg-primary text-primary-foreground" aria-labelledby="home-business">
           <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-20 sm:px-10 md:flex-row md:items-center md:justify-between lg:py-24">
             <div className="flex items-start gap-5">
@@ -928,8 +929,8 @@ export function HomePage() {
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {pt
-                  ? "Muitos destinos em Moçambique têm internet limitada. As páginas do EKAYA são leves e as imagens comprimidas, para abrirem mesmo com pouca rede. A app ainda precisa de ligação à internet."
-                  : "Many destinations in Mozambique have limited internet. EKAYA pages are light and images compressed, so they open even on a weak connection. The app still needs an internet connection."}
+                  ? "Muitos destinos em Moçambique têm internet limitada. As páginas do Rovuma GO são leves e as imagens comprimidas, para abrirem mesmo com pouca rede. A app ainda precisa de ligação à internet."
+                  : "Many destinations in Mozambique have limited internet. Rovuma GO pages are light and images compressed, so they open even on a weak connection. The app still needs an internet connection."}
               </p>
             </div>
             <div className="bg-card p-6 sm:p-8">
@@ -956,8 +957,8 @@ export function HomePage() {
       <footer className="border-t border-border bg-background texture-topo">
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-16 pb-8 sm:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <BrandLogo className="h-8" />
-            <p className="eyebrow text-muted-foreground">exploreekaya.com</p>
+            <BrandLogo tagline className="h-12" />
+            <p className="eyebrow text-muted-foreground">{CANONICAL_HOST}</p>
           </div>
           <div className="rounded-md border border-border bg-background p-4">
             <LegalFooterLinks />

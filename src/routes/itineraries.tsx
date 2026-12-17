@@ -109,12 +109,12 @@ import { BackButton } from "@/components/BackButton";
 export const Route = createFileRoute("/itineraries")({
   head: () => ({
     meta: [
-      { title: "Roteiros — EKAYA" },
+      { title: "Roteiros — Rovuma GO" },
       {
         name: "description",
         content: "Explora, cria, partilha e importa roteiros de viagem por Moçambique.",
       },
-      { property: "og:title", content: "Roteiros — EKAYA" },
+      { property: "og:title", content: "Roteiros — Rovuma GO" },
       {
         property: "og:description",
         content: "Explora, cria, partilha e importa roteiros de viagem por Moçambique.",
@@ -339,7 +339,7 @@ function ItinerariesPage() {
       ? `${window.location.origin}/itinerary/${selectedRoute.id}`
       : "";
   const shareText = selectedRoute
-    ? `${selectedRoute.title} — ${lang === "pt" ? "Código" : "Code"}: ${selectedRoute.code} · EKAYA`
+    ? `${selectedRoute.title} — ${lang === "pt" ? "Código" : "Code"}: ${selectedRoute.code} · Rovuma GO`
     : "";
 
   const nativeShare = async () => {
@@ -432,8 +432,8 @@ function ItinerariesPage() {
             {routeGivesPassport(route) && (
               <p className="mb-3 w-fit -rotate-2 rounded-sm border-2 border-warning px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-foreground">
                 {lang === "pt"
-                  ? "Curado pelo EKAYA · dá pontos"
-                  : "Curated by EKAYA · earns points"}
+                  ? "Curado pelo Rovuma GO · dá pontos"
+                  : "Curated by Rovuma GO · earns points"}
               </p>
             )}
             {isMine(route) && route.isPublic && route.reviewStatus !== "approved" && (
@@ -1133,8 +1133,8 @@ function RouteFormModal({ open, editing, ownerId, onClose, onSaved }: FormProps)
           </DialogTitle>
           <DialogDescription>
             {lang === "pt"
-              ? "As paragens são escolhidas entre os destinos e experiências que existem no EKAYA."
-              : "Stops are picked from the destinations and experiences that exist in EKAYA."}
+              ? "As paragens são escolhidas entre os destinos e experiências que existem no Rovuma GO."
+              : "Stops are picked from the destinations and experiences that exist in Rovuma GO."}
           </DialogDescription>
         </DialogHeader>
 

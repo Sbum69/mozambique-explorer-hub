@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { EMAIL_COPY } from "./copy";
-import { EkayaEmail } from "./layout";
+import { BrandEmail } from "./layout";
 
 interface EmailChangeEmailProps {
   siteName?: string;
@@ -14,7 +14,7 @@ interface EmailChangeEmailProps {
 const c = EMAIL_COPY.email_change;
 
 export const EmailChangeEmail = ({ confirmationUrl }: EmailChangeEmailProps) => (
-  <EkayaEmail
+  <BrandEmail
     preview={c.preview}
     pt={c.pt}
     en={c.en}

@@ -11,13 +11,13 @@ export const Route = createFileRoute("/onboarding")({
   },
   head: () => ({
     meta: [
-      { title: "Personaliza a tua viagem — EKAYA" },
+      { title: "Personaliza a tua viagem — Rovuma GO" },
       {
         name: "description",
         content:
           "Escolhe a província, os dias disponíveis e os teus interesses para receber roteiros comunitários à tua medida.",
       },
-      { property: "og:title", content: "Personaliza a tua viagem — EKAYA" },
+      { property: "og:title", content: "Personaliza a tua viagem — Rovuma GO" },
       {
         property: "og:description",
         content:

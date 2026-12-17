@@ -64,16 +64,14 @@ describe("SEO: lastmod, detail pages and structured data", () => {
     );
   });
 
-  it("home carries Organization and WebSite JSON-LD with the EKAYA name", () => {
+  it("home carries Organization and WebSite JSON-LD with the Rovuma GO name", () => {
     const ld = JSON.parse(homeHead().scripts[1].children) as {
       "@type": string;
       name: string;
       alternateName: string[];
     }[];
     expect(ld.map((x) => x["@type"])).toEqual(["Organization", "WebSite"]);
-    expect(ld.every((x) => x.name === "EKAYA")).toBe(true);
-    expect(ld[1].alternateName).toEqual(
-      expect.arrayContaining(["exploreekaya", "Explore Ekaya", "Ekaya Moçambique"]),
-    );
+    expect(ld.every((x) => x.name === "Rovuma GO")).toBe(true);
+    expect(ld[1].alternateName).toEqual(expect.arrayContaining(["EKAYA", "exploreekaya"]));
   });
 });

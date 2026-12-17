@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { EMAIL_COPY } from "./copy";
-import { EkayaEmail } from "./layout";
+import { BrandEmail } from "./layout";
 
 interface MagicLinkEmailProps {
   siteName?: string;
@@ -11,7 +11,7 @@ interface MagicLinkEmailProps {
 const c = EMAIL_COPY.magiclink;
 
 export const MagicLinkEmail = ({ confirmationUrl }: MagicLinkEmailProps) => (
-  <EkayaEmail
+  <BrandEmail
     preview={c.preview}
     pt={c.pt}
     en={c.en}

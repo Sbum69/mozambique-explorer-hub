@@ -40,3 +40,21 @@
   font-display: swap;
   src: url("/fonts/jetbrains-mono-700.woff2") format("woff2");
 }
+
+/* Rovuma GO brand lockup only (BrandLogo): League Spartan Bold for the name, Montserrat for the
+   subtitle. Same late loading as the faces above, so they never delay the first paint. */
+@font-face {
+  font-family: "League Spartan";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/league-spartan-700-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/montserrat-400-latin.woff2") format("woff2");
+}

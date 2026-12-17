@@ -1,26 +1,42 @@
 import { HERO_AVIF_SRCSET } from "@/components/HeroImage";
+import {
+  BRAND_NAME,
+  BRAND_TAGLINE,
+  CANONICAL_ORIGIN,
+  LEGACY_BRAND_NAME,
+  LEGACY_HOST,
+} from "@/lib/brand-domain";
 import { MOTION_INIT_SCRIPT } from "@/lib/home-story-motion-gate";
 
 /**
  * Head of the public Home, shared by "/" (canonical) and "/home". Kept apart from the page
  * component so the route's critical chunk stays small.
  */
-const TITLE = "EKAYA — Explora Moçambique para além da superfície";
+const TITLE = "Rovuma GO — Explora Moçambique para além da superfície";
 const DESCRIPTION =
-  "Escolhe destino, dias e tipo de experiência. EKAYA recomenda roteiros, atividades e locais únicos em Moçambique.";
+  "Escolhe destino, dias e tipo de experiência. Rovuma GO recomenda roteiros, atividades e locais únicos em Moçambique.";
 
 /**
- * Structured data for search engines (Organization + WebSite). sameAs stays out until EKAYA has
- * social profiles with the same name (docs/SEO.md). Literal origin keeps app-info out of this chunk.
+ * Structured data for search engines (Organization + WebSite). sameAs stays out until Rovuma GO has
+ * social profiles with the same name (docs/SEO.md). brand-domain.ts has no imports, so app-info stays
+ * out of this chunk. alternateName keeps the former name (EKAYA) during the transition (docs/REBRAND.md).
  */
-const ORIGIN = "https://exploreekaya.com";
+const ORIGIN = CANONICAL_ORIGIN;
+const ALTERNATE_NAMES = [
+  LEGACY_BRAND_NAME,
+  "Rovuma GO Explore Mozambique",
+  "RovumaGO",
+  "Explore EKAYA",
+  LEGACY_HOST.replace(".com", ""),
+];
 const JSON_LD = JSON.stringify([
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${ORIGIN}/#organization`,
-    name: "EKAYA",
-    alternateName: ["Explore EKAYA", "exploreekaya", "EKAYA Moçambique"],
+    name: BRAND_NAME,
+    alternateName: ALTERNATE_NAMES,
+    slogan: BRAND_TAGLINE,
     url: ORIGIN,
     logo: `${ORIGIN}/icon-512.png`,
     description: "Turismo comunitário em Moçambique: destinos, roteiros e experiências locais.",
@@ -30,8 +46,8 @@ const JSON_LD = JSON.stringify([
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${ORIGIN}/#website`,
-    name: "EKAYA",
-    alternateName: ["exploreekaya", "Explore Ekaya", "Ekaya Moçambique"],
+    name: BRAND_NAME,
+    alternateName: ALTERNATE_NAMES,
     url: ORIGIN,
     inLanguage: ["pt", "en"],
     publisher: { "@id": `${ORIGIN}/#organization` },

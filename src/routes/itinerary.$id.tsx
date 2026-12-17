@@ -87,7 +87,7 @@ export const Route = createFileRoute("/itinerary/$id")({
     detailHead(
       loaderData,
       {
-        title: "Roteiro — EKAYA",
+        title: "Roteiro — Rovuma GO",
         description: "Segue o roteiro dia a dia com destinos e experiências reais de Moçambique.",
       },
       "article",

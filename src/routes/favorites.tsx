@@ -34,12 +34,12 @@ import { BackButton } from "@/components/BackButton";
 export const Route = createFileRoute("/favorites")({
   head: () => ({
     meta: [
-      { title: "Meus Favoritos — EKAYA" },
+      { title: "Meus Favoritos — Rovuma GO" },
       {
         name: "description",
         content: "Tudo o que guardaste para explorar depois em Moçambique.",
       },
-      { property: "og:title", content: "Meus Favoritos — EKAYA" },
+      { property: "og:title", content: "Meus Favoritos — Rovuma GO" },
       {
         property: "og:description",
         content: "Tudo o que guardaste para explorar depois em Moçambique.",
