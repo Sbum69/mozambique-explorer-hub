@@ -1,0 +1,4 @@
+/* Textos de permissão mostrados pelo iOS (Info.plist). Inglês em en.lproj. */
+"NSCameraUsageDescription" = "O Rovuma GO usa a câmara só quando escolhes tirar uma foto para uma publicação da comunidade, uma prova de jogo ou de roteiro, ou a tua foto de perfil.";
+"NSLocationWhenInUseUsageDescription" = "O Rovuma GO usa a tua localização só quando tocas em \"Minha localização\" ou verificas uma prova com foto, para te mostrar no mapa e medir a distância ao local. As tuas coordenadas não são guardadas.";
+"NSPhotoLibraryUsageDescription" = "O Rovuma GO abre as tuas fotos só quando escolhes uma para uma publicação da comunidade, uma prova de jogo ou de roteiro, ou a tua foto de perfil.";

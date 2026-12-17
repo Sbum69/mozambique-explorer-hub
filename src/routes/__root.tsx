@@ -20,6 +20,7 @@ import { MfaChallengeGate } from "@/components/MfaChallengeGate";
 import { AssistantLauncher } from "@/components/AssistantLauncher";
 import { StorageNoticeGate } from "@/components/StorageNoticeGate";
 import { installErrorLogger } from "@/lib/launch";
+import { startNativeShell } from "@/lib/native";
 import { CANONICAL_ORIGIN } from "@/lib/app-info";
 
 const OG_IMAGE = `${CANONICAL_ORIGIN}/og-image.png`;
@@ -126,6 +127,8 @@ function RootComponent() {
   useEffect(() => loadBrandFonts(), []);
   // Simple error monitoring in production (no personal data; see launch.ts).
   useEffect(() => installErrorLogger(), []);
+  // Inside the iOS/Android app only: links from emails open here (docs/LOJAS.md).
+  useEffect(() => startNativeShell(), []);
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>

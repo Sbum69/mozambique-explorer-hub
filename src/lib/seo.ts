@@ -19,6 +19,7 @@ export const PUBLIC_SITEMAP_PATHS = [
   "/impact",
   "/terms",
   "/privacy",
+  "/apagar-conta",
   "/creditos",
 ] as const;
 

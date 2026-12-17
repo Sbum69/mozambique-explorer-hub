@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useLang } from "@/contexts/LanguageContext";
+import { canShareNatively, shareLink } from "@/lib/native";
 
 /** Reusable share payload — news, events, and later activities/routes. */
 export interface SharePayload {
@@ -43,17 +44,16 @@ export function ShareButton({
   const { lang } = useLang();
   const [open, setOpen] = useState(false);
   const pt = lang === "pt";
-  const canNative = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const canNative = canShareNatively();
 
   const nativeShare = async () => {
-    try {
-      await navigator.share({ title: payload.title, text: buildText(payload), url: payload.url });
-      setOpen(false);
-      return true;
-    } catch (e) {
-      if (e instanceof DOMException && e.name === "AbortError") return true;
-      return false;
-    }
+    const outcome = await shareLink({
+      title: payload.title,
+      text: buildText(payload),
+      url: payload.url,
+    });
+    if (outcome === "shared") setOpen(false);
+    return outcome === "shared" || outcome === "cancelled";
   };
 
   const copy = async () => {

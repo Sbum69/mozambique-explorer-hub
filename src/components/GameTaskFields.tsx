@@ -16,6 +16,7 @@ import { SAMPLE_ITINERARIES, type Itinerary } from "@/data/itineraries";
 import { useLang } from "@/contexts/LanguageContext";
 import { CANONICAL_ORIGIN } from "@/lib/brand-domain";
 import { GAME_TASK_TXT } from "@/lib/page-texts";
+import { shareLink } from "@/lib/native";
 
 const FIELD =
   "w-full px-3 py-2 rounded-lg border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -292,8 +293,9 @@ export function ShareTask({
 
   const share = async () => {
     try {
-      if (navigator.share) await navigator.share({ title, text, url });
-      else await navigator.clipboard.writeText(`${text} ${url}`);
+      const outcome = await shareLink({ title, text, url });
+      if (outcome === "cancelled") return;
+      if (outcome !== "shared") await navigator.clipboard.writeText(`${text} ${url}`);
       onDone();
     } catch {
       /* utilizador cancelou */

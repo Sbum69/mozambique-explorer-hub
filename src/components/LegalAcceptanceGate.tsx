@@ -19,7 +19,7 @@ import { LEGAL_VERSIONS } from "@/lib/legal/versions";
 import { LEGAL_TXT } from "@/lib/page-texts";
 
 /** Pages that must stay readable while the prompt is pending. */
-const OPEN_PATHS = new Set(["/terms", "/privacy"]);
+const OPEN_PATHS = new Set(["/terms", "/privacy", "/apagar-conta"]);
 
 /** True when the signed-in person accepted the Terms and the Privacy Policy versions in force. */
 async function hasAcceptedCurrent(userId: string): Promise<boolean> {

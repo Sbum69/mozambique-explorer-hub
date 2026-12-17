@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rovuma GO</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4eee2;
+        --fg: #0b1512;
+        --muted: #4a5650;
+        --primary: #0e4b3b;
+        --on-primary: #f4eee2;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1512;
+          --fg: #eef2ec;
+          --muted: #a8b8af;
+          --primary: #3fc1b0;
+          --on-primary: #0b1512;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: system-ui, "Segoe UI", sans-serif;
+      }
+      main {
+        max-width: 22rem;
+        padding: 2rem 1.5rem;
+        text-align: left;
+      }
+      img {
+        width: 72px;
+        height: 72px;
+      }
+      h1 {
+        font-size: 1.375rem;
+        margin: 1rem 0 0.5rem;
+      }
+      p {
+        color: var(--muted);
+        line-height: 1.5;
+        margin: 0 0 0.75rem;
+      }
+      button {
+        margin-top: 0.75rem;
+        min-height: 44px;
+        padding: 0 1.25rem;
+        border: 0;
+        border-radius: 4px;
+        background: var(--primary);
+        color: var(--on-primary);
+        font: inherit;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="icon.png" alt="Rovuma GO" />
+      <h1 id="t">Sem ligação à internet</h1>
+      <p id="b">
+        O Rovuma GO precisa de internet para mostrar destinos, roteiros e reservas. Liga os dados ou
+        o Wi-Fi e tenta outra vez.
+      </p>
+      <button id="r" type="button">Tentar outra vez</button>
+    </main>
+    <script>
+      // English when the phone is not in Portuguese. Same texts as docs/LOJAS.md.
+      if (!/^pt/i.test(navigator.language || "")) {
+        document.documentElement.lang = "en";
+        document.getElementById("t").textContent = "No internet connection";
+        document.getElementById("b").textContent =
+          "Rovuma GO needs the internet to show destinations, itineraries and bookings. Turn on mobile data or Wi-Fi and try again.";
+        document.getElementById("r").textContent = "Try again";
+      }
+      document.getElementById("r").addEventListener("click", function () {
+        location.href = "https://exploreekaya.com/";
+      });
+    </script>
+  </body>
+</html>

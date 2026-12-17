@@ -25,6 +25,7 @@ describe("ADM-2B page texts exist in PT and EN", () => {
   it("covers every page dictionary", () => {
     expect(dictionaries.map(([n]) => n).sort()).toEqual(
       [
+        "ACCOUNT_DELETION_TXT",
         "ASSISTANT_TXT",
         "FEEDBACK_TXT",
         "AVAILABILITY_TXT",

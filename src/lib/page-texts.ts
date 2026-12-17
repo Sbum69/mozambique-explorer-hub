@@ -27,3 +27,4 @@ export { AVAILABILITY_TXT } from "./texts/availability";
 export { REWARD_TERMS_TXT } from "./texts/reward-terms";
 export { REWARD_CODES_TXT, REWARD_MEDIA_TXT } from "./texts/reward-codes";
 export { FEEDBACK_TXT } from "./texts/feedback";
+export { ACCOUNT_DELETION_TXT } from "./texts/account-deletion";

@@ -3,6 +3,8 @@
  * these helpers mirror its rules for display and tests, and the tourist's coordinates are only
  * sent to that RPC — never stored.
  */
+import { locateDevice } from "@/lib/native";
+
 export const PROOF_RADIUS_M = 300;
 export const PROOF_MAX_ACCURACY_M = 200;
 const EARTH_RADIUS_M = 6371000;
@@ -38,21 +40,13 @@ export function proofLocationVerdict(
   return distanceMeters(target, [position.lat, position.lng]) <= PROOF_RADIUS_M;
 }
 
-/** Asks the browser for a high-accuracy position; resolves null when refused or unavailable. */
-export function requestPreciseLocation(timeoutMs = 15000): Promise<PreciseLocation | null> {
-  return new Promise((resolve) => {
-    if (typeof navigator === "undefined" || !navigator.geolocation) return resolve(null);
-    navigator.geolocation.getCurrentPosition(
-      (pos) =>
-        resolve({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
-          accuracy: pos.coords.accuracy,
-        }),
-      () => resolve(null),
-      { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 0 },
-    );
-  });
+/**
+ * Asks for a high-accuracy position (native location in the app, the browser's elsewhere); resolves
+ * null when refused or unavailable.
+ */
+export async function requestPreciseLocation(timeoutMs = 15000): Promise<PreciseLocation | null> {
+  const r = await locateDevice(timeoutMs);
+  return r.ok ? { lat: r.lat, lng: r.lng, accuracy: r.accuracy } : null;
 }
 
 export type ProofReviewStatus = "verified" | "pending" | "approved" | "rejected";
