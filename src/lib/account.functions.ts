@@ -183,3 +183,80 @@ export const deleteMyAccount = createServerFn({ method: "POST" })
       storageIncomplete: report.failed.length > 0,
     };
   });
+
+async function requireAdminCaller(context: {
+  supabase: {
+    rpc: (
+      fn: "has_role",
+      args: { _user_id: string; _role: "admin" },
+    ) => PromiseLike<{ data: unknown; error: unknown }>;
+  };
+  userId: string;
+}) {
+  // has_role also requires the admin's 2FA session (aal2, migration 0050).
+  const { data, error } = await context.supabase.rpc("has_role", {
+    _user_id: context.userId,
+    _role: "admin",
+  });
+  if (error || data !== true) throw new Error("Forbidden");
+}
+
+async function leftoverFiles() {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { listLeftoverFiles } = await import("./account-deletion");
+  const files = await listLeftoverFiles(supabaseAdmin.storage, async (ids) => {
+    const { data, error } = await supabaseAdmin
+      .from("profiles")
+      .select("id, deleted_at")
+      .in("id", ids);
+    if (error) throw new Error("PROFILES_FAILED");
+    const alive = new Set((data ?? []).filter((p) => !p.deleted_at).map((p) => p.id));
+    return new Set(ids.filter((id) => !alive.has(id)));
+  });
+  return { supabaseAdmin, files };
+}
+
+/** Admin → Launch status: files of deleted accounts still in Storage (nothing is removed here). */
+export const listDeletedAccountFiles = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await requireAdminCaller(context);
+    return (await leftoverFiles()).files;
+  });
+
+/**
+ * Removes the files the admin saw in the list. Only those still belonging to a deleted account are
+ * removed (the list is checked again on the server), so nothing else can be deleted through here.
+ */
+export const removeDeletedAccountFiles = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => {
+    const files = (input as { files?: unknown } | null)?.files;
+    if (!Array.isArray(files) || files.length > 1000) throw new Error("INVALID_INPUT");
+    return {
+      files: files.map((f) => {
+        const { bucket, path } = (f ?? {}) as { bucket?: unknown; path?: unknown };
+        if (typeof bucket !== "string" || typeof path !== "string")
+          throw new Error("INVALID_INPUT");
+        return { bucket, path };
+      }),
+    };
+  })
+  .handler(async ({ context, data }) => {
+    await requireAdminCaller(context);
+    const { supabaseAdmin, files } = await leftoverFiles();
+    const current = new Set(files.map((f) => `${f.bucket}/${f.path}`));
+    const byBucket = new Map<string, string[]>();
+    for (const f of data.files) {
+      if (!current.has(`${f.bucket}/${f.path}`)) continue;
+      byBucket.set(f.bucket, [...(byBucket.get(f.bucket) ?? []), f.path]);
+    }
+    const removed: string[] = [];
+    const failed: string[] = [];
+    for (const [bucket, paths] of byBucket) {
+      const { error } = await supabaseAdmin.storage.from(bucket).remove(paths);
+      if (error) failed.push(...paths.map((p) => `${bucket}/${p}`));
+      else removed.push(...paths.map((p) => `${bucket}/${p}`));
+    }
+    return { removed, failed, skipped: data.files.length - removed.length - failed.length };
+  });

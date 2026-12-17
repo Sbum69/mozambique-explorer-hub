@@ -179,7 +179,8 @@ Aplicação:
 - Ficheiros de contas apagadas: desde `fix/delete-account-storage`, `deleteMyAccount` apaga os
   ficheiros pessoais logo a seguir a `delete_my_account`. Ficam os ficheiros de contas apagadas antes
   desta versão e os de um apagamento em que o Storage falhou (registado no log do Worker como
-  `delete_account_storage_failed`): limpeza pontual a decidir.
+  `delete_account_storage_failed`): o admin vê-os e apaga-os em Admin → Estado do lançamento →
+  Ficheiros de contas apagadas (`AdminDeletedFiles`, só apaga o que ainda é de uma conta apagada).
 
 - `zod`: já na versão 4 (`^4.6.6`); o aviso alto de memória do zod 3 está resolvido.
 - `businesses`: `owner_id` e `rejection_reason` deixaram de ser visíveis ao `anon` (0075, aplicada
