@@ -27,6 +27,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationsBell } from "@/components/NotificationsBell";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { AppSidebar } from "@/components/AppSidebar";
 import { type Destination } from "@/lib/destinations";
 import { loadDestinationsForRoute, useDestinations } from "@/hooks/useDestinations";
@@ -218,7 +219,16 @@ function MapPage() {
   const showDetails = (d: Destination) => {
     setSelected(d);
     setDirectionsOpen(false);
-    setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    setTimeout(
+      () =>
+        detailRef.current?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        }),
+      50,
+    );
   };
 
   const openDirections = (d: Destination) => {
@@ -232,7 +242,16 @@ function MapPage() {
       return;
     }
     setDirectionsOpen(true);
-    setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    setTimeout(
+      () =>
+        detailRef.current?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        }),
+      50,
+    );
   };
 
   const toggleVisit = async (d: Destination) => {
@@ -278,12 +297,13 @@ function MapPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-40 border-b bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-1">
             <AppSidebar />
             <BackButton fallback="auto" showLabel />
           </div>
+          <ExploreLinks />
           <div className="flex items-center gap-1">
             <NotificationsBell />
             <ThemeToggle />
@@ -294,14 +314,12 @@ function MapPage() {
       </nav>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-        <div className="grid lg:grid-cols-[360px_1fr] gap-6">
-          {/* Atlas panel: header, layers, filters and results (phones: above the map, so the page
-              shows content before the map loads) */}
+        <div className="grid lg:grid-cols-[21rem_minmax(0,1fr)] gap-4 lg:gap-6">
           <aside
-            className="rounded-lg border border-border bg-card flex flex-col lg:max-h-[760px] min-w-0"
+            className="contents lg:flex lg:flex-col lg:max-h-[760px] lg:min-w-0 lg:overflow-auto"
             aria-label={pt ? "Filtros e resultados do mapa" : "Map filters and results"}
           >
-            <div className="texture-topo border-b border-border p-5">
+            <div className="lg:border-b border-border lg:pb-4">
               <p className="eyebrow text-primary">
                 {pt ? "Atlas · 11 províncias" : "Atlas · 11 provinces"}
               </p>
@@ -314,7 +332,7 @@ function MapPage() {
 
             {/* Layers */}
             <div
-              className="border-b border-border p-5 space-y-2"
+              className="order-2 border-b border-border pb-3 space-y-1 lg:order-none lg:py-3"
               aria-label={pt ? "Legenda do mapa" : "Map legend"}
               role="group"
             >
@@ -361,11 +379,7 @@ function MapPage() {
                 <span className="flex-1 min-w-0">
                   {pt ? "Experiências Comunitárias" : "Community Experiences"}
                   <span className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
-                    <span
-                      className="size-2.5 rotate-45 rounded-[2px]"
-                      style={{ background: "oklch(0.55 0.16 245)" }}
-                      aria-hidden
-                    />
+                    <span className="size-2.5 rotate-45 rounded-[2px] bg-secondary" aria-hidden />
                     <span className="font-mono tabular-nums">{filteredCommunity.length}</span>
                   </span>
                 </span>
@@ -382,11 +396,11 @@ function MapPage() {
             </div>
 
             {/* Community categories */}
-            <div className="border-b border-border p-5">
+            <div className="order-3 border-b border-border pb-4 lg:order-none lg:py-3">
               <p className="eyebrow text-muted-foreground mb-2">{pt ? "Categoria" : "Category"}</p>
               <div
-                className="grid grid-cols-2 gap-1.5"
-                role="tablist"
+                className="grid grid-cols-2 gap-1.5 sm:grid-cols-4 lg:grid-cols-2"
+                role="group"
                 aria-label={
                   pt ? "Categoria das experiências comunitárias" : "Community experience category"
                 }
@@ -397,8 +411,7 @@ function MapPage() {
                     <button
                       key={c.id}
                       type="button"
-                      role="tab"
-                      aria-selected={active}
+                      aria-pressed={active}
                       onClick={() => {
                         setCommunityCategory(c.id);
                         setShowCommunity(true);
@@ -411,14 +424,14 @@ function MapPage() {
                           replace: true,
                         });
                       }}
-                      className={`flex min-h-11 items-center gap-2 rounded-sm border px-2.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "border-primary text-foreground" : "border-border text-muted-foreground hover:border-input hover:text-foreground"}`}
+                      className={`flex min-h-11 items-center gap-2 rounded-sm border px-2.5 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "border-primary bg-muted font-semibold text-foreground" : "border-border text-muted-foreground hover:border-input hover:text-foreground"}`}
                     >
                       <span
                         aria-hidden
                         className={`size-1.5 shrink-0 rounded-full ${active ? "bg-primary" : "bg-transparent"}`}
                       />
                       <InterestIcon id={c.id} />
-                      <span className="truncate">{c.label[lang]}</span>
+                      <span>{c.label[lang]}</span>
                     </button>
                   );
                 })}
@@ -426,7 +439,7 @@ function MapPage() {
             </div>
 
             {/* Results */}
-            <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+            <div className="order-4 flex items-center justify-between gap-2 lg:order-none lg:pt-4 lg:pb-2">
               <h2 className="eyebrow text-muted-foreground">
                 <span className="font-mono tabular-nums">{visibleDestinations.length}</span>{" "}
                 {lang === "pt" ? "destinos" : "destinations"}
@@ -446,7 +459,7 @@ function MapPage() {
                 </button>
               )}
             </div>
-            <div className="lg:overflow-y-auto lg:min-h-0 lg:flex-1 px-2 pb-2">
+            <div className="order-5 lg:order-none lg:overflow-y-auto lg:min-h-36 lg:flex-1 p-1">
               {loadingDestinations && (
                 <p className="px-3 py-4 text-sm text-muted-foreground animate-pulse">
                   {lang === "pt" ? "A carregar destinos..." : "Loading destinations..."}
@@ -475,18 +488,16 @@ function MapPage() {
                 {visibleDestinations.map((d, i) => {
                   const isSel = selected?.id === d.id;
                   return (
-                    <motion.li
-                      key={d.id}
-                      initial={serverDestinations ? false : { opacity: 0, x: 20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.05 }}
-                    >
-                      <div
+                    <motion.li key={d.id} initial={false} animate={{ opacity: 1, x: 0 }}>
+                      <button
+                        type="button"
+                        aria-pressed={isSel}
+                        aria-label={d.name}
                         onClick={() => {
                           setSelected(d);
                           if (hasValidCoords(d.coords)) setFocus(d.coords);
                         }}
-                        className={`flex cursor-pointer gap-3 rounded-sm border-l-2 p-3 transition-colors ${isSel ? "border-primary bg-muted" : "border-transparent hover:bg-muted"}`}
+                        className={`flex w-full text-left cursor-pointer gap-3 rounded-sm border-l-2 p-3 focus-visible:-outline-offset-2 transition-colors ${isSel ? "border-primary bg-muted" : "border-transparent hover:bg-muted"}`}
                       >
                         {/* The first row is in the first screen on phones: load it at once. */}
                         <img
@@ -501,11 +512,11 @@ function MapPage() {
                           <h3 className="font-semibold truncate">{d.name}</h3>
                           <p className="text-xs text-muted-foreground truncate">{d.region[lang]}</p>
                           {hasValidCoords(d.coords) && (
-                            <p className="font-mono tabular-nums text-[11px] text-muted-foreground mt-0.5">
+                            <p className="font-mono tabular-nums text-xs text-muted-foreground mt-0.5">
                               {formatCoords(d.coords[0], d.coords[1])}
                             </p>
                           )}
-                          <p className="text-xs text-muted-foreground line-clamp-1 mt-1">
+                          <p className="text-sm text-muted-foreground line-clamp-1 mt-1">
                             {d.description[lang]}
                           </p>
                           {isVisited(d.id) && (
@@ -515,7 +526,7 @@ function MapPage() {
                             </Badge>
                           )}
                         </div>
-                      </div>
+                      </button>
                     </motion.li>
                   );
                 })}
@@ -526,11 +537,12 @@ function MapPage() {
           {/* Map stage */}
           <div
             ref={mapBox.ref}
-            className="hud-frame relative overflow-hidden rounded-lg border border-border bg-card p-1.5 h-[420px] sm:h-[500px] lg:h-[760px]"
+            className="hud-frame relative order-1 overflow-hidden rounded-lg border border-border bg-card p-1.5 h-[clamp(19rem,50svh,30rem)] lg:order-none lg:h-[760px]"
           >
             <div className="relative h-full w-full overflow-hidden rounded-sm">
               <p className="eyebrow pointer-events-none absolute top-3 right-3 z-[500] rounded-sm border border-border bg-card/90 px-2 py-1 text-muted-foreground">
-                {t("mapTitle")} · Leaflet · OSM
+                {t("mapTitle")}
+                <span className="hidden sm:inline"> · Leaflet · OSM</span>
               </p>
               <Button
                 variant="outline"
@@ -593,7 +605,7 @@ function MapPage() {
           <motion.div
             ref={detailRef}
             key={selected.id}
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="mt-6"
           >
@@ -707,7 +719,7 @@ function MapPage() {
                           ));
                         })()}
                       </div>
-                      <p className="text-[11px] text-muted-foreground mt-3">
+                      <p className="text-xs text-muted-foreground mt-3">
                         {pt
                           ? "As direções abrem na aplicação de mapas do teu dispositivo."
                           : "Directions open in your device's maps app."}

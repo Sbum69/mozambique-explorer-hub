@@ -340,24 +340,23 @@ function AdminPage() {
           </div>
         )}
         {summary.data && (
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {kpis.map((k, i) => (
-              <div key={k.label} className="bg-card border border-border rounded-lg p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="eyebrow text-muted-foreground" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <k.icon className="size-4 text-primary" aria-hidden="true" />
-                </div>
-                <dt className="text-sm text-muted-foreground mt-3">{k.label}</dt>
-                <dd className="font-mono text-3xl sm:text-4xl font-bold tabular-nums">{k.value}</dd>
+          <dl className="grid grid-cols-2 gap-y-5 border-y border-border py-5 lg:grid-cols-4">
+            {kpis.map((k) => (
+              <div key={k.label} className="border-l border-border px-4 first:border-0">
+                <dt className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <k.icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                  {k.label}
+                </dt>
+                <dd className="mt-1 font-mono text-2xl font-bold tabular-nums sm:text-3xl">
+                  {k.value}
+                </dd>
               </div>
             ))}
           </dl>
         )}
         <div className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <section className="space-y-3 bg-card border border-border rounded-lg p-4">
+            <section className="space-y-3 border-l-2 border-attention bg-card p-5">
               <p className="eyebrow text-muted-foreground">{pt ? "Fila" : "Queue"}</p>
               <h3 className="font-bold">
                 {pt ? "Aprovações de negócios pendentes" : "Pending business approvals"}
@@ -365,7 +364,7 @@ function AdminPage() {
               <p className="font-mono text-4xl font-bold tabular-nums text-attention">
                 {summary.data?.pending ?? "—"}
               </p>
-              <Button variant="outline" onClick={() => setActiveModal("businesses")}>
+              <Button onClick={() => setActiveModal("businesses")}>
                 {pt ? "Aprovação de Negócios" : "Business approvals"}
               </Button>
             </section>
@@ -419,16 +418,13 @@ function AdminPage() {
             <p className="eyebrow text-muted-foreground">{pt ? "Módulos" : "Modules"}</p>
             <h3 className="font-bold">{pt ? "Ações rápidas" : "Quick actions"}</h3>
             <div className="grid gap-px rounded-lg border border-border bg-border overflow-hidden">
-              {quickActions.map((a, i) => (
+              {quickActions.map((a) => (
                 <Button
                   key={a.key}
                   variant="ghost"
                   className="justify-start h-auto py-3 whitespace-normal text-left rounded-none bg-card hover:bg-muted"
                   onClick={() => setActiveModal(a.key)}
                 >
-                  <span className="eyebrow text-muted-foreground w-6 shrink-0" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <a.icon className="size-4 shrink-0" />
                   {pt
                     ? a.label

@@ -38,7 +38,7 @@ export function NotificationsBell({ variant = "default" }: Props) {
           variant="ghost"
           size="sm"
           className={cn(
-            "relative size-9 gap-1.5 p-0",
+            "relative size-10 gap-1.5 p-0",
             variant === "onDark" && "text-white hover:bg-white/10 hover:text-white",
           )}
           aria-label={pt ? "Notificações" : "Notifications"}
@@ -56,7 +56,7 @@ export function NotificationsBell({ variant = "default" }: Props) {
       <SheetContent className="w-full sm:max-w-md overflow-y-auto">
         <SheetHeader className="border-b border-border pb-4">
           <p className="eyebrow text-muted-foreground">Rovuma GO · {pt ? "Avisos" : "Alerts"}</p>
-          <SheetTitle className="flex items-center gap-2 font-expanded uppercase">
+          <SheetTitle className="flex items-center gap-2 text-xl font-bold">
             <Bell className="size-5 text-primary" aria-hidden="true" />
             {pt ? "Notificações" : "Notifications"}
           </SheetTitle>

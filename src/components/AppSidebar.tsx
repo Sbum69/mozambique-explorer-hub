@@ -30,7 +30,7 @@ export function AppSidebar() {
 
       <SheetContent
         side="left"
-        className="w-[320px] sm:w-[360px] p-0 flex flex-col gap-0"
+        className="w-[320px] sm:w-[360px] p-0 flex flex-col gap-0 pb-[env(safe-area-inset-bottom)]"
         aria-describedby={undefined}
       >
         {/* Screen-reader name for the menu; the visible header lives in the lazy panel. */}

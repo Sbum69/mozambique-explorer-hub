@@ -194,7 +194,7 @@ function BookingsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-40 border-b bg-background">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-1">
             <AppSidebar />
@@ -226,11 +226,14 @@ function BookingsPage() {
         </header>
 
         <Tabs value={tab} onValueChange={(v) => setTab(v as TabId)} className="mb-5">
-          <TabsList className="h-auto flex-wrap justify-start">
+          <TabsList
+            aria-label={pt ? "Estado da reserva" : "Booking status"}
+            className="h-auto flex-wrap justify-start"
+          >
             {TABS.map((t) => {
               const count = bookings.filter((b) => t.match(b.status)).length;
               return (
-                <TabsTrigger key={t.id} value={t.id} className="text-xs sm:text-sm">
+                <TabsTrigger key={t.id} value={t.id} className="text-sm px-2 sm:px-3">
                   {pt ? t.pt : t.en}{" "}
                   <span className="ml-1 font-mono tabular-nums text-muted-foreground">
                     ({count})
@@ -253,7 +256,10 @@ function BookingsPage() {
         )}
 
         {!loading && error && (
-          <Card className="rounded-lg border-border shadow-none p-6 text-center space-y-3">
+          <Card
+            role="alert"
+            className="rounded-lg border-border shadow-none p-6 text-center space-y-3"
+          >
             <p className="text-sm text-muted-foreground">
               {pt
                 ? "Não foi possível carregar as tuas reservas."

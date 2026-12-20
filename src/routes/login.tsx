@@ -75,7 +75,7 @@ function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2">
+    <div className="min-h-svh grid lg:grid-cols-[1.1fr_1fr]">
       {/* Left visual */}
       <div className="relative hidden lg:block overflow-hidden">
         {/* Hidden below lg: lazy, so phones never download it. */}
@@ -84,47 +84,33 @@ function LoginPage() {
           className="absolute inset-0 size-full object-cover"
           sizes="50vw"
         />
-        <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
+        <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
         <PhotoCredit photo={HERO_PHOTO} />
         <div className="relative h-full flex flex-col justify-between p-12 text-white">
           <div className="flex h-9 items-center">
             <BrandLogo onDark tagline className="h-10" />
           </div>
-          <div>
-            <h1 className="font-expanded uppercase text-5xl leading-[0.95] max-w-md">
-              {t("heroTitle")}
-            </h1>
-            <p className="mt-4 text-lg text-white/90 max-w-md">{t("heroSub")}</p>
-          </div>
-          <div className="eyebrow tabular-nums text-white/80">
-            {lang === "pt" ? "Moçambique" : "Mozambique"} · {new Date().getFullYear()}
-          </div>
+          <p className="mb-4 max-w-md text-3xl leading-tight font-serif italic">
+            {HERO_PHOTO.shows[lang]}
+          </p>
         </div>
       </div>
 
       {/* Right form */}
-      <div className="relative flex items-center justify-center p-4 pt-20 sm:p-10 sm:pt-24 bg-background texture-topo">
+      <div className="relative flex items-center justify-center px-5 pt-20 pb-20 sm:px-10 bg-background">
         <div className="absolute top-4 right-4 flex items-center gap-1">
           <ThemeToggle />
           <LanguageToggle />
         </div>
         {/* Largest element of the page: shown at once (no entrance fade) so it paints with the first render. */}
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-md rounded-lg border border-border bg-card p-6 text-card-foreground sm:p-8"
-        >
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="w-full max-w-sm">
           <div className="mb-8">
-            <div className="flex h-12 items-center">
+            <div className="flex h-12 items-center mb-6 lg:hidden">
               <BrandLogo tagline className="h-10" />
             </div>
-            <p className="eyebrow mt-6 text-primary">
-              Rovuma GO · {lang === "pt" ? "Entrar" : "Sign in"}
-            </p>
-            <h2 className="mt-2 font-expanded uppercase text-3xl leading-[0.95]">
-              {t("welcomeBack")}
-            </h2>
-            <p className="text-muted-foreground text-sm mt-2">{t("loginSubtitle")}</p>
+            <h1 className="text-3xl tracking-tight sm:text-4xl">
+              {lang === "pt" ? "Entrar na conta" : "Sign in"}
+            </h1>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -148,7 +134,7 @@ function LoginPage() {
                 <Label htmlFor="password">{t("password")}</Label>
                 <Link
                   to="/forgot-password"
-                  className="text-xs font-medium text-primary hover:underline rounded"
+                  className="text-sm font-medium text-primary hover:underline rounded"
                 >
                   {FORGOT_TXT[lang].forgotLink}
                 </Link>
@@ -167,8 +153,16 @@ function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPwd((s) => !s)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  aria-label="Toggle password visibility"
+                  className="absolute right-0 top-1/2 grid size-11 place-items-center -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  aria-label={
+                    lang === "pt"
+                      ? showPwd
+                        ? "Ocultar palavra-passe"
+                        : "Mostrar palavra-passe"
+                      : showPwd
+                        ? "Hide password"
+                        : "Show password"
+                  }
                 >
                   {showPwd ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                 </button>
@@ -176,7 +170,7 @@ function LoginPage() {
             </div>
 
             <Button type="submit" size="lg" disabled={loading} className="w-full h-11">
-              {loading ? "..." : t("login")}
+              {loading ? (lang === "pt" ? "A entrar…" : "Signing in…") : t("login")}
             </Button>
           </form>
 
@@ -204,12 +198,7 @@ function LoginPage() {
               <UserPlus className="size-4" />
               {t("continueAsGuest")}
             </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="w-full h-11 gap-2 text-success hover:text-success"
-            >
+            <Button asChild variant="ghost" size="lg" className="w-full gap-2 text-primary">
               <Link to="/business-register">
                 <Store className="size-4" />
                 {t("registerBusiness")}
@@ -219,12 +208,10 @@ function LoginPage() {
 
           <Link
             to="/signup"
-            className="mt-3 flex items-center justify-center gap-2 w-full py-3 rounded-md border border-border text-primary font-semibold hover:bg-accent transition-colors"
+            className="mt-4 flex min-h-11 items-center justify-center gap-2 border-t border-border pt-5 text-sm font-semibold text-primary hover:underline"
           >
             <UserPlus className="size-4" />
-            {lang === "pt"
-              ? "Não tens conta? Criar Conta Gratuita"
-              : "No account? Create a Free Account"}
+            {lang === "pt" ? "Criar uma conta gratuita" : "Create a free account"}
           </Link>
         </motion.div>
       </div>

@@ -270,18 +270,18 @@ function BusinessDashboardPage() {
                     {counts.pending}
                   </dd>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-px bg-border">
                   {STATUS_FILTERS.filter((s) => s !== "pending").map((s) => (
-                    <div key={s} className="bg-card border border-border rounded-lg p-3">
+                    <div key={s} className="bg-card p-4">
                       <dt className="eyebrow text-muted-foreground">{filterLabels[s]}</dt>
-                      <dd className="font-mono text-3xl font-bold tabular-nums">{counts[s]}</dd>
+                      <dd className="font-mono text-2xl font-bold tabular-nums">{counts[s]}</dd>
                     </div>
                   ))}
-                  <div className="bg-card border border-border rounded-lg p-3">
+                  <div className="bg-card p-4">
                     <dt className="eyebrow text-muted-foreground">
                       {pt ? "Confirmadas futuras" : "Upcoming confirmed"}
                     </dt>
-                    <dd className="font-mono text-3xl font-bold tabular-nums">{counts.upcoming}</dd>
+                    <dd className="font-mono text-2xl font-bold tabular-nums">{counts.upcoming}</dd>
                   </div>
                 </div>
               </dl>
@@ -536,7 +536,7 @@ function BusinessDashboardPage() {
           <DialogTitle>{pt ? "Detalhes da reserva" : "Booking details"}</DialogTitle>
           <DialogDescription>{detail?.code}</DialogDescription>
           {detail && (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+            <dl className="grid grid-cols-[minmax(0,40%)_1fr] gap-x-4 gap-y-2 text-sm">
               <dt className="text-muted-foreground">{pt ? "Atividade" : "Activity"}</dt>
               <dd className="break-words">{detail.experienceTitle[lang]}</dd>
               <dt className="text-muted-foreground">{pt ? "Data e hora" : "Date and time"}</dt>

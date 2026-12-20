@@ -134,7 +134,7 @@ export function NotificationsPanel({ close }: { close: () => void }) {
               <div
                 key={n.id}
                 className={cn(
-                  "rounded-lg border p-3 transition-colors",
+                  "border-l-2 px-3 py-4 transition-colors",
                   n.read ? "border-border bg-background" : "border-primary bg-card",
                 )}
               >
@@ -148,15 +148,12 @@ export function NotificationsPanel({ close }: { close: () => void }) {
                     <Icon className="size-4" />
                   </span>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Badge
-                        variant="outline"
-                        className="eyebrow rounded-sm px-1.5 py-0 text-[10px]"
-                      >
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <Badge variant="outline" className="eyebrow rounded-sm px-1.5 py-0 text-xs">
                         {notificationTypeLabel(n.type, lang)}
                       </Badge>
                       {!n.read && <span className="size-1.5 bg-primary" aria-hidden="true" />}
-                      <span className="font-mono tabular-nums text-[11px] text-muted-foreground">
+                      <span className="font-mono tabular-nums text-xs text-muted-foreground">
                         {formatNotificationDate(n.createdAt, lang)}
                       </span>
                     </div>
@@ -168,7 +165,9 @@ export function NotificationsPanel({ close }: { close: () => void }) {
                     >
                       {n.title[lang]}
                     </h4>
-                    <p className="text-xs text-muted-foreground mt-1">{n.body[lang]}</p>
+                    <p className="text-sm leading-relaxed text-muted-foreground mt-1">
+                      {n.body[lang]}
+                    </p>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       {n.link && (
                         <Button

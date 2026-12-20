@@ -37,6 +37,7 @@ const RouteExportButton = lazy(() =>
   import("@/components/RouteExportButton").then((m) => ({ default: m.RouteExportButton })),
 );
 import { useLang } from "@/contexts/LanguageContext";
+import { routeCount } from "@/components/route-count";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAuthGate } from "@/contexts/AuthGateContext";
@@ -417,34 +418,42 @@ function ItineraryDetailPage() {
     <div className="min-h-screen bg-background">
       {confirmDialog}
       {/* Hero */}
-      <div className="relative h-96 overflow-hidden bg-muted">
+      <div className="relative bg-muted">
         {cover ? (
           <>
-            <img src={cover} alt={routeTitle(route, lang)} className="w-full h-full object-cover" />
-            <PhotoCredit src={cover} label={PHOTOS_TXT[lang].provinceImage} />
+            <img
+              src={cover}
+              alt={routeTitle(route, lang)}
+              className="w-full h-52 md:h-72 object-cover"
+            />
+            <PhotoCredit
+              className="top-44 bottom-auto md:top-64"
+              src={cover}
+              label={PHOTOS_TXT[lang].provinceImage}
+            />
           </>
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+          <div className="w-full h-52 flex items-center justify-center text-muted-foreground">
             <Compass className="size-10" />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+
         <BackButton
           fallback="/itineraries"
           showLabel
-          className="absolute top-6 left-6 h-9 bg-black/40 text-white backdrop-blur hover:bg-black/60 hover:text-white"
+          className="absolute top-3 left-3 bg-background text-foreground"
         />
-        <div className="absolute top-6 right-6 flex items-center gap-2">
-          <div className="rounded-md bg-background/80 backdrop-blur">
+        <div className="absolute top-3 right-3 flex items-center gap-2">
+          <div className="rounded-md bg-background">
             <ThemeToggle />
             <LanguageToggle />
             <UserMenu />
           </div>
           <FavoriteButton itemId={route.id} itemType="itinerary" size="md" />
         </div>
-        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 text-white">
+        <div className="bg-background px-4 py-6 sm:px-6 md:py-8">
           <div className="container mx-auto">
-            <p className="eyebrow mb-2 text-white/85">
+            <p className="eyebrow mb-2 text-primary">
               {lang === "pt" ? "Roteiro" : "Itinerary"} · {route.code}
             </p>
             <div className="flex gap-2 mb-3 flex-wrap">
@@ -455,30 +464,27 @@ function ItineraryDetailPage() {
                 </Badge>
               )}
               {!route.isPublic && (
-                <Badge className="bg-white/20 text-white border-white/30 backdrop-blur gap-1">
+                <Badge className="bg-muted text-foreground border-border gap-1">
                   <Lock className="size-3" /> {lang === "pt" ? "Privado" : "Private"}
                 </Badge>
               )}
-              <Badge className="bg-white/20 text-white border-white/30 backdrop-blur font-mono tabular-nums">
-                {stops.length} {lang === "pt" ? "paragens" : "stops"}
-              </Badge>
-              <Badge className="bg-white/20 text-white border-white/30 backdrop-blur font-mono">
-                {route.code}
+              <Badge className="bg-muted text-foreground border-border font-mono tabular-nums">
+                {routeCount(lang, stops.length, "stop")}
               </Badge>
             </div>
-            <h1 className="font-expanded uppercase text-3xl md:text-5xl leading-none mb-3">
+            <h1 className="font-bold text-3xl md:text-4xl leading-tight break-words mb-3">
               {routeTitle(route, lang)}
             </h1>
             {routeSubtitle(route, lang) && (
-              <p className="text-xl text-white/90 mb-2">{routeSubtitle(route, lang)}</p>
+              <p className="text-xl text-muted-foreground mb-2">{routeSubtitle(route, lang)}</p>
             )}
             {routeDescription(route, lang) && (
-              <p className="text-lg text-white/90 max-w-2xl mb-3">
+              <p className="text-base text-muted-foreground max-w-2xl mb-4">
                 {routeDescription(route, lang)}
               </p>
             )}
             {route.interests.length > 0 && (
-              <p className="text-sm text-white/90 mb-2">
+              <p className="text-sm text-muted-foreground mb-2">
                 {route.interests.map((i) => routeInterestMeta(i).label[lang]).join(" · ")}
                 {route.intensity
                   ? ` · ${lang === "pt" ? { low: "Leve", medium: "Moderada", high: "Exigente" }[route.intensity] : { low: "Low", medium: "Medium", high: "High" }[route.intensity]}`
@@ -487,7 +493,7 @@ function ItineraryDetailPage() {
             )}
             <div className="flex gap-4 font-mono text-xs uppercase tabular-nums flex-wrap">
               <span className="flex items-center gap-1">
-                <Clock className="h-4 w-4" /> {route.durationDays} {lang === "pt" ? "dias" : "days"}
+                <Clock className="h-4 w-4" /> {routeCount(lang, route.durationDays, "day")}
               </span>
               {route.provinces.length > 0 && (
                 <span className="flex items-center gap-1">
@@ -533,7 +539,7 @@ function ItineraryDetailPage() {
                   <p className="eyebrow text-primary">
                     {lang === "pt" ? "Cartografia" : "Cartography"}
                   </p>
-                  <h2 className="font-expanded uppercase text-lg flex items-center gap-2">
+                  <h2 className="font-bold text-lg flex items-center gap-2">
                     <MapPin className="h-5 w-5 text-primary" />
                     {lang === "pt" ? "Mapa do Roteiro" : "Itinerary Map"}
                   </h2>
@@ -616,7 +622,7 @@ function ItineraryDetailPage() {
               return (
                 <section key={day.id} className="space-y-3">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-expanded uppercase text-lg leading-tight">
+                    <h3 className="font-bold text-lg leading-tight">
                       {day.isUnassigned ? (
                         lang === "pt" ? (
                           "Paragens — distribuição por dias a validar"

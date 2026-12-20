@@ -56,7 +56,7 @@ function ImpactPage() {
   const { t } = useLang();
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border">
+      <header className="sticky top-0 z-40 bg-background border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <AppSidebar />
@@ -252,17 +252,22 @@ function Stats() {
             : "What exists today in the catalogue and platform. This is not realised tourism."}
         </p>
         <Source />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px mt-5 overflow-hidden rounded-lg border border-border bg-border">
+        <div className="mt-5 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3 [&>div:last-child]:col-span-full">
           {platform.map((k) => (
-            <div key={k.label.en} className="bg-card p-5">
-              <p className="eyebrow text-muted-foreground flex items-center gap-1.5">
+            <div
+              key={k.label.en}
+              className="grid grid-cols-[1fr_auto] items-center gap-2 border-t border-border py-4 lg:block"
+            >
+              <p className="text-sm font-semibold text-muted-foreground flex items-center gap-1.5">
                 <k.icon className="size-3.5 text-primary" aria-hidden />
                 {tx(k.label)}
               </p>
-              <p className="mt-3 font-mono text-4xl font-bold tabular-nums">
+              <p className="lg:mt-3 font-mono text-2xl sm:text-3xl font-bold tabular-nums">
                 {k.n.toLocaleString()}
               </p>
-              {k.note && <p className="text-xs text-muted-foreground mt-1">{tx(k.note)}</p>}
+              {k.note && (
+                <p className="col-span-full text-sm text-muted-foreground mt-1">{tx(k.note)}</p>
+              )}
             </div>
           ))}
         </div>
@@ -295,17 +300,20 @@ function Stats() {
             </p>
           </Card>
         )}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px mt-5 overflow-hidden rounded-lg border border-border bg-border">
+        <div className="mt-5 grid gap-x-5 sm:grid-cols-2 lg:grid-cols-5">
           {verified.map((k) => (
-            <div key={k.label.en} className="bg-card p-5">
-              <p className="eyebrow text-muted-foreground flex items-center gap-1.5">
+            <div
+              key={k.label.en}
+              className="grid grid-cols-[1fr_auto] items-center gap-2 border-t border-border py-4 lg:block"
+            >
+              <p className="text-sm font-semibold text-muted-foreground flex items-center gap-1.5">
                 <k.icon className="size-3.5 text-primary" aria-hidden />
                 {tx(k.label)}
               </p>
-              <p className="mt-3 font-mono text-4xl font-bold tabular-nums">
+              <p className="lg:mt-3 font-mono text-2xl sm:text-3xl font-bold tabular-nums">
                 {k.n.toLocaleString()}
               </p>
-              <p className="text-xs text-muted-foreground mt-1">{tx(k.rule)}</p>
+              <p className="col-span-full text-sm text-muted-foreground mt-1">{tx(k.rule)}</p>
             </div>
           ))}
         </div>
@@ -336,7 +344,7 @@ function ProvinceSection({
       <h2 id="prov-h" className="text-2xl sm:text-3xl font-bold">
         {lang === "pt" ? "Atividades ativas por província" : "Active activities by province"}
       </h2>
-      <Card className="p-6 mt-5 border border-border shadow-none">
+      <Card className="py-4 mt-5 border-0 bg-transparent">
         {view.provinceRows.length === 0 ? (
           <p className="text-muted-foreground">
             {lang === "pt" ? "Ainda não há atividades ativas." : "No active activities yet."}
@@ -344,14 +352,14 @@ function ProvinceSection({
         ) : (
           <div className="space-y-4">
             {view.provinceRows.map((r) => (
-              <div key={r.name}>
+              <div key={r.name} className="grid items-center sm:grid-cols-[18rem_1fr] sm:gap-6">
                 <div className="flex justify-between text-sm font-medium mb-1.5">
                   <span className="capitalize">{r.name}</span>
                   <span className="font-mono tabular-nums text-muted-foreground">
                     {r.count} · {r.pct}%
                   </span>
                 </div>
-                <div className="h-2 w-full bg-muted rounded-sm overflow-hidden" aria-hidden="true">
+                <div className="h-3 w-full bg-muted rounded-sm overflow-hidden" aria-hidden="true">
                   <div className="h-full bg-primary" style={{ width: `${r.pct}%` }} />
                 </div>
               </div>

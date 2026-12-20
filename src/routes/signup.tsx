@@ -122,12 +122,8 @@ function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-background texture-topo">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
-      >
+    <div className="min-h-svh flex items-center justify-center px-4 py-10 bg-background sm:texture-topo">
+      <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
         <div className="flex items-center justify-between mb-4">
           <Link
             to="/login"
@@ -141,7 +137,7 @@ function SignupPage() {
             <LanguageToggle />
           </div>
         </div>
-        <Card className="p-6 sm:p-8 rounded-lg border border-border bg-card shadow-none">
+        <Card className="p-5 sm:p-8 rounded-lg border border-border bg-card shadow-none">
           <AnimatePresence mode="wait">
             {success ? (
               <motion.div
@@ -153,9 +149,7 @@ function SignupPage() {
                 <div className="mx-auto size-16 rounded-md bg-success text-success-foreground flex items-center justify-center">
                   <Check className="size-8" aria-hidden="true" />
                 </div>
-                <h2 className="mt-6 font-expanded uppercase text-2xl leading-[0.95]">
-                  {t.created}
-                </h2>
+                <h2 className="mt-6 font-bold text-2xl leading-tight">{t.created}</h2>
                 <p className="mt-2 text-muted-foreground">{t.welcome(displayName)}</p>
                 <p className="mt-4 text-sm text-muted-foreground">
                   {needsConfirmation ? t.confirmEmail : t.preparing}
@@ -176,16 +170,12 @@ function SignupPage() {
                   <div className="flex h-12 items-center">
                     <BrandLogo tagline className="h-10" />
                   </div>
-                  <p className="eyebrow mt-6 text-primary">
-                    Rovuma GO · {lang === "pt" ? "Criar conta" : "Create account"}
-                  </p>
-                  <h1 className="mt-2 font-expanded uppercase text-3xl leading-[0.95]">
-                    {t.title}
-                  </h1>
+
+                  <h1 className="mt-5 font-bold text-3xl leading-tight">{t.title}</h1>
                   <p className="mt-2 text-sm text-muted-foreground">{t.subtitle}</p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+                <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                   <Field
                     id="displayName"
                     label={t.name}
@@ -233,7 +223,7 @@ function SignupPage() {
                         onClick={() => setShowPwd((s) => !s)}
                         aria-label={showPwd ? t.hidePassword : t.showPassword}
                         aria-pressed={showPwd}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="absolute right-0 top-1/2 grid size-11 place-items-center -translate-y-1/2 text-muted-foreground hover:text-foreground rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {showPwd ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                       </button>

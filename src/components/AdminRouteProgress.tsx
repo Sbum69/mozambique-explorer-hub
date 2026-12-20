@@ -332,7 +332,7 @@ export function AdminRouteProgressModal({ onClose }: { onClose: () => void }) {
                         <Badge variant={STATUS_VARIANT[r.status]}>{t.status[r.status]}</Badge>
                       </div>
                       <div className="mt-2 flex items-center gap-3">
-                        <Progress value={pct} className="h-2 flex-1" />
+                        <Progress aria-label={r.route.title} value={pct} className="h-2 flex-1" />
                         <span className="text-xs font-medium whitespace-nowrap">
                           {r.done.size}/{r.total} · {pct}%
                         </span>
@@ -379,7 +379,7 @@ function ProgressDetail({ row, onBack }: { row: ProgressRow; onBack: () => void 
           {t.started} {fmt(row.startedAt)}
         </p>
         <div className="flex items-center gap-3">
-          <Progress value={pct} className="h-2.5 flex-1" />
+          <Progress aria-label={row.route.title} value={pct} className="h-2.5 flex-1" />
           <span className="font-medium">
             {row.done.size}/{row.total} {t.stops} · {pct}%
           </span>

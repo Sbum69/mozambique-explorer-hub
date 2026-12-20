@@ -54,7 +54,11 @@ function numberedIcon(n: number, color: string) {
 function FitAll({ points }: { points: [number, number][] }) {
   const map = useMap();
   useEffect(() => {
-    if (points.length > 1) map.fitBounds(points, { padding: [50, 50] });
+    if (points.length > 1)
+      map.fitBounds(points, {
+        padding: [50, 50],
+        animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      });
     else if (points.length === 1) map.setView(points[0], 13);
     setTimeout(() => map.invalidateSize(), 150);
   }, [points, map]);
@@ -174,6 +178,7 @@ export function ItineraryMap({ stops, lang = "pt" }: Props) {
             {stopsWithCoords.map(({ stop, coord }, i) => (
               <Marker
                 key={stop.id}
+                title={lang === "en" && stop.titleEn ? stop.titleEn : stop.title}
                 position={coord}
                 icon={numberedIcon(i + 1, stopColor(stop.kind))}
               >

@@ -243,7 +243,7 @@ function BusinessRegisterPage() {
     return (
       <div className="min-h-screen flex items-center justify-center px-6 bg-background">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="max-w-lg w-full bg-card border border-border rounded-lg p-10 text-center"
         >
@@ -258,7 +258,7 @@ function BusinessRegisterPage() {
           <p className="mt-6 eyebrow text-muted-foreground">
             {lang === "pt" ? "Registo · enviado" : "Registration · sent"}
           </p>
-          <h1 className="mt-2 text-3xl font-expanded uppercase leading-none">{t.successTitle}</h1>
+          <h1 className="mt-2 text-3xl font-bold leading-none">{t.successTitle}</h1>
           <p className="mt-2 text-muted-foreground">{t.successBody}</p>
 
           <div className="mt-6 flex items-start gap-3 text-left rounded-md border border-attention bg-attention/10 p-4">
@@ -326,7 +326,7 @@ function BusinessRegisterPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="sticky top-0 z-30 bg-background/85 backdrop-blur-md border-b border-border">
+      <div className="sticky top-0 z-30 bg-background border-b border-border">
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
           <button
             onClick={handleBack}
@@ -368,13 +368,10 @@ function BusinessRegisterPage() {
 
       <main>
         {/* Hero */}
-        <div className="texture-topo bg-background border-b border-border">
-          <div className="max-w-4xl mx-auto px-6 py-10">
-            <div className="bg-card border border-border rounded-lg p-6 text-center">
-              <div className="mx-auto size-16 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
-                <Store className="size-8" />
-              </div>
-              <p className="mt-4 eyebrow text-muted-foreground">
+        <div className="border-b border-border">
+          <div className="max-w-4xl mx-auto px-4 py-7">
+            <div className="max-w-2xl">
+              <p className="eyebrow text-primary">
                 {lang === "pt" ? "Para negócios · registo" : "For businesses · registration"}
               </p>
               <h1 className="mt-2 text-3xl md:text-4xl">{t.heroTitle}</h1>
@@ -383,15 +380,11 @@ function BusinessRegisterPage() {
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto px-6 py-10">
+        <div className="max-w-4xl mx-auto px-4 py-7">
           {isLoading ? (
             <p className="text-center text-sm text-muted-foreground">{t.loading}</p>
           ) : !isAuthenticated ? (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="max-w-lg mx-auto bg-card border border-border rounded-lg p-8 text-center"
-            >
+            <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="max-w-lg">
               <h2 className="text-xl">{t.gateTitle}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{t.gateBody}</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -416,7 +409,7 @@ function BusinessRegisterPage() {
               {step === 1 && (
                 <motion.div
                   key="step1"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -20 }}
                   className="grid md:grid-cols-2 gap-6"
@@ -429,14 +422,14 @@ function BusinessRegisterPage() {
                     className="text-left bg-card rounded-lg p-8 border border-border hover:border-primary transition"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="size-14 rounded-md bg-primary text-primary-foreground flex items-center justify-center">
+                      <div className="size-8 text-primary flex items-center justify-center">
                         <Building2 className="size-7" />
                       </div>
                       <span className="eyebrow text-muted-foreground" aria-hidden="true">
                         01
                       </span>
                     </div>
-                    <h3 className="mt-4 text-xl font-expanded uppercase">{t.large}</h3>
+                    <h3 className="mt-4 text-xl font-bold">{t.large}</h3>
                     <p className="mt-1 text-muted-foreground text-sm">{t.largeDesc}</p>
                     <div className="mt-4 flex items-center gap-2 text-primary font-semibold">
                       <Sparkles className="size-4" /> {t.select}
@@ -458,7 +451,7 @@ function BusinessRegisterPage() {
                         02
                       </span>
                     </div>
-                    <h3 className="mt-4 text-xl font-expanded uppercase">{t.small}</h3>
+                    <h3 className="mt-4 text-xl font-bold">{t.small}</h3>
                     <p className="mt-1 text-muted-foreground text-sm">{t.smallDesc}</p>
                     <div className="mt-4 flex items-center gap-2 text-primary font-semibold">
                       <Sparkles className="size-4" /> {t.select}
@@ -480,7 +473,7 @@ function BusinessRegisterPage() {
                     {businessType === "large" ? t.large : t.small}
                   </span>
 
-                  <p className="mt-4 eyebrow text-muted-foreground" aria-hidden="true">
+                  <p className="eyebrow text-primary" aria-hidden="true">
                     02 / 02
                   </p>
                   <h2 className="mt-1 text-xl">{t.info}</h2>

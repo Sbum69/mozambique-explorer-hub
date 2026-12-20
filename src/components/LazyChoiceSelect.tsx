@@ -19,10 +19,11 @@ export function LazyChoiceSelect(props: ChoiceSelectProps) {
       fallback={
         <button
           type="button"
+          id={props.id}
           aria-haspopup="listbox"
           aria-busy="true"
           className={cn(
-            "flex h-9 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm ring-offset-background focus:outline-none focus:ring-1 focus:ring-ring [&>span]:line-clamp-1",
+            "flex h-11 min-w-0 w-full items-center justify-between whitespace-nowrap rounded-md border border-input bg-transparent px-3 py-2 text-sm ring-offset-background focus:outline-none focus-visible:ring-2 focus:ring-ring [&>span]:line-clamp-1",
             props.className,
           )}
         >

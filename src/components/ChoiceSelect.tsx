@@ -12,6 +12,7 @@ export interface Choice {
 }
 
 export interface ChoiceSelectProps {
+  id?: string;
   value: string;
   onValueChange: (value: string) => void;
   options: Choice[];
@@ -19,11 +20,11 @@ export interface ChoiceSelectProps {
 }
 
 /** Simple value/label select. Import it through LazyChoiceSelect to keep Radix Select off the first load. */
-export function ChoiceSelect({ value, onValueChange, options, className }: ChoiceSelectProps) {
+export function ChoiceSelect({ id, value, onValueChange, options, className }: ChoiceSelectProps) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger className={className}>
-        <SelectValue />
+      <SelectTrigger id={id} className={className}>
+        <SelectValue>{options.find((o) => o.value === value)?.label}</SelectValue>
       </SelectTrigger>
       <SelectContent>
         {options.map((o) => (

@@ -37,7 +37,7 @@ function CreditsPage() {
         <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <BackButton fallback="auto" />
-            <h1 className="min-w-0 truncate font-expanded uppercase text-base sm:text-lg ml-1">
+            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">
               {t.creditsTitle}
             </h1>
           </div>

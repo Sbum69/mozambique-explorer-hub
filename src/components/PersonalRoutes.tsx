@@ -9,6 +9,7 @@ import { useProvinces } from "@/hooks/useProvinces";
 import { personalizeRoutes, routeInterestMeta, type ItineraryRoute } from "@/lib/routes";
 import { INTERESTS } from "@/data/destinations";
 import { useLang } from "@/contexts/LanguageContext";
+import { routeCount } from "@/components/route-count";
 
 interface Props {
   routes: ItineraryRoute[];
@@ -100,7 +101,7 @@ export function PersonalSections({ routes, loading, error, lang, renderCard, onS
           <Sparkles className="size-4 text-primary inline mr-1" />
           <strong>{provinceNames}</strong>
           {days ? (
-            <span className="font-mono tabular-nums">{` · ${days} ${pt ? "dias" : "days"}`}</span>
+            <span className="font-mono tabular-nums"> · {routeCount(lang, days, "day")}</span>
           ) : (
             ""
           )}
@@ -132,16 +133,20 @@ export function PersonalSections({ routes, loading, error, lang, renderCard, onS
         {days && res.exact.length === 0 && res.otherDuration.length > 0 && (
           <Card className="p-4 rounded-lg border-attention bg-card text-attention shadow-none text-sm">
             {pt
-              ? `Não há roteiros de exatamente ${days} dias. Vê abaixo alternativas com outra duração.`
-              : `No itineraries of exactly ${days} days. See alternatives with a different length below.`}
+              ? `Não há roteiros de exatamente ${routeCount(lang, days, "day")}. Vê abaixo alternativas com outra duração.`
+              : `No itineraries of exactly ${routeCount(lang, days, "day")}. See alternatives with a different length below.`}
           </Card>
         )}
         {res.otherDuration.length > 0 && (
           <div className="space-y-3">
             <h3 className="font-semibold">
-              {pt
-                ? `Com outra duração (pediste ${days} dias)`
-                : `Different length (you chose ${days} days)`}
+              {!days
+                ? pt
+                  ? "Com outra duração"
+                  : "Different length"
+                : pt
+                  ? `Com outra duração (pediste ${routeCount(lang, days, "day")})`
+                  : `Different length (you chose ${routeCount(lang, days, "day")})`}
             </h3>
             <Grid routes={res.otherDuration} renderCard={renderCard} />
           </div>

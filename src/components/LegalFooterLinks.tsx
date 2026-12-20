@@ -16,7 +16,8 @@ export function LegalFooterLinks({
 }) {
   const { lang } = useLang();
   const t = LEGAL_TXT[lang];
-  const link = "underline-offset-4 hover:underline hover:text-foreground";
+  const link =
+    "inline-flex min-h-7 items-center underline-offset-4 hover:underline hover:text-foreground";
   return (
     <nav aria-label={t.footerLabel} className={cn("text-xs text-muted-foreground", className)}>
       <ul className="flex flex-wrap items-center gap-x-3 gap-y-1">

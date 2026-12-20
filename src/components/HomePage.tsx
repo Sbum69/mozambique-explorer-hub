@@ -2,6 +2,7 @@
 import { Link } from "@tanstack/react-router";
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import {
+  Check,
   ArrowRight,
   ArrowUpRight,
   Sparkles,
@@ -30,10 +31,12 @@ import { Badge } from "@/components/ui/badge";
 import { LazyChoiceSelect } from "@/components/LazyChoiceSelect";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLang, type Lang } from "@/contexts/LanguageContext";
+import { routeCount } from "@/components/route-count";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationsBell } from "@/components/NotificationsBell";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { AppSidebar } from "@/components/AppSidebar";
 
 import { useDestinations } from "@/hooks/useDestinations";
@@ -68,9 +71,6 @@ import { formatPrice } from "@/lib/price";
 const SponsoredStrip = lazy(() =>
   import("@/components/SponsoredStrip").then((m) => ({ default: m.SponsoredStrip })),
 );
-
-// Same colours as NotificationsBell variant="onDark": the top bar sits on the dark hero photo.
-const ON_HERO = "text-white hover:bg-white/10 hover:text-white";
 
 const OnboardingModal = lazy(() =>
   import("@/components/OnboardingModal").then((m) => ({ default: m.OnboardingModal })),
@@ -149,7 +149,7 @@ export function HomePage() {
   useEffect(() => {
     if (showOnboarding) setOnboardingMounted(true);
   }, [showOnboarding]);
-  // Destinations load at once: the hero (trip console and atlas) needs them on the first screen.
+  // Destinations load at once: the trip planner and atlas needs them on the first screen.
   // Everything else below the hero waits until the visitor gets near it.
   const [belowFold, near] = useNearViewport<HTMLDivElement>();
   const {
@@ -205,7 +205,13 @@ export function HomePage() {
     // A visitor's choice is carried into the onboarding after sign-up (then saved on the profile).
     if (isGuest) saveVisitorChoice(choice);
     const el = document.getElementById("reco");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el) {
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
+    }
   }
 
   // ---- Recommendations: the shared rules of lib/recommendations (same as the dashboard) ----
@@ -255,255 +261,256 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* ============ HERO: photo with a solid veil, title, trip console and atlas ============ */}
-      <section className="relative overflow-hidden" aria-labelledby="home-title">
-        <HeroImage
-          alt={HERO_PHOTO.shows[lang as Lang]}
-          className="absolute inset-0 size-full object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
-        <PhotoCredit photo={HERO_PHOTO} />
-        <nav className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-10 py-5 text-white">
-          <div className="flex min-w-0 items-center gap-1">
-            <div className="text-white">
-              <AppSidebar />
-            </div>
-            <div className="flex min-w-0 items-center ml-1 h-9">
-              {/* Below 390px only the A with the heart, as before (the name used to hide there). */}
-              <BrandLogo onDark mark className="h-8 min-[390px]:hidden" />
-              <BrandLogo onDark className="hidden h-7 min-[390px]:block" />
-            </div>
+      <header
+        id="home-header"
+        className="border-b border-border bg-background max-sm:sticky max-sm:top-0 max-sm:z-30 max-sm:pt-[env(safe-area-inset-top)]"
+      >
+        <nav
+          className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-1 pl-2 pr-14 sm:gap-2 sm:min-h-18 sm:px-6 lg:px-10"
+          aria-label={pt ? "Principal" : "Main"}
+        >
+          <div className="flex items-center gap-1 sm:gap-3">
+            <AppSidebar />
+            <BrandLogo mark className="h-8 min-[390px]:hidden" />
+            <BrandLogo className="hidden h-5 min-[390px]:block min-[420px]:h-6 sm:h-8" />
           </div>
-          {/* Phones: tighter spacing, logo without the wordmark below 390px; the second action stays in the side menu. */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            <NotificationsBell variant="onDark" />
-            <ThemeToggle className={ON_HERO} />
-            <LanguageToggle className={ON_HERO} />
+          <ExploreLinks />
+          <div className="flex shrink-0 items-center sm:gap-1">
+            <NotificationsBell />
+            <ThemeToggle />
+            <LanguageToggle />
             <UserMenu />
-            {isGuest ? (
+            {isGuest && (
               <>
-                <Button
-                  asChild
-                  size="sm"
-                  className="bg-card text-foreground hover:bg-card/90 font-semibold gap-1.5"
-                >
-                  <Link to="/login">{pt ? "Entrar" : "Sign in"}</Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="ghost"
-                  size="sm"
-                  className="hidden sm:inline-flex text-white hover:bg-white/10 hover:text-white"
-                >
+                <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
                   <Link to="/signup">{pt ? "Criar conta" : "Create account"}</Link>
                 </Button>
+                <Button asChild size="sm" className="sm:ml-2 sm:px-5">
+                  <Link to="/login">{pt ? "Entrar" : "Sign in"}</Link>
+                </Button>
               </>
-            ) : null}
+            )}
           </div>
         </nav>
-
-        {/* `dark` scope: everything here sits on the dark photo veil, so tokens use the night values
-            in both themes (the console is a night panel, as in the approved design). */}
-        <div className="dark relative mx-auto grid max-w-6xl gap-10 px-4 pt-6 pb-16 text-foreground sm:px-10 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:pb-20 xl:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="flex min-w-0 flex-col gap-7">
-            <p className="eyebrow flex items-center gap-3 text-primary">
-              <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
-              {pt ? "Atlas · 11 províncias" : "Atlas · 11 provinces"}
-            </p>
-            <h1
-              id="home-title"
-              className="font-expanded flex flex-col uppercase text-4xl leading-[0.92] sm:text-5xl lg:text-6xl xl:text-7xl"
-            >
-              {pt ? (
-                <>
-                  <span>
-                    Explora <span className="accent-word text-warning">Moçambique</span>
-                  </span>
-                  <span>para além da superfície.</span>
-                </>
-              ) : (
-                <>
-                  <span>
-                    Explore <span className="accent-word text-warning">Mozambique</span>
-                  </span>
-                  <span>beyond the surface.</span>
-                </>
-              )}
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-              {pt
-                ? "Escolhe o destino, os dias e o tipo de experiência. Nós tratamos do resto."
-                : "Pick a destination, your days and the kind of experience you want. We handle the rest."}
-            </p>
-
-            {/* ============ PLAN: destination, days, interests (the trip console) ============ */}
-            <div id={HOME_PLAN_ID} className="max-w-3xl scroll-mt-4">
-              <div className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h2
-                  id="home-plan-title"
-                  tabIndex={-1}
-                  className="font-expanded text-xl uppercase leading-[0.95] text-white focus:outline-none"
-                >
-                  {pt ? "Para onde vais?" : "Where are you going?"}
+      </header>
+      <main>
+        <section className="border-b border-border" aria-labelledby="home-title">
+          <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-10 lg:py-10">
+            <figure className="relative h-36 overflow-hidden sm:h-56 lg:order-last lg:h-auto lg:rounded-lg">
+              <HeroImage
+                alt={HERO_PHOTO.shows[lang]}
+                className="absolute inset-0 size-full object-cover object-[78%_34%]"
+                sizes="(min-width:1024px) 1024px, 100vw"
+                priority
+              />
+              <figcaption className="absolute bottom-3 left-4 flex items-center gap-2 rounded-sm bg-black/65 px-2 py-1 font-mono text-xs text-white lg:bottom-6 lg:left-6">
+                <MapPin className="size-4" aria-hidden="true" />
+                Vilankulo
+              </figcaption>
+              <PhotoCredit
+                photo={HERO_PHOTO}
+                className="top-2 bottom-auto right-2 min-[365px]:top-auto min-[365px]:bottom-3 min-[365px]:right-3 lg:bottom-6 lg:right-6"
+              />
+            </figure>
+            <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-8 lg:px-0 lg:py-3">
+              <p className="eyebrow flex items-center gap-2 text-primary">
+                <Compass className="size-5" aria-hidden="true" />
+                {pt ? "Atlas · 11 províncias" : "Atlas · 11 provinces"}
+              </p>
+              <h1
+                id="home-title"
+                className="mt-3 text-[clamp(2rem,8vw,3.625rem)] leading-[1.06] tracking-tight lg:text-[clamp(2.5rem,4vw,3.5rem)]"
+              >
+                {pt ? "Explora " : "Explore "}
+                <span className="accent-word ml-1 text-[1.16em] text-primary">
+                  {pt ? "Moçambique" : "Mozambique"}
+                </span>
+              </h1>
+              <p className="mt-3 max-w-lg text-pretty text-muted-foreground">
+                {pt
+                  ? "Encontra roteiros, atividades locais e experiências gratuitas da comunidade."
+                  : "Find itineraries, local activities and free community experiences."}
+              </p>
+              <div id={HOME_PLAN_ID} className="mt-6">
+                <h2 id="home-plan-title" tabIndex={-1} className="sr-only">
+                  {pt ? "Planear a viagem" : "Plan your trip"}
                 </h2>
-                <p className="eyebrow text-white/80">{pt ? "Consola de viagem" : "Trip console"}</p>
-              </div>
-              {/* Console: fields side by side in one 1 px frame, the primary button joined on the right. */}
-              <div className="grid rounded-md border border-input bg-background sm:grid-cols-[1.3fr_1fr_auto]">
-                {/* Destination */}
-                <div className="min-w-0 border-b border-border px-4 pt-3 pb-2 sm:border-b-0 sm:border-r">
-                  <label className="eyebrow flex items-center gap-1.5 text-muted-foreground">
-                    <MapPin className="size-3.5" aria-hidden="true" />
-                    {pt ? "Destino" : "Destination"}
-                  </label>
-                  <LazyChoiceSelect
-                    value={destId}
-                    onValueChange={setDestId}
-                    className="h-10 border-0 px-0 text-base shadow-none"
-                    options={[
-                      { value: "any", label: pt ? "Qualquer destino" : "Any destination" },
-                      ...destinations.map((d) => ({ value: d.slug, label: d.name })),
-                    ]}
-                  />
-                  {loadingDestinations && (
-                    <p className="pb-1 text-[11px] text-muted-foreground">
-                      {pt ? "A carregar destinos..." : "Loading destinations..."}
-                    </p>
-                  )}
-                  {destinationsError && (
-                    <p className="pb-1 text-[11px] text-muted-foreground">
-                      {pt
-                        ? "Não foi possível carregar os destinos. Tenta novamente mais tarde."
-                        : "We couldn't load the destinations. Please try again later."}
-                    </p>
-                  )}
-                </div>
+                <div className="grid gap-3 min-[380px]:grid-cols-2 sm:gap-5">
+                  {/* Destination */}
+                  <div className="min-w-0 space-y-1.5">
+                    <label
+                      htmlFor="plan-destination"
+                      className="flex items-center gap-2 text-sm font-semibold"
+                    >
+                      <MapPin className="size-4 text-primary" aria-hidden="true" />
+                      {pt ? "Destino" : "Destination"}
+                    </label>
+                    <LazyChoiceSelect
+                      id="plan-destination"
+                      value={destId}
+                      onValueChange={setDestId}
+                      className="h-12 bg-card text-base"
+                      options={[
+                        { value: "any", label: pt ? "Qualquer destino" : "Any destination" },
+                        ...destinations.map((d) => ({ value: d.slug, label: d.name })),
+                      ]}
+                    />
+                    {loadingDestinations && (
+                      <p className="text-sm text-muted-foreground">
+                        {pt ? "A carregar destinos..." : "Loading destinations..."}
+                      </p>
+                    )}
+                    {destinationsError && (
+                      <p className="text-sm text-muted-foreground">
+                        {pt
+                          ? "Não foi possível carregar os destinos. Tenta novamente mais tarde."
+                          : "We couldn't load the destinations. Please try again later."}
+                      </p>
+                    )}
+                  </div>
 
-                {/* Days */}
-                <div className="min-w-0 border-b border-border px-4 pt-3 pb-2 sm:border-b-0 sm:border-r">
-                  <label className="eyebrow flex items-center gap-1.5 text-muted-foreground">
-                    <Calendar className="size-3.5" aria-hidden="true" />
-                    {pt ? "Quantos dias?" : "How many days?"}
-                  </label>
-                  <LazyChoiceSelect
-                    value={days}
-                    onValueChange={(v) => setDays(v as DayBucket)}
-                    className="h-10 border-0 px-0 text-base shadow-none"
-                    options={DAY_OPTIONS.map((d) => ({
-                      value: d.id,
-                      label: d.label[lang as Lang],
-                    }))}
-                  />
+                  {/* Days */}
+                  <div className="min-w-0 space-y-1.5">
+                    <label
+                      htmlFor="plan-duration"
+                      className="flex items-center gap-2 text-sm font-semibold"
+                    >
+                      <Calendar className="size-4 text-primary" aria-hidden="true" />
+                      {pt ? "Duração" : "Duration"}
+                    </label>
+                    <LazyChoiceSelect
+                      id="plan-duration"
+                      value={days}
+                      onValueChange={(v) => setDays(v as DayBucket)}
+                      className="h-12 bg-card text-base"
+                      options={DAY_OPTIONS.map((d) => ({
+                        value: d.id,
+                        label: d.label[lang as Lang],
+                      }))}
+                    />
+                  </div>
                 </div>
-
+                <fieldset className="mt-5">
+                  <legend className="text-sm font-semibold">
+                    {pt ? "Interesses" : "Interests"}{" "}
+                    <span className="ml-1 font-normal text-muted-foreground">
+                      {pt ? "(podes escolher vários)" : "(choose any)"}
+                    </span>
+                  </legend>
+                  <div className="mt-2 grid grid-cols-1 min-[380px]:grid-cols-2 gap-x-3 sm:gap-x-5">
+                    {INTEREST_OPTIONS.map((opt) => {
+                      const active = interests.includes(opt.id);
+                      const InterestIcon = interestIcon(opt.id);
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => toggleInterest(opt.id)}
+                          className="flex min-h-12 items-center gap-2 border-b border-border px-1 py-2 text-left text-sm font-medium leading-snug transition-colors hover:bg-muted aria-pressed:border-primary aria-pressed:bg-muted aria-pressed:font-semibold aria-pressed:text-primary"
+                        >
+                          <InterestIcon
+                            className="size-4 shrink-0 text-primary"
+                            aria-hidden="true"
+                          />
+                          <span className="[overflow-wrap:anywhere]">{opt.label[lang]}</span>
+                          <span
+                            aria-hidden="true"
+                            className="ml-auto grid size-4 shrink-0 place-items-center rounded-sm border border-input"
+                          >
+                            {active && <Check className="size-3.5" />}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
                 <Button
                   size="lg"
                   onClick={applyFilters}
-                  className="h-14 gap-2 rounded-none rounded-b-[5px] px-6 text-base sm:h-auto sm:min-h-[4.5rem] sm:rounded-none sm:rounded-r-[5px]"
+                  className="mt-6 min-h-12 w-full justify-between px-5 text-base"
                 >
                   {pt ? "Ver recomendações" : "Show recommendations"}
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <ArrowRight className="size-5" aria-hidden="true" />
                 </Button>
               </div>
-
-              {/* Interests */}
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <p className="eyebrow mr-1 text-white/80">
-                  {pt ? "O que procuras?" : "What are you looking for?"}
-                </p>
-                {INTEREST_OPTIONS.map((opt) => {
-                  const active = interests.includes(opt.id);
-                  const InterestIcon = interestIcon(opt.id);
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleInterest(opt.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition-colors ${
-                        active
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-input bg-background/60 text-foreground hover:bg-accent"
-                      }`}
-                    >
-                      <InterestIcon className="size-4" aria-hidden="true" />
-                      {opt.label[lang as Lang]}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           </div>
+        </section>
+        <div ref={belowFold} aria-hidden="true" />
+        {/* The two Home actions (recommendations + app/business); hidden while the console is on screen. */}
+        <HomeCta lang={lang as Lang} isGuest={isGuest} role={user?.role} onRecommend={goToPlan} />
 
-          {/* Real atlas of Mozambique; pins from the destinations in the database. The corner marks
-              re-read --primary here so they take the night value of this `dark` scope. */}
-          <div className="hud-frame flex flex-col gap-3 rounded-md border border-input bg-background/85 p-4 sm:p-5 [--color-primary:var(--primary)]">
-            <div className="eyebrow flex justify-between gap-2 text-muted-foreground">
-              <span>{pt ? "Atlas · Moçambique" : "Atlas · Mozambique"}</span>
-              {atlasPins.length > 0 && (
-                <span className="tabular-nums text-primary">
-                  {atlasPins.length} {pt ? "destinos" : "destinations"}
-                </span>
-              )}
-            </div>
-            <div
-              className="relative mx-auto aspect-[560/860] w-[55%] max-w-56 lg:w-[78%] lg:max-w-none"
-              aria-hidden="true"
-            >
-              <img src={ATLAS_SRC.dark} alt="" className="absolute inset-0 size-full" />
-              {atlasPins.map((p) => (
-                <span
-                  key={p.id}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ${
-                    spotlight?.id === p.id
-                      ? "size-3.5 border-2 border-white"
-                      : "size-2.5 border border-background"
-                  }`}
-                  style={{ left: `${p.x}%`, top: `${p.y}%` }}
-                />
-              ))}
-            </div>
-            {spotlight && (
-              <div className="flex items-center gap-3 border-t border-border pt-3">
-                <img
-                  src={spotlight.thumbnail}
-                  alt=""
-                  width={72}
-                  height={56}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-14 w-[72px] shrink-0 rounded-sm object-cover"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="font-expanded truncate text-sm uppercase">{spotlight.name}</p>
-                  <p className="eyebrow truncate text-muted-foreground tabular-nums">
-                    {spotlight.region[lang as Lang]} ·{" "}
-                    {formatCoords(spotlight.coords[0], spotlight.coords[1])}
-                  </p>
-                </div>
-                <Link
-                  to="/map"
-                  search={{ destination: spotlight.slug }}
-                  aria-label={
-                    pt ? `Ver ${spotlight.name} no mapa` : `See ${spotlight.name} on the map`
-                  }
-                  className="grid size-11 shrink-0 place-content-center rounded-sm border border-input text-primary hover:bg-accent"
-                >
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Link>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-      <div ref={belowFold} aria-hidden="true" />
-      {/* The two Home actions (recommendations + app/business); hidden while the console is on screen. */}
-      <HomeCta lang={lang as Lang} isGuest={isGuest} role={user?.role} onRecommend={goToPlan} />
-
-      <main>
         {/* ============ 01 / DESTINATIONS ============ */}
         <DestinationsRail
+          atlas={
+            <div className="texture-topo flex flex-col justify-between gap-3 rounded-lg bg-card p-4 sm:p-5">
+              <div className="eyebrow flex justify-between gap-2 text-muted-foreground">
+                <span>{pt ? "Atlas · Moçambique" : "Atlas · Mozambique"}</span>
+                {atlasPins.length > 0 && (
+                  <span className="tabular-nums text-primary">
+                    {atlasPins.length} {pt ? "destinos" : "destinations"}
+                  </span>
+                )}
+              </div>
+              <div
+                className="relative mx-auto aspect-[560/860] w-32 sm:w-44 lg:w-52"
+                aria-hidden="true"
+              >
+                <img
+                  src={ATLAS_SRC.light}
+                  alt=""
+                  className="absolute inset-0 size-full dark:hidden"
+                />
+                <img
+                  src={ATLAS_SRC.dark}
+                  alt=""
+                  className="absolute inset-0 hidden size-full dark:block"
+                />
+                {atlasPins.map((p) => (
+                  <span
+                    key={p.id}
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ${
+                      spotlight?.id === p.id
+                        ? "size-3.5 border-2 border-foreground ring-2 ring-background"
+                        : "size-2.5 border border-background"
+                    }`}
+                    style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                  />
+                ))}
+              </div>
+              {spotlight && (
+                <div className="flex items-center gap-3 border-t border-border pt-3">
+                  <img
+                    src={spotlight.thumbnail}
+                    alt=""
+                    width={72}
+                    height={56}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-14 w-[72px] shrink-0 rounded-sm object-cover"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold text-base">{spotlight.name}</p>
+                    <p className="font-mono text-xs text-muted-foreground tabular-nums">
+                      {spotlight.region[lang as Lang]} ·{" "}
+                      {formatCoords(spotlight.coords[0], spotlight.coords[1])}
+                    </p>
+                  </div>
+                  <Link
+                    to="/map"
+                    search={{ destination: spotlight.slug }}
+                    aria-label={
+                      pt ? `Ver ${spotlight.name} no mapa` : `See ${spotlight.name} on the map`
+                    }
+                    className="grid size-11 shrink-0 place-content-center rounded-sm border border-input text-primary hover:bg-accent"
+                  >
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          }
           lang={lang as Lang}
           destinations={destinations}
           routes={publicRoutes}
@@ -514,7 +521,7 @@ export function HomePage() {
 
         {near && (
           <Suspense fallback={null}>
-            <SponsoredStrip scope="home" className="px-4 sm:px-10 pb-16 max-w-6xl mx-auto" />
+            <SponsoredStrip scope="home" className="px-4 sm:px-10 pb-16 max-w-7xl mx-auto" />
           </Suspense>
         )}
 
@@ -523,12 +530,12 @@ export function HomePage() {
           className="border-y border-border bg-card texture-topo"
           aria-labelledby="home-passport"
         >
-          <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-20 sm:px-10 lg:flex-row lg:items-center lg:gap-16 lg:py-24">
+          <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-10 lg:flex-row lg:items-center lg:gap-16 lg:py-14">
             <div className="flex flex-col gap-6 lg:w-[38%] lg:shrink-0">
               <p className="eyebrow text-primary">
                 {pt ? "02 / Passaporte Rovuma GO" : "02 / Rovuma GO passport"}
               </p>
-              <h2 id="home-passport" className="text-4xl sm:text-5xl lg:text-6xl">
+              <h2 id="home-passport" className="text-3xl sm:text-4xl">
                 {pt ? "Como funciona" : "How it works"}
               </h2>
               <ol className="divide-y divide-border rounded-lg border border-border bg-background">
@@ -614,20 +621,20 @@ export function HomePage() {
         </section>
 
         {/* Recommendations ("Ver recomendações" scrolls here). */}
-        <div id="reco" className="scroll-mt-4">
+        <div id="reco" tabIndex={-1} className="scroll-mt-4">
           {/* ============ FOR YOU (from saved preferences) ============ */}
           <PersonalSection lang={lang as Lang} chosen={applied} enabled={near} />
 
           {/* ============ 03 / CURATED ITINERARIES ============ */}
           <section
-            className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-20 sm:px-10 lg:flex-row lg:gap-14 lg:py-28"
+            className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-10 lg:flex-row lg:gap-14 lg:py-14"
             aria-labelledby="home-routes"
           >
             <div className="flex min-w-0 flex-1 flex-col gap-6">
               <p className="eyebrow text-primary">
                 {pt ? "03 / Roteiros curados" : "03 / Curated itineraries"}
               </p>
-              <h2 id="home-routes" className="text-4xl sm:text-5xl">
+              <h2 id="home-routes" className="text-3xl sm:text-4xl">
                 {personalised
                   ? pt
                     ? "Roteiros recomendados"
@@ -677,12 +684,12 @@ export function HomePage() {
                           </span>
                           <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tabular-nums text-muted-foreground">
                             <span className="inline-flex items-center gap-1">
-                              <Clock className="size-3.5" aria-hidden="true" /> {it.durationDays}{" "}
-                              {pt ? "dias" : "days"}
+                              <Clock className="size-3.5" aria-hidden="true" />{" "}
+                              {routeCount(lang, it.durationDays, "day")}
                             </span>
                             <span className="inline-flex items-center gap-1">
                               <MapPin className="size-3.5" aria-hidden="true" />{" "}
-                              {routeStopCount(it)} {pt ? "paragens" : "stops"}
+                              {routeCount(lang, routeStopCount(it), "stop")}
                             </span>
                             {routePriceMzn(it) > 0 && (
                               <span className="font-semibold text-foreground">
@@ -730,13 +737,13 @@ export function HomePage() {
 
           {/* ============ 04 / LOCAL ACTIVITIES (no XP labels) ============ */}
           <section className="border-y border-border" aria-labelledby="home-activities">
-            <div className="mx-auto flex max-w-6xl flex-col gap-9 px-4 py-20 sm:px-10 lg:py-24">
+            <div className="mx-auto flex max-w-7xl flex-col gap-9 px-4 py-10 sm:px-10 lg:py-14">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="flex flex-col gap-3">
                   <p className="eyebrow text-primary">
                     {pt ? "04 / Atividades locais" : "04 / Local activities"}
                   </p>
-                  <h2 id="home-activities" className="text-4xl sm:text-5xl">
+                  <h2 id="home-activities" className="text-3xl sm:text-4xl">
                     {personalised
                       ? pt
                         ? "Atividades para ti"
@@ -860,14 +867,14 @@ export function HomePage() {
 
         {/* ============ 05 / FOR BUSINESSES (contrast band; same texts as JoinRovumaCard) ============ */}
         <section className="bg-primary text-primary-foreground" aria-labelledby="home-business">
-          <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-20 sm:px-10 md:flex-row md:items-center md:justify-between lg:py-24">
-            <div className="flex items-start gap-5">
-              <div className="grid size-12 shrink-0 place-content-center rounded-md border border-primary-foreground/50">
+          <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-10 md:flex-row md:items-center md:justify-between lg:py-14">
+            <div className="flex items-start gap-4">
+              <div className="hidden shrink-0 place-content-center md:grid">
                 <Store className="size-5" aria-hidden="true" />
               </div>
               <div>
                 <p className="eyebrow">{pt ? "05 / Para negócios" : "05 / For businesses"}</p>
-                <h2 id="home-business" className="mt-3 text-3xl sm:text-4xl lg:text-5xl">
+                <h2 id="home-business" className="mt-3 text-3xl sm:text-4xl lg:text-4xl">
                   {CONTENT_TXT[lang as Lang].joinTitle}
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-relaxed">
@@ -890,7 +897,7 @@ export function HomePage() {
 
         {/* ============ 06 / NEWS & UPDATES ============ */}
         <section
-          className="mx-auto max-w-6xl px-4 py-20 sm:px-10 lg:py-24"
+          className="mx-auto max-w-7xl px-4 py-10 sm:px-10 lg:py-14"
           aria-labelledby="home-news"
         >
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -917,7 +924,7 @@ export function HomePage() {
         </section>
 
         {/* ============ OFFLINE + IMPACT ============ */}
-        <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-10">
+        <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-10">
           <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
             <div className="bg-card p-6 sm:p-8">
               <p className="eyebrow flex items-center gap-2 text-muted-foreground">
@@ -955,7 +962,7 @@ export function HomePage() {
       </main>
 
       <footer className="border-t border-border bg-background texture-topo">
-        <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pt-16 pb-8 sm:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 pt-16 pb-8 sm:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <BrandLogo tagline className="h-12" />
             <p className="eyebrow text-muted-foreground">{CANONICAL_HOST}</p>
@@ -1008,10 +1015,10 @@ function PersonalSection({
     INTEREST_OPTIONS.find((opt) => opt.id === (id as Interest))?.label[lang] ?? id;
 
   return (
-    <section className="px-4 sm:px-10 pt-20 max-w-6xl mx-auto">
+    <section className="px-4 sm:px-10 pt-20 max-w-7xl mx-auto">
       <div>
         <p className="eyebrow text-primary">{lang === "pt" ? "Para ti" : "For you"}</p>
-        <h2 className="mt-2 font-expanded uppercase text-3xl sm:text-4xl leading-[0.95]">
+        <h2 className="mt-2 font-bold text-3xl sm:text-4xl leading-tight">
           {personalised
             ? lang === "pt"
               ? "Recomendado para ti"
@@ -1150,7 +1157,7 @@ function PersonalSection({
       {!loading && !error && personalised && recommendedCommunity.length > 0 && (
         <div className="mt-8">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-expanded uppercase text-lg">
+            <h3 className="font-bold text-lg">
               {lang === "pt" ? "Grátis e sem reserva" : "Free, no booking"}
             </h3>
             <Link to="/community-experiences" className="text-sm text-primary hover:underline">
@@ -1221,7 +1228,7 @@ function HomeLiveNews({ lang, enabled }: { lang: Lang; enabled: boolean }) {
       {items.map((n) => (
         <Card
           key={n.link}
-          className="h-full flex flex-col p-5 hover:border-primary transition-colors"
+          className="h-full flex flex-col border-0 border-t rounded-none bg-transparent pt-4"
         >
           <div className="flex items-center justify-between gap-2 mb-3">
             <span className="eyebrow truncate max-w-[60%] text-muted-foreground">{n.source}</span>

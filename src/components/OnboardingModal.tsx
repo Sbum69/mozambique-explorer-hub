@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { InterestIcon } from "@/components/InterestIcon";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -137,7 +137,10 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
 
   return (
     <Dialog open={open} onOpenChange={() => {}}>
-      <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto rounded-lg p-0 gap-0 border border-border bg-card [&>button]:hidden">
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-w-4xl max-h-[92vh] overflow-y-auto rounded-lg p-0 gap-0 border border-border bg-card sm:p-0 [&>button]:hidden"
+      >
         {/* Header */}
         <div className="px-6 sm:px-10 pt-8 pb-5 bg-background border-b border-border">
           <div className="flex items-center justify-between gap-3 mb-3">
@@ -156,9 +159,9 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
               {t("skip")}
             </Button>
           </div>
-          <h2 className="font-expanded uppercase text-3xl sm:text-4xl leading-[0.95]">
+          <DialogTitle className="font-bold text-2xl sm:text-3xl leading-tight">
             {t("personalize")}
-          </h2>
+          </DialogTitle>
           <p className="text-muted-foreground mt-2">{t("personalizeSub")}</p>
           {/* Progress */}
           <div className="mt-5 flex gap-2">
@@ -184,7 +187,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h3 className="font-expanded uppercase text-xl mb-5 flex items-center gap-2">
+                <h3 className="font-bold text-xl mb-5 flex items-center gap-2">
                   <MapPin className="size-5 text-primary" /> {t("chooseDestination")}
                 </h3>
                 {loadingDestinations && (
@@ -212,16 +215,15 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                   </p>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {destinations.map((d, i) => {
+                  {destinations.map((d) => {
                     const selected =
                       !!provinceCode && province === d.slug && provinceCode === d.province;
                     return (
                       <motion.button
                         key={d.id}
                         type="button"
-                        initial={{ opacity: 0, y: 12 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.05 }}
                         onClick={() => pickDestination(d.slug, d.province)}
                         aria-pressed={selected}
                         className={cn(
@@ -234,7 +236,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                             src={d.image}
                             alt={d.name}
                             loading="lazy"
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            className="w-full h-full object-cover "
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                           {selected && (
@@ -313,9 +315,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                 exit={{ opacity: 0, x: -20 }}
                 className="max-w-xl mx-auto pt-8"
               >
-                <h3 className="font-expanded uppercase text-xl mb-8 text-center">
-                  {t("duration")}
-                </h3>
+                <h3 className="font-bold text-xl mb-8 text-center">{t("duration")}</h3>
                 <div className="text-center mb-10">
                   <motion.div
                     key={days}
@@ -332,6 +332,7 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                   </motion.div>
                 </div>
                 <Slider
+                  aria-label={t("days")}
                   value={[days]}
                   onValueChange={(v) => setDays(v[0])}
                   min={1}
@@ -379,19 +380,18 @@ export function OnboardingModal({ open, onComplete, initial }: OnboardingModalPr
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h3 className="font-expanded uppercase text-xl mb-1">{t("interests")}</h3>
+                <h3 className="font-bold text-xl mb-1">{t("interests")}</h3>
                 <p className="text-sm text-muted-foreground mb-6">{t("interestsSub")}</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                  {INTERESTS.map((it, i) => {
+                  {INTERESTS.map((it) => {
                     const selected = interests.includes(it.id);
                     return (
                       <motion.button
                         key={it.id}
                         type="button"
-                        initial={{ opacity: 0, scale: 0.9 }}
+                        initial={false}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: i * 0.04 }}
-                        whileTap={{ scale: 0.96 }}
+                        aria-pressed={selected}
                         onClick={() => toggleInterest(it.id)}
                         className={cn(
                           "relative rounded-lg p-4 border-2 transition-colors text-left",

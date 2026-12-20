@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
 import { Outlet, createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
 import { QueryClientProvider, type QueryClient } from "@tanstack/react-query";
@@ -137,7 +138,9 @@ function RootComponent() {
             <AuthGateProvider>
               <NotificationsProvider>
                 <FavoritesProvider>
-                  <Outlet />
+                  <MotionConfig reducedMotion="user">
+                    <Outlet />
+                  </MotionConfig>
                   <LegalAcceptanceGate />
                   <MfaChallengeGate />
                   <AssistantLauncher />

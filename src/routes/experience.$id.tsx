@@ -53,7 +53,7 @@ function ExperienceDetailPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/90 backdrop-blur border-b">
+      <header className="sticky top-0 z-30 bg-background border-b">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center gap-2">
           <BackButton fallback="/experiences" showLabel />
           <span className="font-bold flex-1 truncate">{pt ? "Experiência" : "Experience"}</span>
@@ -82,8 +82,8 @@ function ExperienceDetailPage() {
             </Button>
           </Card>
         ) : (
-          <Card className="overflow-hidden border border-border shadow-none">
-            <div className="relative h-56 sm:h-72 bg-muted border-b border-border">
+          <Card className="overflow-hidden border-0 bg-transparent">
+            <div className="relative h-56 sm:h-72 bg-muted rounded-lg overflow-hidden">
               {exp.image && (
                 <>
                   <img
@@ -95,14 +95,14 @@ function ExperienceDetailPage() {
                 </>
               )}
             </div>
-            <div className="p-5 space-y-5">
+            <div className="py-5 space-y-5">
               <div>
                 <p className="eyebrow text-primary">
                   {[exp.province, pt ? "Atividade local" : "Local activity"]
                     .filter(Boolean)
                     .join(" · ")}
                 </p>
-                <h1 className="mt-2 text-2xl font-bold">{exp.title[lang]}</h1>
+                <h1 className="mt-2 text-3xl font-bold">{exp.title[lang]}</h1>
               </div>
               <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-lg border border-border bg-border">
                 {exp.location && (

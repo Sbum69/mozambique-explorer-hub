@@ -70,7 +70,6 @@ export function FavoriteButton({
   return (
     <motion.button
       type="button"
-      whileTap={{ scale: 0.9 }}
       onClick={handle}
       disabled={busy}
       aria-pressed={favorited}
@@ -85,7 +84,7 @@ export function FavoriteButton({
       }
       className={cn(
         sizeClass[size],
-        "bg-card/90 backdrop-blur-sm rounded-full border border-border flex items-center justify-center hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
+        "bg-card rounded-md border border-border flex items-center justify-center hover:border-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
         favorited && "bg-primary border-primary",
         className,
       )}

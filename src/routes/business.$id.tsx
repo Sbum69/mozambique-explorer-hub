@@ -99,7 +99,7 @@ function BusinessDetailPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/90 backdrop-blur border-b">
+      <header className="sticky top-0 z-30 bg-background border-b">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center gap-2">
           <BackButton fallback="/businesses" />
           <span className="font-bold flex-1 truncate">
@@ -168,9 +168,9 @@ function BusinessDetailPage() {
                   <p className="text-muted-foreground whitespace-pre-line">{b.description}</p>
                 )}
                 <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
-                  <dl className="divide-y divide-border rounded-lg border border-border text-sm">
+                  <dl className="divide-y divide-border border-y border-border text-sm">
                     {(b.address || b.district) && (
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
                         <dt className="eyebrow text-muted-foreground flex items-center gap-1.5 w-28">
                           <MapPin className="size-3.5 text-primary" aria-hidden="true" />
                           {pt ? "Morada" : "Address"}
@@ -179,7 +179,7 @@ function BusinessDetailPage() {
                       </div>
                     )}
                     {b.phone && (
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
                         <dt className="eyebrow text-muted-foreground flex items-center gap-1.5 w-28">
                           <Phone className="size-3.5 text-primary" aria-hidden="true" />
                           {pt ? "Telefone" : "Phone"}
@@ -187,7 +187,7 @@ function BusinessDetailPage() {
                         <dd>
                           <a
                             href={`tel:${b.phone}`}
-                            className="font-mono tabular-nums hover:text-primary"
+                            className="font-mono tabular-nums text-primary hover:underline"
                           >
                             {b.phone}
                           </a>
@@ -195,7 +195,7 @@ function BusinessDetailPage() {
                       </div>
                     )}
                     {b.email && (
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
                         <dt className="eyebrow text-muted-foreground flex items-center gap-1.5 w-28">
                           <Mail className="size-3.5 text-primary" aria-hidden="true" />
                           Email
@@ -208,7 +208,7 @@ function BusinessDetailPage() {
                       </div>
                     )}
                     {b.website && (
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
                         <dt className="eyebrow text-muted-foreground flex items-center gap-1.5 w-28">
                           <Globe className="size-3.5 text-primary" aria-hidden="true" />
                           Web
@@ -225,7 +225,7 @@ function BusinessDetailPage() {
                         </dd>
                       </div>
                     )}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
                       <dt className="eyebrow text-muted-foreground flex items-center gap-1.5 w-28">
                         <Compass className="size-3.5 text-primary" aria-hidden="true" />
                         {pt ? "Experiências" : "Experiences"}

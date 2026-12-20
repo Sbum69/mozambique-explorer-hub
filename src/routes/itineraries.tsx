@@ -66,6 +66,7 @@ import {
   type RouteFilters,
 } from "@/lib/pref-filters";
 import { useLang } from "@/contexts/LanguageContext";
+import { routeCount } from "@/components/route-count";
 import { useConfirm } from "@/components/ConfirmDialog";
 import { useProvinces } from "@/hooks/useProvinces";
 import { useDestinations } from "@/hooks/useDestinations";
@@ -99,6 +100,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationsBell } from "@/components/NotificationsBell";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { AppSidebar } from "@/components/AppSidebar";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ShareButton } from "@/components/ShareButton";
@@ -360,16 +362,15 @@ function ItinerariesPage() {
     }
   };
 
-  const renderCard = (route: ItineraryRoute, idx: number) => {
+  const renderCard = (route: ItineraryRoute) => {
     const cover = routeCover(route);
     const stops = routeStopCount(route);
     const price = routePriceMzn(route);
     return (
       <motion.div
         key={route.id}
-        initial={{ opacity: 0, y: 20 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: Math.min(idx * 0.06, 0.4), duration: 0.4 }}
         // Off-screen cards skip layout and paint until they get near the viewport (no visual
         // change); the intrinsic size keeps the scroll height stable.
         className="rounded-lg [content-visibility:auto] [contain-intrinsic-size:auto_440px]"
@@ -392,8 +393,8 @@ function ItinerariesPage() {
                 <Compass className="size-8" />
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-            <div className="absolute top-3 left-3 flex gap-2 flex-wrap">
+
+            <div className="absolute top-3 left-3 right-36 flex gap-1 flex-wrap">
               {route.isCurated && (
                 <Badge className="bg-primary text-primary-foreground border-0 gap-1">
                   <ShieldCheck className="size-3" /> {lang === "pt" ? "Oficial" : "Official"}
@@ -416,21 +417,18 @@ function ItinerariesPage() {
               </div>
               <FavoriteButton itemId={route.id} itemType="itinerary" size="sm" />
             </div>
-            <div className="absolute bottom-3 left-3 right-3 text-white">
-              <h3 className="font-expanded uppercase text-lg leading-tight">
-                {routeTitle(route, lang)}
-              </h3>
-              {route.provinces.length > 0 && (
-                <p className="eyebrow mt-1 text-white/85">
-                  {route.provinces.map((p) => p.name[lang]).join(" → ")}
-                </p>
-              )}
-            </div>
           </div>
-
-          <div className="p-5 flex-1 flex flex-col">
+          <div className="px-5 pt-5">
+            <h3 className="font-bold text-lg leading-tight">{routeTitle(route, lang)}</h3>
+            {route.provinces.length > 0 && (
+              <p className="text-sm mt-1 text-muted-foreground">
+                {route.provinces.map((p) => p.name[lang]).join(" → ")}
+              </p>
+            )}
+          </div>
+          <div className="p-5 pt-3 flex-1 flex flex-col">
             {routeGivesPassport(route) && (
-              <p className="mb-3 w-fit -rotate-2 rounded-sm border-2 border-warning px-2 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-foreground">
+              <p className="mb-3 w-fit rounded-sm border-2 border-warning px-2 py-1 font-mono text-xs font-bold uppercase tracking-wider text-foreground">
                 {lang === "pt"
                   ? "Curado pelo Rovuma GO · dá pontos"
                   : "Curated by Rovuma GO · earns points"}
@@ -458,18 +456,14 @@ function ItinerariesPage() {
               <p className="text-sm text-muted-foreground mb-4">{routeDescription(route, lang)}</p>
             )}
 
-            <div className="grid grid-cols-3 gap-2 mb-4 border-y border-border py-2 font-mono text-xs tabular-nums uppercase">
+            <div className="flex flex-wrap justify-between gap-2 mb-4 border-y border-border py-2 font-mono text-xs tabular-nums uppercase">
               <div className="flex items-center gap-1">
                 <Clock className="h-4 w-4 text-muted-foreground" />
-                <span>
-                  {route.durationDays} {lang === "pt" ? "dias" : "days"}
-                </span>
+                <span>{routeCount(lang, route.durationDays, "day")}</span>
               </div>
               <div className="flex items-center gap-1">
                 <MapPin className="h-4 w-4 text-muted-foreground" />
-                <span>
-                  {stops} {lang === "pt" ? "paragens" : "stops"}
-                </span>
+                <span>{routeCount(lang, stops, "stop")}</span>
               </div>
               {price > 0 && (
                 <div className="flex items-center gap-1">
@@ -499,7 +493,7 @@ function ItinerariesPage() {
                 ))}
               {stops > 3 && (
                 <p className="text-xs text-muted-foreground">
-                  + {stops - 3} {lang === "pt" ? "mais paragens" : "more stops"}
+                  + {routeCount(lang, stops - 3, "stop")}
                 </p>
               )}
               {stops === 0 && (
@@ -555,12 +549,13 @@ function ItinerariesPage() {
   return (
     <div className="min-h-screen bg-background">
       {confirmDialog}
-      <nav className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-40 border-b bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-1">
             <AppSidebar />
             <BackButton fallback="auto" showLabel />
           </div>
+          <ExploreLinks />
           <div className="flex items-center gap-1">
             <NotificationsBell />
             <ThemeToggle />
@@ -570,19 +565,19 @@ function ItinerariesPage() {
         </div>
       </nav>
 
-      <div className="container mx-auto px-4 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
           <div>
             <p className="eyebrow text-primary">
-              {lang === "pt" ? "Atlas · roteiros" : "Atlas · itineraries"}
+              {lang === "pt" ? "Atlas · Moçambique" : "Atlas · Mozambique"}
             </p>
-            <h1 className="mt-2 text-4xl md:text-5xl">
+            <h1 className="mt-2 text-3xl sm:text-4xl">
               {lang === "pt" ? "Roteiros" : "Itineraries"}
             </h1>
             <p className="text-muted-foreground mt-2">
               {lang === "pt"
-                ? "Descobre, cria, edita e partilha roteiros únicos por Moçambique."
-                : "Discover, create, edit and share unique itineraries across Mozambique."}
+                ? "Pesquisa por província ou duração. Também podes criar, editar e partilhar roteiros."
+                : "Search by province or duration. You can also create, edit and share itineraries."}
             </p>
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -626,20 +621,18 @@ function ItinerariesPage() {
         {!personalMode && (
           <>
             {/* Quick code search */}
-            <Card className="p-4 mb-4 rounded-lg border-dashed border-border bg-card shadow-none">
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="size-4 text-primary" />
-                <p className="text-sm font-semibold">
-                  {lang === "pt" ? "Tens um código de roteiro?" : "Got an itinerary code?"}
-                </p>
-              </div>
-              <div className="flex gap-2 flex-wrap">
+            <details className="mb-4 border-y border-border">
+              <summary className="py-3 font-semibold text-primary text-sm">
+                {lang === "pt" ? "Tens um código de roteiro?" : "Got an itinerary code?"}
+              </summary>
+              <div className="flex max-w-xl gap-2 flex-wrap pb-4">
                 <Input
                   placeholder={
                     lang === "pt"
                       ? "Cola aqui o código (ex: EK-INH001)"
                       : "Paste code here (e.g. EK-INH001)"
                   }
+                  aria-label={lang === "pt" ? "Código de roteiro" : "Itinerary code"}
                   value={quickCode}
                   onChange={(e) => setQuickCode(e.target.value.toUpperCase())}
                   onKeyDown={(e) => e.key === "Enter" && void openByCode(quickCode)}
@@ -653,13 +646,16 @@ function ItinerariesPage() {
                   {lang === "pt" ? "Abrir Roteiro" : "Open Itinerary"}
                 </Button>
               </div>
-            </Card>
+            </details>
 
             {/* Filters */}
-            <div className="flex gap-2 flex-wrap mb-6">
-              <div className="relative flex-1 min-w-[220px]">
+            <div className="grid gap-3 mb-3 min-[380px]:grid-cols-2 md:grid-cols-[minmax(14rem,2fr)_1fr_1fr_auto]">
+              <div className="relative min-[380px]:col-span-2 md:col-span-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
                 <Input
+                  aria-label={
+                    lang === "pt" ? "Pesquisar por nome ou código" : "Search by name or code"
+                  }
                   className="pl-9"
                   placeholder={
                     lang === "pt" ? "Pesquisar por nome ou código" : "Search by name or code"
@@ -669,7 +665,7 @@ function ItinerariesPage() {
                 />
               </div>
               <Select value={provinceFilter} onValueChange={setProvinceFilter}>
-                <SelectTrigger className="w-[220px]">
+                <SelectTrigger aria-label={lang === "pt" ? "Província" : "Province"}>
                   <SelectValue placeholder={lang === "pt" ? "Província" : "Province"} />
                 </SelectTrigger>
                 <SelectContent>
@@ -688,7 +684,7 @@ function ItinerariesPage() {
                 onValueChange={(v) => setDurationFilter(v as DurationBucket)}
               >
                 <SelectTrigger
-                  className="w-[180px]"
+                  className="w-full"
                   aria-label={lang === "pt" ? "Duração" : "Duration"}
                 >
                   <SelectValue />
@@ -704,25 +700,32 @@ function ItinerariesPage() {
               </Select>
               {routeFilters.canReset && <ResetPrefsButton onClick={routeFilters.reset} />}
             </div>
-            <div
-              className="flex gap-2 flex-wrap mb-6"
-              aria-label={lang === "pt" ? "Interesses" : "Interests"}
-            >
-              {ROUTE_INTERESTS.map((i) => {
-                const m = routeInterestMeta(i);
-                return (
-                  <Button
-                    key={i}
-                    size="sm"
-                    variant={interestFilter === i ? "default" : "outline"}
-                    aria-pressed={interestFilter === i}
-                    onClick={() => setInterestFilter(i)}
-                  >
-                    <InterestIcon id={i} /> {m.label[lang]}
-                  </Button>
-                );
-              })}
-            </div>
+            <details className="mb-5">
+              <summary className="py-3 text-sm font-semibold text-primary">
+                {lang === "pt" ? "Interesses" : "Interests"}
+                {interestFilter && <> · {routeInterestMeta(interestFilter).label[lang]}</>}
+              </summary>
+              <div
+                role="group"
+                className="flex gap-2 flex-wrap pb-3"
+                aria-label={lang === "pt" ? "Interesses" : "Interests"}
+              >
+                {ROUTE_INTERESTS.map((i) => {
+                  const m = routeInterestMeta(i);
+                  return (
+                    <Button
+                      key={i}
+                      size="sm"
+                      variant={interestFilter === i ? "default" : "outline"}
+                      aria-pressed={interestFilter === i}
+                      onClick={() => setInterestFilter(i)}
+                    >
+                      <InterestIcon id={i} /> {m.label[lang]}
+                    </Button>
+                  );
+                })}
+              </div>
+            </details>
 
             {recommended.length > 0 && (
               <Card className="p-4 mb-6 rounded-lg border-border bg-card shadow-none">
@@ -736,7 +739,7 @@ function ItinerariesPage() {
                       <Link to="/itinerary/$id" params={{ id: r.id }}>
                         {routeTitle(r, lang)} ·{" "}
                         <span className="font-mono tabular-nums">
-                          {r.durationDays} {lang === "pt" ? "dias" : "days"}
+                          {routeCount(lang, r.durationDays, "day")}
                         </span>
                       </Link>
                     </Button>
@@ -782,7 +785,7 @@ function ItinerariesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">{filtered.map(renderCard)}</div>
           </>
         )}
-      </div>
+      </main>
 
       {/* Import */}
       <Dialog open={showImportModal} onOpenChange={setShowImportModal}>
@@ -827,9 +830,9 @@ function ItinerariesPage() {
                 <Card className="p-3 text-sm space-y-1">
                   <p className="font-semibold">{routeTitle(preview, lang)}</p>
                   <p className="text-muted-foreground">
-                    {preview.province ? preview.province.name[lang] : "—"} · {preview.durationDays}{" "}
-                    {lang === "pt" ? "dias" : "days"} · {preview.days.length}{" "}
-                    {lang === "pt" ? "dias planeados" : "planned days"}
+                    {preview.province ? preview.province.name[lang] : "—"} ·{" "}
+                    {routeCount(lang, preview.durationDays, "day")} ·{" "}
+                    {routeCount(lang, preview.days.length, "planned")}
                   </p>
                   {preview.interests.length > 0 && (
                     <p className="text-xs">
@@ -903,7 +906,7 @@ function ShareBtn({
       className="flex flex-col items-center gap-1 rounded-lg border p-3 hover:border-primary/40 hover:bg-accent/50 transition"
     >
       <Icon className={`size-5 ${color}`} />
-      <span className="text-[11px] font-medium">{label}</span>
+      <span className="text-xs font-medium">{label}</span>
     </a>
   );
 }

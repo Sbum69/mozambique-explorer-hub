@@ -34,6 +34,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationsBell } from "@/components/NotificationsBell";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { AppSidebar } from "@/components/AppSidebar";
 import { OnboardingModal } from "@/components/OnboardingModal";
 import { useDestinations } from "@/hooks/useDestinations";
@@ -191,7 +192,7 @@ function DashboardPage() {
   if (!user)
     return (
       <div className="min-h-screen bg-background" aria-busy="true">
-        <nav className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+        <nav className="sticky top-0 z-40 border-b bg-background">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-1">
               <AppSidebar />
@@ -239,7 +240,7 @@ function DashboardPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Nav */}
-      <nav className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-40 border-b bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <AppSidebar />
@@ -248,6 +249,7 @@ function DashboardPage() {
               <BrandLogo className="hidden h-7 min-[375px]:block" />
             </Link>
           </div>
+          <ExploreLinks />
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <NotificationsBell />
             <ThemeToggle />
@@ -259,14 +261,13 @@ function DashboardPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Greeting card */}
-        <section className="texture-topo bg-background rounded-lg border border-border p-3 sm:p-5">
+        <section className="border-b border-border pb-6">
           <p className="eyebrow text-primary mb-3 px-1">
-            {lang === "pt" ? "A minha casa" : "My home"}
+            {lang === "pt" ? "A minha viagem" : "My trip"}
           </p>
-          <Card className="rounded-lg border-border shadow-none p-6 sm:p-8">
+          <Card className="border-0 bg-transparent">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
-                <p className="eyebrow text-muted-foreground">{t("hello")}</p>
                 <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
                   {user.displayName}
                 </h1>
@@ -282,7 +283,7 @@ function DashboardPage() {
                     <button
                       data-guide="prefs"
                       onClick={() => setShowChangeDest(true)}
-                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-primary border border-input hover:bg-accent px-3 py-1.5 rounded-md transition-colors"
+                      className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary border border-input hover:bg-accent px-3 py-1.5 rounded-md transition-colors"
                     >
                       <MapPin className="size-3.5" />{" "}
                       {lang === "pt" ? "Mudar destino" : "Change destination"}
@@ -292,7 +293,7 @@ function DashboardPage() {
                   <button
                     data-guide="prefs"
                     onClick={() => setShowChangeDest(true)}
-                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-primary border border-input hover:bg-accent px-3 py-1.5 rounded-md transition-colors"
+                    className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary border border-input hover:bg-accent px-3 py-1.5 rounded-md transition-colors"
                   >
                     <MapPin className="size-3.5" />{" "}
                     {lang === "pt" ? "Escolher destino" : "Choose destination"}
@@ -354,9 +355,8 @@ function DashboardPage() {
         )}
         {recommendedItinerary && (
           <motion.section
-            initial={{ opacity: 0, y: 12 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
             className="mt-8"
             data-guide="reco"
           >
@@ -388,9 +388,8 @@ function DashboardPage() {
                 {daySlices.map((d, i) => (
                   <motion.div
                     key={d.day}
-                    initial={{ opacity: 0, x: -10 }}
+                    initial={false}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.05 }}
                     className="flex gap-4 relative"
                   >
                     <div className="flex flex-col items-center">
@@ -434,27 +433,23 @@ function DashboardPage() {
         </p>
         <h2 className="mb-5 text-2xl font-bold tracking-tight">{t("modules")}</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MODULES.map((m, i) => (
-            <motion.div
-              key={m.to}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-            >
+        <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+          {MODULES.map((m) => (
+            <motion.div key={m.to} initial={false} animate={{ opacity: 1, y: 0 }}>
               <Link to={m.to as never} data-guide={GUIDE_TARGET_BY_MODULE[m.to]}>
-                <Card className="group relative overflow-hidden rounded-lg border-border shadow-none hover:border-primary transition-colors cursor-pointer h-full p-6 bg-card">
-                  <div className="size-11 rounded-md border border-border text-primary flex items-center justify-center">
-                    <m.icon className="size-6" aria-hidden="true" />
+                <div className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-t border-border py-4 hover:text-primary">
+                  <m.icon className="size-5 text-primary" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-bold text-base group-hover:underline">{t(m.titleKey)}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{t(m.descKey)}</p>
+                    {m.inDevelopment && (
+                      <span className="mt-3 inline-block text-xs text-muted-foreground">
+                        {lang === "pt" ? "Em desenvolvimento" : "In development"}
+                      </span>
+                    )}
                   </div>
-                  <h3 className="mt-4 font-bold text-lg">{t(m.titleKey)}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{t(m.descKey)}</p>
-                  {m.inDevelopment && (
-                    <span className="mt-3 inline-block text-xs text-muted-foreground">
-                      {lang === "pt" ? "Em desenvolvimento" : "In development"}
-                    </span>
-                  )}
-                </Card>
+                  <ArrowRight className="size-4 text-primary" aria-hidden="true" />
+                </div>
               </Link>
             </motion.div>
           ))}

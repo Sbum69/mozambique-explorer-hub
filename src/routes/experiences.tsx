@@ -46,6 +46,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { NotificationsBell } from "@/components/NotificationsBell";
+import { ExploreLinks } from "@/components/ExploreLinks";
 import { AppSidebar } from "@/components/AppSidebar";
 import { type Experience, type ExperienceCategory } from "@/lib/experiences";
 import { useAvailability, useExperiences } from "@/hooks/useExperiences";
@@ -292,12 +293,13 @@ function ExperiencesPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <nav className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-40 border-b bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-1">
             <AppSidebar />
             <BackButton fallback="auto" showLabel />
           </div>
+          <ExploreLinks />
           <div className="flex items-center gap-1">
             <NotificationsBell />
             <ThemeToggle />
@@ -309,16 +311,12 @@ function ExperiencesPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Largest element of the page: shown at once (no entrance fade) so it paints with the first render. */}
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-6 border-b border-border pb-6"
-        >
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }} className="mb-5">
           <p className="eyebrow text-primary">
             {lang === "pt" ? "04 / Atividades locais" : "04 / Local activities"}
           </p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight flex items-center gap-3">
-            <Compass className="size-8 text-primary" aria-hidden="true" /> {t("expTitle")}
+            {t("expTitle")}
           </h1>
           <p className="text-muted-foreground mt-2">{t("expSub")}</p>
         </motion.div>
@@ -357,16 +355,16 @@ function ExperiencesPage() {
         )}
 
         {/* Category filter */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="flex flex-wrap gap-x-1 border-y border-border py-1 mb-6">
           {CATEGORIES.map((c) => (
             <button
               key={c.id}
               onClick={() => setFilter(c.id)}
               aria-pressed={filter === c.id}
-              className={`px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
+              className={`min-h-11 px-3 py-2 border-b-2 text-sm font-medium transition-colors ${
                 filter === c.id
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card border-border hover:border-primary"
+                  ? "text-primary font-bold border-primary"
+                  : "border-transparent hover:bg-muted"
               }`}
             >
               <InterestIcon id={c.id} className="mr-1.5" />
@@ -387,7 +385,7 @@ function ExperiencesPage() {
         )}
 
         {error && (
-          <Card className="border border-border shadow-none p-6 text-center space-y-3">
+          <Card role="alert" className="border border-border shadow-none p-6 text-center space-y-3">
             <p className="text-sm text-muted-foreground">
               {lang === "pt"
                 ? "Não foi possível carregar as experiências. Verifica a ligação e tenta novamente."
@@ -412,17 +410,12 @@ function ExperiencesPage() {
 
         {/* Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((exp, i) => {
+          {filtered.map((exp) => {
             const isBooked = booked.has(exp.id);
             return (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.05 }}
-              >
-                <Card className="overflow-hidden border border-border shadow-none hover:border-primary transition-colors h-full flex flex-col">
-                  <div className="relative h-48 overflow-hidden border-b border-border">
+              <motion.div key={exp.id} initial={false} animate={{ opacity: 1, y: 0 }}>
+                <Card className="overflow-hidden border-0 shadow-none bg-transparent h-full flex flex-col">
+                  <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
                     <img
                       src={exp.image}
                       alt={exp.title[lang]}
@@ -436,7 +429,7 @@ function ExperiencesPage() {
                     </div>
                   </div>
 
-                  <div className="p-5 flex-1 flex flex-col">
+                  <div className="py-4 flex-1 flex flex-col">
                     <p className="eyebrow text-primary flex items-center gap-1.5 mb-2">
                       <InterestIcon id={exp.category} />
                       {[
@@ -478,7 +471,7 @@ function ExperiencesPage() {
                             </>
                           )}
                         </div>
-                        <p className="text-[11px] text-muted-foreground">{t("perPerson")}</p>
+                        <p className="text-xs text-muted-foreground">{t("perPerson")}</p>
                       </div>
                       <Button
                         onClick={() => openBookingModal(exp)}
@@ -556,7 +549,7 @@ function ExperiencesPage() {
                     onChange={(e) => handleDateChange(e.target.value)}
                   />
                   {weekdays.length > 0 && (
-                    <p className="mt-1 text-[11px] text-muted-foreground">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {lang === "pt" ? "Dias com horários: " : "Days with times: "}
                       {weekdays.map((d) => WEEKDAY_LABEL[d][lang]).join(", ")}
                     </p>

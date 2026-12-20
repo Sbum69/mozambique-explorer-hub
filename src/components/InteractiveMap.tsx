@@ -61,7 +61,10 @@ function FitRoute({ coords }: { coords: [number, number][] | null }) {
   const map = useMap();
   useEffect(() => {
     if (coords && coords.length > 1) {
-      map.fitBounds(coords, { padding: [40, 40] });
+      map.fitBounds(coords, {
+        padding: [40, 40],
+        animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      });
     }
   }, [coords, map]);
   return null;
@@ -70,7 +73,10 @@ function FitRoute({ coords }: { coords: [number, number][] | null }) {
 function FlyTo({ target }: { target: [number, number] | null }) {
   const map = useMap();
   useEffect(() => {
-    if (target) map.flyTo(target, 12);
+    if (target)
+      map.flyTo(target, 12, {
+        animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      });
   }, [target, map]);
   return null;
 }
@@ -140,6 +146,7 @@ export function InteractiveMap({
       {destinations.map((d) => (
         <Marker
           key={d.id}
+          title={d.name}
           position={d.coords}
           icon={d.id === selectedId ? selectedPinIcon : pinIcon}
           zIndexOffset={d.id === selectedId ? 1000 : 0}
@@ -230,6 +237,7 @@ export function InteractiveMap({
         .map((c) => (
           <Marker
             key={`c-${c.id}`}
+            title={c.title[lang]}
             position={[c.lat as number, c.lng as number]}
             icon={c.id === highlightCommunityId ? communitySelectedIcon : communityIcon}
             zIndexOffset={c.id === highlightCommunityId ? 900 : 0}

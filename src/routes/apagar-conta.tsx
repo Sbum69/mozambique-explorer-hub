@@ -44,9 +44,7 @@ function AccountDeletionPage() {
         <div className="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <BackButton fallback="/" />
-            <h1 className="min-w-0 truncate font-expanded uppercase text-base sm:text-lg ml-1">
-              {t.title}
-            </h1>
+            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">{t.title}</h1>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <ThemeToggle />

@@ -201,7 +201,7 @@
 @utility eyebrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
 }
 
@@ -286,6 +286,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    line-height: 1.55;
   }
 
   h1,
@@ -297,38 +298,43 @@
     letter-spacing: -0.01em;
   }
 
-  /* Page and section titles in the page body: expanded, uppercase (the Expedição display style).
-     Dialogs and popovers render outside <main> and keep the plain style. */
+  /* Expanded Archivo for page landmarks. Sentence case keeps long names legible. */
   main h1,
   main h2 {
+    overflow-wrap: anywhere;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+  }
+  main h1 {
+    font-stretch: 108%;
     font-weight: 800;
-    font-stretch: 118%;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    line-height: 0.95;
-    /* Long Portuguese words in expanded capitals must never push past a phone screen. */
-    overflow-wrap: break-word;
-    hyphens: auto;
+  }
+  main h2 {
+    font-stretch: 103%;
   }
 
-  /* Phones: narrower stretch so headings fit 320–430 px without being cut. */
-  @media (max-width: 480px) {
-    main h1,
-    main h2 {
-      font-stretch: 100%;
-    }
+  html {
+    scroll-padding-block: 4.5rem 5rem;
   }
 
+  :where(button, [role="button"], summary):not(:disabled) {
+    cursor: pointer;
+  }
+  :where(input, textarea, select, fieldset) {
+    min-width: 0;
+  }
+  :where(main, form, [role="dialog"]) :where(p, dd, label, h3, li) {
+    overflow-wrap: anywhere;
+  }
+  :where(main, form, [role="dialog"])
+    :where(.grid, .flex)
+    > :where(div, section, article, form, fieldset) {
+    min-width: 0;
+  }
   /* Numbers line up in tables, stats and points. */
   table,
   [data-numeric] {
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Visible keyboard focus everywhere; components with their own ring (outline-none + ring) override it. */
-  :where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
   }
 
   /* Native controls (select lists, scrollbars, date pickers) follow the theme. */
@@ -377,6 +383,58 @@
   }
 }
 
+/* Keep focus visible even when a component resets its own outline. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+:where(.bg-primary, .bg-foreground) :focus-visible {
+  outline-color: currentColor;
+}
+:where(header, nav).sticky {
+  padding-top: env(safe-area-inset-top);
+}
+@media (pointer: coarse) {
+  :is(input, textarea, select):not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="file"]
+  ) {
+    font-size: 1rem;
+  }
+  :is([role="menuitem"], [role="menuitemradio"], [role="option"]) {
+    min-height: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leave room for persistent help and the home shortcuts when tabbing. */
+@media screen {
+  body:has(.brand-float) {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+  html[data-home-cta="on"] {
+    scroll-padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 380px) {
+  header.sticky > div,
+  nav.sticky > div {
+    padding-inline: 0.5rem;
+    gap: 0.25rem;
+  }
+}
+
 /* Home action bar (HomeCta): the floating helpers (assistant, storage notice) move above it. */
 html[data-home-cta="on"] .brand-float {
   translate: 0 calc(-1 * (72px + env(safe-area-inset-bottom)));
@@ -384,5 +442,20 @@ html[data-home-cta="on"] .brand-float {
 @media (min-width: 768px) {
   html[data-home-cta="on"] .brand-float {
     translate: 0 -96px;
+  }
+}
+
+/* The mobile home masthead reserves its last 3.5rem for the shared help button. */
+@media (width < 40rem) {
+  body:has(#home-header) button.brand-float {
+    top: calc(0.625rem + env(safe-area-inset-top));
+    right: 0.5rem;
+    bottom: auto;
+    width: 2.75rem;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: var(--background);
+    translate: none;
   }
 }

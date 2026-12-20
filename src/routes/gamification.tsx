@@ -74,7 +74,7 @@ function GamificationPage() {
   ];
   return (
     <div className="min-h-screen bg-background">
-      <nav className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+      <nav className="sticky top-0 z-40 border-b bg-background">
         <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-1">
             <AppSidebar />
@@ -99,9 +99,11 @@ function GamificationPage() {
         <ChallengesAndBadges />
         <Leaderboard />
         <RewardsSection />
-        <Card className="p-6 rounded-lg border-border shadow-none">
+        <Card className="border-0 bg-transparent py-4">
           <p className="eyebrow text-muted-foreground">XP</p>
-          <h2 className="font-semibold mb-3">{pt ? "Como ganhar pontos" : "How to earn points"}</h2>
+          <h2 className="font-bold text-xl mb-3">
+            {pt ? "Como ganhar pontos" : "How to earn points"}
+          </h2>
           <ul className="divide-y divide-border">
             {rules.map((r) => (
               <li key={r.text} className="flex items-start gap-3 py-3 text-sm">

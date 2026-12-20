@@ -131,7 +131,7 @@ function FavoritesPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-border bg-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <AppSidebar />
@@ -166,7 +166,7 @@ function FavoritesPage() {
       </header>
 
       {/* Filter bar */}
-      <div className="sticky top-[57px] sm:top-[73px] z-40 border-b bg-background/95 backdrop-blur-sm">
+      <div className="border-b border-border bg-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 space-y-3">
           <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-thin">
             {TABS.map((t) => {
@@ -178,7 +178,7 @@ function FavoritesPage() {
                   key={t.id}
                   onClick={() => setTab(t.id)}
                   className={cn(
-                    "flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all",
+                    "flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors",
                     active
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted text-muted-foreground hover:bg-muted/70",
@@ -188,7 +188,7 @@ function FavoritesPage() {
                   {lang === "pt" ? t.pt : t.en}
                   <span
                     className={cn(
-                      "px-1.5 py-0.5 rounded-full font-mono text-[10px] font-bold tabular-nums",
+                      "px-1.5 py-0.5 rounded-full font-mono text-xs font-bold tabular-nums",
                       active ? "bg-primary-foreground/20" : "bg-background",
                     )}
                   >
@@ -262,14 +262,13 @@ function FavoritesPage() {
             }
           >
             <AnimatePresence mode="popLayout">
-              {filtered.map((f, i) => (
+              {filtered.map((f) => (
                 <motion.div
                   key={`${f.type}:${f.id}`}
                   layout
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ delay: i * 0.03 }}
                 >
                   <FavoriteCard
                     item={f}
@@ -376,11 +375,11 @@ function FavoriteCard({
           <div className="flex items-center gap-2 mb-1">
             <Badge
               variant="outline"
-              className={cn(typeColor[item.type], "eyebrow text-[10px] bg-transparent")}
+              className={cn(typeColor[item.type], "eyebrow text-xs bg-transparent")}
             >
               {typeLabel}
             </Badge>
-            <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
               {formatDate(item.savedDate)}
             </span>
           </div>
@@ -425,7 +424,7 @@ function FavoriteCard({
             className="w-full h-full object-cover"
           />
           <div className="absolute top-3 left-3">
-            <span className="eyebrow rounded-sm bg-black/55 px-2 py-1 text-[10px] text-white">
+            <span className="eyebrow rounded-sm bg-black/55 px-2 py-1 text-xs text-white">
               {typeLabel}
             </span>
           </div>
@@ -462,7 +461,7 @@ function FavoriteCard({
         {description && (
           <p className="text-sm text-muted-foreground line-clamp-3 mt-3 flex-1">{description}</p>
         )}
-        <p className="eyebrow text-[11px] text-muted-foreground mt-3 tabular-nums">
+        <p className="eyebrow text-xs text-muted-foreground mt-3 tabular-nums">
           {lang === "pt" ? "Guardado em" : "Saved on"} {formatDate(item.savedDate)}
         </p>
         <div className="flex items-center gap-2 mt-4 pt-4 border-t border-border">

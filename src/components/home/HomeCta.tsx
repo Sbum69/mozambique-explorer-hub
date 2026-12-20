@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Compass, Map as MapIcon, Store } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type { UserRole } from "@/contexts/AuthContext";
@@ -11,12 +11,7 @@ import { HOME_CTA_TXT } from "@/lib/page-texts";
 export const HOME_PLAN_ID = "home-plan";
 export const HOME_CTA_END_ID = "home-cta-end";
 
-/**
- * The two Home actions, always on screen through the story (coast, Ilha de Moçambique, Gorongosa)
- * and the destinations rail: a fixed bar at the bottom on phones, a floating pill on larger screens.
- * Hidden while the plan card is on screen (its own button is the same action) and after the rail.
- * One entrance (transform/opacity only), no continuous animation; the static story keeps it too.
- */
+/** Shortcuts while browsing destinations, away from the planner. */
 export function HomeCta({
   lang,
   isGuest,
@@ -32,7 +27,7 @@ export function HomeCta({
   const t = HOME_CTA_TXT[lang];
   const second = homeCtaSecondary(role, isGuest);
   const business = second.kind === "business";
-  const [planOnScreen, setPlanOnScreen] = useState(false);
+  const [planOnScreen, setPlanOnScreen] = useState(true);
   const [pastEnd, setPastEnd] = useState(false);
   const hidden = planOnScreen || pastEnd;
 
@@ -40,10 +35,7 @@ export function HomeCta({
     if (typeof IntersectionObserver === "undefined") return;
     const plan = document.getElementById(HOME_PLAN_ID);
     const end = document.getElementById(HOME_CTA_END_ID);
-    // The plan card counts only in the middle band of the screen (not while it just touches an edge).
-    const planIo = new IntersectionObserver(([e]) => setPlanOnScreen(e.isIntersecting), {
-      rootMargin: "-35% 0px -35% 0px",
-    });
+    const planIo = new IntersectionObserver(([e]) => setPlanOnScreen(e.isIntersecting));
     // Past the end once the marker after the rail reaches the top 40% of the screen (or above it).
     const endIo = new IntersectionObserver(
       ([e]) => setPastEnd(e.isIntersecting || e.boundingClientRect.top < 0),
@@ -67,83 +59,29 @@ export function HomeCta({
     };
   }, [hidden]);
 
-  return (
+  return hidden ? null : (
     <nav
       aria-label={t.nav}
-      className="home-cta dark"
-      data-hidden={hidden ? "" : undefined}
-      inert={hidden || undefined}
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-border bg-background p-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] text-center text-sm font-semibold md:inset-x-auto md:bottom-5 md:left-1/2 md:w-max md:max-w-[80vw] md:-translate-x-1/2 md:rounded-lg md:border md:p-2"
     >
-      <style>{CTA_CSS}</style>
       <button
         type="button"
         onClick={onRecommend}
-        className="home-cta-btn bg-primary text-primary-foreground hover:bg-primary/90"
+        title={t.recommendSub}
+        className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-primary px-2 py-1 text-primary-foreground hover:bg-primary-glow md:px-4"
       >
-        <span className="home-cta-tile home-cta-tile-primary" aria-hidden="true">
-          <Compass className="home-cta-ic home-cta-turn size-5" />
-        </span>
-        <span className="home-cta-text">
-          <span className="home-cta-label">{t.recommend}</span>
-          <span className="home-cta-sub">{t.recommendSub}</span>
-        </span>
+        <Compass className="hidden size-4 sm:block" aria-hidden="true" />
+        {t.recommend}
       </button>
       <Link
         to={second.to}
         search={second.search}
-        className={`home-cta-btn home-cta-secondary${business ? " home-cta-wrap" : ""}`}
+        title={business ? t.businessSub : t.appSub}
+        className="flex min-h-12 items-center justify-center gap-2 rounded-md px-2 py-1 text-primary hover:bg-muted md:px-4"
       >
-        <span className="home-cta-tile home-cta-wide" aria-hidden="true">
-          {business ? <Store className="size-5" /> : <MapIcon className="size-5" />}
-        </span>
-        <span className="home-cta-text">
-          <span className="home-cta-label">{business ? t.business : t.app}</span>
-          <span className="home-cta-sub">{business ? t.businessSub : t.appSub}</span>
-        </span>
-        <ArrowRight
-          className="home-cta-ic home-cta-nudge home-cta-narrow size-5"
-          aria-hidden="true"
-        />
+        {business ? t.business : t.app}
+        <ArrowRight className="hidden size-4 sm:block" aria-hidden="true" />
       </Link>
     </nav>
   );
 }
-
-/*
- * Phones (< 768 px): a full-width bar with safe-area; each button is one line with its icon, and a
- * press shrinks it a little (microinteraction). Larger screens: a floating pill with two cards
- * (icon tile, title and subtitle) that lift 2 px on hover. Dark background (not the photo) behind
- * both buttons, so their contrast holds on any scene and in both themes. Only transform and
- * opacity move, and nothing moves with prefers-reduced-motion.
- */
-const CTA_CSS = `
-.home-cta{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgb(10 14 16);border-top:1px solid rgb(255 255 255/.18);transition:transform .2s ease-out,opacity .2s ease-out;animation:home-cta-in .4s ease-out .3s backwards}
-.home-cta[data-hidden]{transform:translate3d(0,110%,0);opacity:0;pointer-events:none}
-.home-cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 10px;border-radius:4px;font-weight:600;font-size:.9375rem;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap;transition:transform .18s ease-out}
-.home-cta-btn:active{transform:scale(.97)}
-.home-cta-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.home-cta-wrap{white-space:normal}
-.home-cta-secondary{color:#fff;border:1px solid rgb(255 255 255/.85)}
-.home-cta-secondary:hover{background:rgb(255 255 255/.12)}
-.home-cta-ic{flex:none;transition:transform .2s ease-out}
-.home-cta-btn:hover .home-cta-turn{transform:rotate(-30deg)}
-.home-cta-btn:hover .home-cta-nudge{transform:translateX(4px)}
-.home-cta-tile{display:inline-flex;flex:none}
-.home-cta-text{display:grid}
-.home-cta-sub,.home-cta-wide{display:none}
-@media (min-width:768px){
-.home-cta{left:50%;right:auto;bottom:24px;display:flex;padding:8px;border:1px solid rgb(255 255 255/.18);border-radius:6px;translate:-50% 0}
-.home-cta-btn{justify-content:flex-start;gap:10px;min-width:250px;min-height:60px;padding:8px 16px 8px 10px;text-align:left}
-.home-cta-btn:hover{transform:translateY(-2px)}
-.home-cta-btn:active{transform:scale(.97)}
-.home-cta-tile{width:40px;height:40px;border-radius:4px;align-items:center;justify-content:center;background:rgb(255 255 255/.1)}
-.home-cta-tile-primary{background:rgb(0 0 0/.14)}
-.home-cta-text{gap:2px}
-.home-cta-label{font-size:1rem;font-weight:700}
-.home-cta-sub{display:block;font-weight:400;font-size:.8125rem;line-height:1.2;opacity:.9}
-.home-cta-wide{display:inline-flex}
-.home-cta-narrow{display:none}
-}
-@keyframes home-cta-in{from{opacity:0;transform:translate3d(0,16px,0)}}
-@media (prefers-reduced-motion:reduce){.home-cta,.home-cta-btn,.home-cta-ic{animation:none;transition:none}.home-cta-btn:hover,.home-cta-btn:active,.home-cta-btn:hover .home-cta-ic{transform:none}}
-`;

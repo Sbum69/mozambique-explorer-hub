@@ -224,17 +224,22 @@ function CommunityPage() {
     <div className="min-h-screen bg-background">
       {confirmDialog}
       <motion.header
-        initial={{ y: -60, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
-        className="sticky top-0 z-40 bg-background/85 backdrop-blur-md border-b border-border"
+        className="sticky top-0 z-40 bg-background border-b border-border"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <AppSidebar />
             <BackButton fallback="auto" />
             <div className="min-w-0">
-              <h1 className="font-bold text-base sm:text-lg truncate">{t("communityTitle")}</h1>
-              <p className="text-xs text-muted-foreground truncate">{t("communitySubtitle")}</p>
+              <h1 className="font-bold text-base sm:text-lg truncate">
+                <span className="hidden sm:inline">{t("communityTitle")}</span>
+                <span className="sm:hidden">{pt ? "Comunidade" : "Community"}</span>
+              </h1>
+              <p className="hidden sm:block text-xs text-muted-foreground truncate">
+                {t("communitySubtitle")}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -251,22 +256,24 @@ function CommunityPage() {
         </div>
       </motion.header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-5">
         {/* Hero */}
         {/* Largest element of the page: shown at once (no entrance fade) so it paints with the first render. */}
         <motion.div
           initial={false}
           animate={{ opacity: 1, y: 0 }}
-          className="texture-topo overflow-hidden rounded-lg border border-border bg-background p-4 sm:p-8"
+          className="border-b border-border pb-5"
         >
-          <div className="max-w-2xl rounded-lg border border-border bg-card p-6 sm:p-8">
+          <div className="max-w-3xl">
             <p className="eyebrow text-primary flex items-center gap-2">
               <MessageSquare className="size-4" aria-hidden="true" />
               {pt ? "Comunidade" : "Community"}
             </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-bold">{t("yourVoiceMatters")}</h2>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold">
+              {pt ? "Relatos de viagem" : "Travel stories"}
+            </h2>
             <p className="mt-3 text-muted-foreground">{t("yourVoiceSub")}</p>
-            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-border pt-4 text-sm">
+            <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-sm">
               <Stat value={String(posts.length)} label={t("messagesShared")} />
               <Stat value={String(totalLikes)} label={t("communityLike")} />
             </div>
@@ -275,12 +282,12 @@ function CommunityPage() {
 
         {/* Privacy + CTA */}
         <div className="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-          <div className="flex items-center gap-3 text-sm text-muted-foreground bg-card border border-border rounded-lg px-4 py-3 flex-1">
+          <div className="flex items-center gap-3 text-sm text-muted-foreground flex-1">
             <Shield className="size-4 text-primary shrink-0" />
             <span>{t("privacyNote")}</span>
           </div>
           <motion.div>
-            <Button onClick={openNew} className="rounded-md py-6 px-6 font-semibold">
+            <Button onClick={openNew} className="min-h-11 max-sm:w-full">
               <PlusCircle className="mr-2 size-5" />
               {t("communityNewPost")}
             </Button>
@@ -294,12 +301,13 @@ function CommunityPage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
+              aria-label={t("communitySearch")}
               placeholder={t("communitySearch")}
               className="pl-9 bg-card"
             />
           </div>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-            <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+            <div className="flex gap-2 overflow-x-auto p-1">
               {[
                 { id: null as string | null, label: t("allCategories") },
                 ...categories.map((c) => ({ id: c.id, label: c.name[lang] })),
@@ -308,7 +316,7 @@ function CommunityPage() {
                   key={c.id ?? "all"}
                   onClick={() => setCategoryId(c.id)}
                   aria-pressed={categoryId === c.id}
-                  className={`flex-shrink-0 px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
+                  className={`shrink-0 min-h-11 px-3 py-2 rounded-md border text-sm font-medium transition-colors ${
                     categoryId === c.id
                       ? "bg-primary text-primary-foreground border-primary"
                       : "bg-card border border-border text-foreground hover:bg-muted"
@@ -318,11 +326,11 @@ function CommunityPage() {
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
               <select
                 value={provinceId ?? ""}
                 onChange={(e) => setProvinceId(e.target.value || null)}
-                className="h-9 rounded-full border border-input bg-card px-3 text-sm"
+                className="h-11 max-w-full rounded-md border border-input bg-card px-3 text-sm"
                 aria-label={t("communityAllProvinces")}
               >
                 <option value="">{t("communityAllProvinces")}</option>
@@ -332,7 +340,7 @@ function CommunityPage() {
                   </option>
                 ))}
               </select>
-              <div className="flex gap-1 bg-card border border-border rounded-full p-1">
+              <div className="flex gap-1 bg-card border border-border rounded-md p-1">
                 {(
                   [
                     { k: "recent", l: t("mostRecent") },
@@ -343,7 +351,7 @@ function CommunityPage() {
                     key={s.k}
                     onClick={() => setSort(s.k)}
                     aria-pressed={sort === s.k}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${
+                    className={`min-h-9 px-3 py-1.5 rounded-sm text-sm font-medium transition ${
                       sort === s.k
                         ? "bg-foreground text-background"
                         : "text-muted-foreground hover:text-foreground"
@@ -372,19 +380,19 @@ function CommunityPage() {
             <p className="mt-3 text-muted-foreground">{t("communityFeedEmpty")}</p>
           </Card>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="mx-auto max-w-3xl divide-y divide-border">
             <AnimatePresence mode="popLayout">
-              {posts.map((p, i) => {
+              {posts.map((p) => {
                 const mine = !!authUser && p.authorId === authUser.id;
                 return (
                   <motion.div
                     key={p.id}
                     layout
-                    initial={{ opacity: 0, y: -12 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                   >
-                    <Card className="p-5 border border-border bg-card shadow-none h-full flex flex-col">
+                    <Card className="py-6 border-0 bg-transparent flex flex-col">
                       <div className="flex items-start gap-3">
                         <div className="size-10 rounded-full border border-border bg-muted text-foreground flex items-center justify-center font-mono text-sm font-bold shrink-0">
                           {initials(p.authorName)}

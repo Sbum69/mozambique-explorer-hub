@@ -60,28 +60,28 @@ function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-20 pb-10 bg-background texture-topo">
+    <div className="min-h-svh flex items-center justify-center px-4 pt-20 pb-10 bg-background sm:texture-topo">
       <div className="absolute top-4 right-4 flex items-center gap-1">
         <ThemeToggle />
         <LanguageToggle />
       </div>
-      <Card className="w-full max-w-md p-6 sm:p-8 space-y-5 rounded-lg border border-border bg-card shadow-none">
+      <Card className="w-full max-w-md p-5 sm:p-8 space-y-5 rounded-lg border border-border bg-card shadow-none">
         {sent ? (
           <div role="status" className="text-center space-y-3">
             <MailCheck className="mx-auto size-14 text-success" aria-hidden="true" />
-            <h1 className="font-expanded uppercase text-2xl leading-[0.95]">{t.sentTitle}</h1>
+            <h1 className="font-bold text-2xl leading-tight">{t.sentTitle}</h1>
             <p className="text-sm text-muted-foreground">{t.sent}</p>
           </div>
         ) : (
           <>
             <div className="space-y-2">
-              <div className="inline-flex size-10 rounded-md border border-border text-primary items-center justify-center">
+              <div className="inline-flex text-primary items-center justify-center">
                 <KeyRound className="size-5" aria-hidden="true" />
               </div>
               <p className="eyebrow pt-2 text-primary">
                 Rovuma GO · {lang === "pt" ? "Recuperar acesso" : "Recover access"}
               </p>
-              <h1 className="font-expanded uppercase text-2xl leading-[0.95]">{t.title}</h1>
+              <h1 className="font-bold text-2xl leading-tight">{t.title}</h1>
               <p className="text-sm text-muted-foreground">{t.subtitle}</p>
             </div>
             <form onSubmit={submit} className="space-y-4" noValidate>

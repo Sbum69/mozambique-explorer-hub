@@ -82,22 +82,24 @@ export function CommunityExperienceCard({
   const { lang } = useLang();
   const cat = categoryMeta(item.category);
   return (
-    <button type="button" onClick={onOpen} className="text-left h-full">
-      <Card className="overflow-hidden h-full border border-border shadow-none hover:border-primary transition-colors p-0 gap-0">
-        <div className="relative aspect-[16/10] border-b border-border">
+    <button type="button" onClick={onOpen} className="group w-full text-left h-full">
+      <Card className="h-full border-0 bg-transparent">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
           <CommunityImage item={item} className="size-full" />
           <Badge className="absolute top-3 right-3 gap-1 font-mono uppercase">
             <Gift className="size-3" />
             {lang === "pt" ? "Grátis" : "Free"}
           </Badge>
         </div>
-        <div className="p-4 space-y-1">
+        <div className="py-4 space-y-1.5">
           <p className="eyebrow text-primary flex items-center gap-1.5">
             <InterestIcon id={item.category} />
             {item.provinceName[lang]} · {cat.label[lang]}
           </p>
-          <h3 className="font-semibold leading-tight">{item.title[lang]}</h3>
-          <p className="text-xs text-muted-foreground flex items-center gap-1 pb-1 border-b border-border">
+          <h3 className="text-lg font-bold leading-tight group-hover:underline">
+            {item.title[lang]}
+          </h3>
+          <p className="text-sm text-muted-foreground flex items-center gap-1">
             <MapPin className="size-3 shrink-0" aria-hidden="true" />
             {communityLocation(item, lang)}
           </p>

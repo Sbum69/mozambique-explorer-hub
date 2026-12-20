@@ -61,7 +61,7 @@ function ForBusinessPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b bg-background">
         <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1">
             <BackButton fallback="auto" />
@@ -74,9 +74,9 @@ function ForBusinessPage() {
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-10 space-y-12">
-        <section className="texture-topo bg-background border border-border rounded-lg p-4 sm:p-8">
-          <div className="space-y-4 max-w-3xl bg-card border border-border rounded-lg p-6">
+      <main className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+        <section className="border-b border-border pb-7">
+          <div className="space-y-4 max-w-3xl">
             <p className="eyebrow text-muted-foreground">
               {lang === "pt" ? "Rovuma GO · para negócios" : "Rovuma GO · for businesses"}
             </p>

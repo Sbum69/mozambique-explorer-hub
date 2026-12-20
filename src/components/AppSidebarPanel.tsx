@@ -4,7 +4,6 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { LegalFooterLinks } from "@/components/LegalFooterLinks";
 import { SupportSection } from "@/components/SupportSection";
 import {
-  X,
   Home,
   LayoutDashboard,
   Bookmark,
@@ -156,24 +155,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
       {/* Header */}
       <div className="relative bg-background text-foreground border-b border-border">
         <div className="flex h-16 items-center justify-between gap-3 px-5">
-          <div className="flex items-center gap-3">
-            <div className="size-9 rounded-md border border-border bg-card text-primary flex items-center justify-center">
-              {isAdmin ? <Shield className="size-4" /> : <Map className="size-4" />}
-            </div>
-            <div>
-              <BrandLogo className="h-7" />
-              <p className="eyebrow mt-1 text-muted-foreground">
-                {lang === "pt" ? "Moçambique" : "Mozambique"}
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={close}
-            className="size-8 rounded-sm hover:bg-accent flex items-center justify-center"
-            aria-label={lang === "pt" ? "Fechar menu" : "Close menu"}
-          >
-            <X className="size-4" />
-          </button>
+          <BrandLogo tagline className="h-9" />
         </div>
 
         {user && isAuthenticated && (
@@ -231,7 +213,7 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
             if (requireAccount(lang === "pt" ? "descobrir aventuras" : "discover adventures"))
               navigate({ to: "/experiences" });
           }}
-          className="texture-topo w-full rounded-lg border border-border bg-card p-4 text-left text-foreground hover:border-primary transition-colors"
+          className="w-full border-b border-border py-3 px-3 text-left text-foreground hover:border-primary transition-colors"
         >
           <span className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-3">
@@ -239,9 +221,6 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
               <span>
                 <span className="block font-bold text-sm">
                   {lang === "pt" ? "Descobrir Aventuras" : "Discover Adventures"}
-                </span>
-                <span className="block text-xs text-muted-foreground">
-                  {lang === "pt" ? "Explora experiências únicas" : "Explore unique experiences"}
                 </span>
               </span>
             </span>
@@ -251,22 +230,23 @@ export function AppSidebarPanel({ close }: { close: () => void }) {
       </div>
 
       {/* Nav sections */}
-      <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-4 divide-y divide-border [&>*+*]:pt-4">
+      <nav className="flex-1 min-h-44 overflow-y-auto px-4 py-4 space-y-4 divide-y divide-border [&>*+*]:pt-4">
         {sections.map((section, sIdx) => (
           <div key={sIdx}>
             <p className="eyebrow text-muted-foreground px-3 mb-2">{section.title[lang]}</p>
             <div className="space-y-0.5">
               {section.items.map((item) => {
-                const active = currentPath === item.to;
+                const active =
+                  currentPath === item.to || (currentPath === "/" && item.to === "/home");
                 return (
                   <Link
                     key={item.to}
                     to={item.to as never}
                     onClick={close}
                     aria-current={active ? "page" : undefined}
-                    className={`group flex items-center gap-3 px-3 py-2 rounded-sm text-sm transition-colors ${
+                    className={`group flex min-h-11 items-center gap-3 px-3 py-2 rounded-sm text-sm transition-colors ${
                       active
-                        ? "text-foreground font-semibold bg-accent/60"
+                        ? "text-foreground font-semibold bg-accent"
                         : "text-muted-foreground font-medium hover:bg-accent hover:text-accent-foreground"
                     }`}
                   >

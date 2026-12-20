@@ -484,7 +484,7 @@ function GamesPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           <BackButton fallback="/dashboard" showLabel />
           <h1 className="min-w-0 truncate font-bold text-sm sm:text-base">
@@ -519,12 +519,12 @@ function GamesPage() {
             </Button>
           </div>
         )}
-        <section className="texture-topo bg-background rounded-lg border border-border p-4 sm:p-6">
-          <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
+        <section className="border-y border-border">
+          <div className="py-5">
             <p className="eyebrow text-primary mb-4">
               {pt ? "A minha casa · Jogos" : "My home · Games"}
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 gap-y-4 sm:grid-cols-4">
               {[
                 {
                   label: pt ? "XP de jogos" : "Game XP",
@@ -547,7 +547,7 @@ function GamesPage() {
                   icon: Medal,
                 },
               ].map((s) => (
-                <div key={s.label} className="rounded-md border border-border p-4">
+                <div key={s.label} className="border-l border-border px-3">
                   <p className="eyebrow text-muted-foreground flex items-center gap-1.5">
                     <s.icon className="size-4 text-primary" aria-hidden="true" />
                     {s.label}
@@ -570,6 +570,7 @@ function GamesPage() {
           {(["jogos", "selos"] as const).map((tab) => (
             <button
               key={tab}
+              aria-pressed={activeTab === tab}
               onClick={() => setActiveTab(tab)}
               className={`px-5 py-3 font-semibold text-sm transition-colors relative ${
                 activeTab === tab ? "text-primary" : "text-muted-foreground hover:text-foreground"
@@ -595,7 +596,7 @@ function GamesPage() {
                   <button
                     key={cat.id}
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-all ${
+                    className={`shrink-0 flex items-center gap-2 min-h-11 px-4 py-2 rounded-md text-sm font-medium border transition-colors ${
                       active
                         ? "bg-primary text-primary-foreground border-primary"
                         : "bg-card hover:bg-muted border-border text-foreground"
@@ -764,7 +765,7 @@ function GameCard({ game, onOpen }: { game: Game; onOpen: () => void }) {
         </p>
 
         <div className="mt-4">
-          <div className="flex justify-between eyebrow text-[11px] text-muted-foreground mb-1 tabular-nums">
+          <div className="flex justify-between eyebrow text-xs text-muted-foreground mb-1 tabular-nums">
             <span>
               {game.progress}/{game.total}
             </span>
@@ -917,7 +918,7 @@ function GameDetailModal({
         animate={{ scale: 1, opacity: 1, y: 0 }}
         exit={{ scale: 0.9, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-card rounded-lg border border-border w-full max-w-lg shadow-[var(--shadow-overlay)] overflow-hidden"
+        className="bg-card rounded-lg border border-border w-full max-w-lg shadow-overlay max-h-[92dvh] overflow-y-auto"
       >
         <div className="border-b border-border p-6 relative">
           <button
@@ -976,7 +977,7 @@ function GameDetailModal({
                     {game.progress}/{game.total}
                   </span>
                 </div>
-                <Progress value={pct} className="h-2" />
+                <Progress aria-label={game.title} value={pct} className="h-2" />
               </div>
 
               <div className="flex items-center gap-2 border border-border rounded-md p-3">
@@ -1232,7 +1233,7 @@ function QuizModal({
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-card rounded-lg border border-border w-full max-w-xl shadow-[var(--shadow-overlay)] overflow-hidden"
+        className="bg-card rounded-lg border border-border w-full max-w-xl shadow-overlay max-h-[92dvh] overflow-y-auto"
         role="dialog"
         aria-label={game.title}
       >

@@ -38,14 +38,12 @@ export function UserMenu({ className }: { className?: string }) {
       }
       onPointerEnter={() => setWanted(true)}
       className={cn(
-        "flex shrink-0 items-center gap-2 rounded-full p-0.5 sm:pr-3 sm:border sm:border-border sm:bg-card text-sm text-foreground hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "flex min-h-11 shrink-0 items-center gap-2 rounded-md p-1 hover:bg-accent text-sm text-foreground hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
     >
       <UserAvatar name={user.displayName} url={user.avatarUrl} />
-      <span className="hidden sm:inline max-w-[10rem] truncate font-medium">
-        {user.displayName}
-      </span>
+      <span className="hidden xl:inline max-w-[8rem] truncate font-medium">{user.displayName}</span>
     </button>
   );
 

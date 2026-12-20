@@ -13,7 +13,7 @@ export function CommunityMiniMap({ lat, lng }: { lat: number; lng: number }) {
       scrollWheelZoom={false}
     >
       <TileLayer {...BASEMAP} />
-      <Marker position={[lat, lng]} icon={communityIcon} />
+      <Marker interactive={false} keyboard={false} position={[lat, lng]} icon={communityIcon} />
     </MapContainer>
   );
 }

@@ -98,8 +98,8 @@ export function PointsCard({
 
   return (
     <section className="rounded-lg border border-border bg-card text-card-foreground overflow-hidden">
-      <div className="texture-topo bg-background p-4 sm:p-6">
-        <div className="flex flex-wrap items-center gap-5 rounded-lg border border-border bg-card p-5">
+      <div className="bg-card">
+        <div className="flex flex-wrap items-center gap-5 p-5 sm:p-6">
           <div
             className="hex bg-warning text-warning-foreground size-24 shrink-0 flex flex-col items-center justify-center"
             aria-hidden="true"
@@ -191,12 +191,12 @@ export function PointsCard({
                     </div>
                   </div>
                   <p className="text-xs font-semibold mt-2">{l.name[lang]}</p>
-                  <p className="eyebrow text-[11px] text-muted-foreground tabular-nums">
+                  <p className="eyebrow text-xs text-muted-foreground tabular-nums">
                     {l.minPoints} {pt ? "pts" : "pts"} ·{" "}
                     {reached ? (pt ? "alcançado" : "reached") : pt ? "bloqueado" : "locked"}
                   </p>
                   {isCurrent && (
-                    <p className="eyebrow text-[11px] text-primary mt-1">
+                    <p className="eyebrow text-xs text-primary mt-1">
                       {pt ? "Estás aqui" : "You are here"}
                     </p>
                   )}
@@ -244,7 +244,7 @@ export function PointsCard({
                       {fmtDate(tx.createdAt)}
                     </td>
                     <td className="py-2 pr-3">
-                      <span className="eyebrow mr-2 inline-block rounded-sm border border-border px-1.5 py-0.5 text-[10px] text-muted-foreground">
+                      <span className="eyebrow mr-2 inline-block rounded-sm border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
                         {SOURCE_LABELS[sourceOf(tx.reason)][lang]}
                       </span>
                       {REASON_LABELS[tx.reason]?.[lang] ?? tx.reason}

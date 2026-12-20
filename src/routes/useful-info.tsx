@@ -565,7 +565,7 @@ function UsefulInfoPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1 sm:gap-2">
             <AppSidebar />
@@ -591,15 +591,15 @@ function UsefulInfoPage() {
       </header>
 
       {/* Hero */}
-      <section className="texture-topo border-b border-border bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14">
-          <div className="max-w-3xl rounded-lg border border-border bg-card p-6 sm:p-8">
+      <section className="border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7">
+          <div className="max-w-3xl">
             <p className="eyebrow text-primary mb-3 flex items-center gap-2">
               <Info className="size-4" aria-hidden="true" />
               {pt ? "Informação útil" : "Useful info"}
             </p>
-            <h2 className="font-expanded uppercase leading-[0.95] text-3xl sm:text-4xl mb-3">
-              {pt ? "Guia Completo de Moçambique" : "Complete Guide to Mozambique"}
+            <h2 className="font-bold leading-tight text-3xl sm:text-4xl mb-3">
+              {pt ? "Guia de viagem em Moçambique" : "Mozambique travel guide"}
             </h2>
             <p className="text-muted-foreground max-w-2xl">
               {pt
@@ -611,19 +611,18 @@ function UsefulInfoPage() {
       </section>
 
       {/* Quick tips */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-6">
-        <div className="rounded-lg border border-border bg-card text-foreground p-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+        <div className="text-foreground">
           <h3 className="font-bold mb-4 text-lg flex items-center gap-2">
             <Zap className="size-5 text-primary" aria-hidden="true" />
             {pt ? "10 Dicas Rápidas" : "10 Quick Tips"}
           </h3>
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className="grid sm:grid-cols-2 gap-x-8 gap-y-3">
             {QUICK_TIPS.map((tip, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: -10 }}
+                initial={false}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.04 }}
                 className="flex items-start gap-2 text-sm"
               >
                 <span className="eyebrow tabular-nums text-primary shrink-0 mt-0.5 w-6">
@@ -638,36 +637,21 @@ function UsefulInfoPage() {
 
       {/* Accordion */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <div className="space-y-4">
-          {CATEGORIES.map((cat, i) => {
+        <div className="divide-y border-y">
+          {CATEGORIES.map((cat) => {
             const open = openIds.has(cat.id);
             return (
-              <motion.div
-                key={cat.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.04 }}
-                className="rounded-lg border border-border bg-card overflow-hidden"
-              >
+              <motion.div key={cat.id} initial={false} animate={{ opacity: 1, y: 0 }} className="">
                 <button
                   onClick={() => toggle(cat.id)}
                   aria-expanded={open}
-                  className="w-full flex items-center gap-4 p-4 sm:p-5 text-left hover:bg-muted/40 transition-colors"
+                  className="w-full flex items-center gap-4 py-4 sm:p-4 text-left hover:bg-muted/40 transition-colors"
                 >
-                  <div className="size-12 rounded-md border border-border bg-muted text-primary flex items-center justify-center shrink-0">
+                  <div className="size-8 text-primary flex items-center justify-center shrink-0">
                     <cat.icon className="size-6" aria-hidden="true" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold text-base sm:text-lg">{cat.title[lang]}</h3>
-                    <p className="eyebrow text-muted-foreground">
-                      {open
-                        ? pt
-                          ? "Toque para recolher"
-                          : "Tap to collapse"
-                        : pt
-                          ? "Toque para expandir"
-                          : "Tap to expand"}
-                    </p>
                   </div>
                   <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25 }}>
                     <ChevronDown className="size-5 text-muted-foreground" />
@@ -726,15 +710,15 @@ function UsefulInfoPage() {
         </div>
       </main>
 
-      {/* Floating back button */}
       <motion.button
         whileTap={{ scale: 0.95 }}
         onClick={() => navigate({ to: backTarget })}
         title={pt ? "Início" : "Home"}
-        className="fixed bottom-6 right-6 size-14 rounded-full border border-primary bg-primary text-primary-foreground flex items-center justify-center z-40"
+        className="mx-auto mb-20 flex min-h-11 items-center gap-2 px-4 text-primary hover:underline"
         aria-label={pt ? "Ir para o início" : "Go to home"}
       >
-        <Home className="size-6" />
+        <Home className="size-5" />
+        {pt ? "Início" : "Home"}
       </motion.button>
     </div>
   );

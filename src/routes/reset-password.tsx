@@ -78,12 +78,12 @@ function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-20 pb-10 bg-background texture-topo">
+    <div className="min-h-svh flex items-center justify-center px-4 pt-20 pb-10 bg-background sm:texture-topo">
       <div className="absolute top-4 right-4 flex items-center gap-1">
         <ThemeToggle />
         <LanguageToggle />
       </div>
-      <Card className="w-full max-w-md p-6 sm:p-8 space-y-5 rounded-lg border border-border bg-card shadow-none">
+      <Card className="w-full max-w-md p-5 sm:p-8 space-y-5 rounded-lg border border-border bg-card shadow-none">
         {status === "checking" && (
           <div className="text-center space-y-3" aria-busy="true">
             <Loader2 className="mx-auto size-12 animate-spin text-primary" aria-hidden="true" />
@@ -99,7 +99,7 @@ function ResetPasswordPage() {
         {status === "expired" && (
           <div role="alert" className="text-center space-y-3">
             <AlertTriangle className="mx-auto size-14 text-destructive" aria-hidden="true" />
-            <h1 className="font-expanded uppercase text-2xl leading-[0.95]">{t.expiredTitle}</h1>
+            <h1 className="font-bold text-2xl leading-tight">{t.expiredTitle}</h1>
             <p className="text-sm text-muted-foreground">{t.expired}</p>
             <Button asChild className="w-full">
               <Link to="/forgot-password">{t.requestNew}</Link>
@@ -109,13 +109,13 @@ function ResetPasswordPage() {
         {status === "ready" && (
           <>
             <div className="space-y-2">
-              <div className="inline-flex size-10 rounded-md border border-border text-primary items-center justify-center">
+              <div className="inline-flex text-primary items-center justify-center">
                 <KeyRound className="size-5" aria-hidden="true" />
               </div>
               <p className="eyebrow pt-2 text-primary">
                 Rovuma GO · {lang === "pt" ? "Nova palavra-passe" : "New password"}
               </p>
-              <h1 className="font-expanded uppercase text-2xl leading-[0.95]">{t.title}</h1>
+              <h1 className="font-bold text-2xl leading-tight">{t.title}</h1>
               <p className="text-sm text-muted-foreground">{t.subtitle}</p>
             </div>
             <form onSubmit={submit} className="space-y-4" noValidate>
@@ -148,7 +148,7 @@ function ResetPasswordPage() {
                         onClick={() => setShow((s) => !s)}
                         aria-label={show ? t.hide : t.show}
                         aria-pressed={show}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground rounded"
+                        className="absolute right-0 top-1/2 grid size-11 place-items-center -translate-y-1/2 text-muted-foreground hover:text-foreground rounded"
                       >
                         {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                       </button>

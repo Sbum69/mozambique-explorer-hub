@@ -106,14 +106,17 @@ function NewsAlertsPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-border bg-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <AppSidebar />
             <BackButton fallback="auto" />
             <div className="min-w-0">
-              <h1 className="font-expanded uppercase text-lg sm:text-2xl flex items-center gap-2 truncate">
-                <Newspaper className="size-5 sm:size-6 text-primary" aria-hidden="true" />
+              <h1 className="font-bold text-lg sm:text-2xl flex items-center gap-2 truncate">
+                <Newspaper
+                  className="hidden sm:block size-5 sm:size-6 text-primary"
+                  aria-hidden="true"
+                />
                 {lang === "pt" ? "Notícias & Avisos" : "News & Alerts"}
               </h1>
               <p className="eyebrow text-muted-foreground hidden sm:block">
@@ -124,7 +127,7 @@ function NewsAlertsPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="hidden sm:flex px-3 py-1.5 border border-attention rounded-full items-center gap-1.5">
+            <div className="hidden lg:flex px-3 py-1.5 items-center gap-1.5">
               <span className="size-2 rounded-full bg-attention" aria-hidden="true" />
               <span className="eyebrow text-attention font-semibold">
                 {lang === "pt" ? "AO VIVO" : "LIVE"}
@@ -139,9 +142,9 @@ function NewsAlertsPage() {
       </header>
 
       {/* Tabs */}
-      <div className="sticky top-[57px] sm:top-[73px] z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+      <div className="border-b border-border bg-background">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3">
-          <div className="flex gap-2 overflow-x-auto pb-1">
+          <div className="flex flex-wrap gap-2 pb-1">
             {TABS.map((t) => {
               const Icon = t.icon;
               const active = tab === t.id;
@@ -151,7 +154,7 @@ function NewsAlertsPage() {
                   onClick={() => setTab(t.id)}
                   aria-pressed={active}
                   className={cn(
-                    "flex items-center gap-2 px-5 py-2.5 rounded-full border text-sm font-medium whitespace-nowrap transition-colors",
+                    "flex items-center gap-2 min-h-11 px-4 py-2.5 rounded-md border text-sm font-medium whitespace-nowrap transition-colors",
                     active
                       ? "bg-primary text-primary-foreground border-primary"
                       : "bg-card border-border text-muted-foreground hover:border-primary hover:text-foreground",
@@ -318,9 +321,8 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
                 href={it.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.03 }}
                 className="group flex gap-3 rounded-lg border border-border bg-card p-3 hover:border-primary transition-colors"
               >
                 {it.thumbnail ? (
@@ -372,9 +374,8 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
           return (
             <motion.article
               key={n.link}
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.04 }}
               className="bg-card rounded-lg border border-border overflow-hidden grid md:grid-cols-3 gap-0"
             >
               <div className="relative h-48 md:h-auto bg-muted border-b md:border-b-0 md:border-r border-border">
@@ -392,7 +393,7 @@ function NewsTab({ lang }: { lang: "pt" | "en" }) {
                   </div>
                 )}
                 {i === 0 && (
-                  <div className="absolute top-3 left-3 bg-attention text-background px-2.5 py-1 rounded-full font-mono text-[10px] font-bold flex items-center gap-1">
+                  <div className="absolute top-3 left-3 bg-attention text-background px-2.5 py-1 rounded-sm font-mono text-xs font-bold flex items-center gap-1">
                     <TrendingUp className="size-3" /> {lang === "pt" ? "MAIS RECENTE" : "LATEST"}
                   </div>
                 )}
@@ -562,13 +563,8 @@ function WeatherTab({ lang }: { lang: "pt" | "en" }) {
         })}
       </p>
       <div className="grid sm:grid-cols-2 gap-5">
-        {report.cities.map((w, i) => (
-          <motion.div
-            key={w.slug}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.05 }}
-          >
+        {report.cities.map((w) => (
+          <motion.div key={w.slug} initial={false} animate={{ opacity: 1, y: 0 }}>
             <Card className="p-5 h-full border border-border shadow-none">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -651,15 +647,10 @@ const TIP_ICON = {
 function TipsTab({ lang }: { lang: "pt" | "en" }) {
   return (
     <div className="grid sm:grid-cols-2 gap-4">
-      {TRAVEL_TIPS.map((t, i) => {
+      {TRAVEL_TIPS.map((t) => {
         const Icon = TIP_ICON[t.icon];
         return (
-          <motion.div
-            key={t.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.05 }}
-          >
+          <motion.div key={t.id} initial={false} animate={{ opacity: 1, y: 0 }}>
             <Card className="p-5 border border-border shadow-none hover:border-primary transition-colors h-full">
               <div className="flex items-start gap-4">
                 <div className="size-12 border border-border bg-muted text-primary rounded-md flex items-center justify-center shrink-0">

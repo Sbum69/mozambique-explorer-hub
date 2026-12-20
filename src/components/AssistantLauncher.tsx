@@ -33,10 +33,10 @@ export function AssistantLauncher() {
           onClick={() => setOpen(true)}
           aria-label={t.openLabel}
           aria-haspopup="dialog"
-          className="brand-float fixed bottom-4 right-4 z-40 inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-4 text-sm font-semibold text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring print:hidden"
+          className="brand-float fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex h-11 items-center gap-2 rounded-md border border-border bg-card px-3 sm:px-4 text-sm font-semibold text-foreground hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring print:hidden"
         >
           <MessageCircleQuestion className="size-5 text-primary" aria-hidden="true" />
-          {t.open}
+          <span className="hidden sm:inline">{t.open}</span>
         </button>
       )}
       {open && (

@@ -118,9 +118,7 @@ function InvitePage() {
                 <ArrowLeft className="size-5" aria-hidden="true" />
               </Link>
             </Button>
-            <h1 className="min-w-0 truncate font-expanded uppercase text-base sm:text-lg ml-1">
-              {t.claimTitle}
-            </h1>
+            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">{t.claimTitle}</h1>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <ThemeToggle />

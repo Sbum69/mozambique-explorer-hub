@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { useRef, useState } from "react";
 import {
-  X,
   Flag,
   Users,
   BookOpen,
@@ -16,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { PHOTOS } from "@/lib/photo-credits";
-import { Badge } from "@/components/ui/badge";
+
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { UserMenu } from "@/components/UserMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -56,16 +55,16 @@ const copy = {
   back: { pt: "Voltar", en: "Back" },
   pageTitle: { pt: "Cultura e História", en: "Culture & History" },
   heroTitle: {
-    pt: "Descobre a Rica História de Moçambique",
-    en: "Discover Mozambique's Rich History",
+    pt: "História de Moçambique",
+    en: "Mozambique’s history",
   },
   heroDescription: {
-    pt: "Heróis, ritmos e palavras que moldaram a identidade de um povo que olha o futuro sem esquecer o passado.",
-    en: "Heroes, rhythms and words that shaped the identity of a people who look to the future without forgetting the past.",
+    pt: "Da independência à marrabenta, conhece as pessoas e os acontecimentos que marcaram o país.",
+    en: "From independence to marrabenta, meet the people and events that shaped the country.",
   },
   topicsCount: { pt: "6 Tópicos Históricos", en: "6 Historical Topics" },
   culturalHeritage: { pt: "Património Cultural", en: "Cultural Heritage" },
-  learnMore: { pt: "Saber Mais", en: "Learn More" },
+  learnMore: { pt: "Ler artigo", en: "Read article" },
   didYouKnow: { pt: "Sabia que...", en: "Did you know..." },
   heritageFooter: {
     pt: "Património Cultural de Moçambique",
@@ -354,70 +353,51 @@ const TOPICS: Topic[] = [
 
 function CultureHistoryPage() {
   const { lang } = useLang();
+  const opener = useRef<HTMLButtonElement | null>(null);
   const [selected, setSelected] = useState<Topic | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <BackButton fallback="auto" showLabel />
-          <h1 className="font-bold text-sm sm:text-base truncate">{copy.pageTitle[lang]}</h1>
-          <ThemeToggle />
-          <LanguageToggle />
-          <UserMenu />
+          <div className="flex items-center gap-3 min-w-0">
+            <BackButton fallback="auto" showLabel />
+            <h1 className="font-bold text-sm sm:text-base truncate">{copy.pageTitle[lang]}</h1>
+          </div>
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <LanguageToggle />
+            <UserMenu />
+          </div>
         </div>
       </header>
 
-      <section className="texture-topo border-b border-border bg-background px-4 sm:px-6 py-10 sm:py-16">
-        <div className="max-w-3xl mx-auto rounded-lg border border-border bg-card px-6 py-8 sm:px-10 sm:py-10 flex flex-col items-center text-center text-foreground">
-          <p className="eyebrow text-primary mb-3">
-            {lang === "pt" ? "Cultura e história" : "Culture and history"}
+      <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6">
+        <div className="border-b border-border pb-6">
+          <p className="eyebrow mb-3 text-primary">
+            {copy.culturalHeritage[lang]} · {copy.topicsCount[lang]}
           </p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-expanded uppercase text-3xl sm:text-5xl leading-[0.95] mb-3"
-          >
-            {copy.heroTitle[lang]}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="max-w-2xl text-muted-foreground mb-5"
-          >
+          <h2 className="text-3xl tracking-tight sm:text-4xl">{copy.heroTitle[lang]}</h2>
+          <p className="mt-2 max-w-2xl text-pretty text-muted-foreground">
             {copy.heroDescription[lang]}
-          </motion.p>
-          <div className="flex flex-wrap gap-3 justify-center">
-            <Badge
-              variant="outline"
-              className="bg-card text-foreground border-border px-3 py-1 font-mono text-xs uppercase"
-            >
-              {copy.topicsCount[lang]}
-            </Badge>
-            <Badge
-              variant="outline"
-              className="bg-card text-foreground border-border px-3 py-1 font-mono text-xs uppercase"
-            >
-              {copy.culturalHeritage[lang]}
-            </Badge>
-          </div>
+          </p>
         </div>
       </section>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {TOPICS.map((topic, i) => (
-            <motion.button
+          {TOPICS.map((topic) => (
+            <button
               key={topic.id}
               type="button"
-              onClick={() => setSelected(topic)}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.08 }}
-              className="text-left rounded-lg overflow-hidden bg-card border border-border hover:border-primary transition-colors"
+              onClick={(e) => {
+                opener.current = e.currentTarget;
+                setSelected(topic);
+              }}
+              aria-haspopup="dialog"
+              className="group flex flex-col text-left"
             >
-              <div className="relative h-56 overflow-hidden bg-primary">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-muted">
                 {topic.image && (
                   <img
                     src={topic.image}
@@ -428,128 +408,104 @@ function CultureHistoryPage() {
                   />
                 )}
                 <PhotoCredit src={topic.image} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
-                <div className="absolute top-4 right-4 size-11 rounded-md border border-border bg-card flex items-center justify-center">
-                  <topic.icon className="size-5 text-foreground" aria-hidden="true" />
-                </div>
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <h3 className="text-2xl font-bold leading-tight">{topic.title[lang]}</h3>
-                  <p className="text-sm text-white/90">{topic.subtitle[lang]}</p>
-                </div>
+                {!topic.image && (
+                  <div className="texture-topo grid size-full place-items-center">
+                    <topic.icon className="size-10 text-primary" aria-hidden="true" />
+                  </div>
+                )}
               </div>
-              <div className="p-5">
-                <p className="eyebrow text-primary mb-2">{topic.date[lang]}</p>
-                <p className="text-sm text-foreground/80 mb-4 line-clamp-3">{topic.short[lang]}</p>
+              <div className="pt-4">
+                <p className="eyebrow mb-2 text-primary">{topic.date[lang]}</p>
+                <h3 className="text-2xl font-bold leading-tight group-hover:underline">
+                  {topic.title[lang]}
+                </h3>
+                <p className="mt-1 mb-3 font-medium">{topic.subtitle[lang]}</p>
+                <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
+                  {topic.short[lang]}
+                </p>
                 <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary group">
                   {copy.learnMore[lang]}
-                  <motion.span className="inline-block">
+                  <span className="inline-block">
                     <ArrowRight className="size-4" />
-                  </motion.span>
+                  </span>
                 </span>
               </div>
-            </motion.button>
+            </button>
           ))}
         </div>
       </main>
 
-      <AnimatePresence>
+      <Dialog
+        open={!!selected}
+        onOpenChange={(open) => {
+          if (!open) setSelected(null);
+        }}
+      >
         {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
-            onClick={() => setSelected(null)}
+          <DialogContent
+            aria-describedby={undefined}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              opener.current?.focus();
+            }}
+            className="block max-w-3xl overflow-y-auto p-0 sm:p-0"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 30 }}
-              transition={{ type: "spring", damping: 22 }}
-              onClick={(event) => event.stopPropagation()}
-              className="bg-card rounded-lg border border-border overflow-hidden w-full max-w-5xl shadow-[var(--shadow-overlay)] flex flex-col max-h-[96svh] sm:max-h-[92vh]"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby={`topic-${selected.id}`}
-            >
-              <div className="relative h-52 sm:h-64 lg:h-72 shrink-0 bg-primary">
-                {selected.image && (
-                  <img
-                    src={selected.image}
-                    alt={selected.title[lang]}
-                    className="absolute inset-0 w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                <PhotoCredit src={selected.image} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-                <motion.button
-                  onClick={() => setSelected(null)}
-                  className="absolute top-4 right-4 size-10 rounded-full border border-border bg-background/90 text-foreground flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  aria-label={copy.close[lang]}
-                >
-                  <X className="size-5" />
-                </motion.button>
-                <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-8 sm:right-8 text-white">
-                  <div className="flex items-center gap-3 mb-1">
-                    <div className="size-12 rounded-md border border-white/40 bg-black/30 flex items-center justify-center">
-                      <selected.icon className="size-6" />
-                    </div>
+            <div className="relative h-40 sm:h-60 shrink-0 texture-topo bg-muted">
+              {selected.image && (
+                <img
+                  src={selected.image}
+                  alt={selected.title[lang]}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <PhotoCredit src={selected.image} />
+            </div>
+            <div className="p-5 sm:p-8">
+              <p className="eyebrow text-primary">{selected.date[lang]}</p>
+              <DialogTitle className="my-3 text-2xl sm:text-3xl">
+                {selected.title[lang]}
+              </DialogTitle>
+              <p className="mb-7 max-w-3xl text-base leading-relaxed text-muted-foreground">
+                {selected.short[lang]}
+              </p>
+              <div className="grid gap-6 md:grid-cols-2 md:gap-x-10 md:gap-y-8">
+                {selected.sections.map((section) => (
+                  <div key={section.heading.pt} className="flex gap-4">
+                    <div className="w-px bg-primary shrink-0" aria-hidden="true" />
                     <div>
-                      <h2
-                        id={`topic-${selected.id}`}
-                        className="text-2xl sm:text-3xl font-bold leading-tight"
-                      >
-                        {selected.title[lang]}
-                      </h2>
-                      <p className="eyebrow text-white/90">{selected.date[lang]}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8 lg:px-10 lg:py-9">
-                <p className="mb-7 max-w-3xl text-base leading-relaxed text-foreground/80">
-                  {selected.short[lang]}
-                </p>
-                <div className="grid gap-6 md:grid-cols-2 md:gap-x-10 md:gap-y-8">
-                  {selected.sections.map((section) => (
-                    <div key={section.heading.pt} className="flex gap-4">
-                      <div className="w-px bg-primary shrink-0" aria-hidden="true" />
-                      <div>
-                        <h4 className="font-bold mb-2">{section.heading[lang]}</h4>
-                        <p className="text-base text-muted-foreground leading-7">
-                          {section.body[lang]}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-8 rounded-lg border border-border p-5 sm:p-6 bg-muted text-foreground">
-                  <div className="flex items-start gap-3">
-                    <Heart className="size-5 shrink-0 mt-0.5 text-primary" aria-hidden="true" />
-                    <div>
-                      <p className="eyebrow text-primary mb-1">{copy.didYouKnow[lang]}</p>
-                      <p className="text-base leading-relaxed text-foreground">
-                        {selected.fact[lang]}
+                      <h3 className="font-bold mb-2">{section.heading[lang]}</h3>
+                      <p className="text-base text-muted-foreground leading-7">
+                        {section.body[lang]}
                       </p>
                     </div>
                   </div>
-                </div>
+                ))}
               </div>
 
-              <div className="border-t border-border p-4 sm:px-8 flex items-center justify-between gap-4 bg-muted/30 shrink-0">
-                <p className="text-xs text-muted-foreground">{copy.heritageFooter[lang]}</p>
-                <Button variant="outline" size="sm" onClick={() => setSelected(null)}>
-                  {copy.close[lang]}
-                </Button>
+              <div className="mt-8 rounded-lg border border-border p-5 sm:p-6 bg-muted text-foreground">
+                <div className="flex items-start gap-3">
+                  <Heart className="size-5 shrink-0 mt-0.5 text-primary" aria-hidden="true" />
+                  <div>
+                    <p className="eyebrow text-primary mb-1">{copy.didYouKnow[lang]}</p>
+                    <p className="text-base leading-relaxed text-foreground">
+                      {selected.fact[lang]}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+
+            <div className="border-t border-border p-4 sm:px-8 flex items-center justify-between gap-4 bg-muted/30 shrink-0">
+              <p className="text-xs text-muted-foreground">{copy.heritageFooter[lang]}</p>
+              <Button variant="outline" size="sm" onClick={() => setSelected(null)}>
+                {copy.close[lang]}
+              </Button>
+            </div>
+          </DialogContent>
         )}
-      </AnimatePresence>
+      </Dialog>
     </div>
   );
 }

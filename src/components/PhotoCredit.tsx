@@ -25,7 +25,7 @@ export function PhotoCredit({
   return (
     <span
       className={cn(
-        "pointer-events-none absolute bottom-1.5 right-1.5 z-10 max-w-[calc(100%-0.75rem)] truncate rounded-sm bg-black/65 px-1.5 py-0.5 font-mono text-[10px] leading-tight text-white",
+        "pointer-events-none absolute bottom-1.5 right-1.5 z-10 max-w-[calc(100%-0.75rem)] truncate rounded-sm bg-black/65 px-1.5 py-0.5 font-mono text-[0.6875rem] leading-tight text-white",
         className,
       )}
       title={`${c.shows[lang]} — © ${c.author} · ${licenseLabel(c.license, lang)}`}

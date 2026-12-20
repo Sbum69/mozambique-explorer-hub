@@ -101,13 +101,13 @@ function Section({
   return (
     <Card
       id={id}
-      className="scroll-mt-24 gap-0 rounded-lg border border-border bg-card p-0 shadow-none"
+      className="scroll-mt-4 gap-0 rounded-none border-x-0 border-b-0 border-t bg-transparent py-4"
     >
-      <h2 className="eyebrow flex items-center gap-2 border-b border-border px-5 py-3 font-semibold leading-normal text-foreground sm:px-6">
+      <h2 className="flex items-center gap-2 pb-4 text-xl font-bold text-foreground">
         <Icon className="size-4 text-primary" aria-hidden="true" />
         {title}
       </h2>
-      <div className="space-y-4 p-5 sm:p-6">{children}</div>
+      <div className="space-y-4">{children}</div>
     </Card>
   );
 }
@@ -146,9 +146,7 @@ function SettingsPage() {
           <div className="flex min-w-0 items-center gap-1">
             <AppSidebar />
             <BackButton fallback="/dashboard" />
-            <h1 className="min-w-0 truncate font-expanded uppercase text-base sm:text-lg ml-1">
-              {t.title}
-            </h1>
+            <h1 className="min-w-0 truncate font-bold text-base sm:text-lg ml-1">{t.title}</h1>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <NotificationsBell />
@@ -199,7 +197,7 @@ function SettingsPage() {
           </Section>
         )}
         <Section id="about" icon={Info} title={t.sectionAbout}>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:eyebrow [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
+          <dl className="grid grid-cols-[minmax(0,40%)_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:font-medium [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
             <dt className="text-muted-foreground">{LEGAL_TXT[lang].provider}</dt>
             <dd className="min-w-0 break-words">
               {LEGAL_ENTITY.name}
@@ -450,7 +448,7 @@ function AccountSection({ t }: { t: Txt }) {
 
   return (
     <Section id="account" icon={KeyRound} title={t.sectionAccount}>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:eyebrow [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
+      <dl className="grid grid-cols-[minmax(0,40%)_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:font-medium [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
         <dt className="text-muted-foreground">{t.email}</dt>
         <dd className="break-all">{authUser.email}</dd>
         <dt className="text-muted-foreground">{t.role}</dt>
@@ -532,7 +530,7 @@ function PreferencesSection({ t }: { t: Txt }) {
 
   return (
     <Section id="preferences" icon={SlidersHorizontal} title={t.sectionPrefs}>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:eyebrow [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
+      <dl className="grid grid-cols-[minmax(0,40%)_1fr] gap-x-4 text-sm [&>dd]:border-b [&>dd]:border-border [&>dd]:py-2 [&>dt]:font-medium [&>dt]:border-b [&>dt]:border-border [&>dt]:py-2">
         <dt className="text-muted-foreground">{t.prefsProvince}</dt>
         <dd>{provinceNames || t.prefsNone}</dd>
         <dt className="text-muted-foreground">{t.prefsDays}</dt>

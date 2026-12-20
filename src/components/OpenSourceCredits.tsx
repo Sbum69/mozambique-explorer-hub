@@ -65,7 +65,7 @@ interface LicenseEntry {
   url: string | null;
 }
 
-const linkClass = "inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline";
+const linkClass = "inline-flex items-center gap-1 text-primary underline underline-offset-4";
 
 function Ext({ href, children }: { href: string; children: string }) {
   return (
@@ -168,7 +168,7 @@ export function OpenSourceCredits() {
                           href={e.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-primary underline-offset-4 hover:underline"
+                          className="text-primary underline underline-offset-4"
                         >
                           {e.name}
                         </a>

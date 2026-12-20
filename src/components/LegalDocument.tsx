@@ -33,9 +33,7 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
             <BackButton fallback="auto" />
             <div className="ml-1 min-w-0">
               <p className="eyebrow text-muted-foreground">Rovuma GO · LEGAL</p>
-              <h1 className="truncate font-expanded uppercase text-base sm:text-lg leading-tight">
-                {doc.title}
-              </h1>
+              <h1 className="truncate font-bold text-base sm:text-lg leading-tight">{doc.title}</h1>
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
@@ -45,7 +43,7 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <main className="max-w-3xl mx-auto px-4 py-8 space-y-8 leading-relaxed">
         <Card
           role="note"
           className="p-4 flex items-start gap-3 rounded-lg border-attention bg-card shadow-none"
@@ -66,10 +64,13 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
           <h2 id="legal-contents" className="eyebrow mb-2 font-normal text-muted-foreground">
             {t.contents}
           </h2>
-          <ol className="divide-y divide-border text-sm">
+          <ol className="grid gap-x-6 text-sm sm:grid-cols-2">
             {doc.sections.map((s) => (
-              <li key={s.id} className="py-1.5">
-                <a href={`#${s.id}`} className="text-primary underline-offset-4 hover:underline">
+              <li key={s.id} className="border-b border-border">
+                <a
+                  href={`#${s.id}`}
+                  className="inline-flex min-h-11 items-center py-1 text-primary underline-offset-4 hover:underline"
+                >
                   {s.heading}
                 </a>
               </li>
@@ -82,7 +83,7 @@ export function LegalDocument({ kind }: { kind: "terms" | "privacy" }) {
             key={s.id}
             id={s.id}
             aria-labelledby={`${s.id}-h`}
-            className="scroll-mt-20 space-y-3 border-t border-border pt-6"
+            className="scroll-mt-4 space-y-3 border-t border-border pt-6"
           >
             <h2 id={`${s.id}-h`} className="text-lg">
               {s.heading}

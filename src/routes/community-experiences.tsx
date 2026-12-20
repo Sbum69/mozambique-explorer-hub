@@ -135,7 +135,7 @@ function CommunityExperiencesPage() {
     .map((c) => provinces.find((p) => p.code === c)?.name[lang] ?? c)
     .join(", ");
   const propose = () => {
-    if (requireAccount(pt ? "propor uma experiência" : "propose an experience")) setProposing(true);
+    if (requireAccount(pt ? "Propor uma experiência" : "Propose an experience")) setProposing(true);
   };
 
   useEffect(() => {
@@ -162,7 +162,7 @@ function CommunityExperiencesPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/90 backdrop-blur border-b">
+      <header className="sticky top-0 z-30 bg-background border-b">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-2">
           <AppSidebar />
           <BackButton fallback="auto" showLabel />
@@ -193,7 +193,7 @@ function CommunityExperiencesPage() {
         <div className="flex flex-wrap gap-2">
           <Button size="sm" onClick={propose}>
             <Plus className="size-4" />
-            {pt ? "propor uma experiência" : "propose an experience"}
+            {pt ? "Propor uma experiência" : "Propose an experience"}
           </Button>
           <Button
             size="sm"
@@ -210,7 +210,7 @@ function CommunityExperiencesPage() {
           </Button>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
           <div className="relative">
             <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -238,16 +238,16 @@ function CommunityExperiencesPage() {
 
         <div
           className="flex flex-wrap gap-2"
-          role="tablist"
+          role="group"
           aria-label={pt ? "Categoria" : "Category"}
         >
           {COMMUNITY_CATEGORIES.map((c) => (
             <Button
               key={c.id}
               size="sm"
-              role="tab"
-              aria-selected={category === c.id}
-              variant={category === c.id ? "default" : "outline"}
+              aria-pressed={category === c.id}
+              variant="ghost"
+              className="rounded-none border-b-2 border-transparent aria-pressed:border-primary aria-pressed:text-primary"
               onClick={() => setCategory(c.id)}
             >
               <InterestIcon id={c.id} /> {c.label[lang]}

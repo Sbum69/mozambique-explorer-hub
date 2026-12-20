@@ -1,0 +1,14 @@
+appId: com.rovumago.travel.dev
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Rovuma GO"
+- tapOn: "EN"
+- tapOn: "Map"
+- assertVisible: "Locate me"
+- back
+- tapOn: "Account"
+- tapOn: "Create account"
+- assertVisible: "Terms and privacy"
+- assertVisible: "Age and permission"
+- assertVisible: "Register"

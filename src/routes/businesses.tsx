@@ -101,11 +101,11 @@ function BusinessesPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/90 backdrop-blur border-b">
+      <header className="sticky top-0 z-30 bg-background border-b">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-2">
           <AppSidebar />
           <BackButton fallback="auto" showLabel />
-          <span className="eyebrow text-muted-foreground flex items-center gap-2 flex-1">
+          <span className="eyebrow text-muted-foreground flex min-w-0 items-center gap-2 flex-1 max-sm:invisible">
             <Store className="size-4 text-primary" aria-hidden="true" />
             {pt ? "Negócios locais" : "Local businesses"}
           </span>
@@ -118,7 +118,7 @@ function BusinessesPage() {
       <main className="max-w-6xl mx-auto px-4 py-6 space-y-6">
         <div className="border-b border-border pb-6">
           <p className="eyebrow text-primary">
-            {pt ? "Comunidade · Negócios locais" : "Community · Local businesses"}
+            {pt ? "Diretório · Moçambique" : "Directory · Mozambique"}
           </p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">
             {pt ? "Negócios Locais" : "Local Businesses"}
@@ -130,7 +130,7 @@ function BusinessesPage() {
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
           <div className="relative">
             <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
