@@ -33,7 +33,7 @@ jobs:
           bun-version: 1.4.2
 
       # Capacitor 9 CLI needs Node 24.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
 
