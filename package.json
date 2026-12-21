@@ -22,7 +22,7 @@
     "@capacitor/push-notifications": "^9.0.2",
     "@capacitor/share": "^9.0.2",
     "@capacitor/splash-screen": "^9.0.2",
-    "@cloudflare/vite-plugin": "^1.25.5",
+    "@cloudflare/vite-plugin": "^1.72.3",
     "@lovable.dev/email-js": "0.5.0",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
@@ -91,7 +91,7 @@
     "@capacitor/cli": "9.2.0",
     "@capacitor/ios": "9.2.0",
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "2.26.5",
+    "@lovable.dev/vite-tanstack-config": "2.31.2",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
@@ -109,8 +109,8 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "^7.3.1",
-    "vitest": "^5.0.5"
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "seroval": "^1.7.3",
