@@ -17,4 +17,4 @@ Disallow: /reset-password
 Disallow: /settings
 Disallow: /voucher/
 
-Sitemap: https://exploreekaya.com/sitemap.xml
+Sitemap: https://rovumago.com/sitemap.xml

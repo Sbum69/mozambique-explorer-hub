@@ -5,9 +5,9 @@ import { SUPPORT_TXT } from "./page-texts";
 import { supportContacts } from "./support";
 
 describe("support section (menu)", () => {
-  it("links the support email in force (apoio@exploreekaya.com)", () => {
+  it("links the support email in force (apoio@rovumago.com)", () => {
     const c = supportContacts();
-    expect(SUPPORT_EMAIL).toBe("apoio@exploreekaya.com");
+    expect(SUPPORT_EMAIL).toBe("apoio@rovumago.com");
     expect(c.email).toBe(SUPPORT_EMAIL);
     expect(c.mailto).toBe(`mailto:${SUPPORT_EMAIL}`);
   });

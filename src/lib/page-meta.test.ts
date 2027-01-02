@@ -49,7 +49,7 @@ describe("TouristTrip JSON-LD of a route", () => {
   it("lists the places in order, without travel legs, with the database coordinates", () => {
     const ld = JSON.parse(routeJsonLd("abc", row));
     expect(ld["@type"]).toBe("TouristTrip");
-    expect(ld.url).toBe("https://exploreekaya.com/itinerary/abc");
+    expect(ld.url).toBe("https://rovumago.com/itinerary/abc");
     const items = ld.itinerary.itemListElement.map((x: { item: { name: string } }) => x.item.name);
     expect(items).toEqual(["Ilha de Moçambique", "Chocas-Mar"]);
     expect(ld.itinerary.itemListElement[1].item.geo).toEqual({

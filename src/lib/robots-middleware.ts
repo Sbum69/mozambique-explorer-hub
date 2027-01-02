@@ -2,16 +2,16 @@ import { createMiddleware } from "@tanstack/react-start";
 
 import { CANONICAL_HOST } from "@/lib/app-info";
 
-/** True when a response for this host must stay out of search (anything but exploreekaya.com). */
+/** True when a response for this host must stay out of search (anything but rovumago.com). */
 export function noindexHost(hostname: string): boolean {
   return hostname.toLowerCase() !== CANONICAL_HOST;
 }
 
 /**
  * Every response served on another host (*.lovable.app preview, www before its redirect, local)
- * gets X-Robots-Tag: noindex, so search engines only index exploreekaya.com. robots.txt is the same
+ * gets X-Robots-Tag: noindex, so search engines only index rovumago.com. robots.txt is the same
  * everywhere (public/robots.txt), so crawlers can see this header; canonical links point to
- * exploreekaya.com.
+ * rovumago.com.
  */
 export const noindexOffCanonical = createMiddleware({ type: "request" }).server(
   async ({ request, next }) => {

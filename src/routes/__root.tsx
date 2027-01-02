@@ -59,7 +59,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ...securityHeaders(import.meta.env.VITE_SUPABASE_URL),
   }),
   head: ({ matches }) => {
-    // Canonical link and og:url on exploreekaya.com for public pages (private pages have none).
+    // Canonical link and og:url on rovumago.com for public pages (private pages have none).
     const canonical = canonicalUrl(matches[matches.length - 1]?.pathname ?? "/");
     return {
       meta: [

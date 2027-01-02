@@ -42,7 +42,7 @@ export const PRIVATE_PATH_PREFIXES = [
   "/voucher/",
 ] as const;
 
-/** Canonical URL of a public page on exploreekaya.com, or null for private pages. */
+/** Canonical URL of a public page on rovumago.com, or null for private pages. */
 export function canonicalUrl(pathname: string): string | null {
   const path = pathname.split(/[?#]/)[0] || "/";
   const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;

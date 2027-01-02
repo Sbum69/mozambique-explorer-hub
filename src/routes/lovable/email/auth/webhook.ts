@@ -8,15 +8,15 @@ import { RecoveryEmail } from "@/lib/email-templates/recovery";
 import { EmailChangeEmail } from "@/lib/email-templates/email-change";
 import { ReauthenticationEmail } from "@/lib/email-templates/reauthentication";
 import { EMAIL_COPY, EMAIL_SENDER_NAME } from "@/lib/email-templates/copy";
-import { CANONICAL_HOST } from "@/lib/brand-domain";
+import { CANONICAL_HOST, EMAIL_SENDER_HOST } from "@/lib/brand-domain";
 
 // Configuration
 const SITE_NAME = EMAIL_SENDER_NAME;
-// The sender domain follows BRAND_DOMAIN_LIVE: notify.rovumago.com must be verified in Lovable Emails
-// before the flag is turned on (docs/REBRAND.md, step 3).
-const SENDER_DOMAIN = `notify.${CANONICAL_HOST}`;
+// Sender: EMAIL_SENDER_HOST (brand-domain.ts), which moves to rovumago.com only once
+// notify.rovumago.com is verified in Lovable Emails. Links and text use the canonical domain.
+const SENDER_DOMAIN = `notify.${EMAIL_SENDER_HOST}`;
 const ROOT_DOMAIN = CANONICAL_HOST;
-const FROM_DOMAIN = CANONICAL_HOST;
+const FROM_DOMAIN = EMAIL_SENDER_HOST;
 const SITE_URL = `https://${ROOT_DOMAIN}`;
 
 // The SDK handler owns verification, dispatch, and retry semantics; this file

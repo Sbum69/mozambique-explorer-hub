@@ -11,7 +11,7 @@ import { BRAND_NAME, CANONICAL_HOST } from "@/lib/brand-domain";
 
 // Configuration
 const SITE_NAME = BRAND_NAME;
-// Follows BRAND_DOMAIN_LIVE (exploreekaya.com now, rovumago.com after the switch).
+// Follows BRAND_DOMAIN_LIVE (rovumago.com).
 const ROOT_DOMAIN = CANONICAL_HOST;
 
 // Sample data for preview mode ONLY (not used in actual email sending).
@@ -19,7 +19,7 @@ const ROOT_DOMAIN = CANONICAL_HOST;
 // The sample email uses a fixed placeholder (RFC 6761 .test TLD) so the Go backend
 // can always find-and-replace it with the actual recipient when sending test emails,
 // even if the project's domain has changed since the template was scaffolded.
-const SAMPLE_PROJECT_URL = "https://explore-ekaya-hub.lovable.app";
+const SAMPLE_PROJECT_URL = `https://${ROOT_DOMAIN}`;
 const SAMPLE_EMAIL = "user@example.test";
 const SAMPLE_DATA = {
   signup: {

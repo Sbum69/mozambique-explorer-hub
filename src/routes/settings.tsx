@@ -717,7 +717,7 @@ function PrivacySection({ t }: { t: Txt }) {
     try {
       const data = await exportMyData();
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const fileName = `ekaya-dados-${new Date().toISOString().slice(0, 10)}.json`;
+      const fileName = `rovuma-go-dados-${new Date().toISOString().slice(0, 10)}.json`;
       if (await saveFileInApp(blob, fileName)) return;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");

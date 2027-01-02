@@ -1,11 +1,5 @@
 import { HERO_AVIF_SRCSET } from "@/components/HeroImage";
-import {
-  BRAND_NAME,
-  BRAND_TAGLINE,
-  CANONICAL_ORIGIN,
-  LEGACY_BRAND_NAME,
-  LEGACY_HOST,
-} from "@/lib/brand-domain";
+import { BRAND_NAME, BRAND_TAGLINE, CANONICAL_ORIGIN } from "@/lib/brand-domain";
 import { MOTION_INIT_SCRIPT } from "@/lib/home-story-motion-gate";
 
 /**
@@ -19,16 +13,10 @@ const DESCRIPTION =
 /**
  * Structured data for search engines (Organization + WebSite). sameAs stays out until Rovuma GO has
  * social profiles with the same name (docs/SEO.md). brand-domain.ts has no imports, so app-info stays
- * out of this chunk. alternateName keeps the former name (EKAYA) during the transition (docs/REBRAND.md).
+ * out of this chunk. alternateName lists only spellings of Rovuma GO: the former name is not shown.
  */
 const ORIGIN = CANONICAL_ORIGIN;
-const ALTERNATE_NAMES = [
-  LEGACY_BRAND_NAME,
-  "Rovuma GO Explore Mozambique",
-  "RovumaGO",
-  "Explore EKAYA",
-  LEGACY_HOST.replace(".com", ""),
-];
+const ALTERNATE_NAMES = ["Rovuma GO Explore Mozambique", "RovumaGO"];
 const JSON_LD = JSON.stringify([
   {
     "@context": "https://schema.org",

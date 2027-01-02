@@ -3,8 +3,9 @@
  *
  * - With VITE_ARCGIS_API_KEY (ArcGIS Location Platform, free tier: 2 million basemap tiles a month,
  *   commercial use allowed): Esri static "streets" basemap (512 px tiles) and World Imagery for the
- *   satellite layer. The key is a browser key restricted to exploreekaya.com (and the preview URL)
- *   in the ArcGIS dashboard, like the Supabase publishable key: it is public by design.
+ *   satellite layer. The key is a browser key restricted by referrer in the ArcGIS dashboard, which
+ *   must list rovumago.com (and the preview URL). Like the Supabase publishable key, it is public by
+ *   design.
  * - Without the key: OpenStreetMap's own tile servers. Their policy does not forbid commercial use
  *   but gives no guarantee and asks for attribution, a valid Referer and caching
  *   (https://operations.osmfoundation.org/policies/tiles/). No satellite layer in that case.
