@@ -45,10 +45,13 @@ describe("Capacitor config", () => {
   it("declares the same link hosts in Android and iOS", () => {
     const manifest = readFileSync("android/app/src/main/AndroidManifest.xml", "utf8");
     const entitlements = readFileSync("ios/App/App/App.entitlements", "utf8");
-    for (const host of ["exploreekaya.com", "rovumago.com", "www.rovumago.com"]) {
+    for (const host of ["rovumago.com", "www.rovumago.com"]) {
       expect(manifest).toContain(`android:host="${host}"`);
       expect(entitlements).toContain(`applinks:${host}`);
     }
+    // The former domain only redirects: it is not an app link any more.
+    expect(manifest).not.toContain("exploreekaya");
+    expect(entitlements).not.toContain("exploreekaya");
   });
 
   it("has every iOS permission text in PT and EN", () => {
@@ -92,23 +95,24 @@ describe("native detection", () => {
 });
 
 describe("deep links", () => {
-  const origin = "https://exploreekaya.com";
+  const origin = "https://rovumago.com";
 
   it("keeps the session on the same site (relative target)", () => {
     expect(
-      deepLinkTarget("https://exploreekaya.com/auth/callback?type=signup#access_token=x", origin),
+      deepLinkTarget("https://rovumago.com/auth/callback?type=signup#access_token=x", origin),
     ).toBe("/auth/callback?type=signup#access_token=x");
   });
 
   it("opens the other brand host by full URL", () => {
-    expect(deepLinkTarget("https://rovumago.com/itinerary/abc", origin)).toBe(
-      "https://rovumago.com/itinerary/abc",
+    expect(deepLinkTarget("https://www.rovumago.com/itinerary/abc", origin)).toBe(
+      "https://www.rovumago.com/itinerary/abc",
     );
   });
 
   it("refuses other hosts, http and custom schemes", () => {
     expect(deepLinkTarget("https://evil.example/auth/callback", origin)).toBeNull();
-    expect(deepLinkTarget("http://exploreekaya.com/", origin)).toBeNull();
+    expect(deepLinkTarget("http://rovumago.com/", origin)).toBeNull();
+    expect(deepLinkTarget("https://exploreekaya.com/", origin)).toBeNull();
     expect(deepLinkTarget("javascript:alert(1)", origin)).toBeNull();
     expect(deepLinkTarget("not a url", origin)).toBeNull();
   });

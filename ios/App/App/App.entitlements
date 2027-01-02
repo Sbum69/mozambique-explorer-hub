@@ -4,7 +4,6 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:exploreekaya.com</string>
 		<string>applinks:rovumago.com</string>
 		<string>applinks:www.rovumago.com</string>
 	</array>

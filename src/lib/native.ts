@@ -195,12 +195,7 @@ export async function saveFileInApp(blob: Blob, fileName: string, title?: string
 // ---------------------------------------------------------------- deep links
 
 /** Hosts whose links open inside the app (App Links / Universal Links, see capacitor.config.ts). */
-export const APP_LINK_HOSTS = [
-  "exploreekaya.com",
-  "www.exploreekaya.com",
-  "rovumago.com",
-  "www.rovumago.com",
-];
+export const APP_LINK_HOSTS = ["rovumago.com", "www.rovumago.com"];
 
 /**
  * Where the web view should go for a link opened from outside (email confirmation, password reset,

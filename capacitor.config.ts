@@ -6,10 +6,10 @@ import type { CapacitorConfig } from "@capacitor/cli";
  * Capacitor bridge: push, location, camera, share and deep links. mobile/www holds only the local page
  * shown when there is no connection (errorPath).
  *
- * APP_URL must equal CANONICAL_ORIGIN (src/lib/brand-domain.ts): capacitor-config.test.ts checks it, so
- * turning on BRAND_DOMAIN_LIVE also moves the app to rovumago.com (then run `bunx cap sync`).
+ * APP_URL must equal CANONICAL_ORIGIN (src/lib/brand-domain.ts): native.test.ts checks it. After a
+ * change, run `bunx cap sync`.
  */
-export const APP_URL = "https://exploreekaya.com";
+export const APP_URL = "https://rovumago.com";
 const host = new URL(APP_URL).hostname;
 
 const config: CapacitorConfig = {
@@ -19,8 +19,8 @@ const config: CapacitorConfig = {
   webDir: "mobile/www",
   server: {
     url: APP_URL,
-    // Both domains open inside the app during the switch (301 from the old one).
-    allowNavigation: [host, "exploreekaya.com", "rovumago.com", "www.rovumago.com"],
+    // Only rovumago.com opens inside the app; the former domain is just a 301 to it.
+    allowNavigation: [host, "www.rovumago.com"],
     errorPath: "offline.html",
     androidScheme: "https",
   },
