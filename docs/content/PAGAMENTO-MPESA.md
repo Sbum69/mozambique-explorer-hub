@@ -18,12 +18,12 @@ Hoje **as reservas não se pagam na app**: o pagamento combina-se diretamente co
 
 > **Pagamento:** o pagamento não é feito na aplicação. Combina-o diretamente com o negócio depois
 > de a reserva ser confirmada (por exemplo em dinheiro ou por M-Pesa, se o negócio o aceitar).
-> O EKAYA não recebe pagamentos de reservas.
+> O Rovuma GO não recebe pagamentos de reservas.
 
 **EN**
 
 > **Payment:** payment is not made in the app. Arrange it directly with the business once the
-> booking is confirmed (for example in cash or by M-Pesa, if the business accepts it). EKAYA does
+> booking is confirmed (for example in cash or by M-Pesa, if the business accepts it). Rovuma GO does
 > not take payments for bookings.
 
 **Onde aparece (proposta):**
@@ -35,7 +35,7 @@ Hoje **as reservas não se pagam na app**: o pagamento combina-se diretamente co
 **[DECIDIR]**
 
 - Os exemplos "em dinheiro ou por M-Pesa" saem do texto se não quiseres sugerir meios de pagamento.
-- Se o EKAYA passar a receber as reservas por M-Pesa, este texto e os Termos mudam juntos: nova
+- Se o Rovuma GO passar a receber as reservas por M-Pesa, este texto e os Termos mudam juntos: nova
   versão legal, migração de `current_legal_versions()` e Publish no mesmo momento.
 
 ## 2. Destaques (negócio) — M-Pesa manual
@@ -46,21 +46,21 @@ texto completo para referência e para as mensagens do apoio.
 **PT**
 
 > 1. Envia o pedido de destaque no painel do negócio. Recebes uma referência (`EKD-…`).
-> 2. Quando o EKAYA aprovar o pedido, paga por **M-Pesa** para o número e o nome indicados no
+> 2. Quando o Rovuma GO aprovar o pedido, paga por **M-Pesa** para o número e o nome indicados no
 >    pedido.
 > 3. Indica a referência `EKD-…` na mensagem do pagamento.
 > 4. Guarda o ID da transação M-Pesa: é o comprovativo.
-> 5. Quando o EKAYA confirmar o pagamento, o destaque fica pago e é ativado na data de início. O
+> 5. Quando o Rovuma GO confirmar o pagamento, o destaque fica pago e é ativado na data de início. O
 >    recibo aparece no painel do negócio.
 
 **EN**
 
 > 1. Send the highlight request from the business dashboard. You get a reference (`EKD-…`).
-> 2. Once EKAYA approves the request, pay by **M-Pesa** to the number and name shown on the
+> 2. Once Rovuma GO approves the request, pay by **M-Pesa** to the number and name shown on the
 >    request.
 > 3. Include the reference `EKD-…` in the payment message.
 > 4. Keep the M-Pesa transaction ID: it is the proof of payment.
-> 5. When EKAYA confirms the payment, the highlight is marked as paid and starts on its start date.
+> 5. When Rovuma GO confirms the payment, the highlight is marked as paid and starts on its start date.
 >    The receipt appears in the business dashboard.
 
 **Reembolso:** está na página Preços e reembolsos. O prazo de 14 dias está marcado "a confirmar

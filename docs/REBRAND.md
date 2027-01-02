@@ -1,9 +1,14 @@
 # Rebranding EKAYA → Rovuma GO
 
-Estado em 17/12/2026: código pronto no branch `rebrand/rovuma-go`, com o domínio novo **desligado**
-(`BRAND_DOMAIN_LIVE = false` em `src/lib/brand-domain.ts`). Até a flag ser ligada, a app continua em
-`exploreekaya.com` e os emails saem de `notify.exploreekaya.com`; só o nome, o logótipo e os ícones
-mudam.
+Estado em 2027-01-02: **flag ligada** (`BRAND_DOMAIN_LIVE = true`, PR `rebrand/domain-live`). O
+rovumago.com é o domínio principal na Lovable e o apoio@rovumago.com recebe email. Canonical, og:url,
+og:image, sitemap, robots, JSON-LD, emails (texto, links e rodapé), rodapé, Termos e Política usam
+Rovuma GO e rovumago.com. A nova versão legal (2027-01-02) entra com a migração 0092.
+
+Falta só uma coisa com o domínio antigo à vista: o **remetente** dos emails de autenticação
+(`noreply@exploreekaya.com`), porque `notify.rovumago.com` ainda não está verificado no Lovable
+Emails (passo 3). Depois de verificado: `EMAIL_SENDER_DOMAIN_LIVE = true` em
+`src/lib/brand-domain.ts`, num PR curto.
 
 ## 1. Inventário
 
@@ -159,8 +164,8 @@ Lovable → **Cloud → Users → Auth settings → URL configuration**:
    curl -s https://rovumago.com/robots.txt | grep Sitemap     # https://rovumago.com/sitemap.xml
    ```
 
-7. Pedir uma recuperação de palavra-passe de teste: o email vem de `notify.rovumago.com` e o link abre
-   `https://rovumago.com/auth/callback`.
+7. Pedir uma recuperação de palavra-passe de teste: o link abre `https://rovumago.com/auth/callback`.
+   O email vem de `notify.exploreekaya.com` até `EMAIL_SENDER_DOMAIN_LIVE` ser ligado (passo 3).
 
 **Efeito conhecido:** quem tinha sessão em exploreekaya.com tem de entrar outra vez em rovumago.com
 (a sessão fica guardada por domínio no browser). As preferências de idioma e tema também recomeçam.

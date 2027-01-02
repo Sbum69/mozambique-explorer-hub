@@ -89,8 +89,10 @@ Política de privacidade pública: `/privacy` (sem login).
    Alternativa: alugar um Mac na nuvem à hora.
 7. **Push** (opcional na v1): criar um projeto Firebase, pôr `android/app/google-services.json`
    (fora do repositório, como secret do workflow), gerar a chave APNs (.p8) e aprovar o SQL 0093.
-8. **Redirect URLs do Auth**: confirmar que incluem `https://exploreekaya.com/**` e, com o rebrand,
-   `https://rovumago.com/**` (docs/REBRAND.md). A app usa as mesmas, sem esquema próprio.
+8. **Redirect URLs do Auth**: confirmar que incluem `https://rovumago.com/**` e
+   `https://www.rovumago.com/**` (docs/REBRAND.md). A app usa as mesmas, sem esquema próprio. Desde
+   2027-01-02 a app só abre rovumago.com (App Links e Universal Links sem o domínio antigo, que só
+   redireciona).
 
 ## 5. Requisitos das lojas
 

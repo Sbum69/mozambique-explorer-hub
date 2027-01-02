@@ -24,7 +24,7 @@ Contas internas e de teste não contam.
 | Onde        | Zona do piloto: **Maputo** (cidade e província) e **Inhambane** (Tofo e Vilankulo)                                                                  | `GUIA-CONTEUDO.md`                             |
 | Tipo        | Negócios locais que recebem visitantes: alojamento, restaurantes, lojas, guias e operadores de atividades. Convém haver tipos diferentes entre os 5 | `sales/pitch.md`; `GUIA-CONTEUDO.md` §1        |
 | Reservas    | Pelo menos alguns têm de aceitar reservas, para chegar às 5 atividades ativas. O perfil é grátis e as reservas não são obrigatórias                 | `GUIA-CONTEUDO.md` §5; `LAUNCH.md` §0          |
-| Fotografias | Têm fotografias próprias ou autorizadas, e dão autorização por escrito para o EKAYA as publicar                                                     | `GUIA-CONTEUDO.md` §2                          |
+| Fotografias | Têm fotografias próprias ou autorizadas, e dão autorização por escrito para o Rovuma GO as publicar                                                 | `GUIA-CONTEUDO.md` §2                          |
 | Contacto    | Aceitam publicar pelo menos um contacto (telefone, WhatsApp, email ou site)                                                                         | `GUIA-CONTEUDO.md` §1; `sales/guiao-visita.md` |
 | Painel      | O dono (ou alguém por ele) consegue usar o telemóvel para confirmar ou recusar pedidos no painel do negócio                                         | `sales/pitch.md`; `sales/guiao-visita.md`      |
 
@@ -57,36 +57,36 @@ atividades pagas.
 
 ## 4. Mensagens de convite
 
-Substitui os campos `[…]`. Sem emojis, como na identidade visual do EKAYA. Não prometas pagamentos
+Substitui os campos `[…]`. Sem emojis, como na identidade visual do Rovuma GO. Não prometas pagamentos
 online, números de visitantes nem posição nos resultados (`sales/guiao-visita.md`).
 
 ### 4.1 WhatsApp — PT
 
-> Olá, [nome]! Sou [o teu nome], do EKAYA, uma aplicação de turismo comunitário em Moçambique, em
+> Olá, [nome]! Sou [o teu nome], do Rovuma GO, uma aplicação de turismo comunitário em Moçambique, em
 > português e inglês. Gostávamos de mostrar o [nome do negócio] a quem visita [província].
 > O perfil é grátis e não é obrigatório aceitar reservas. Se aceitar, os pedidos chegam ao seu painel,
 > onde confirma ou recusa.
-> Mais informação: exploreekaya.com/para-negocios
+> Mais informação: rovumago.com/para-negocios
 > Podemos falar 10 minutos esta semana?
-> EKAYA · apoio@exploreekaya.com
+> Rovuma GO · apoio@rovumago.com
 
 ### 4.2 WhatsApp — EN
 
-> Hello [name]! I'm [your name] from EKAYA, a community tourism app for Mozambique, in Portuguese and
+> Hello [name]! I'm [your name] from Rovuma GO, a community tourism app for Mozambique, in Portuguese and
 > English. We'd like to show [business name] to people visiting [province].
 > The profile is free and taking bookings is optional. If you take them, requests arrive in your
 > dashboard, where you confirm or decline them.
-> More information: exploreekaya.com/para-negocios
+> More information: rovumago.com/para-negocios
 > Could we talk for 10 minutes this week?
-> EKAYA · apoio@exploreekaya.com
+> Rovuma GO · apoio@rovumago.com
 
 ### 4.3 Email — PT
 
-**Assunto:** EKAYA — convite para o [nome do negócio]
+**Assunto:** Rovuma GO — convite para o [nome do negócio]
 
 > Olá, [nome],
 >
-> Sou [o teu nome], do EKAYA, uma aplicação de turismo comunitário em Moçambique, em português e
+> Sou [o teu nome], do Rovuma GO, uma aplicação de turismo comunitário em Moçambique, em português e
 > inglês. Os turistas encontram lá destinos, experiências, roteiros e negócios locais.
 >
 > Gostávamos de incluir o [nome do negócio]:
@@ -96,20 +96,20 @@ online, números de visitantes nem posição nos resultados (`sales/guiao-visita
 >   ou recusa, e o turista é avisado;
 > - não há fidelização.
 >
-> As condições em vigor estão em exploreekaya.com/para-negocios. O registo demora cerca de 10
+> As condições em vigor estão em rovumago.com/para-negocios. O registo demora cerca de 10
 > minutos, e podemos fazê-lo juntos por telefone ou numa visita.
 >
 > Com os melhores cumprimentos,
-> [o teu nome] — EKAYA
-> apoio@exploreekaya.com · exploreekaya.com
+> [o teu nome] — Rovuma GO
+> apoio@rovumago.com · rovumago.com
 
 ### 4.4 Email — EN
 
-**Subject:** EKAYA — an invitation for [business name]
+**Subject:** Rovuma GO — an invitation for [business name]
 
 > Hello [name],
 >
-> I'm [your name] from EKAYA, a community tourism app for Mozambique, in Portuguese and English.
+> I'm [your name] from Rovuma GO, a community tourism app for Mozambique, in Portuguese and English.
 > Travellers use it to find destinations, experiences, itineraries and local businesses.
 >
 > We'd like to include [business name]:
@@ -119,18 +119,18 @@ online, números de visitantes nem posição nos resultados (`sales/guiao-visita
 >   you confirm or decline them, and the traveller is notified;
 > - there is no lock-in.
 >
-> The current terms are at exploreekaya.com/para-negocios. Signing up takes about 10 minutes, and
+> The current terms are at rovumago.com/para-negocios. Signing up takes about 10 minutes, and
 > we can do it together by phone or in person.
 >
 > Kind regards,
-> [your name] — EKAYA
-> apoio@exploreekaya.com · exploreekaya.com
+> [your name] — Rovuma GO
+> apoio@rovumago.com · rovumago.com
 
 ## 5. Guião de 10 minutos para o registo
 
 Feito com o dono, ao vivo ou por telefone. Há dois caminhos:
 
-- **A** — o EKAYA carrega os dados e envia um convite. É o mais rápido no piloto
+- **A** — o Rovuma GO carrega os dados e envia um convite. É o mais rápido no piloto
   (`GUIA-CONTEUDO.md` §3–4).
 - **B** — o dono regista-se sozinho em `/business-register`.
 
@@ -170,7 +170,7 @@ num separador anónimo (`GUIA-CONTEUDO.md` §3).
       horizontais (4:3) e com pelo menos 1 200 px de largura.
 - [ ] Tiradas pelo negócio ou com autorização do autor. Nada da internet nem de outras plataformas.
 - [ ] Sem caras reconhecíveis sem autorização, sobretudo de crianças.
-- [ ] Autorização escrita (uma mensagem de WhatsApp chega): "Autorizo o EKAYA a publicar estas
+- [ ] Autorização escrita (uma mensagem de WhatsApp chega): "Autorizo o Rovuma GO a publicar estas
       fotos do meu negócio."
 
 **Acordo**

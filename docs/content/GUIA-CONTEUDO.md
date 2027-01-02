@@ -1,6 +1,6 @@
 # Guia de conteúdo — carregar os negócios do piloto
 
-Objetivo: pôr um negócio novo no EKAYA em poucos minutos, sem SQL e sem inventar dados.
+Objetivo: pôr um negócio novo no Rovuma GO em poucos minutos, sem SQL e sem inventar dados.
 Piloto: Maputo (cidade e província) e Inhambane (Tofo e Vilankulo).
 
 ## 1. O que pedir ao negócio
@@ -33,7 +33,7 @@ Leva esta lista à visita ou envia-a por WhatsApp (mensagem pronta na secção 5
 ## 2. Fotos
 
 - **Direitos:** só fotos tiradas por ti ou pelo negócio, ou fotos que o negócio está autorizado a usar.
-  - Pede autorização por escrito (uma mensagem de WhatsApp chega): "Autorizo o EKAYA a publicar estas fotos do meu negócio."
+  - Pede autorização por escrito (uma mensagem de WhatsApp chega): "Autorizo o Rovuma GO a publicar estas fotos do meu negócio."
   - Nada de fotos tiradas da internet nem de outras plataformas.
 - **Pessoas:** evita caras reconhecíveis sem autorização, sobretudo de crianças.
 - **Formato:** JPEG, PNG ou WebP, até **5 MB** cada uma.
@@ -49,7 +49,7 @@ Leva esta lista à visita ou envia-a por WhatsApp (mensagem pronta na secção 5
    - Os códigos aceites estão na folha **Valores**.
    - Apaga as linhas EXEMPLO.
 3. **Guarda como CSV:** no Excel, Ficheiro → Guardar como → **CSV UTF-8**. Tanto faz o separador ser vírgula ou ponto e vírgula.
-4. **No EKAYA:** Administração → **Conteúdo e importação** → **Escolher ficheiro CSV**.
+4. **No Rovuma GO:** Administração → **Conteúdo e importação** → **Escolher ficheiro CSV**.
    - A pré-visualização mostra cada linha como **Válida**, **Com erros** (e diz porquê) ou **Já existe**. Os duplicados são detetados pelo nome e pela província.
    - Corrige os erros no ficheiro e volta a escolhê-lo, ou importa só as válidas.
 5. **Importa as linhas válidas como rascunho.** Os negócios ficam pendentes e sem dono; as atividades ficam desativadas.
@@ -67,7 +67,7 @@ Leva esta lista à visita ou envia-a por WhatsApp (mensagem pronta na secção 5
 
 ## 5. Mensagem de WhatsApp para pedir os dados
 
-> Olá! Sou do EKAYA, uma plataforma que mostra negócios locais a quem visita Moçambique. O perfil é **grátis** e não é obrigatório aceitar reservas.
+> Olá! Sou do Rovuma GO, uma plataforma que mostra negócios locais a quem visita Moçambique. O perfil é **grátis** e não é obrigatório aceitar reservas.
 >
 > Para criarmos o perfil do seu negócio, pode enviar-me por aqui:
 >
@@ -75,7 +75,7 @@ Leva esta lista à visita ou envia-a por WhatsApp (mensagem pronta na secção 5
 > 2. Uma descrição curta (2 ou 3 frases)
 > 3. Contactos que quer mostrar (telefone, WhatsApp, email)
 > 4. Se tiver atividades com marcação (passeios, aulas, refeições), para cada uma: nome, o que inclui, preço por pessoa, quantas pessoas, duração, dias e horas
-> 5. Algumas fotos suas (do espaço ou das atividades) e uma frase a autorizar o EKAYA a publicá-las
+> 5. Algumas fotos suas (do espaço ou das atividades) e uma frase a autorizar o Rovuma GO a publicá-las
 >
 > Depois envio-lhe um link para ficar com o perfil e o poder alterar quando quiser. Obrigado!
 

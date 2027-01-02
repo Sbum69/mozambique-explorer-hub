@@ -21,12 +21,13 @@ Requisitos da Lovable: plano pago, domínio próprio com acesso ao DNS (registos
 
 ## Remetente e resposta
 
-- Remetente: **`Rovuma GO <nao-responder@exploreekaya.com>`**. Na configuração do domínio de email
-  (More → Emails), mudar o prefixo para `nao-responder` e ligar **"Show as sent from
-  @exploreekaya.com"**. Isto pede também o registo `_dmarc` (ver `docs/LAUNCH.md` §2). Sem essa
-  opção, o remetente fica `nao-responder@notify.exploreekaya.com`, que também funciona.
-- Responder a: **`apoio@exploreekaya.com`**, se a Lovable mostrar o campo Reply-to **[CONFIRMAR]**.
-  Se não mostrar, a última linha de cada email já diz para escrever para `apoio@exploreekaya.com`.
+- Remetente: hoje `Rovuma GO <noreply@exploreekaya.com>`, pelo subdomínio verificado
+  `notify.exploreekaya.com`. Passa a `noreply@rovumago.com` quando `notify.rovumago.com` estiver
+  verificado em Lovable → Cloud → Emails e `EMAIL_SENDER_DOMAIN_LIVE` (`src/lib/brand-domain.ts`)
+  for ligado (2027-01-02: o subdomínio ainda não tem DNS). O texto, os links e o rodapé dos emails
+  já usam Rovuma GO e rovumago.com.
+- Responder a: **`apoio@rovumago.com`**, se a Lovable mostrar o campo Reply-to **[CONFIRMAR]**.
+  Se não mostrar, a última linha de cada email já diz para escrever para `apoio@rovumago.com`.
 
 ## Design (simples, sem imagens pesadas)
 
@@ -38,11 +39,11 @@ sans-serif`), 16 px.
   mesma ligação em texto, para quem não vê botões.
 - No topo, o logótipo "Coração do Índico" em PNG (os clientes de email não mostram SVG), servido
   pelo próprio domínio, com texto alternativo para quem bloqueia imagens:
-  `<img src="https://exploreekaya.com/email-logo.png" width="160" height="39" alt="Rovuma GO" style="display:block;border:0">`.
+  `<img src="https://rovumago.com/email-logo.png" width="160" height="39" alt="Rovuma GO" style="display:block;border:0">`.
   O ficheiro (`public/email-logo.png`, 2,5 KB) é a versão clara: o fundo do email é sempre branco.
 - Sem emojis, sem gradientes.
-- Rodapé: `Rovuma GO · Moçambique · apoio@exploreekaya.com` e, em EN, `Rovuma GO · Mozambique ·
-apoio@exploreekaya.com`.
+- Rodapé: `Rovuma GO · Moçambique · apoio@rovumago.com` e, em EN, `Rovuma GO · Mozambique ·
+apoio@rovumago.com`.
 
 Quando o domínio de email estiver ativo e os modelos gerados (passo 1), os ficheiros dos modelos
 ficam no projeto. A partir daí posso aplicar estes textos e este design diretamente no código, num
@@ -52,27 +53,27 @@ PR, sem gastar créditos da Lovable.
 
 ## 1. Confirm signup
 
-- **Assunto:** Confirma a tua conta Ekaya · Confirm your Ekaya account
-- **Título:** Bem-vindo/a à Ekaya Explore
-- **Texto (PT):** Obrigado por te juntares à comunidade Ekaya. Confirma o teu email para ativar a conta
+- **Assunto:** Confirma a tua conta Rovuma GO · Confirm your Rovuma GO account
+- **Título:** Bem-vindo/a ao Rovuma GO
+- **Texto (PT):** Obrigado por te juntares à comunidade do Rovuma GO. Confirma o teu email para ativar a conta
   e começar a descobrir Moçambique com quem o conhece por dentro.
 - **Botão:** Confirmar email · Confirm email
 - **Nota (PT):** Se não criaste esta conta, ignora este email.
 - **Separador:** — English —
-- **Texto (EN):** Thanks for joining the Ekaya community. Confirm your email to activate your account
+- **Texto (EN):** Thanks for joining the Rovuma GO community. Confirm your email to activate your account
   and start discovering Mozambique with the people who know it best.
 - **Nota (EN):** If you didn't create this account, you can ignore this email.
 
 ## 2. Reset password
 
-- **Assunto:** Nova palavra-passe Ekaya · Reset your Ekaya password
+- **Assunto:** Nova palavra-passe Rovuma GO · Reset your Rovuma GO password
 - **Título:** Definir uma nova palavra-passe
-- **Texto (PT):** Recebemos um pedido para alterar a palavra-passe da tua conta Ekaya. Usa o botão
+- **Texto (PT):** Recebemos um pedido para alterar a palavra-passe da tua conta Rovuma GO. Usa o botão
   abaixo para escolher uma nova. A ligação é válida durante pouco tempo e só pode ser usada uma vez.
 - **Botão:** Escolher nova palavra-passe · Choose a new password
 - **Nota (PT):** Se não pediste esta alteração, ignora este email: a tua palavra-passe atual continua válida.
 - **Separador:** — English —
-- **Texto (EN):** We received a request to change the password of your Ekaya account. Use the button
+- **Texto (EN):** We received a request to change the password of your Rovuma GO account. Use the button
   above to choose a new one. The link is valid for a short time and can only be used once.
 - **Nota (EN):** If you didn't request this, ignore this email: your current password stays valid.
 
@@ -80,12 +81,12 @@ PR, sem gastar créditos da Lovable.
 
 - **Assunto:** Confirma o novo email · Confirm your new email
 - **Título:** Confirmar a alteração de email
-- **Texto (PT):** Pediste para alterar o email da tua conta Ekaya. Confirma para passares a entrar com o
+- **Texto (PT):** Pediste para alterar o email da tua conta Rovuma GO. Confirma para passares a entrar com o
   novo endereço.
 - **Botão:** Confirmar novo email · Confirm new email
 - **Nota (PT):** Se não pediste esta alteração, ignora este email e muda a tua palavra-passe.
 - **Separador:** — English —
-- **Texto (EN):** You asked to change the email of your Ekaya account. Confirm to start signing in with
+- **Texto (EN):** You asked to change the email of your Rovuma GO account. Confirm to start signing in with
   the new address.
 - **Nota (EN):** If you didn't request this change, ignore this email and change your password.
 
@@ -93,8 +94,8 @@ PR, sem gastar créditos da Lovable.
 
 A app não oferece entrada por link hoje, mas a Lovable gera o modelo: deixá-lo traduzido.
 
-- **Assunto:** O teu link de entrada Ekaya · Your Ekaya sign-in link
-- **Título:** Entrar na Ekaya Explore
+- **Assunto:** O teu link de entrada Rovuma GO · Your Rovuma GO sign-in link
+- **Título:** Entrar no Rovuma GO
 - **Texto (PT):** Usa o botão abaixo para entrar na tua conta. A ligação é válida durante pouco tempo e
   só pode ser usada uma vez.
 - **Botão:** Entrar · Sign in
@@ -106,7 +107,7 @@ A app não oferece entrada por link hoje, mas a Lovable gera o modelo: deixá-lo
 
 ## 5. Reauthentication (código de confirmação)
 
-- **Assunto:** Código de confirmação Ekaya · Your Ekaya confirmation code
+- **Assunto:** Código de confirmação Rovuma GO · Your Rovuma GO confirmation code
 - **Título:** Confirmar que és tu
 - **Texto (PT):** Para continuar, escreve este código na aplicação. É válido durante pouco tempo.
 - **Código:** a variável do código, que vem no modelo; não a mudar.
@@ -121,18 +122,18 @@ A app não oferece entrada por link hoje, mas a Lovable gera o modelo: deixá-lo
 
 A app não convida pessoas por email hoje; deixar o modelo traduzido.
 
-- **Assunto:** Convite para a Ekaya Explore · You're invited to Ekaya Explore
-- **Título:** Foste convidado/a para a Ekaya Explore
-- **Texto (PT):** Recebeste um convite para criar conta na Ekaya Explore, a plataforma de turismo
+- **Assunto:** Convite para o Rovuma GO · You're invited to Rovuma GO
+- **Título:** Foste convidado/a para o Rovuma GO
+- **Texto (PT):** Recebeste um convite para criar conta no Rovuma GO, a plataforma de turismo
   comunitário em Moçambique. Usa o botão abaixo para aceitar.
 - **Botão:** Aceitar convite · Accept invitation
 - **Nota (PT):** Se não esperavas este convite, ignora este email.
 - **Separador:** — English —
-- **Texto (EN):** You've been invited to create an account on Ekaya Explore, the community tourism
+- **Texto (EN):** You've been invited to create an account on Rovuma GO, the community tourism
   platform in Mozambique. Use the button above to accept.
 - **Nota (EN):** If you weren't expecting this invitation, you can ignore this email.
 
 ## Última linha de todos os emails
 
-- **PT:** Dúvidas? Escreve para apoio@exploreekaya.com.
-- **EN:** Questions? Write to apoio@exploreekaya.com.
+- **PT:** Dúvidas? Escreve para apoio@rovumago.com.
+- **EN:** Questions? Write to apoio@rovumago.com.

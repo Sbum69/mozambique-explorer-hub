@@ -1,8 +1,8 @@
-# Ekaya Explore
+# Rovuma GO
 
 > Discover Mozambique, connect with local communities, and travel with more context.
 
-Ekaya Explore is a bilingual tourism platform for discovering destinations, activities,
+Rovuma GO ([rovumago.com](https://rovumago.com)) is a bilingual tourism platform for discovering destinations, activities,
 community experiences, local businesses, and curated itineraries across Mozambique. It brings
 travel discovery together with tools for community participation, bookings, route planning, and
 verifiable social impact.

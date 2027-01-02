@@ -1,6 +1,6 @@
-# EKAYA — o teu negócio visível para quem visita Moçambique
+# Rovuma GO — o teu negócio visível para quem visita Moçambique
 
-**O que é.** O EKAYA é uma aplicação de turismo comunitário (português e inglês) onde turistas
+**O que é.** O Rovuma GO é uma aplicação de turismo comunitário (português e inglês) onde turistas
 descobrem destinos, experiências, roteiros e negócios locais — alojamento, restaurantes, lojas,
 guias e atividades.
 
@@ -13,7 +13,7 @@ guias e atividades.
 **Quanto custa**
 
 - **Grátis para começar**: perfil e atividades sem custo.
-- **Comissão**: `[comissão em vigor]`, só sobre reservas pagas no EKAYA. Hoje ainda não há pagamento
+- **Comissão**: `[comissão em vigor]`, só sobre reservas pagas no Rovuma GO. Hoje ainda não há pagamento
   na aplicação, por isso nada é cobrado sobre reservas. O painel mostra sempre o total descontado.
 - **Destaques (opcional)**: cartão com a etiqueta "Patrocinado" na página inicial, numa província ou
   numa categoria — `[preço semana]` por semana ou `[preço mês]` por mês, pago por M-Pesa com
