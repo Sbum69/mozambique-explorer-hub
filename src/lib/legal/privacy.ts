@@ -157,28 +157,25 @@ function privacyPt(): LegalDoc {
                 "Manter-te com sessão iniciada. Até terminares a sessão.",
               ],
               [
-                "Idioma (ekaya.lang, cookie e armazenamento local)",
+                "Idioma (cookie e armazenamento local)",
                 "Mostrar a aplicação no teu idioma desde a primeira página. O cookie dura 1 ano; o armazenamento local, até o apagares.",
               ],
+              ["Tema (armazenamento local)", "Lembrar o tema claro ou escuro. Até o apagares."],
               [
-                "Tema (ekaya.theme, armazenamento local)",
-                "Lembrar o tema claro ou escuro. Até o apagares.",
-              ],
-              [
-                "Modo convidado (ekaya.guest-mode, armazenamento da sessão)",
+                "Modo convidado (armazenamento da sessão)",
                 "Explorar sem conta. Apagado quando fechas o separador.",
               ],
               [
-                "Recuperação da palavra-passe (ekaya.recovery, armazenamento local)",
+                "Recuperação da palavra-passe (armazenamento local)",
                 "Reconhecer o link de recuperação que pediste. Válido 1 hora e apagado quando defines a nova palavra-passe.",
               ],
               [
-                "Aviso de armazenamento (ekaya.storage-notice, armazenamento local)",
+                "Aviso de armazenamento (armazenamento local)",
                 "Não voltar a mostrar este aviso. Até o apagares.",
               ],
             ],
           },
-          "Versões antigas da aplicação guardavam os favoritos no browser (ekaya_favorites); são passados para a tua conta e apagados do browser. Podes apagar tudo isto nas definições do browser; a aplicação volta aos valores por omissão.",
+          "Versões antigas da aplicação guardavam os favoritos no browser; são passados para a tua conta e apagados do browser. Podes apagar tudo isto nas definições do browser; a aplicação volta aos valores por omissão.",
         ],
       },
       {
@@ -342,28 +339,22 @@ function privacyEn(): LegalDoc {
                 "Keep you signed in. Until you sign out.",
               ],
               [
-                "Language (ekaya.lang, cookie and local storage)",
+                "Language (cookie and local storage)",
                 "Show the app in your language from the first page. The cookie lasts 1 year; local storage, until you clear it.",
               ],
+              ["Theme (local storage)", "Remember the light or dark theme. Until you clear it."],
               [
-                "Theme (ekaya.theme, local storage)",
-                "Remember the light or dark theme. Until you clear it.",
-              ],
-              [
-                "Guest mode (ekaya.guest-mode, session storage)",
+                "Guest mode (session storage)",
                 "Explore without an account. Removed when you close the tab.",
               ],
               [
-                "Password recovery (ekaya.recovery, local storage)",
+                "Password recovery (local storage)",
                 "Recognise the recovery link you asked for. Valid for 1 hour and removed when you set the new password.",
               ],
-              [
-                "Storage notice (ekaya.storage-notice, local storage)",
-                "Not show this notice again. Until you clear it.",
-              ],
+              ["Storage notice (local storage)", "Not show this notice again. Until you clear it."],
             ],
           },
-          "Older versions of the app kept favourites in the browser (ekaya_favorites); they are moved to your account and removed from the browser. You can clear all of this in your browser settings; the app goes back to its defaults.",
+          "Older versions of the app kept favourites in the browser; they are moved to your account and removed from the browser. You can clear all of this in your browser settings; the app goes back to its defaults.",
         ],
       },
       {

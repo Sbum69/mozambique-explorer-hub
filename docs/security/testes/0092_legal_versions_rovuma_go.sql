@@ -1,8 +1,8 @@
 -- =====================================================================================
--- Guião de teste da PROPOSTA 0092 — versão legal Rovuma GO
+-- Guião de teste da migração 0092 — versão legal Rovuma GO (2027-01-02)
 -- -------------------------------------------------------------------------------------
--- Como correr: trocar 'AAAA-MM-DD' na proposta por uma data de teste (p. ex. a de hoje); BEGIN;
--- colar a proposta; colar o bloco DO; ROLLBACK. Termina SEMPRE com TEST_0092_ROLLBACK.
+-- Como correr: BEGIN; colar drizzle/migrations/0092_legal_versions_rovuma_go.sql; colar o bloco DO;
+-- ROLLBACK. Termina SEMPRE com TEST_0092_ROLLBACK.
 --
 -- Casos:
 --   V1  current_legal_versions() devolve a versão nova (diferente de 2026-11-23)      → [V1 OK]

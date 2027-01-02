@@ -1,16 +1,19 @@
-# Termos e Política de Privacidade — nova versão Rovuma GO (rascunho para o advogado)
+# Termos e Política de Privacidade — versão Rovuma GO de 2027-01-02
 
-**Estado:** rascunho, **não publicado**. A versão em vigor continua a de 23/11/2026 (nome EKAYA).
+**Estado:** decidida pelo responsável a 2027-01-02 (rebranding completo, PR `rebrand/domain-live`). Entra em vigor quando a migração 0092 for aplicada e o site publicado. A versão anterior é a de 23/11/2026 (nome EKAYA). As perguntas abaixo continuam para o advogado rever.
 
 ## O que muda (e só isto)
 
-| Onde                                                                                                   | Em vigor (23/11/2026)     | Nova versão        |
-| ------------------------------------------------------------------------------------------------------ | ------------------------- | ------------------ |
-| Nome da plataforma                                                                                     | "EKAYA Explore" e "EKAYA" | "Rovuma GO"        |
-| Contacto (Termos, secção de contacto; Política, contacto de privacidade; identificação do responsável) | apoio@exploreekaya.com    | apoio@rovumago.com |
+| Onde                                                                                                   | Em vigor (23/11/2026)      | Nova versão        |
+| ------------------------------------------------------------------------------------------------------ | -------------------------- | ------------------ |
+| Nome da plataforma                                                                                     | "EKAYA Explore" e "EKAYA"  | "Rovuma GO"        |
+| Contacto (Termos, secção de contacto; Política, contacto de privacidade; identificação do responsável) | apoio@exploreekaya.com     | apoio@rovumago.com |
+| Política, secção 10 (armazenamento local): nomes técnicos das chaves do browser                        | listados (ex.: ekaya.lang) | só a descrição     |
 
 Nenhuma outra frase muda: o texto abaixo foi gerado a partir do código (`src/lib/legal/terms.ts` e
-`privacy.ts`) trocando apenas `LEGAL_ENTITY.name`, `LEGAL_ENTITY.product` e `LEGAL_SUPPORT_EMAIL`.
+`privacy.ts`) trocando apenas `LEGAL_ENTITY.name`, `LEGAL_ENTITY.product` e `LEGAL_SUPPORT_EMAIL`, e
+tirando os nomes técnicos das chaves do browser na secção 10 da Política (as chaves continuam as
+mesmas; só deixam de aparecer no texto, a pedido do responsável, para não mostrar o nome antigo).
 A identificação do responsável continua "Rovuma GO (em constituição)", com o mesmo responsável e o
 NUIT "em processo".
 
@@ -27,11 +30,11 @@ NUIT "em processo".
 
 ## Como se publica (depois da aprovação)
 
-1. Data de publicação = versão (`AAAA-MM-DD`).
+1. Data de publicação = versão (`2027-01-02`).
 2. Código: `LEGAL_ENTITY.name` e `product` = "Rovuma GO", `LEGAL_SUPPORT_EMAIL` = apoio@rovumago.com,
    `LEGAL_VERSIONS` = a data.
-3. BD: `docs/security/propostas/0092_legal_versions_rovuma_go.sql` (validada em ROLLBACK a
-   17/12/2026, teste em `docs/security/testes/0092_legal_versions_rovuma_go.sql`) passa a migração.
+3. BD: `drizzle/migrations/0092_legal_versions_rovuma_go.sql` (teste em
+   `docs/security/testes/0092_legal_versions_rovuma_go.sql`).
 4. Merge → aplicar a migração → Publish, seguidos. Todas as contas aceitam a nova versão uma vez.
 
 ---
@@ -238,13 +241,13 @@ Guardamos no teu browser apenas o que a aplicação precisa para funcionar. Não
 
 | O que é guardado | Para quê e durante quanto tempo |
 | Sessão de login (sb-…-auth-token, armazenamento local) | Manter-te com sessão iniciada. Até terminares a sessão. |
-| Idioma (ekaya.lang, cookie e armazenamento local) | Mostrar a aplicação no teu idioma desde a primeira página. O cookie dura 1 ano; o armazenamento local, até o apagares. |
-| Tema (ekaya.theme, armazenamento local) | Lembrar o tema claro ou escuro. Até o apagares. |
-| Modo convidado (ekaya.guest-mode, armazenamento da sessão) | Explorar sem conta. Apagado quando fechas o separador. |
-| Recuperação da palavra-passe (ekaya.recovery, armazenamento local) | Reconhecer o link de recuperação que pediste. Válido 1 hora e apagado quando defines a nova palavra-passe. |
-| Aviso de armazenamento (ekaya.storage-notice, armazenamento local) | Não voltar a mostrar este aviso. Até o apagares. |
+| Idioma (cookie e armazenamento local) | Mostrar a aplicação no teu idioma desde a primeira página. O cookie dura 1 ano; o armazenamento local, até o apagares. |
+| Tema (armazenamento local) | Lembrar o tema claro ou escuro. Até o apagares. |
+| Modo convidado (armazenamento da sessão) | Explorar sem conta. Apagado quando fechas o separador. |
+| Recuperação da palavra-passe (armazenamento local) | Reconhecer o link de recuperação que pediste. Válido 1 hora e apagado quando defines a nova palavra-passe. |
+| Aviso de armazenamento (armazenamento local) | Não voltar a mostrar este aviso. Até o apagares. |
 
-Versões antigas da aplicação guardavam os favoritos no browser (ekaya_favorites); são passados para a tua conta e apagados do browser. Podes apagar tudo isto nas definições do browser; a aplicação volta aos valores por omissão.
+Versões antigas da aplicação guardavam os favoritos no browser; são passados para a tua conta e apagados do browser. Podes apagar tudo isto nas definições do browser; a aplicação volta aos valores por omissão.
 
 ### 11. Alterações a esta Política
 
@@ -452,13 +455,13 @@ We only store in your browser what the app needs to work. We use no advertising 
 
 | What is stored | What for and for how long |
 | Sign-in session (sb-…-auth-token, local storage) | Keep you signed in. Until you sign out. |
-| Language (ekaya.lang, cookie and local storage) | Show the app in your language from the first page. The cookie lasts 1 year; local storage, until you clear it. |
-| Theme (ekaya.theme, local storage) | Remember the light or dark theme. Until you clear it. |
-| Guest mode (ekaya.guest-mode, session storage) | Explore without an account. Removed when you close the tab. |
-| Password recovery (ekaya.recovery, local storage) | Recognise the recovery link you asked for. Valid for 1 hour and removed when you set the new password. |
-| Storage notice (ekaya.storage-notice, local storage) | Not show this notice again. Until you clear it. |
+| Language (cookie and local storage) | Show the app in your language from the first page. The cookie lasts 1 year; local storage, until you clear it. |
+| Theme (local storage) | Remember the light or dark theme. Until you clear it. |
+| Guest mode (session storage) | Explore without an account. Removed when you close the tab. |
+| Password recovery (local storage) | Recognise the recovery link you asked for. Valid for 1 hour and removed when you set the new password. |
+| Storage notice (local storage) | Not show this notice again. Until you clear it. |
 
-Older versions of the app kept favourites in the browser (ekaya_favorites); they are moved to your account and removed from the browser. You can clear all of this in your browser settings; the app goes back to its defaults.
+Older versions of the app kept favourites in the browser; they are moved to your account and removed from the browser. You can clear all of this in your browser settings; the app goes back to its defaults.
 
 ### 11. Changes to this Policy
 
