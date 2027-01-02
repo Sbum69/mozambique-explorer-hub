@@ -27,6 +27,6 @@
    dias; as reservas confirmadas até essa data são cumpridas.
 9. **Lei e foro.** `[VALIDAR.]`
 
-Local e data: **********\_\_**********
+Local e data: ****\*\*****\_\_****\*\*****
 
-EKAYA: **********\_\_********** Parceiro: **********\_\_**********
+EKAYA: ****\*\*****\_\_****\*\***** Parceiro: ****\*\*****\_\_****\*\*****
